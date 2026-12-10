@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrendBaby prototipi</title>
+<meta name="claude:search" content="Anne ve bebek ürünleri (giyim hariç) için fiyat karşılaştırma sitesinin çalışan prototipi. Bebek bezi, ıslak mendil, ek gıda, puset, göğüs pompası, göğüs pedi gibi kategorilere ayrılmış; her kategori ürünleri markalarıyla en ucuzdan pahalıya sıralar, marka ve fiyat aralığı filtresi var. Market raf etiketini andıran sarı fiyat etiketleri, koyu mavi bant. Akakçe ya da Cimri benzeri, dar kategorili fiyat karşılaştırma sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak ama pratik bir para aracı; anne-babaya güven veren, net.
+   IDEA: market rafındaki sarı fiyat etiketi; her ürün bir raf etiketi gibi.
+   PICTURE: kategori rafı ilk ekranda; her kategoride sarı etiketlerde büyük fiyat.
+   COLOUR and TYPE: koyu mavi bant, beyaz zemin, raf etiketi sarısı; Nunito 800 + Nunito Sans.
+   LAYOUT: ana sayfa kategori ızgarası, her kategori kendi sayfası (#bebek-bezi gibi). */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#14213d,#eef1fb);--mut:light-dark(#56627f,#a9b3cf);--field:light-dark(#1d3a8a,#13275e);--tag:#ffd84d;--card:light-dark(#f3f5fb,#151d40);--line:light-dark(#e1e6f1,#28325c);--row:light-dark(#fff,#1a2452)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,4vw,32px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:20px}
+.note{font-size:13px;color:var(--mut)}
+input,select,button{font:inherit;font-size:16px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--field);color:#fff;padding:10px max(5vw,16px);position:sticky;top:0;z-index:20}
+.top{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.logo{justify-self:center;font:900 24px Nunito,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:2px}
+.logo b{background:var(--tag);color:#1b1b1b;border-radius:8px;padding:0 8px;margin-left:4px}
+.burger{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;display:grid;place-content:center;gap:5px}
+.burger:hover{background:rgba(255,255,255,.14)}
+.burger i{display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor}
+.shade{position:fixed;inset:0;background:rgba(8,12,30,.5);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);background:var(--bg);color:var(--ink);z-index:31;transform:translateX(-102%);transition:transform .25s ease,visibility 0s .25s;visibility:hidden;overflow-y:auto;padding:12px 0 24px;box-shadow:4px 0 24px rgba(0,0,0,.25)}
+body.open .drawer{transform:none;visibility:visible;transition:transform .25s ease}body.open .shade{opacity:1;pointer-events:auto}body.open{overflow:hidden}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:0 12px 8px 20px;border-bottom:1px solid var(--line)}
+.dh strong{font:900 20px Nunito,sans-serif}
+.x{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;border-radius:10px}
+.user{justify-self:end;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;display:grid;place-content:center}
+.user:hover{background:rgba(255,255,255,.14)}
+.login{position:fixed;top:64px;right:max(2vw,8px);width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 76px);overflow-y:auto;background:var(--bg);color:var(--ink);z-index:32;border-radius:18px;padding:16px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:grid;gap:12px}
+.login[hidden]{display:none}
+.lh{display:flex;justify-content:space-between;align-items:center}.lh h2{font-size:24px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:12px;padding:4px}
+.tabs button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#lform{display:grid;gap:10px}
+.forgot{font-size:14px;color:var(--mut);justify-self:start}
+.primary{min-height:48px;border:0;border-radius:12px;background:#1d3a8a;color:#fff;font-weight:800;cursor:pointer}
+:root[data-theme=dark] .primary{background:var(--tag);color:#1b1b1b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .primary{background:var(--tag);color:#1b1b1b}}
+.msg{margin:0;font-size:14px;min-height:1em}
+.perks{margin:0;padding:12px 0 0 18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.drawer h4{margin:16px 20px 4px;font:800 13px Nunito,sans-serif;color:var(--mut)}
+.drawer a{display:flex;align-items:center;min-height:46px;padding:0 20px;color:var(--ink);text-decoration:none;font-weight:700;border-left:4px solid transparent}
+.drawer a:hover{background:var(--card)}
+.drawer a.on{border-left-color:var(--tag);background:var(--card)}
+</style>
+<header>
+  <div class="top">
+    <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button>
+    <a class="logo" href="#">Trend<b>Baby</b></a>
+    <button class="user" id="user" type="button" aria-label="Giriş yap" aria-controls="login" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="lt" hidden>
+  <div class="lh"><h2 id="lt">Giriş yap</h2><button class="x" id="lclose" type="button" aria-label="Kapat">×</button></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-m="in" aria-selected="true">Giriş yap</button><button type="button" role="tab" data-m="up" aria-selected="false">Kayıt ol</button></div>
+  <form id="lform" novalidate>
+    <label id="nmw" hidden>Ad soyad<input id="nm" autocomplete="name"></label>
+    <label>E-posta<input id="em" type="email" autocomplete="email" required></label>
+    <label>Şifre<input id="pw" type="password" autocomplete="current-password" required minlength="8"></label>
+    <a class="forgot" id="forgot" href="#">Şifremi unuttum</a>
+    <button class="primary" id="lgo" type="submit">Giriş yap</button>
+    <p class="msg" id="lmsg" aria-live="polite"></p>
+  </form>
+  <ul class="perks"><li>Favori ürünlerini kaydet</li><li>Fiyat düşünce haber al</li><li>Bebeğinin bedenini hatırlasın</li></ul>
+  <p class="note">Prototip: üyelik sistemi henüz bağlı değil, gerçek sitede kurulacak.</p>
+</div>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Kategoriler menüsü" aria-hidden="true">
+  <div class="dh"><strong>Kategoriler</strong><button class="x" id="close" type="button" aria-label="Menüyü kapat">×</button></div>
+  <a href="#kategoriler">Tüm kategoriler</a>
+  <div id="dlinks"></div>
+</aside>
+
+<style>
+.hero{background:var(--field);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(32px,5vw,48px)}
+.hero p.lead{color:#d6defa;max-width:62ch;margin:10px 0 18px;font-size:17px}
+.hero .note{color:#bcc8f2;margin-top:14px}
+.search{max-width:560px;margin-bottom:8px;font-size:16px}
+#res .count{margin-top:14px}
+.search input{border:0;background:#fff;color:#14213d}
+.grp{font-size:22px;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.grp small{font:600 14px "Nunito Sans",sans-serif;color:#bcc8f2}
+.tiles{display:grid;gap:8px;max-width:760px}
+.tile{background:var(--row);color:var(--ink);text-decoration:none;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;box-shadow:0 2px 0 rgba(0,0,0,.18);min-height:64px}
+.tile:hover{transform:translateX(3px);transition:transform .15s}
+.tile h3{font-size:19px}
+.tile .min{font-size:14px;color:var(--mut)}
+.un{display:inline-block;width:max-content;background:var(--tag);color:#1b1b1b;font-weight:800;font-size:13px;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.empty{background:rgba(255,255,255,.1);border-radius:14px;padding:18px;color:#dfe6ff}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;margin-bottom:10px;color:#bcc8f2}
+.crumb a{color:#fff;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
+.filters{display:grid;gap:14px;margin-bottom:14px;background:rgba(255,255,255,.08);border-radius:16px;padding:14px 16px}
+.fl{display:grid;gap:6px}.ft{font-weight:800}
+.brand button{padding:0 14px}
+.range{display:flex;gap:8px;align-items:center;max-width:360px}
+.range input{border:0;background:#fff;color:#14213d}
+.clear{justify-self:start;background:transparent;border:0;color:inherit;text-decoration:underline;min-height:44px;cursor:pointer;font-weight:700;padding:0}
+.count{font-weight:700;color:#d6defa;margin:0 0 10px}
+.arr{font:900 28px Nunito,sans-serif;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips span{font-weight:700;margin-right:4px}
+.chips button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tag);border-color:var(--tag);color:#1b1b1b}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--row);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.row .who{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.row .who h3{font-size:19px}
+.row .meta{color:var(--mut);font-size:14px}
+.best{display:inline-block;width:max-content;background:#1d3a8a;color:#fff;font:800 12px Nunito,sans-serif;border-radius:6px;padding:2px 8px;margin-bottom:2px}
+.price{background:var(--tag);color:#1b1b1b;padding:10px 16px;display:grid;align-content:center;justify-items:end;min-width:150px;border-left:2px dashed rgba(0,0,0,.25)}
+.price .u{font:900 clamp(22px,4vw,30px)/1 Nunito,sans-serif;white-space:nowrap}
+.price .u small{font-size:13px;font-weight:800}
+.price .p{font-size:13px;white-space:nowrap}
+.go{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.row[href]{text-decoration:none}.row[href]:hover{box-shadow:0 0 0 3px var(--tag)}
+.more{color:var(--ink);font-weight:800;min-height:44px;display:flex;align-items:center}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin-bottom:14px}
+.sum div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;display:grid}
+.sum span{font-size:13px;color:#bcc8f2}.sum b{font:900 clamp(18px,3.5vw,24px) Nunito,sans-serif;white-space:nowrap}
+.go a{color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center}
+@media(max-width:520px){.price{min-width:118px;padding:10px 12px}.row .who{padding:12px}}
+</style>
+<main id="app"><section class="band hero"><div class="in"><h1>Anne &amp; bebek ürünlerini en uygun fiyatlarıyla bul</h1></div></section></main>
+
+<style>
+label{display:grid;gap:4px;font-size:14px;font-weight:700}
+input,select{width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rel a{border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:700}
+.rel a:hover{border-color:var(--ink)}
+footer{background:var(--card);padding:28px max(5vw,16px);font-size:14px;color:var(--mut)}
+footer p{max-width:75ch;margin:0 auto 8px}
+</style>
+<footer>
+  <p><strong>Ortaklık bildirimi:</strong> Bu sitedeki bazı mağaza linkleri ortaklık linkidir. Bu linklerden alışveriş yaparsan sana ek bir maliyet olmadan küçük bir komisyon kazanabiliriz. Sıralama yalnızca fiyata göre yapılır.</p>
+  <p>Fiyatlar mağazalarda anlık değişebilir. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>
+</footer>
+
+<script>
+{
+const B=(n,p,m,s)=>['','',n,p,m,s];
+const C=[
+{id:'bebek-bezi',g:'b',n:'Bebek bezi',u:'bez',k:1,sz:[1,2,3,4,5,6],t:'Paketler 34\'lük, 68\'lik, 120\'lik diye farklı geliyor. Hepsini tek bez fiyatına bölüp sıralıyoruz.',it:[
+['Pamukçuk','',40,389,'A',1],['Bulutbebe','',54,499,'B',1],['Tontik','',90,829,'C',1],['Pamukçuk','',46,439,'B',2],['Kozabebe','',76,689,'A',2],['Minnoş','',104,999,'C',2],
+['Bulutbebe','',60,589,'A',3],['Tontik','',96,879,'B',3],['Kozabebe','',34,329,'C',3],['Minnoş','',128,1249,'A',3],['Pamukçuk','',68,749,'A',4],['Bulutbebe','',120,1249,'C',4],
+['Tontik','',44,469,'B',4],['Kozabebe','',86,899,'B',4],['Minnoş','',30,299,'C',4],['Pamukçuk','',58,699,'C',5],['Tontik','',102,1199,'A',5],['Kozabebe','',38,439,'B',5],
+['Minnoş','',76,879,'A',5],['Bulutbebe','',50,629,'B',6],['Tontik','',88,1099,'C',6],['Kozabebe','',32,419,'A',6]]},
+{id:'kulot-bez',g:'b',n:'Külot bez',u:'bez',k:1,sz:[4,5,6],t:'Emeklemeye başlayan bebekler için. Bez başına fiyatı genelde bantlı bezden yüksektir.',it:[
+['Tontik','',36,449,'A',4],['Minnoş','',72,849,'B',4],['Kozabebe','',28,359,'C',4],['Tontik','',32,429,'B',5],['Bulutbebe','',64,819,'A',5],['Minnoş','',28,389,'C',6],['Kozabebe','',56,749,'A',6]]},
+{id:'islak-mendil',g:'b',n:'Islak mendil',u:'100 yaprak',k:100,t:'Tekli paket mi, 12\'li koli mi? Gerçek farkı 100 yaprak başına görürsün.',it:[
+['Pamukçuk','Tekli, 60 yaprak',60,59,'A'],['Bulutbebe','3×56 yaprak',168,149,'B'],['Tontik','12×52 yaprak',624,449,'C'],['Kozabebe','24×60 yaprak',1440,1099,'A'],['Minnoş','Tekli, 90 yaprak',90,89,'B']]},
+{id:'sampuan-banyo',g:'b',n:'Şampuan ve banyo',u:'100 ml',k:100,t:'Şişe boyları 200 ml ile 750 ml arasında değişiyor. 100 ml başına karşılaştır.',it:[
+['Pamukçuk','Göz yakmayan şampuan, 200 ml',200,129,'A'],['Bulutbebe','Saç ve vücut, 500 ml',500,259,'B'],['Tontik','Şampuan, 750 ml',750,349,'C'],['Kozabebe','Banyo jeli, 300 ml',300,189,'A']]},
+{id:'pisik-kremi',g:'b',n:'Pişik kremi',u:'100 ml',k:100,t:'Küçük tüp pahalıya gelir. Büyük kavanozla farkı burada gör.',it:[
+['Minnoş','50 ml tüp',50,119,'B'],['Pamukçuk','100 ml tüp',100,179,'A'],['Kozabebe','250 ml kavanoz',250,349,'C'],['Tontik','30 ml tüp',30,89,'A']]},
+{id:'ek-gida',g:'b',n:'Ek gıda ve kavanoz mama',u:'100 g',k:100,t:'Kavanoz mama, meyve püresi ve tahıllı ek gıdalar.',it:[
+['Bulutbebe','Meyveli kavanoz, 125 g',125,49,'A'],['Tontik','Sebzeli kavanoz, 190 g',190,64,'B'],['Pamukçuk','Tahıllı ek gıda, 250 g',250,139,'C'],['Kozabebe','Pirinç unu, 400 g',400,189,'A'],['Minnoş','Meyve püresi, 4×100 g',400,169,'B']]},
+{id:'biberon-emzik',g:'b',n:'Biberon ve emzik',u:null,t:'Fiyata göre sıralı. Malzeme ve yaş aralığı her ürünün altında.',it:[
+['Tontik','Cam biberon, 250 ml',1,329,'A'],['Bulutbebe','PP biberon, 260 ml',1,219,'B'],['Kozabebe','2\'li emzik, 0-6 ay',1,149,'C'],['Minnoş','Biberon seti, 3 parça',1,549,'A'],['Pamukçuk','Gece emziği, 6-18 ay',1,119,'B']]},
+{id:'puset',g:'b',n:'Puset',u:null,t:'Yüksek tutarlı, tek seferlik alım. İndirim takibi en çok burada işe yarar.',it:[
+['Gezgin','Kabin boy, katlanır, 6,8 kg',1,8990,'A'],['Rüzgarbebe','Travel sistem, puset ve ana kucağı',1,17490,'B'],['Yolcu','Baston puset, 5,2 kg',1,3990,'C'],['Gezgin','Çift yönlü, büyük teker',1,12990,'A']]},
+{id:'oto-koltugu',g:'b',n:'Oto koltuğu',u:null,t:'Kilo aralığı ve isofix bilgisiyle fiyata göre sıralı.',it:[
+['Yolcu','0-13 kg ana kucağı',1,4990,'B'],['Rüzgarbebe','0-36 kg, isofix, 360° dönebilir',1,14990,'A'],['Gezgin','9-36 kg, isofix',1,8490,'C']]},
+{id:'gogus-pompasi',g:'a',n:'Göğüs pompası',u:null,t:'Manuel, tekli elektrikli, çiftli ya da giyilebilir. Fiyata göre sıralı.',it:[
+['Damlacık','Manuel',1,899,'A'],['Anneka','Tekli elektrikli, şarjlı',1,3490,'B'],['Sütlü','Çiftli elektrikli',1,6990,'C'],['Anneka','Giyilebilir, kablosuz',1,5490,'A']]},
+{id:'gogus-pedi',g:'a',n:'Göğüs pedi',u:'adet',k:1,t:'30\'lu, 60\'lı, 120\'li kutular. Emziren anneler her ay alıyor.',it:[
+['Anneka','30\'lu kutu',30,129,'A'],['Damlacık','60\'lı kutu',60,219,'B'],['Sütlü','100\'lü kutu',100,329,'C'],['Minnoş','120\'li kutu',120,419,'B']]},
+{id:'sut-saklama',g:'a',n:'Süt saklama poşeti',u:'adet',k:1,t:'Poşet başına fiyat. Hacim farkı ürün bilgisinde yazıyor.',it:[
+['Sütlü','25\'li, 180 ml',25,159,'A'],['Damlacık','50\'li, 200 ml',50,279,'B'],['Anneka','100\'lü, 250 ml',100,499,'C']]},
+{id:'lohusa-pedi',g:'a',n:'Lohusa pedi',u:'adet',k:1,t:'Doğum sonrası ilk haftalarda yüksek adetle alınan bir ürün.',it:[
+['Anneka','10\'lu paket',10,89,'A'],['Kozabebe','20\'li paket',20,159,'B'],['Damlacık','30\'lu paket',30,219,'C']]},
+{id:'catlak-kremi',g:'a',n:'Çatlak kremi ve vücut yağı',u:'100 ml',k:100,t:'Tüp ve şişe boyları çok farklı. 100 ml başına karşılaştır.',it:[
+['Anneka','Çatlak kremi, 150 ml',150,389,'A'],['Sütlü','Çatlak kremi, 250 ml',250,549,'B'],['Damlacık','Vücut yağı, 100 ml',100,299,'C']]}
+];
+const G={b:'Bebek',a:'Anne'};
+const $=id=>document.getElementById(id),app=$('app');
+const tl=v=>v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const tl0=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:0});
+const low=s=>s.toLocaleLowerCase('tr-TR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
+let cur=null,size='4',GUN='',q='',F={id:'',br:new Set(),lo:'',hi:''};
+try{const s=localStorage.getItem('bb-size');if(s)size=s}catch(e){}
+C.forEach(c=>{if(c.sz)c.sz=c.sz.map(String)});
+const P={},ST=['Mağaza A','Mağaza B','Mağaza C','Mağaza D','Mağaza E','Mağaza F'],FX=[0,.03,.05,.08,.11,.14];
+C.forEach((c,ci)=>c.it.forEach((i,k)=>{
+  const id=`p-${c.id}-${k}`,n=3+((ci+k)%4),sh=(ci*2+k)%6;
+  const offers=Array.from({length:n},(_,j)=>({s:ST[(j+sh)%6],p:j?Math.round(i[3]*(1+FX[j])/10)*10-1:i[3]})).sort((x,y)=>x.p-y.p);
+  const fw=c.n.split(' ')[0].toLocaleLowerCase('tr-TR'),v=i[1];
+  const name=c.sz?`${i[0]} ${c.n} ${i[5]} Numara ${i[2]} Adet`:v.toLocaleLowerCase('tr-TR').includes(fw)?`${i[0]} ${v}`:`${i[0]} ${c.n}, ${v.charAt(0).toLocaleLowerCase('tr-TR')+v.slice(1)}`;
+  P[id]={id,c,b:i[0],s:i[5]!=null?String(i[5]):undefined,name,offers,min:offers[0].p,max:offers[n-1].p};
+}));
+const prods=c=>Object.values(P).filter(p=>p.c===c);
+const cheap=c=>prods(c).reduce((a,p)=>p.min<a.min?p:a);
+const note=c=>c&&c.real?`<p class="note">Fiyatlar mağazalardan otomatik alınır. Son güncelleme: ${esc(GUN)}. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>`:SAMPLE;
+const SAMPLE='<p class="note">Örnek veriler: marka, mağaza ve fiyatlar gerçek değildir, prototip için uydurulmuştur.</p>';
+
+function tile(c){
+  const m=cheap(c);
+  return `<a class="tile" href="#${c.id}"><span><h3>${c.n}</h3><span class="min">En ucuz ${esc(m.b)} · ${tl0(m.min)} ₺ · ${prods(c).length} ürün</span></span><span class="arr" aria-hidden="true">›</span></a>`;
+}
+function tiles(){
+  const w=low(q).trim().split(/\s+/).filter(Boolean);
+  $('groups').hidden=!!w.length;$('res').hidden=!w.length;
+  if(!w.length){for(const g of ['b','a'])$('t-'+g).innerHTML=C.filter(c=>c.g===g&&prods(c).length).map(tile).join('');return}
+  const r=Object.values(P).filter(p=>{const t=low(`${p.name} ${p.c.n} ${G[p.c.g]}`),k=t.split(/[\s,×·]+/);
+    return w.every(x=>/^\d+$/.test(x)?k.includes(x):t.includes(x))}).sort((x,y)=>x.min-y.min);
+  $('rc').textContent=r.length?`${r.length} ürün bulundu · en ucuzdan pahalıya`:'';
+  $('rl').innerHTML=r.length?r.slice(0,40).map(p=>`<a class="tile" href="#${p.id}"><span><h3>${esc(p.name)}</h3><span class="min">${p.c.n} · ${p.offers.length} mağaza · en ucuz ${tl0(p.min)} ₺</span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')
+    :`<div class="empty">"${q.trim().replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" için ürün bulunamadı. Marka adını ya da ürün türünü yazmayı dene.</div>`;
+}
+function home(){
+  app.innerHTML=`<section class="band hero" id="kategoriler"><div class="in">
+    <h1>Anne &amp; bebek ürünlerini en uygun fiyatlarıyla bul</h1>
+    <p class="lead">Ürünün adını yaz ya da bir kategoriye dokun. Ürünler markalarıyla birlikte en ucuzdan pahalıya sıralanır.</p>
+    <label class="search">Ürün ara<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Örneğin Pamukçuk 4 numara, göğüs pompası" value=""></label>
+    <div id="res" hidden><p class="count" id="rc" aria-live="polite"></p><div class="tiles" id="rl"></div></div>
+    <div id="groups">
+    <h2 class="grp" id="bebek">Bebek <small>${C.filter(c=>c.g==='b').length} kategori</small></h2><div class="tiles" id="t-b"></div>
+    <h2 class="grp" id="anne">Anne <small>${C.filter(c=>c.g==='a').length} kategori</small></h2><div class="tiles" id="t-a"></div>
+    </div>
+    ${C.some(c=>c.real)?`<p class="note">${C.filter(c=>c.real).map((c,i)=>i?low(c.n):c.n).join(' ve ')} fiyatları gerçek ve her gece güncellenir (son güncelleme: ${esc(GUN)}). Diğer kategoriler henüz örnek veridir.</p>`:SAMPLE}</div></section>`;
+  $('q').value=q;tiles();
+  $('q').addEventListener('input',e=>{q=e.target.value;tiles()});
+}
+function rows(c){
+  if(c.sz&&!c.sz.includes(size))size=c.sz[0];
+  const brands=[...new Set(prods(c).map(p=>p.b))].sort((x,y)=>x.localeCompare(y,'tr'));
+  $('brands').innerHTML=`<button type="button" data-b="" aria-pressed="${!F.br.size}">Tümü</button>`+brands.map(b=>`<button type="button" data-b="${esc(b)}" aria-pressed="${F.br.has(b)}">${esc(b)}</button>`).join('');
+  const lo=parseFloat(F.lo),hi=parseFloat(F.hi);
+  const r=prods(c).filter(p=>!c.sz||p.s===size)
+    .filter(d=>(!F.br.size||F.br.has(d.b))&&(isNaN(lo)||d.min>=lo)&&(isNaN(hi)||d.min<=hi)).sort((x,y)=>x.min-y.min);
+  $('count').textContent=r.length?`${r.length} ürün · en ucuzdan pahalıya`:'';
+  $('list').innerHTML=r.length?r.map((d,i)=>`<a class="row" href="#${d.id}">
+    <div class="who">${i===0?'<span class="best">En uygun</span>':''}<h3>${esc(d.name)}</h3><span class="meta">${d.offers.length} ${c.real?'ilan':'mağazada'} · en ucuz ${esc(d.offers[0].s)}</span></div>
+    <div class="price"><span class="p">En ucuz</span><span class="u">${tl0(d.min)} <small>₺</small></span></div>
+    <div class="go"><span>${c.real?'Güncel fiyat':'Örnek fiyat'}</span><span class="more">Fiyatları gör →</span></div></a>`).join('')
+    :'<div class="empty">Bu filtrelere uyan ürün yok. <button type="button" class="clear" data-clr>Filtreleri temizle</button></div>';
+}
+function cat(c){
+  if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:''};
+  const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps);
+  app.innerHTML=`<section class="band hero"><div class="in">
+    <div class="crumb"><a href="#kategoriler">Tüm kategoriler</a><span>/</span><a href="#${c.g==='b'?'bebek':'anne'}">${G[c.g]}</a><span>/</span><span>${c.n}</span></div>
+    <h1>${c.n}</h1><p class="lead">${c.sz?'Bedeni seç, istersen marka ve fiyatla daralt.':'Marka ve fiyatla daralt.'} Ürünler en ucuzdan pahalıya sıralı.</p>
+    <div class="filters">
+      ${c.sz?`<div class="fl"><span class="ft">Beden</span><div class="chips" id="sizes" role="group" aria-label="Beden seç">${c.sz.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div></div>`:''}
+      <div class="fl"><span class="ft">Marka</span><div class="chips brand" id="brands" role="group" aria-label="Marka seç"></div></div>
+      <div class="fl"><span class="ft">Fiyat (₺)</span><div class="range"><input id="lo" type="number" inputmode="numeric" min="0" aria-label="En az fiyat" placeholder="En az ${tl0(mn)}" value="${F.lo}"><span>–</span><input id="hi" type="number" inputmode="numeric" min="0" aria-label="En çok fiyat" placeholder="En çok ${tl0(mx)}" value="${F.hi}"></div></div>
+      <button type="button" class="clear" data-clr>Filtreleri temizle</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="list" id="list"></div>${note(c)}</div></section>
+  <section class="band"><div class="in"><h2>${G[c.g]} grubundaki diğer kategoriler</h2>
+    <div class="rel">${C.filter(x=>x.g===c.g&&x.id!==c.id).map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div></div></section>`;
+  if(c.sz)$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;try{localStorage.setItem('bb-size',size)}catch(e){}
+    $('sizes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===size));rows(c)});
+  $('brands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.b;
+    if(!v)F.br.clear();else F.br.has(v)?F.br.delete(v):F.br.add(v);rows(c)});
+  $('lo').addEventListener('input',e=>{F.lo=e.target.value;rows(c)});
+  $('hi').addEventListener('input',e=>{F.hi=e.target.value;rows(c)});
+  cur=c;rows(c);
+}
+function product(p){
+  const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
+  app.innerHTML=`<section class="band hero"><div class="in">
+    <div class="crumb"><a href="#kategoriler">Tüm kategoriler</a><span>/</span><a href="#${c.g==='b'?'bebek':'anne'}">${G[c.g]}</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
+    <h1>${esc(p.name)}</h1><p class="lead">${o.length} ${c.real?'ilanda':'mağazada'} satılıyor. Fiyatlar en ucuzdan pahalıya sıralı.</p>
+    <div class="sum"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div><div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fark</span><b>${tl0(p.max-p.min)} ₺</b></div></div>
+    <div class="list">${o.map((x,i)=>`<div class="row">
+      <div class="who">${i===0?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3><span class="meta">${i?`En ucuzdan ${tl0(x.p-p.min)} ₺ pahalı`:'Bu ürünün en düşük fiyatı'}</span></div>
+      <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
+      <div class="go"><span>${x.url?'Güncel fiyat':'Örnek fiyat'}</span>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git →</a>`:`<a href="#${p.id}">Mağazaya git →</a>`}</div></div>`).join('')}</div>${note(c)}</div></section>
+  <section class="band"><div class="in"><h2>${c.n} kategorisindeki diğer ürünler</h2>
+    <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span><h3>${esc(x.name)}</h3><span class="min">${x.offers.length} mağaza · en ucuz ${tl0(x.min)} ₺</span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
+    <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
+}
+function route(){
+  const h=location.hash.slice(1),p=P[h],c=p?null:C.find(x=>x.id===h);
+  cur=null;p?product(p):c?cat(c):home();
+  const on=p?p.c.id:c?c.id:h||'kategoriler';
+  document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on));
+  const el=!c&&!p&&h&&document.getElementById(h);
+  el?el.scrollIntoView():window.scrollTo(0,0);
+}
+function drawer(){$('dlinks').innerHTML=['b','a'].map(g=>`<h4>${G[g]}</h4>`+C.filter(c=>c.g===g&&prods(c).length).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')).join('')}
+drawer();
+const KAT={'bebek-bezi':{n:'Bebek bezi',g:'b'},'bebek-sutu':{n:'Bebek sütü',g:'b'}};
+function yukle(d){
+  if(!d||!Array.isArray(d.urunler)||!d.urunler.length)return false;
+  try{GUN=new Date(d.guncelleme).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){GUN=''}
+  const gruplar={};
+  for(const u of d.urunler){if(u&&KAT[u.kategori]&&Array.isArray(u.teklifler)&&u.teklifler.length)(gruplar[u.kategori]??=[]).push(u)}
+  for(const [kid,list] of Object.entries(gruplar)){
+    let c=C.find(x=>x.id===kid);
+    if(!c){c={id:kid,g:KAT[kid].g,n:KAT[kid].n,u:null,it:[]};C.splice(0,0,c)}
+    for(const k of Object.keys(P))if(P[k].c===c)delete P[k];
+    c.real=true;c.t='';
+    const bez=kid==='bebek-bezi';
+    for(const u of list){
+      const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
+      const offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0).sort((x,y)=>x.p-y.p);
+      if(!offers.length)continue;
+      P[id]={id,c,real:true,b:String(u.marka||''),s:bez?String(u.numara):undefined,name:String(u.ad||''),offers,min:offers[0].p,max:offers[offers.length-1].p};
+    }
+    c.sz=bez?[...new Set(prods(c).map(p=>p.s))].sort((a,b)=>parseFloat(a)-parseFloat(b)||a.length-b.length):null;
+  }
+  drawer();return true;
+}
+const dr=$('drawer'),bu=$('burger');
+function menu(o,quiet){const was=document.body.classList.contains('open');document.body.classList.toggle('open',o);bu.setAttribute('aria-expanded',o);dr.setAttribute('aria-hidden',!o);if(o){if(!lg.hidden)login(false);$('close').focus()}else if(was&&!quiet)bu.focus()}
+bu.addEventListener('click',()=>menu(true));$('close').addEventListener('click',()=>menu(false));$('shade').addEventListener('click',()=>menu(false));
+dr.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+const lg=$('login'),us=$('user');let mode='in';
+function login(o){lg.hidden=!o;us.setAttribute('aria-expanded',o);document.body.classList.toggle('lopen',o);if(o){menu(false,true);$('em').focus()}else us.focus()}
+function setMode(m){mode=m;const up=m==='up';lg.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  $('lt').textContent=up?'Kayıt ol':'Giriş yap';$('lgo').textContent=up?'Hesap oluştur':'Giriş yap';$('nmw').hidden=!up;$('forgot').hidden=up;
+  $('pw').autocomplete=up?'new-password':'current-password';$('lmsg').textContent=''}
+us.addEventListener('click',()=>login(lg.hidden));$('lclose').addEventListener('click',()=>login(false));
+lg.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('forgot').addEventListener('click',e=>{e.preventDefault();$('lmsg').textContent='Gerçek sitede e-postana şifre sıfırlama bağlantısı gönderilecek.'});
+$('lform').addEventListener('submit',e=>{e.preventDefault();const em=$('em').value.trim(),pw=$('pw').value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('lmsg').textContent='Geçerli bir e-posta adresi yaz.';$('em').focus();return}
+  if(pw.length<8){$('lmsg').textContent='Şifre en az 8 karakter olmalı.';$('pw').focus();return}
+  $('lmsg').textContent=mode==='up'?'Prototip: kayıt henüz çalışmıyor, üyelik sistemi gerçek sitede kurulacak.':'Prototip: giriş henüz çalışmıyor, üyelik sistemi gerçek sitede kurulacak.'});
+document.addEventListener('click',e=>{if(!lg.hidden&&!lg.contains(e.target)&&!us.contains(e.target))login(false)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(false);else if(document.body.classList.contains('open'))menu(false)});
+app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur)});
+addEventListener('hashchange',route);route();
+fetch('fiyatlar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(yukle(d))route()}).catch(()=>{});
+}
+</script>
+</body>
+</html>

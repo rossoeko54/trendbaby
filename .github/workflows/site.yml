@@ -1,0 +1,55 @@
+name: Fiyatlari guncelle ve siteyi yayinla
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # Türkiye saatiyle her gece 00:00 (GitHub saatleri UTC)
+  workflow_dispatch:         # Actions sekmesinden elle çalıştırmak için
+  push:
+    branches: [main]         # siteyi değiştirince hemen yayınla (fiyat taraması yapmadan)
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python kur
+        if: github.event_name != 'push'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fiyatlari tara
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          pip install requests beautifulsoup4
+          python tara.py
+
+      - name: Fiyatlari kaydet
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "trendbaby-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add fiyatlar.json okunamayan_sayfa.html 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Fiyatlar guncellendi"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4

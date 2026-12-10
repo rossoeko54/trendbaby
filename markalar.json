@@ -1,0 +1,197 @@
+{
+  "mama": {
+    "Aptamil": {
+      "adlar": [
+        "aptamil"
+      ],
+      "seriler": {
+        "Prosyneo": [
+          "prosyneo",
+          "prosynoe"
+        ],
+        "Pronutra": [
+          "pronutra"
+        ],
+        "Sıvı": [
+          "sıvı",
+          "sivi"
+        ]
+      }
+    },
+    "Bebelac": {
+      "adlar": [
+        "bebelac"
+      ],
+      "seriler": {
+        "Gold": [
+          "gold"
+        ]
+      }
+    },
+    "HiPP": {
+      "adlar": [
+        "hipp",
+        "hıpp"
+      ],
+      "seriler": {
+        "Organik Combiotic": [
+          "combiotic"
+        ]
+      }
+    },
+    "SMA": {
+      "adlar": [
+        "sma"
+      ],
+      "seriler": {
+        "Optipro": [
+          "optipro"
+        ],
+        "İyi Geceler": [
+          "iyi geceler",
+          "i̇yi geceler"
+        ]
+      }
+    },
+    "Evolvia Nutripro": {
+      "adlar": [
+        "evolvia",
+        "nutripro"
+      ],
+      "seriler": {}
+    },
+    "bebehum": {
+      "adlar": [
+        "bebehum"
+      ],
+      "seriler": {}
+    },
+    "Golden Goat": {
+      "adlar": [
+        "golden goat"
+      ],
+      "seriler": {}
+    },
+    "Senimil": {
+      "adlar": [
+        "senimil"
+      ],
+      "seriler": {}
+    }
+  },
+  "bez": {
+    "Prima": {
+      "adlar": [
+        "prima",
+        "pampers"
+      ],
+      "seriler": {
+        "Premium Care Külot": [
+          "premium care külot",
+          "premium care kulot"
+        ],
+        "Premium Care": [
+          "premium care"
+        ],
+        "Harmonie": [
+          "harmonie"
+        ],
+        "Aktif": [
+          "aktif"
+        ],
+        "Külot": [
+          "külot",
+          "kulot",
+          "pants"
+        ]
+      }
+    },
+    "Sleepy": {
+      "adlar": [
+        "sleepy"
+      ],
+      "seriler": {
+        "Bio Natural": [
+          "bio natural"
+        ],
+        "Natural Külot": [
+          "natural külot",
+          "natural kulot"
+        ],
+        "Natural": [
+          "natural"
+        ],
+        "Extra": [
+          "extra"
+        ],
+        "Külot": [
+          "külot",
+          "kulot"
+        ]
+      }
+    },
+    "Molfix": {
+      "adlar": [
+        "molfix"
+      ],
+      "seriler": {
+        "Pure&Soft": [
+          "pure&soft",
+          "pure & soft",
+          "pure soft"
+        ],
+        "Premium": [
+          "premium"
+        ],
+        "Külot": [
+          "külot",
+          "kulot",
+          "pants"
+        ]
+      }
+    },
+    "Evy Baby": {
+      "adlar": [
+        "evy baby",
+        "evy"
+      ],
+      "seriler": {
+        "Külot": [
+          "külot",
+          "kulot"
+        ]
+      }
+    },
+    "Bebem": {
+      "adlar": [
+        "bebem"
+      ],
+      "seriler": {
+        "Natural": [
+          "natural"
+        ],
+        "Külot": [
+          "külot",
+          "kulot"
+        ]
+      }
+    },
+    "Canbebe": {
+      "adlar": [
+        "canbebe"
+      ],
+      "seriler": {
+        "Külot": [
+          "külot",
+          "kulot"
+        ]
+      }
+    },
+    "Huggies": {
+      "adlar": [
+        "huggies"
+      ],
+      "seriler": {}
+    }
+  }
+}
