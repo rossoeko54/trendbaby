@@ -1,2 +1,6 @@
-https://www.rossmann.com.tr/anne-bebek HTTP 200, 1915118 karakter -> ornekler/w-rossmann-com-tr-anne-bebek.html
-https://www.joker.com.tr/collections/bebek-arabasi-puset HTTP 200, 671171 karakter -> ornekler/w-joker-com-tr-collections-bebek-arabasi-puset.html
+
+===== https://www.babymall.com.tr =====
+robots.txt HTTP 403
+User-agent * kural sayısı: 0
+Site haritaları:
+Anne-bebek kategori adayları (0):
