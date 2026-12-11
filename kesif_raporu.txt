@@ -1,5 +1,4 @@
-https://www.gratis.com/anne-bebek/bebek-bezi-c-50706 HTTP 200, 429274 karakter -> ornekler/w-gratis-com-anne-bebek-bebek-bezi-c-50706.html
-https://www.gratis.com/anne-bebek/bebek-cocuk-sampuanlari-c-5070201 HTTP 200, 576159 karakter -> ornekler/w-gratis-com-anne-bebek-bebek-cocuk-sampuanlari-c-5070201.html
-https://www.rossmann.com.tr/anne-bebek HTTP 200, 1915118 karakter -> ornekler/w-rossmann-com-tr-anne-bebek.html
-https://www.joker.com.tr/collections/bebek-arabasi-puset HTTP 200, 671171 karakter -> ornekler/w-joker-com-tr-collections-bebek-arabasi-puset.html
-https://www.joker.com.tr/ HTTP 200, 609674 karakter -> ornekler/w-joker-com-tr-.html
+https://www.gratis.com/anne-bebek/bebek-cocuk-sampuanlari-c-5070201?page=2 HTTP 200, 410369 karakter -> ornekler/w-gratis-com-anne-bebek-bebek-cocuk-sampuanlari-c-5070201-page-2.html
+https://www.joker.com.tr/collections/bebek-arabasi-puset/products.json?limit=250 HTTP 200, 5087729 karakter -> ornekler/w-joker-com-tr-collections-bebek-arabasi-puset-products-json-limit-250.html
+https://www.joker.com.tr/collections/oto-koltuklari/products.json?limit=250 HTTP 200, 1596118 karakter -> ornekler/w-joker-com-tr-collections-oto-koltuklari-products-json-limit-250.html
+https://www.joker.com.tr/collections/ana-kucaklari-ve-oto-koltuklari/products.json?limit=250 HTTP 200, 857516 karakter -> ornekler/w-joker-com-tr-collections-ana-kucaklari-ve-oto-koltuklari-products-json-limit-250.html
