@@ -191,7 +191,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .btn.sm{font-size:13px;min-height:40px;padding:0 14px;box-shadow:none}
 .vrow .who h3 a{color:inherit;text-decoration:none}
 .sat{grid-column:1/-1;list-style:none;margin:0;padding:6px 16px 4px;display:grid;gap:6px;border-top:1px solid var(--line)}
-.sat li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:4px 0}
+.sat li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:4px 0}
 .sat .sn{font-size:14px;color:var(--ink);min-width:0}.sat .sn b{color:var(--mut)}
 .sat .spu{color:#5c4400;font-size:12.5px;font-weight:700}.sat .skb{color:#11643a;font-size:12.5px;font-weight:700}
 .sat .sp{font:900 17px Nunito,sans-serif;white-space:nowrap}
@@ -470,7 +470,7 @@ function aile(f){
     <div class="list">${f.vars.map((v,i)=>`<div class="row vrow">
       <div class="who">${thumb(v)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3><a href="#${v.id}">${esc(v.v||v.name)}</a></h3><span class="meta">${v.offers.length} satıcı</span></div></div>
       <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(v.min)} <small>₺</small></span></div>
-      <ol class="sat">${v.offers.slice(0,3).map((x,k)=>`<li><span class="sn"><b>${k+1}.</b> ${esc(x.s)}${x.pu?` <span class="spu">★ ${String(x.pu).replace('.',',')}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</span><span class="sp">${tl0(x.p)} ₺</span>${x.url?`<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git</a>`:''}</li>`).join('')}</ol>
+      <ol class="sat">${v.offers.slice(0,3).map((x,k)=>`<li><span class="sn"><b>${k+1}.</b> ${esc(x.s)}${x.pu?` <span class="spu">★ ${String(x.pu).replace('.',',')}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</span><span class="sp">${tl0(x.p)} ₺</span></li>`).join('')}</ol>
       <div class="go"><span>${v.offers.length>3?`+${v.offers.length-3} satıcı daha`:''}</span><a class="btn" href="#${v.id}">Satıcıları gör →</a></div></div>`).join('')}</div>${note(c)}
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
