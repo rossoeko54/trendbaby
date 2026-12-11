@@ -13,7 +13,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: site
+  # Uzun fiyat taraması sürerken site değişiklikleri beklemeden yayınlansın
+  group: site-${{ github.event_name == 'push' && 'yayin' || 'tarama' }}
   cancel-in-progress: false
 
 jobs:
@@ -55,6 +56,7 @@ jobs:
           [ -f saticilar.json ] && git add saticilar.json || true
           [ -f okunamayan_sayfa.html ] && git add okunamayan_sayfa.html || true
           git diff --cached --quiet || git commit -m "Fiyatlar guncellendi"
+          git pull --rebase -q origin main
           git push
 
       - uses: actions/configure-pages@v5
