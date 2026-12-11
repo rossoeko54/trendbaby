@@ -554,7 +554,7 @@ function product(p){
     <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.baslik||x.name)}</h3><span class="min">${x.offers.length} ${x.real?'ilan':'mağaza'} · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
-const GC=''; // GoatCounter kodu; boşken ziyaretçi sayacı kapalı (yonetim.html'deki ile aynı olmalı)
+const GC='trendbaby'; // GoatCounter kodu; boşken ziyaretçi sayacı kapalı (yonetim.html'deki ile aynı olmalı)
 const SAHIP={ad:'',eposta:'trendbabycomtr@gmail.com'};
 const bil=(v,ad)=>v?esc(v):`<span class="bos">[${ad} eklenecek]</span>`;
 const GUNCEL='11 Aralık 2026';
