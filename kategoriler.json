@@ -1,23 +1,5 @@
 [
   {
-    "kategori": "bebek-sutu",
-    "ad": "Bebek sütü ve devam sütü",
-    "site_ad": "Bebek maması",
-    "site_grup": "b",
-    "grup": "mama",
-    "trendyol": "https://www.trendyol.com/bebek-sutu-x-c109354",
-    "en_fazla_sayfa": 15,
-    "dislanan": [
-      "kabi",
-      "kasik",
-      "termos",
-      "saklama",
-      "dozaj",
-      "olcek",
-      "biberon"
-    ]
-  },
-  {
     "kategori": "bebek-bezi",
     "ad": "Bebek bezi",
     "site_ad": "Bebek bezi",
@@ -39,6 +21,210 @@
         "tip": "gratis",
         "url": "https://www.gratis.com/anne-bebek/bebek-bezi-c-50706"
       }
+    ],
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "islak-mendil",
+    "ad": "Islak mendil",
+    "site_ad": "Islak mendil",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/islak-mendil-x-c101411",
+    "en_fazla_sayfa": 8,
+    "gerekli": [
+      "bebek",
+      "baby",
+      "yenidogan",
+      "sleepy",
+      "molfix",
+      "prima",
+      "hipp",
+      "waterwipes",
+      "bebem",
+      "canbebe",
+      "pufi"
+    ],
+    "dislanan": [
+      "kolonya",
+      "yuzey",
+      "temizlik bezi",
+      "agiz mendil",
+      "penye",
+      "muslin",
+      "kova",
+      "pamug",
+      "kapag",
+      "isitici",
+      "kutusu"
+    ],
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "tip": "gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-islak-mendil-havlu-c-50701"
+      }
+    ],
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "sampuan-banyo",
+    "ad": "Bebek şampuanı",
+    "site_ad": "Bebek şampuanı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-sampuani-x-c105562",
+    "en_fazla_sayfa": 5,
+    "gerekli": [
+      "sampuan",
+      "shampoo"
+    ],
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "tip": "gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-cocuk-sampuanlari-c-5070201"
+      }
+    ],
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "bebek-krem-yag",
+    "ad": "Bebek kremi ve yağı",
+    "site_ad": "Krem & yağlar",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-krem-yaglar-x-c103769",
+    "en_fazla_sayfa": 8,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "bebek-sabunu",
+    "ad": "Bebek sabunu",
+    "site_ad": "Bebek sabunları",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-sabunu-x-c105561",
+    "en_fazla_sayfa": 5,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "bebek-deterjani",
+    "ad": "Bebek deterjanı",
+    "site_ad": "Bebek deterjanları",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-deterjani-x-c109104",
+    "en_fazla_sayfa": 5,
+    "ana": "Bebek Bakım",
+    "dislanan": [
+      "kapak",
+      "olcek"
+    ]
+  },
+  {
+    "kategori": "bebek-cantasi",
+    "ad": "Bebek bakım çantası",
+    "site_ad": "Anne bebek çantası",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-bakim-cantasi-x-c1014",
+    "en_fazla_sayfa": 5,
+    "ana": "Bebek Bakım",
+    "min_fiyat": 150,
+    "dislanan": [
+      "askisi",
+      "aski aparat",
+      "kanca",
+      "organizer"
+    ]
+  },
+  {
+    "kategori": "bebek-taragi",
+    "ad": "Bebek tarağı ve fırçası",
+    "site_ad": "Bebek tarağı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/cocuk-bebek-taragi-ve-fircasi-x-g3-c103771",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "ates-olcer",
+    "ad": "Bebek ateş ölçer",
+    "site_ad": "Ateş ölçer",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-ates-olcer-x-c144854",
+    "en_fazla_sayfa": 4,
+    "ana": "Bebek Bakım",
+    "dislanan": [
+      "pil ",
+      "kapak",
+      "kilif",
+      "yedek"
+    ]
+  },
+  {
+    "kategori": "burun-aspiratoru",
+    "ad": "Burun aspiratörü",
+    "site_ad": "Burun aspiratörü",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/burun-aspiratoru-x-c144856",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım",
+    "dislanan": [
+      "yedek",
+      "filtre",
+      "ucu",
+      "uclari",
+      "hortum"
+    ]
+  },
+  {
+    "kategori": "temizleme-pamugu",
+    "ad": "Bebek temizleme pamuğu",
+    "site_ad": "Temizleme pamuğu",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-temizleme-pamugu-x-c144855",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "buhar-makinesi",
+    "ad": "Bebek buhar makinesi",
+    "site_ad": "Buhar makinesi",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-buhar-makinesi-y-s3612",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım",
+    "min_fiyat": 200,
+    "dislanan": [
+      "yedek",
+      "filtre",
+      "esans",
+      "yag"
+    ]
+  },
+  {
+    "kategori": "bebek-sutu",
+    "ad": "Bebek sütü ve devam sütü",
+    "site_ad": "Bebek maması",
+    "site_grup": "b",
+    "grup": "mama",
+    "trendyol": "https://www.trendyol.com/bebek-sutu-x-c109354",
+    "en_fazla_sayfa": 15,
+    "dislanan": [
+      "kabi",
+      "kasik",
+      "termos",
+      "saklama",
+      "dozaj",
+      "olcek",
+      "biberon"
     ]
   },
   {
@@ -197,48 +383,6 @@
     ]
   },
   {
-    "kategori": "islak-mendil",
-    "ad": "Islak mendil",
-    "site_ad": "Islak mendil",
-    "site_grup": "b",
-    "grup": "genel",
-    "trendyol": "https://www.trendyol.com/islak-mendil-x-c101411",
-    "en_fazla_sayfa": 8,
-    "gerekli": [
-      "bebek",
-      "baby",
-      "yenidogan",
-      "sleepy",
-      "molfix",
-      "prima",
-      "hipp",
-      "waterwipes",
-      "bebem",
-      "canbebe",
-      "pufi"
-    ],
-    "dislanan": [
-      "kolonya",
-      "yuzey",
-      "temizlik bezi",
-      "agiz mendil",
-      "penye",
-      "muslin",
-      "kova",
-      "pamug",
-      "kapag",
-      "isitici",
-      "kutusu"
-    ],
-    "diger": [
-      {
-        "magaza": "Gratis",
-        "tip": "gratis",
-        "url": "https://www.gratis.com/anne-bebek/bebek-islak-mendil-havlu-c-50701"
-      }
-    ]
-  },
-  {
     "kategori": "biberon-emzik",
     "ad": "Biberon ve emzik",
     "site_ad": "Biberon ve emzik",
@@ -272,26 +416,6 @@
       "saklama kabi",
       "saklama kutusu",
       "emzik kutusu"
-    ]
-  },
-  {
-    "kategori": "sampuan-banyo",
-    "ad": "Bebek şampuanı",
-    "site_ad": "Bebek şampuanı",
-    "site_grup": "b",
-    "grup": "genel",
-    "trendyol": "https://www.trendyol.com/bebek-sampuani-x-c105562",
-    "en_fazla_sayfa": 5,
-    "gerekli": [
-      "sampuan",
-      "shampoo"
-    ],
-    "diger": [
-      {
-        "magaza": "Gratis",
-        "tip": "gratis",
-        "url": "https://www.gratis.com/anne-bebek/bebek-cocuk-sampuanlari-c-5070201"
-      }
     ]
   },
   {

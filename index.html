@@ -369,13 +369,18 @@ const aileNum=f=>{const n=[...new Set(f.vars.map(v=>v.num).filter(Boolean))].sor
 const aileMeta=f=>f.vars.length>1?`${aileNum(f)}${f.vars.length} seçenek`:`${f.vars[0].v?esc(f.vars[0].v)+' · ':''}${esc(f.offers[0].s)} · ${f.offers.length} ${f.real?'ilan':'mağaza'}`;
 const thumb=p=>p.img?`<img class="th" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc((p.b||p.name||'?').charAt(0).toLocaleUpperCase('tr-TR'))}">`:`<span class="th ph" aria-hidden="true">${esc((p.b||p.name||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</span>`;
 const SIRA=['bebek-bezi','bebek-sutu','islak-mendil','puset','oto-koltugu','ana-kucagi','biberon-emzik','sampuan-banyo','gogus-pompasi'];
-const sira=(a,b)=>((SIRA.indexOf(a.id)+1)||99)-((SIRA.indexOf(b.id)+1)||99);
+const kSira=id=>{const k=Object.keys(KR).indexOf(id);return k>=0?k:100+((SIRA.indexOf(id)+1)||99)};
+const sira=(a,b)=>kSira(a.id)-kSira(b.id);
+const DIGER='Diğer kategoriler';
+const anaOf=c=>(KR[c.id]&&KR[c.id].ana)||DIGER;
+const gSlug=g=>'g-'+norm(g).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function gruplar(){const l=[];for(const c of C.filter(vis).sort(sira)){const g=anaOf(c);if(!l.includes(g))l.push(g)}return l.sort((a,b)=>(a===DIGER)-(b===DIGER))}
 const vis=c=>prods(c).length&&(c.real||!C.some(x=>x.real));
 const cheap=c=>prods(c).reduce((a,p)=>p.min<a.min?p:a);
 const note=c=>c&&c.real?`<p class="note">Fiyatlar mağazalardan otomatik alınır. Son güncelleme: ${esc(GUN)}. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>`:SAMPLE;
 const SAMPLE='<p class="note">Örnek veriler: marka, mağaza ve fiyatlar gerçek değildir, prototip için uydurulmuştur.</p>';
 
-const RENK={'bebek-bezi':'#1e6fd9','bebek-sutu':'#0b8a7a','puset':'#6f3fd8','oto-koltugu':'#d0481a','ana-kucagi':'#c2255c','islak-mendil':'#0f8aa3','biberon-emzik':'#b85c00','sampuan-banyo':'#5f3dc4','gogus-pompasi':'#a61e4d','gogus-pedi':'#9c36b5','sut-saklama':'#1971c2','lohusa-pedi':'#c2255c','catlak-kremi':'#7048e8','ek-gida':'#2b8a3e','pisik-kremi':'#e8590c'};
+const RENK={'bebek-krem-yag':'#d9480f','bebek-sabunu':'#1971c2','bebek-deterjani':'#0c8599','bebek-cantasi':'#ae3ec9','bebek-taragi':'#e8590c','ates-olcer':'#c92a2a','burun-aspiratoru':'#2b8a3e','temizleme-pamugu':'#5c7cfa','buhar-makinesi':'#1098ad','bebek-bezi':'#1e6fd9','bebek-sutu':'#0b8a7a','puset':'#6f3fd8','oto-koltugu':'#d0481a','ana-kucagi':'#c2255c','islak-mendil':'#0f8aa3','biberon-emzik':'#b85c00','sampuan-banyo':'#5f3dc4','gogus-pompasi':'#a61e4d','gogus-pedi':'#9c36b5','sut-saklama':'#1971c2','lohusa-pedi':'#c2255c','catlak-kremi':'#7048e8','ek-gida':'#2b8a3e','pisik-kremi':'#e8590c'};
 const IKON={'puset':'<path d="M14 30h34c0 9-7 14-17 14S14 39 14 30z"/><path d="M14 30C14 18 22 12 32 12v18"/><path d="M48 30l6-12"/><circle cx="22" cy="51" r="5"/><circle cx="42" cy="51" r="5"/>',
 'bebek-bezi':'<path d="M10 18h44v8c0 14-10 24-22 24S10 40 10 26z"/><path d="M10 26h10M44 26h10"/>','kulot-bez':'<path d="M10 18h44v8c0 14-10 24-22 24S10 40 10 26z"/>',
 'bebek-sutu':'<rect x="18" y="18" width="28" height="38" rx="4"/><path d="M18 27h28"/><path d="M25 10h14v8H25z"/>','ek-gida':'<path d="M18 26h28v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z"/><path d="M16 20h32v6H16z"/>',
@@ -402,7 +407,7 @@ function tiles(){
   const w=norm(q).trim().split(/\s+/).filter(Boolean);
   if(q!==sonQ){sPg=1;sonQ=q}
   $('groups').hidden=!!w.length;$('res').hidden=!w.length;
-  if(!w.length){$('t-all').innerHTML=C.filter(vis).sort(sira).map(tile).join('');return}
+  if(!w.length){document.querySelectorAll('#groups .tiles[data-g]').forEach(el=>{el.innerHTML=C.filter(c=>vis(c)&&anaOf(c)===el.dataset.g).sort(sira).map(tile).join('')});return}
   const r=Object.values(A).filter(p=>vis(p.c)).filter(p=>{const t=norm(`${p.name} ${p.b} ${p.c.n} ${G[p.c.g]} ${p.vars.map(v=>v.name+' '+(v.v||'')).join(' ')}`),k=t.split(/[\s,×·'’()\-\/]+/);
     return w.every(x=>/^\d+\+?$/.test(x)?k.includes(x):t.includes(x))}).sort((x,y)=>x.min-y.min);
   const [pg,parca]=sayfaKes(r,sPg);sPg=pg;
@@ -418,7 +423,7 @@ function home(){
     <label class="search"><span class="sban">${ETIKET}Ürün ara</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""></label>
     <div id="res" hidden><p class="count" id="rc" aria-live="polite"></p><div class="tiles" id="rl"></div></div>
     <div id="groups">
-    <h2 class="grp" id="anne-bebek">Anne &amp; Bebek <small class="kban">${ETIKET}${C.filter(vis).length} kategori</small></h2><div class="tiles" id="t-all"></div>
+    <span id="anne-bebek"></span>${gruplar().map(g=>`<h2 class="grp" id="${gSlug(g)}">${esc(g)} <small class="kban">${ETIKET}${C.filter(c=>vis(c)&&anaOf(c)===g).length} kategori</small></h2><div class="tiles" data-g="${esc(g)}"></div>`).join('')}
     </div>
     ${C.some(c=>c.real)?`<p class="note">Fiyatlar her gece otomatik güncellenir (son güncelleme: ${esc(GUN)}).</p>`:SAMPLE}</div></section>`;
   $('q').value=q;tiles();
@@ -464,7 +469,7 @@ function cat(c){
   if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:''};
   const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><span class="kik">${ikon(c.id)}</span><div class="in">
-    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><span>${c.n}</span></div>
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><span>${c.n}</span></div>
     <h1>${c.n}</h1><p class="lead">${c.sz?'Bedeni seç, istersen marka ve fiyatla daralt.':'Marka ve fiyatla daralt.'} Ürünler en ucuzdan pahalıya sıralı.</p>
     <div class="filters">
       ${c.sz?`<div class="fl"><span class="ft">Beden</span>
@@ -511,7 +516,7 @@ function aile(f){
   const etiket=v=>v.kisa||v.name;
   const say=n=>f.vars.filter(v=>v.num===n).length;
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><div class="in">${f.img?`<img class="big" src="${esc(f.img)}" alt="${esc(f.name)}" referrerpolicy="no-referrer">`:''}
-    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
     <h1>${esc(f.name)}</h1>
     <p class="lead">${nums.length>1?'Numarayı seç. ':''}Her seçeneğin en ucuz fiyatı gösteriliyor, en ucuzdan pahalıya sıralı.</p>
     ${nums.length>1?`<div class="filters"><div class="fl"><span class="ft" id="nlbl">Numara</span>
@@ -546,7 +551,7 @@ function saticiSayfasi(p){
 function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><div class="in">${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" referrerpolicy="no-referrer">`:''}
-    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a>${p.a&&p.a.vars.length>1?`<span>/</span><a href="#${p.a.id}">${esc(p.a.name)}</a>`:''}</div>
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><a href="#${c.id}">${c.n}</a>${p.a&&p.a.vars.length>1?`<span>/</span><a href="#${p.a.id}">${esc(p.a.name)}</a>`:''}</div>
     <h1>${esc(p.baslik||p.name)}</h1>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">${esc(p.a.name)}: tüm seçenekler (${p.a.vars.length}) →</a></p>`:''}${p.sat?saticiSayfasi(p):`<p class="lead">${o.length>1?`${o.length} ${c.real?'ilan':'mağaza'} bulundu, en ucuzdan pahalıya sıralı.`:`1 ${c.real?'ilan':'mağaza'} bulundu.`}</p>
     <div class="sum${p.max>p.min?'':' iki'}"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div>${p.max>p.min?`<div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(p.max-p.min)} ₺</b></div>`:`<div><span>${c.real?'İlan':'Mağaza'}</span><b>${o.length}</b></div>`}</div>
     <div class="list">${o.map((x,i)=>`<div class="row">
@@ -630,7 +635,7 @@ function route(){
   const el=!c&&!p&&h&&document.getElementById(h);
   el?el.scrollIntoView():window.scrollTo(0,0);
 }
-function drawer(){$('dlinks').innerHTML='<h4>Anne &amp; Bebek</h4>'+C.filter(vis).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')}
+function drawer(){$('dlinks').innerHTML=gruplar().map(g=>`<h4>${esc(g)}</h4>`+C.filter(c=>vis(c)&&anaOf(c)===g).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')).join('')}
 drawer();
 let KAT={'bebek-bezi':{n:'Bebek bezi',g:'b'},'bebek-sutu':{n:'Bebek maması',g:'b'}};
 function yukle(d){
