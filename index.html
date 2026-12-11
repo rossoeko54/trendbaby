@@ -9,7 +9,7 @@
 <meta property="og:title" content="TrendBaby – Anne ve bebek ürünlerinde en uygun fiyat">
 <meta property="og:description" content="Anne ve bebek ürünlerini en uygun fiyatlarıyla bul.">
 <meta name="theme-color" content="#1d3a8a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d3a8a%27/%3E%3Cpath d=%27M32 50S14 39 14 26a9 9 0 0 1 18-4 9 9 0 0 1 18 4c0 13-18 24-18 24z%27 fill=%27%23ffd84d%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%231d3a8a%22/%3E%3Cg%20transform=%22translate(6%206)%20scale(.52)%22%3E%3Cpath%20d=%22M30%2012h52a8%208%200%200%201%208%208v60a8%208%200%200%201-8%208H30L8%2056a9%209%200%200%201%200-12z%22%20fill=%22%23ffc928%22/%3E%3Ccircle%20cx=%2226%22%20cy=%2250%22%20r=%226%22%20fill=%22%231d3a8a%22/%3E%3Cpath%20d=%22M60%2074S40%2062%2040%2048a10%2010%200%200%201%2020-4%2010%2010%200%200%201%2020%204c0%2014-20%2026-20%2026z%22%20fill=%22%231d3a8a%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Anne ve bebek ürünleri (giyim hariç) için fiyat karşılaştırma sitesinin çalışan prototipi. Bebek bezi, ıslak mendil, ek gıda, puset, göğüs pompası, göğüs pedi gibi kategorilere ayrılmış; her kategori ürünleri markalarıyla en ucuzdan pahalıya sıralar, marka ve fiyat aralığı filtresi var. Market raf etiketini andıran sarı fiyat etiketleri, koyu mavi bant. Akakçe ya da Cimri benzeri, dar kategorili fiyat karşılaştırma sitesi.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -37,8 +37,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 <style>
 header{background:var(--field);color:#fff;padding:10px max(5vw,16px);position:sticky;top:0;z-index:20}
 .top{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
-.logo{justify-self:center;font:900 24px Nunito,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:2px}
-.logo b{background:var(--tag);color:#1b1b1b;border-radius:8px;padding:0 8px;margin-left:4px}
+.logo{justify-self:center;font:900 25px Nunito,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;letter-spacing:-.4px}
+.logo .lm{width:34px;height:34px;flex-shrink:0}
+.logo b{color:#ffc928;font-weight:900}
 .burger{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;display:grid;place-content:center;gap:5px}
 .burger:hover{background:rgba(255,255,255,.14)}
 .burger i{display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor}
@@ -71,7 +72,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 <header>
   <div class="top">
     <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button>
-    <a class="logo" href="#">Trend<b>Baby</b></a>
+    <a class="logo" href="#" aria-label="TrendBaby ana sayfa"><svg class="lm" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg><span>trend<b>baby</b></span></a>
     <button class="user" id="user" type="button" aria-label="Giriş yap" aria-controls="login" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
 </header>
