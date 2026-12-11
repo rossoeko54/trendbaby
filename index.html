@@ -93,7 +93,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Kategoriler menüsü" aria-hidden="true">
   <div class="dh"><strong>Kategoriler</strong><button class="x" id="close" type="button" aria-label="Menüyü kapat">×</button></div>
-  <a href="#kategoriler">Tüm kategoriler</a>
+  <a href="#anne-bebek">Anne &amp; Bebek</a>
   <div id="dlinks"></div>
 </aside>
 
@@ -302,7 +302,7 @@ function tiles(){
   const w=norm(q).trim().split(/\s+/).filter(Boolean);
   if(q!==sonQ){sPg=1;sonQ=q}
   $('groups').hidden=!!w.length;$('res').hidden=!w.length;
-  if(!w.length){for(const g of ['b','a'])$('t-'+g).innerHTML=C.filter(c=>c.g===g&&vis(c)).sort(sira).map(tile).join('');return}
+  if(!w.length){$('t-all').innerHTML=C.filter(vis).sort(sira).map(tile).join('');return}
   const r=Object.values(P).filter(p=>vis(p.c)).filter(p=>{const t=norm(`${p.name} ${p.b} ${p.c.n} ${G[p.c.g]}`),k=t.split(/[\s,×·'’()\-\/]+/);
     return w.every(x=>/^\d+\+?$/.test(x)?k.includes(x):t.includes(x))}).sort((x,y)=>x.min-y.min);
   const [pg,parca]=sayfaKes(r,sPg);sPg=pg;
@@ -318,8 +318,7 @@ function home(){
     <label class="search">Ürün ara<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""></label>
     <div id="res" hidden><p class="count" id="rc" aria-live="polite"></p><div class="tiles" id="rl"></div></div>
     <div id="groups">
-    <h2 class="grp" id="bebek">Bebek <small>${C.filter(c=>c.g==='b'&&vis(c)).length} kategori</small></h2><div class="tiles" id="t-b"></div>
-    <h2 class="grp" id="anne">Anne <small>${C.filter(c=>c.g==='a'&&vis(c)).length} kategori</small></h2><div class="tiles" id="t-a"></div>
+    <h2 class="grp" id="anne-bebek">Anne &amp; Bebek <small>${C.filter(vis).length} kategori</small></h2><div class="tiles" id="t-all"></div>
     </div>
     ${C.some(c=>c.real)?`<p class="note">Fiyatlar her gece otomatik güncellenir (son güncelleme: ${esc(GUN)}).</p>`:SAMPLE}</div></section>`;
   $('q').value=q;tiles();
@@ -355,7 +354,7 @@ function cat(c){
   if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:''};
   const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><span class="kik">${ikon(c.id)}</span><div class="in">
-    <div class="crumb"><a href="#kategoriler">Tüm kategoriler</a><span>/</span><a href="#${c.g==='b'?'bebek':'anne'}">${G[c.g]}</a><span>/</span><span>${c.n}</span></div>
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><span>${c.n}</span></div>
     <h1>${c.n}</h1><p class="lead">${c.sz?'Bedeni seç, istersen marka ve fiyatla daralt.':'Marka ve fiyatla daralt.'} Ürünler en ucuzdan pahalıya sıralı.</p>
     <div class="filters">
       ${c.sz?`<div class="fl"><span class="ft">Beden</span>
@@ -372,8 +371,8 @@ function cat(c){
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="list" id="list"></div>${note(c)}</div></section>
-  <section class="band"><div class="in"><h2>${G[c.g]} grubundaki diğer kategoriler</h2>
-    <div class="rel">${C.filter(x=>x.g===c.g&&x.id!==c.id&&vis(x)).map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div></div></section>`;
+  <section class="band"><div class="in"><h2>Diğer Anne &amp; Bebek kategorileri</h2>
+    <div class="rel">${C.filter(x=>x.id!==c.id&&vis(x)).sort(sira).map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div></div></section>`;
   if(c.sz){
     const bedenList=()=>{const say={hepsi:prods(c).length};for(const p of prods(c))say[p.s]=(say[p.s]||0)+1;
       $('sizes').innerHTML=['hepsi',...c.sz].map(z=>`<button type="button" role="option" class="mrow bz" data-s="${esc(z)}" aria-selected="${z===size}"><span class="rad" aria-hidden="true"></span><span>${z==='hepsi'?'Tüm bedenler':esc(z)+' numara'}</span><small>${say[z]||0}</small></button>`).join('')};
@@ -395,7 +394,7 @@ function cat(c){
 function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><span class="kik">${ikon(p.c.id)}</span><div class="in">
-    <div class="crumb"><a href="#kategoriler">Tüm kategoriler</a><span>/</span><a href="#${c.g==='b'?'bebek':'anne'}">${G[c.g]}</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
     ${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(p.name)}</h1><p class="lead">${o.length} ${c.real?'ilanda':'mağazada'} satılıyor. Fiyatlar en ucuzdan pahalıya sıralı.</p>
     <div class="sum"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div><div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fark</span><b>${tl0(p.max-p.min)} ₺</b></div></div>
     <div class="list">${o.map((x,i)=>`<div class="row">
@@ -476,7 +475,7 @@ function route(){
   const el=!c&&!p&&h&&document.getElementById(h);
   el?el.scrollIntoView():window.scrollTo(0,0);
 }
-function drawer(){$('dlinks').innerHTML=['b','a'].map(g=>`<h4>${G[g]}</h4>`+C.filter(c=>c.g===g&&vis(c)).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')).join('')}
+function drawer(){$('dlinks').innerHTML='<h4>Anne &amp; Bebek</h4>'+C.filter(vis).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')}
 drawer();
 let KAT={'bebek-bezi':{n:'Bebek bezi',g:'b'},'bebek-sutu':{n:'Bebek sütü',g:'b'}};
 function yukle(d){
