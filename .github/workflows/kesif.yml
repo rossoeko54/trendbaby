@@ -1,0 +1,39 @@
+name: Kesif (yeni magazalar)
+
+on:
+  workflow_dispatch:
+    inputs:
+      indir:
+        description: "Indirilecek sayfa adresleri (bosluklu). Bos birakilirsa robots ve site haritasi taranir."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kesif
+  cancel-in-progress: false
+
+jobs:
+  kesif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - name: Kesif
+        continue-on-error: true
+        env:
+          INDIR: ${{ github.event.inputs.indir }}
+        run: |
+          if [ -n "$INDIR" ]; then python kesif.py --indir $INDIR; else python kesif.py; fi
+      - name: Raporu kaydet
+        run: |
+          git config user.name "trendbaby-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add kesif_raporu.txt ornekler 2>/dev/null || git add kesif_raporu.txt || true
+          git diff --cached --quiet || git commit -m "Kesif raporu"
+          git pull --rebase -q origin main && git push
