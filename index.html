@@ -303,7 +303,7 @@ function home(){
   app.innerHTML=`<section class="band hero" id="kategoriler"><div class="in">
     <h1>Anne &amp; bebek ürünlerini en uygun fiyatlarıyla bul</h1>
     <p class="lead">Ürünün adını yaz ya da bir kategoriye dokun. Ürünler markalarıyla birlikte en ucuzdan pahalıya sıralanır.</p>
-    <label class="search">Ürün ara<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Örneğin Pamukçuk 4 numara, göğüs pompası" value=""></label>
+    <label class="search">Ürün ara<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""></label>
     <div id="res" hidden><p class="count" id="rc" aria-live="polite"></p><div class="tiles" id="rl"></div></div>
     <div id="groups">
     <h2 class="grp" id="bebek">Bebek <small>${C.filter(c=>c.g==='b'&&vis(c)).length} kategori</small></h2><div class="tiles" id="t-b"></div>
