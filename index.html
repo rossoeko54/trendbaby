@@ -113,7 +113,20 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
 .filters{display:grid;gap:14px;margin-bottom:14px;background:rgba(255,255,255,.08);border-radius:16px;padding:14px 16px}
 .fl{display:grid;gap:6px}.ft{font-weight:800}
-.brand button{padding:0 14px}
+.msel{position:relative;max-width:360px}
+.mbtn{min-height:44px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;color:#14213d;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
+.mpanel{position:absolute;z-index:15;left:0;right:0;top:calc(100% + 6px);background:var(--bg);color:var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px;display:grid;gap:8px}
+.mpanel[hidden]{display:none}
+.mlist{max-height:min(300px,50vh);overflow-y:auto;display:grid;overscroll-behavior:contain}
+.mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:0 6px;border-radius:8px;font-weight:600;font-size:16px;cursor:pointer}
+.mrow:hover{background:var(--card)}
+.mrow input{width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:#1d3a8a}
+.mrow small{color:var(--mut);font-size:13px}
+.mnone{margin:8px 6px;color:var(--mut)}
+.mfoot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
+.mfoot button{min-height:44px;border:0;background:transparent;font-weight:800;color:var(--ink);cursor:pointer;padding:0 8px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}.mchips:empty{display:none}
+.mchips button{min-height:36px;border:0;border-radius:999px;background:var(--tag);color:#1b1b1b;font-weight:800;padding:0 12px;cursor:pointer}
 .range{display:flex;gap:8px;align-items:center;max-width:360px}
 .range input{border:0;background:#fff;color:#14213d}
 .clear{justify-self:start;background:transparent;border:0;color:inherit;text-decoration:underline;min-height:44px;cursor:pointer;font-weight:700;padding:0}
@@ -246,8 +259,8 @@ function home(){
 }
 function rows(c){
   if(c.sz&&!c.sz.includes(size))size=c.sz[0];
-  const brands=[...new Set(prods(c).map(p=>p.b))].sort((x,y)=>x.localeCompare(y,'tr'));
-  $('brands').innerHTML=`<button type="button" data-b="" aria-pressed="${!F.br.size}">Tümü</button>`+brands.map(b=>`<button type="button" data-b="${esc(b)}" aria-pressed="${F.br.has(b)}">${esc(b)}</button>`).join('');
+  $('mlbl').textContent=F.br.size?`${F.br.size} marka seçili`:'Tüm markalar';
+  $('mchips').innerHTML=[...F.br].map(b=>`<button type="button" data-b="${esc(b)}" aria-label="${esc(b)} filtresini kaldır">${esc(b)} ×</button>`).join('');
   const lo=parseFloat(F.lo),hi=parseFloat(F.hi);
   const r=prods(c).filter(p=>!c.sz||p.s===size)
     .filter(d=>(!F.br.size||F.br.has(d.b))&&(isNaN(lo)||d.min>=lo)&&(isNaN(hi)||d.min<=hi)).sort((x,y)=>x.min-y.min);
@@ -258,6 +271,14 @@ function rows(c){
     <div class="go"><span>${c.real?'Güncel fiyat':'Örnek fiyat'}</span><span class="more">Fiyatları gör →</span></div></a>`).join('')
     :'<div class="empty">Bu filtrelere uyan ürün yok. <button type="button" class="clear" data-clr>Filtreleri temizle</button></div>';
 }
+function brandList(c){
+  const say={};for(const p of prods(c))if(!c.sz||p.s===size)say[p.b]=(say[p.b]||0)+1;
+  for(const b of F.br)say[b]??=0;
+  const q=low($('mq').value.trim());
+  const l=Object.entries(say).filter(([b])=>!q||low(b).includes(q)).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'tr'));
+  $('brands').innerHTML=l.length?l.map(([b,n])=>`<label class="mrow"><input type="checkbox" value="${esc(b)}" ${F.br.has(b)?'checked':''}><span>${esc(b)}</span><small>${n}</small></label>`).join(''):'<p class="mnone">Eşleşen marka yok.</p>';
+}
+function menuMarka(o){const p=$('mpanel');if(!p)return;p.hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o){$('mq').value='';brandList(cur);$('mq').focus()}}
 function cat(c){
   if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:''};
   const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps);
@@ -266,7 +287,12 @@ function cat(c){
     <h1>${c.n}</h1><p class="lead">${c.sz?'Bedeni seç, istersen marka ve fiyatla daralt.':'Marka ve fiyatla daralt.'} Ürünler en ucuzdan pahalıya sıralı.</p>
     <div class="filters">
       ${c.sz?`<div class="fl"><span class="ft">Beden</span><div class="chips" id="sizes" role="group" aria-label="Beden seç">${c.sz.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div></div>`:''}
-      <div class="fl"><span class="ft">Marka</span><div class="chips brand" id="brands" role="group" aria-label="Marka seç"></div></div>
+      <div class="fl"><span class="ft">Marka</span>
+        <div class="msel"><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mpanel"><span id="mlbl">Tüm markalar</span><span aria-hidden="true">▾</span></button>
+          <div class="mpanel" id="mpanel" hidden><input id="mq" type="search" placeholder="Marka ara" autocomplete="off" aria-label="Marka ara">
+            <div class="mlist" id="brands" role="group" aria-label="Markalar"></div>
+            <div class="mfoot"><button type="button" id="mclr">Temizle</button><button type="button" id="mok">Tamam</button></div></div></div>
+        <div class="mchips" id="mchips"></div></div>
       <div class="fl"><span class="ft">Fiyat (₺)</span><div class="range"><input id="lo" type="number" inputmode="numeric" min="0" aria-label="En az fiyat" placeholder="En az ${tl0(mn)}" value="${F.lo}"><span>–</span><input id="hi" type="number" inputmode="numeric" min="0" aria-label="En çok fiyat" placeholder="En çok ${tl0(mx)}" value="${F.hi}"></div></div>
       <button type="button" class="clear" data-clr>Filtreleri temizle</button>
     </div>
@@ -275,9 +301,13 @@ function cat(c){
   <section class="band"><div class="in"><h2>${G[c.g]} grubundaki diğer kategoriler</h2>
     <div class="rel">${C.filter(x=>x.g===c.g&&x.id!==c.id).map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div></div></section>`;
   if(c.sz)$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;try{localStorage.setItem('bb-size',size)}catch(e){}
-    $('sizes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===size));rows(c)});
-  $('brands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.b;
-    if(!v)F.br.clear();else F.br.has(v)?F.br.delete(v):F.br.add(v);rows(c)});
+    $('sizes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===size));rows(c);if(!$('mpanel').hidden)brandList(c)});
+  $('mbtn').addEventListener('click',()=>menuMarka($('mpanel').hidden));
+  $('mq').addEventListener('input',()=>brandList(c));
+  $('brands').addEventListener('change',e=>{const v=e.target.value;if(e.target.checked)F.br.add(v);else F.br.delete(v);rows(c)});
+  $('mclr').addEventListener('click',()=>{F.br.clear();brandList(c);rows(c)});
+  $('mok').addEventListener('click',()=>menuMarka(false));
+  $('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.br.delete(b.dataset.b);rows(c);if(!$('mpanel').hidden)brandList(c)});
   $('lo').addEventListener('input',e=>{F.lo=e.target.value;rows(c)});
   $('hi').addEventListener('input',e=>{F.hi=e.target.value;rows(c)});
   cur=c;rows(c);
@@ -347,7 +377,8 @@ $('lform').addEventListener('submit',e=>{e.preventDefault();const em=$('em').val
   $('lmsg').textContent=mode==='up'?'Prototip: kayıt henüz çalışmıyor, üyelik sistemi gerçek sitede kurulacak.':'Prototip: giriş henüz çalışmıyor, üyelik sistemi gerçek sitede kurulacak.'});
 document.addEventListener('click',e=>{if(!lg.hidden&&!lg.contains(e.target)&&!us.contains(e.target))login(false)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(false);else if(document.body.classList.contains('open'))menu(false)});
-app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur)});
+app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur);if($('mpanel')&&!$('mpanel').hidden)brandList(cur)});
+document.addEventListener('click',e=>{const p=$('mpanel');if(p&&!p.hidden&&!e.target.closest('.msel'))menuMarka(false)});
 addEventListener('hashchange',route);route();
 fetch('fiyatlar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(yukle(d))route()}).catch(()=>{});
 }
