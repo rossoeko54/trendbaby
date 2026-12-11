@@ -192,8 +192,8 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .vrow .who h3 a{color:inherit;text-decoration:none}
 .sat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}
 .sat ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
-.sat li{font-size:15px;color:var(--ink)}.sat li.sd{font-size:13px;color:var(--mut)}
-.sat .spu{color:#5c4400;font-size:12.5px;font-weight:700;white-space:nowrap}.sat .skb{color:#11643a;font-size:12.5px;font-weight:700;white-space:nowrap}
+.sat li{font-size:15px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px}.sat .sad{font-weight:700;margin-right:2px}.etk{display:flex;flex-wrap:wrap;gap:4px}.sat li.sd{font-size:13px;color:var(--mut)}
+.sat .spu,.sat .skb{font-size:12.5px;font-weight:700;white-space:nowrap;border-radius:999px;padding:2px 8px;line-height:1.5}.sat .spu{background:#fff6d6;color:#5c4400}.sat .skb{background:#e3f5ea;color:#11643a}
 .sat .sp{font:900 17px Nunito,sans-serif;white-space:nowrap}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin-bottom:14px}
 .sum.iki{grid-template-columns:repeat(2,minmax(0,1fr));max-width:350px}.ilan{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;color:var(--mut);margin-top:2px}.rozet{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rozet>span{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 8px;line-height:1.5}.rozet .kb{background:#e3f5ea;color:#11643a}.rozet .pu{background:#fff6d6;color:#5c4400}.rozet .pu b{color:#b37d00}.rozet small{font-weight:600}.price .fk{display:block;font-size:13px;font-weight:700;color:#7a5b00;margin-top:2px}
@@ -481,7 +481,7 @@ function aile(f){
   if(nums.length>1&&!(f.id in fNum)){let k='';try{k=localStorage.getItem('tb-num-'+c.id)||''}catch(e){}fNum[f.id]=nums.includes(k)?k:'hepsi'}
   const secili=nums.length>1?fNum[f.id]:'hepsi',liste=f.vars.filter(v=>secili==='hepsi'||v.num===secili);
   const [pg,parca]=sayfaKes(liste,fPg[f.id]||1);fPg[f.id]=pg;
-  const etiket=v=>(v.num&&secili==='hepsi'?`${v.num} Numara · `:'')+(v.v||v.name);
+  const etiket=v=>v.v||v.name;
   const say=n=>f.vars.filter(v=>v.num===n).length;
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><span class="kik">${ikon(c.id)}</span><div class="in">
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
@@ -490,9 +490,9 @@ function aile(f){
     ${nums.length>1?`<div class="numsec" role="group" aria-label="Numara seç">${['hepsi',...nums].map(n=>`<button type="button" class="nb" data-n="${esc(n)}" aria-pressed="${n===secili}">${n==='hepsi'?'Tümü':esc(n)+' Numara'} <small>${n==='hepsi'?f.vars.length:say(n)}</small></button>`).join('')}</div>`:''}
     <p class="count" id="fcount">${liste.length} seçenek${liste.length>SAYFA?` · sayfa ${pg}/${Math.ceil(liste.length/SAYFA)}`:''}</p>
     <div class="list" id="flist">${parca.map((v,i)=>`<div class="row vrow">
-      <div class="who">${thumb(v)}<div class="txt">${i===0&&pg===1?'<span class="best">En uygun</span>':''}<h3><a href="#${v.id}">${esc(etiket(v))}</a></h3><span class="meta">${(v.sat||v.offers).length} satıcı</span></div></div>
+      <div class="who">${thumb(v)}<div class="txt"><span class="etk">${i===0&&pg===1?'<span class="best">En uygun</span>':''}${v.num&&secili==='hepsi'?`<span class="best alt">${esc(v.num)} Numara</span>`:''}</span><h3><a href="#${v.id}">${esc(etiket(v))}</a></h3><span class="meta">${(v.sat||v.offers).length} satıcı</span></div></div>
       <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(v.min)} <small>₺</small></span></div>
-      <div class="sat"><ul>${v.sat?v.sat.slice(0,3).map(x=>`<li>${esc(x.ad)}${x.pu?` <span class="spu">Puan ${pf(x.pu)}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join(''):v.offers.slice(0,3).map(x=>`<li>${esc(x.s)}${x.pu?` <span class="spu">★ ${pf(x.pu)}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join('')}${(v.sat||v.offers).length>3?`<li class="sd">+${(v.sat||v.offers).length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">${ETIKET}Satıcıları gör</a></div></div>`).join('')}${sayfalar(liste.length,pg)}</div>${note(c)}
+      <div class="sat"><ul>${v.sat?v.sat.slice(0,3).map(x=>`<li><span class="sad">${esc(x.ad)}</span>${x.pu?`<span class="spu">Puan ${pf(x.pu)}</span>`:''}${x.kb?'<span class="skb">Kargo bedava</span>':''}</li>`).join(''):v.offers.slice(0,3).map(x=>`<li><span class="sad">${esc(x.s)}</span>${x.pu?`<span class="spu">★ ${pf(x.pu)}</span>`:''}${x.kb?'<span class="skb">Kargo bedava</span>':''}</li>`).join('')}${(v.sat||v.offers).length>3?`<li class="sd">+${(v.sat||v.offers).length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">${ETIKET}Satıcıları gör</a></div></div>`).join('')}${sayfalar(liste.length,pg)}</div>${note(c)}
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
   const ns=app.querySelector('.numsec');
   if(ns)ns.addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;fNum[f.id]=b.dataset.n;fPg[f.id]=1;try{localStorage.setItem('tb-num-'+c.id,b.dataset.n)}catch(e){}aile(f);$('fcount').scrollIntoView({block:'start'})});
