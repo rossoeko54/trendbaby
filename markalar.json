@@ -14,7 +14,9 @@
         ],
         "Sıvı": [
           "sıvı",
-          "sivi"
+          "sivi",
+          "likit",
+          "hazır"
         ]
       }
     },
@@ -25,6 +27,10 @@
       "seriler": {
         "Gold": [
           "gold"
+        ],
+        "Konfor": [
+          "konfor",
+          "comfort"
         ]
       }
     },
@@ -34,8 +40,13 @@
         "hıpp"
       ],
       "seriler": {
+        "Keçi Sütlü": [
+          "keçi",
+          "keci"
+        ],
         "Organik Combiotic": [
-          "combiotic"
+          "combiotic",
+          "combiotik"
         ]
       }
     },
@@ -47,9 +58,18 @@
         "Optipro": [
           "optipro"
         ],
+        "Comfort": [
+          "comfort",
+          "konfor"
+        ],
+        "Probiyotik": [
+          "probiyotik"
+        ],
+        "Laktozsuz": [
+          "laktozsuz"
+        ],
         "İyi Geceler": [
-          "iyi geceler",
-          "i̇yi geceler"
+          "iyi geceler"
         ]
       }
     },
@@ -75,6 +95,46 @@
     "Senimil": {
       "adlar": [
         "senimil"
+      ],
+      "seriler": {
+        "AR": [
+          "senimil-ar",
+          "senimil ar"
+        ],
+        "Laktozsuz": [
+          "laktozsuz"
+        ],
+        "Mutlu Geceler": [
+          "mutlu geceler"
+        ]
+      }
+    },
+    "Bebivita": {
+      "adlar": [
+        "bebivita"
+      ],
+      "seriler": {}
+    },
+    "Holle": {
+      "adlar": [
+        "holle"
+      ],
+      "seriler": {
+        "Keçi Sütlü": [
+          "keçi",
+          "keci"
+        ]
+      }
+    },
+    "Baby Goat": {
+      "adlar": [
+        "baby goat"
+      ],
+      "seriler": {}
+    },
+    "Mamamil": {
+      "adlar": [
+        "mamamil"
       ],
       "seriler": {}
     }
@@ -190,6 +250,61 @@
     "Huggies": {
       "adlar": [
         "huggies"
+      ],
+      "seriler": {}
+    },
+    "Baby Turco": {
+      "adlar": [
+        "baby turco"
+      ],
+      "seriler": {
+        "Külot": [
+          "külot",
+          "kulot"
+        ]
+      }
+    },
+    "Dolfy": {
+      "adlar": [
+        "dolfy"
+      ],
+      "seriler": {}
+    },
+    "Paddlers": {
+      "adlar": [
+        "paddlers"
+      ],
+      "seriler": {
+        "Külot": [
+          "külot",
+          "kulot"
+        ],
+        "Protection": [
+          "protection"
+        ]
+      }
+    },
+    "Pofy": {
+      "adlar": [
+        "pofy"
+      ],
+      "seriler": {}
+    },
+    "Moffy": {
+      "adlar": [
+        "moffy"
+      ],
+      "seriler": {}
+    },
+    "Pure Baby": {
+      "adlar": [
+        "pure baby"
+      ],
+      "seriler": {}
+    },
+    "Baby Me": {
+      "adlar": [
+        "baby me"
       ],
       "seriler": {}
     }

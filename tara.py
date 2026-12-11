@@ -138,6 +138,34 @@ def _resim(a):
     return None
 
 
+def _kart_bilgileri(html):
+    """Sayfaya gömülü ürün listesinden ilan başına ek bilgi: kargo bedava, hızlı teslimat, puan.
+    Anahtar: ürün numarası (adresteki -p-123 kısmı)."""
+    bilgi, coz = {}, json.JSONDecoder()
+    for m in re.finditer(r'"products"\s*:\s*\[', html):
+        try:
+            liste, _ = coz.raw_decode(html, m.end() - 1)
+        except ValueError:
+            continue
+        for x in liste if isinstance(liste, list) else []:
+            if not isinstance(x, dict):
+                continue
+            no = re.search(r"-p-(\d+)", str(x.get("url") or ""))
+            if not no:
+                continue
+            ek = {}
+            if x.get("freeCargo") is True:
+                ek["kargo_bedava"] = True
+            if x.get("nextDayDelivery") is True or x.get("rushDelivery") is True:
+                ek["hizli"] = True
+            puan = x.get("ratingScore") or {}
+            if isinstance(puan, dict) and isinstance(puan.get("averageRating"), (int, float)) and (puan.get("totalCount") or 0) > 0:
+                ek["puan"] = round(float(puan["averageRating"]), 1)
+                ek["yorum"] = int(puan["totalCount"])
+            bilgi[no[1]] = ek
+    return bilgi
+
+
 def sayfa_ilanlari(html, temel):
     soup = BeautifulSoup(html, "html.parser")
     ilanlar, gorulen = [], set()
@@ -152,6 +180,11 @@ def sayfa_ilanlari(html, temel):
             ilanlar.append({"baslik": baslik, "fiyat": round(fiyat, 2), "url": url, "resim": _resim(a)})
     if not ilanlar:
         ilanlar = _json_ilanlar(soup, temel)
+    ek = _kart_bilgileri(html)
+    for il in ilanlar:
+        no = re.search(r"-p-(\d+)", il["url"])
+        if no and no[1] in ek:
+            il.update(ek[no[1]])
     return ilanlar
 
 

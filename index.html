@@ -185,7 +185,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .row[href]{text-decoration:none}.row[href]:hover{box-shadow:0 0 0 3px var(--tag)}
 .more{color:var(--ink);font-weight:800;min-height:44px;display:flex;align-items:center}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin-bottom:14px}
-.sum.iki{grid-template-columns:repeat(2,minmax(0,1fr));max-width:350px}.ilan{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;color:var(--mut);margin-top:2px}.price .fk{display:block;font-size:13px;font-weight:700;color:#7a5b00;margin-top:2px}
+.sum.iki{grid-template-columns:repeat(2,minmax(0,1fr));max-width:350px}.ilan{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;color:var(--mut);margin-top:2px}.rozet{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rozet>span{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 8px;line-height:1.5}.rozet .kb{background:#e3f5ea;color:#11643a}.rozet .pu{background:#fff6d6;color:#5c4400}.rozet .pu b{color:#b37d00}.rozet small{font-weight:600}.price .fk{display:block;font-size:13px;font-weight:700;color:#7a5b00;margin-top:2px}
 .sum div{background:var(--card);border-radius:12px;padding:10px 12px;display:grid}
 .sum span{font-size:13px;color:var(--mut)}.sum b{font:900 clamp(18px,3.5vw,24px) Nunito,sans-serif;white-space:nowrap}
 .go a{color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center}
@@ -399,7 +399,7 @@ function product(p){
     ${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(p.name)}</h1><p class="lead">${o.length>1?`${o.length} ${c.real?'ilan':'mağaza'} bulundu, en ucuzdan pahalıya sıralı.`:`1 ${c.real?'ilan':'mağaza'} bulundu.`}</p>
     <div class="sum${p.max>p.min?'':' iki'}"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div>${p.max>p.min?`<div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(p.max-p.min)} ₺</b></div>`:`<div><span>${c.real?'İlan':'Mağaza'}</span><b>${o.length}</b></div>`}</div>
     <div class="list">${o.map((x,i)=>`<div class="row">
-      <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0&&o.length>1?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}</div></div>
+      <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0&&o.length>1?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}${x.kb||x.pu?`<span class="rozet">${x.kb?'<span class="kb">Kargo bedava</span>':''}${x.pu?`<span class="pu" aria-label="${String(x.pu).replace('.',',')} puan, ${x.yo} değerlendirme"><b aria-hidden="true">★</b> ${String(x.pu).replace('.',',')} <small aria-hidden="true">(${x.yo.toLocaleString('tr-TR')})</small></span>`:''}</span>`:''}</div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span>${x.p>p.min?`<span class="fk">+${tl0(x.p-p.min)} ₺</span>`:''}</div>
       <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git →</a>`:`<a href="#${p.id}">Mağazaya git →</a>`}</div></div>`).join('')}</div>${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki diğer ürünler</h2>
@@ -493,7 +493,7 @@ function yukle(d){
     const bez=kid==='bebek-bezi';
     for(const u of list){
       const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
-      const gor=new Set(),offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,t:String(t.baslik||''),img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
+      const gor=new Set(),offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
       if(!offers.length)continue;
       P[id]={id,c,real:true,b:String(u.marka||''),s:bez?String(u.numara):undefined,name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:offers[0].p,max:offers[offers.length-1].p};
     }

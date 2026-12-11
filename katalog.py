@@ -16,7 +16,13 @@ MARKALAR = json.loads((Path(__file__).resolve().parent / "markalar.json").read_t
 
 
 def kucuk(s):
+    s = re.sub(r"[`´’‘ʼ′]", "'", s)                                 # 3`lü, 2’li -> 3'lü
     return s.replace("I", "ı").replace("İ", "i").lower()
+
+
+def duz(s):
+    """Karşılaştırma için: küçük harf, ı/i farkı yok (OPTIPRO = optıpro = optipro)."""
+    return kucuk(s).replace("ı", "i").replace("i̇", "i")
 
 
 def _sayi(s):
@@ -53,10 +59,11 @@ def ayir(baslik, grup):
     if grup == "genel":
         return genel(baslik)
     t = kucuk(baslik)
-    marka = next((m for m, b in MARKALAR[grup].items() if any(re.search(rf"(?<![a-zçğıöşü]){re.escape(a)}(?![a-zçğıöşü])", t) for a in b["adlar"])), None)
+    td = duz(baslik)
+    marka = next((m for m, b in MARKALAR[grup].items() if any(re.search(rf"(?<![a-zçğöşü]){re.escape(duz(a))}(?![a-zçğöşü])", td) for a in b["adlar"])), None)
     if not marka:
         return None
-    seri = next((s for s, ad in MARKALAR[grup][marka]["seriler"].items() if any(a in t for a in ad)), "")
+    seri = next((s for s, ad in MARKALAR[grup][marka]["seriler"].items() if any(duz(a) in td for a in ad)), "")
 
     t = re.sub(r"\(.*?\)|skt\s*:?\s*[\d/.]+", " ", t)            # parantez içi ve SKT bilgisi
     t = re.sub(r"\d+\s*-\s*\d+\s*(ay|yaş|yas)", " ", t)          # 0-6 ay, 1-3 yaş
@@ -143,7 +150,7 @@ def birlestir(ilanlar, grup, kategori):
         u = urunler.setdefault(p["anahtar"], {**p, "kategori": kategori, "teklifler": []})
         if il.get("url") and any(t.get("url") == il["url"] for t in u["teklifler"]):
             continue  # aynı ilan birden fazla sayfada çıktıysa bir kez say
-        u["teklifler"].append({k: il[k] for k in ("magaza", "fiyat", "url", "baslik", "resim") if il.get(k)})
+        u["teklifler"].append({k: il[k] for k in ("magaza", "fiyat", "url", "baslik", "resim", "kargo_bedava", "hizli", "puan", "yorum") if il.get(k)})
     sonuc = []
     for u in urunler.values():
         u["teklifler"].sort(key=lambda x: x["fiyat"])
