@@ -61,6 +61,23 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .primary{min-height:48px;border:0;border-radius:12px;background:#1d3a8a;color:#fff;font-weight:800;cursor:pointer}
 :root[data-theme=dark] .primary{background:var(--tag);color:#1b1b1b}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .primary{background:var(--tag);color:#1b1b1b}}
+.lsub{margin:6px 0 14px;color:var(--mut);font-size:15px}
+.sso{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;font:700 16px/1 "Nunito Sans",sans-serif;cursor:pointer;margin-bottom:10px;border:1.5px solid #dadce0;background:#fff;color:#1f1f1f}
+.sso svg{width:20px;height:20px;flex-shrink:0}.sso.ap{background:#000;color:#fff;border-color:#000}.sso:disabled{opacity:.45;cursor:default}
+.sso small{font-weight:600;opacity:.8}
+.hes{display:flex;align-items:center;gap:12px;margin:8px 0 14px}.hes b{display:block}.hes small{color:var(--mut);word-break:break-all}
+.hav{width:44px;height:44px;border-radius:50%;background:#ffc928;color:#1d3a8a;display:grid;place-content:center;font:800 20px Nunito,sans-serif;flex-shrink:0}
+.izin{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;margin:14px 0;cursor:pointer}.izin input{width:22px;height:22px;flex-shrink:0;margin:0;accent-color:#1d3a8a}
+.lnk{border:0;background:none;color:var(--mut);font:600 14px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer;padding:8px 0;margin-right:14px}
+a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.user .uav{width:32px;height:32px;border-radius:50%;background:#ffc928;color:#1d3a8a;display:grid;place-content:center;font:800 16px Nunito,sans-serif}
+.fav{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 12px;border-radius:999px;border:2px solid #e03131;background:#fff;color:#e03131;font:800 15px Nunito,sans-serif;cursor:pointer;margin:4px 0 10px}
+.fav svg{width:22px;height:22px}.fav[aria-pressed=true]{background:#e03131;color:#fff}
+.fvl{display:grid;gap:10px;max-width:760px;margin-top:14px}.fvr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px}
+.fvr img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px}.fvr h3{font-size:16px;margin:0 0 4px}.fvr h3 a{color:inherit;text-decoration:none}
+.fvr .fp{font-size:14px;color:var(--mut)}.fvr .fp b{color:var(--ink);font-size:17px}.fvr .dus{color:#0b8a3e;font-weight:800}
+.fvr .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--mut)}
+.izkut{max-width:760px;background:#fff8db;border-radius:14px;padding:4px 14px;margin-top:14px}
 .msg{margin:0;font-size:14px;min-height:1em}
 .perks{margin:0;padding:12px 0 0 18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .drawer h4{margin:16px 14px 6px;font:900 15px Nunito,sans-serif;color:#fff;background:var(--gr,#1d3a8a);border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:8px}.drawer h4 svg{width:22px;height:22px}
@@ -77,17 +94,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 </header>
 <div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="lt" hidden>
   <div class="lh"><h2 id="lt">Giriş yap</h2><button class="x" id="lclose" type="button" aria-label="Kapat">×</button></div>
-  <div class="tabs" role="tablist"><button type="button" role="tab" data-m="in" aria-selected="true">Giriş yap</button><button type="button" role="tab" data-m="up" aria-selected="false">Kayıt ol</button></div>
-  <form id="lform" novalidate>
-    <label id="nmw" hidden>Ad soyad<input id="nm" autocomplete="name"></label>
-    <label>E-posta<input id="em" type="email" autocomplete="email" required></label>
-    <label>Şifre<input id="pw" type="password" autocomplete="current-password" required minlength="8"></label>
-    <a class="forgot" id="forgot" href="#">Şifremi unuttum</a>
-    <button class="primary" id="lgo" type="submit">Giriş yap</button>
-    <p class="msg" id="lmsg" aria-live="polite"></p>
-  </form>
-  <ul class="perks"><li>Favori ürünlerini kaydet</li><li>Fiyat düşünce haber al</li><li>Bebeğinin bedenini hatırlasın</li></ul>
-  <p class="note">Prototip: üyelik sistemi henüz bağlı değil, gerçek sitede kurulacak.</p>
+  <div id="lbody"></div>
 </div>
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Kategoriler menüsü" aria-hidden="true">
@@ -577,7 +584,7 @@ function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><div class="in">${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" referrerpolicy="no-referrer">`:''}
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><a href="#${c.id}">${c.n}</a>${p.a&&p.a.vars.length>1?`<span>/</span><a href="#${p.a.id}">${esc(p.a.name)}</a>`:''}</div>
-    <h1>${esc(p.baslik||p.name)}</h1>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">${esc(p.a.name)}: tüm seçenekler (${p.a.vars.length}) →</a></p>`:''}${p.sat?saticiSayfasi(p):`<p class="lead">${o.length>1?`${o.length} ${c.real?'ilan':'mağaza'} bulundu, en ucuzdan pahalıya sıralı.`:`1 ${c.real?'ilan':'mağaza'} bulundu.`}</p>
+    <h1>${esc(p.baslik||p.name)}</h1><button type="button" class="fav" data-fav="${esc(p.id)}" aria-pressed="false"></button>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">${esc(p.a.name)}: tüm seçenekler (${p.a.vars.length}) →</a></p>`:''}${p.sat?saticiSayfasi(p):`<p class="lead">${o.length>1?`${o.length} ${c.real?'ilan':'mağaza'} bulundu, en ucuzdan pahalıya sıralı.`:`1 ${c.real?'ilan':'mağaza'} bulundu.`}</p>
     <div class="sum${p.max>p.min?'':' iki'}"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div>${p.max>p.min?`<div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(p.max-p.min)} ₺</b></div>`:`<div><span>${c.real?'İlan':'Mağaza'}</span><b>${o.length}</b></div>`}</div>
     <div class="list">${o.map((x,i)=>`<div class="row">
       <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0&&o.length>1?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}${x.kb||x.pu?`<span class="rozet">${x.kb?'<span class="kb">Kargo bedava</span>':''}${x.pu?`<span class="pu" aria-label="${String(x.pu).replace('.',',')} puan, ${x.yo} değerlendirme"><b aria-hidden="true">★</b> ${String(x.pu).replace('.',',')} <small aria-hidden="true">(${x.yo.toLocaleString('tr-TR')})</small></span>`:''}</span>`:''}</div></div>
@@ -600,24 +607,24 @@ kosullar:['Kullanım Koşulları',()=>`
 <h2>4. Reklam ve komisyon</h2><p>Sitedeki bazı mağaza bağlantıları ortaklık (satış ortaklığı) bağlantısı olabilir. Bu bağlantılar üzerinden yapılan alışverişlerden TrendBaby, sana ek bir maliyet doğurmadan komisyon alabilir. Ürünlerin sıralaması yalnızca fiyata göre yapılır ve komisyondan etkilenmez.</p>
 <h2>5. Fikri mülkiyet</h2><p>Marka adları, ürün adları ve ürün görselleri hak sahiplerine aittir ve yalnızca ürünü tanıtmak amacıyla gösterilir. Sitenin tasarımı ve özgün içerikleri TrendBaby'ye aittir. Hak sahibiysen ve bir içeriğin kaldırılmasını istiyorsan bize yazabilirsin.</p>
 <h2>6. Kullanım kuralları</h2><p>Siteyi yasalara uygun kullanmayı, siteye ve altyapısına zarar verecek ya da çalışmasını aksatacak işlemlerden kaçınmayı kabul edersin.</p>
-<h2>7. Değişiklikler ve uygulanacak hukuk</h2><p>TrendBaby bu koşulları güncelleyebilir. Güncel metin her zaman bu sayfada yayınlanır. Bu koşullara Türkiye Cumhuriyeti kanunları uygulanır.</p>
+${FB.apiKey?'<h2>Üyelik</h2><p>Üyelik isteğe bağlı ve ücretsizdir; Google hesabınla giriş yapılır. Favoriler ve fiyat bildirimleri bilgilendirme amaçlıdır, fiyatın düştüğü her durumda bildirim gönderileceği garanti edilmez. Hesabını istediğin zaman <b>Hesabımı sil</b> düğmesiyle silebilirsin.</p>':''}<h2>7. Değişiklikler ve uygulanacak hukuk</h2><p>TrendBaby bu koşulları güncelleyebilir. Güncel metin her zaman bu sayfada yayınlanır. Bu koşullara Türkiye Cumhuriyeti kanunları uygulanır.</p>
 <h2>8. İletişim</h2><p>${bil(SAHIP.eposta,'e-posta adresi')}</p>`],
 kvkk:['KVKK Aydınlatma Metni',()=>`
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (“KVKK”) 10. maddesi uyarınca, trendbaby.com.tr sitesini ziyaret edenleri bilgilendirmek amacıyla hazırlanmıştır.</p>
 <h2>1. Veri sorumlusu</h2><p>Veri sorumlusu: ${bil(SAHIP.ad,'ad soyad / unvan')}. İletişim: ${bil(SAHIP.eposta,'e-posta adresi')}.</p>
 <h2>2. İşlenen kişisel veriler</h2><ul>
 <li><b>Teknik kayıtlar:</b> Siteyi ziyaret ettiğinde, sitenin barındırma (hosting) hizmeti sağlayıcısı tarafından IP adresin, tarayıcı ve cihaz bilgilerin ile ziyaret zamanı gibi teknik kayıtlar tutulur.</li>
-<li><b>İletişim bilgileri:</b> Bize e-posta ile ulaşırsan adın, e-posta adresin ve mesajının içeriği işlenir.</li></ul>
-<p>Sitede üyelik ve ödeme bulunmamaktadır.${GC?' Ziyaret sayılarını görmek için çerez kullanmayan ve IP adresini saklamayan bir ziyaret sayacı kullanılır; bu sayaç seni tanımlayan bir bilgi tutmaz.':''} Bunların dışında kişisel veri toplanmaz.</p>
-<h2>3. İşleme amaçları</h2><p>Sitenin güvenli ve kesintisiz çalışmasının sağlanması, kötüye kullanımın önlenmesi ve iletişim taleplerinin yanıtlanması.</p>
-<h2>4. Toplama yöntemi ve hukuki sebep</h2><p>Teknik kayıtlar site ziyareti sırasında otomatik yollarla, iletişim bilgileri ise e-posta yoluyla toplanır. Bu veriler, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca, temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati için işlenir.</p>
-<h2>5. Aktarım</h2><p>Teknik kayıtlar, barındırma (hosting) hizmeti sağlayıcısının yurt dışındaki (ABD) sunucularında işlenir. Bu aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak gerçekleştirilir. Kişisel veriler, yasal bir zorunluluk olması halinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir. Bunun dışında üçüncü kişilere aktarılmaz.</p>
+<li><b>İletişim bilgileri:</b> Bize e-posta ile ulaşırsan adın, e-posta adresin ve mesajının içeriği işlenir.</li>${FB.apiKey?"<li><b>Hesap bilgileri:</b> Google ile giriş yaparsan Google'ın bizimle paylaştığı adın, e-posta adresin ve hesap kimliğin; ayrıca favorilerine eklediğin ürünler ve fiyat bildirimi tercihin işlenir. Google hesabının şifresi bize iletilmez.</li>":''}</ul>
+<p>${FB.apiKey?'Üyelik isteğe bağlıdır; sitede ödeme alınmaz.':'Sitede üyelik ve ödeme bulunmamaktadır.'}${GC?' Ziyaret sayılarını görmek için çerez kullanmayan ve IP adresini saklamayan bir ziyaret sayacı kullanılır; bu sayaç seni tanımlayan bir bilgi tutmaz.':''} Bunların dışında kişisel veri toplanmaz.</p>
+<h2>3. İşleme amaçları</h2><p>Sitenin güvenli ve kesintisiz çalışmasının sağlanması, kötüye kullanımın önlenmesi ve iletişim taleplerinin yanıtlanması.${FB.apiKey?' Hesap açarsan: hesabının oluşturulması, favorilerinin saklanması ve fiyat bildirimini açtıysan favori ürünlerinin fiyatı düştüğünde sana e-posta gönderilmesi.':''}</p>
+<h2>4. Toplama yöntemi ve hukuki sebep</h2><p>Teknik kayıtlar site ziyareti sırasında otomatik yollarla, iletişim bilgileri ise e-posta yoluyla toplanır. Bu veriler, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca, temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati için işlenir.</p>${FB.apiKey?"<p>Hesap bilgileri, Google ile giriş yaptığında Google tarafından bize iletilerek toplanır ve KVKK'nın 5. maddesinin 2. fıkrasının (c) bendi uyarınca, hesabın ve istediğin hizmetler (favoriler, fiyat bildirimi) için gerekli olduğu ölçüde işlenir. Hesap bilgilerin, hesabını silene kadar saklanır; <b>Hesabımı sil</b> düğmesiyle hepsi hemen silinir.</p>":''}
+<h2>5. Aktarım</h2><p>Teknik kayıtlar, barındırma (hosting) hizmeti sağlayıcısının yurt dışındaki (ABD) sunucularında işlenir.${FB.apiKey?" Hesap bilgileri ve favoriler, giriş ve veri saklama hizmeti sağlayıcısı Google LLC'nin (Firebase) yurt dışındaki sunucularında saklanır; fiyat bildirimi e-postaları Google'ın e-posta hizmeti üzerinden gönderilir.":''} Bu aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak gerçekleştirilir. Kişisel veriler, yasal bir zorunluluk olması halinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir. Bunun dışında üçüncü kişilere aktarılmaz.</p>
 <h2>6. Haklarınız</h2><p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğraman halinde zararın giderilmesini talep etme haklarına sahipsin.</p>
 <h2>7. Başvuru</h2><p>Bu haklarla ilgili taleplerini ${bil(SAHIP.eposta,'e-posta adresi')} adresine yazılı olarak iletebilirsin. Talebin en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>`],
 cerez:['Çerez Politikası',()=>`
 <p>Bu politika, trendbaby.com.tr sitesinde çerez ve benzeri teknolojilerin kullanımını açıklar.</p>
 <h2>1. Çerez kullanıyor muyuz?</h2><p>Hayır. TrendBaby çerez kullanmaz ve reklam amaçlı izleme yapmaz.</p>${GC?'<h2>Ziyaret istatistikleri</h2><p>Kaç kişinin siteyi ziyaret ettiğini ve hangi mağaza bağlantılarına tıklandığını toplu olarak görmek için GoatCounter kullanılır. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni tanımlayan bir bilgi tutmaz; yalnızca ziyaret edilen sayfa, tarayıcı türü, ekran boyutu ve ülke gibi toplu bilgiler sayılır.</p>':''}
-<h2>2. Tarayıcıda saklanan bilgi</h2><p>Bebek bezi kategorisinde seçtiğin beden, bir sonraki ziyaretinde hatırlanması için tarayıcının yerel depolama alanında saklanır. Bu bilgi kimliğinle ilişkilendirilmez ve sunucuya gönderilmez. Tarayıcı ayarlarından site verilerini temizleyerek silebilirsin.</p>
+<h2>2. Tarayıcıda saklanan bilgi</h2><p>${FB.apiKey?'Giriş yaptığında oturumunun açık kalması için gerekli oturum bilgisi tarayıcının depolama alanında saklanır; bu, hesabının çalışması için zorunludur ve çıkış yaptığında silinir. Google ile giriş penceresi Google\'ın kendi sayfasıdır ve Google\'ın çerez politikasına tabidir. ':''}Bebek bezi kategorisinde seçtiğin beden, bir sonraki ziyaretinde hatırlanması için tarayıcının yerel depolama alanında saklanır. Bu bilgi kimliğinle ilişkilendirilmez ve sunucuya gönderilmez. Tarayıcı ayarlarından site verilerini temizleyerek silebilirsin.</p>
 <h2>3. Üçüncü taraflar</h2><p>Ürün görselleri mağazaların sunucularından yüklenir ve bu sunucular kendi politikaları çerçevesinde teknik veri işleyebilir. Bir mağaza bağlantısına tıkladığında o sitenin çerez politikası geçerli olur.</p>
 <h2>4. Değişiklikler</h2><p>İleride analiz veya ortaklık çerezleri kullanılırsa, bunlar için önceden iznin alınır ve bu politika güncellenir.</p>`],
 iletisim:['İletişim',()=>`
@@ -654,7 +661,8 @@ function route(){
   const h=location.hash.slice(1),f=A[h],p=f?null:P[h],c=p||f?null:C.find(x=>x.id===h);
   cur=null;if(YASAL[h]){yasal(h);window.scrollTo(0,0);return}
   if(f){aile(f);document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+f.c.id));window.scrollTo(0,0);return}
-  p?product(p):c?(prods(c).length?cat(c):bosKat(c)):home();
+  if(h==='favoriler'){favSayfa();window.scrollTo(0,0);return}
+  p?(product(p),document.querySelectorAll('[data-fav]').forEach(favBtn)):c?(prods(c).length?cat(c):bosKat(c)):home();
   const on=p?p.c.id:c?c.id:h||'kategoriler';
   document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on));
   const el=!c&&!p&&h&&document.getElementById(h);
@@ -698,18 +706,115 @@ const dr=$('drawer'),bu=$('burger');
 function menu(o,quiet){const was=document.body.classList.contains('open');document.body.classList.toggle('open',o);bu.setAttribute('aria-expanded',o);dr.setAttribute('aria-hidden',!o);if(o){if(!lg.hidden)login(false);$('close').focus()}else if(was&&!quiet)bu.focus()}
 bu.addEventListener('click',()=>menu(true));$('close').addEventListener('click',()=>menu(false));$('shade').addEventListener('click',()=>menu(false));
 dr.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
-const lg=$('login'),us=$('user');let mode='in';
-function login(o){lg.hidden=!o;us.setAttribute('aria-expanded',o);document.body.classList.toggle('lopen',o);if(o){menu(false,true);$('em').focus()}else us.focus()}
-function setMode(m){mode=m;const up=m==='up';lg.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
-  $('lt').textContent=up?'Kayıt ol':'Giriş yap';$('lgo').textContent=up?'Hesap oluştur':'Giriş yap';$('nmw').hidden=!up;$('forgot').hidden=up;
-  $('pw').autocomplete=up?'new-password':'current-password';$('lmsg').textContent=''}
+const lg=$('login'),us=$('user');
+function login(o){lg.hidden=!o;us.setAttribute('aria-expanded',o);document.body.classList.toggle('lopen',o);if(o){menu(false,true);hesapCiz();if(FB.apiKey&&!KUL)fbYukle().catch(()=>{});const f=lg.querySelector('button:not([disabled]),a');if(f)f.focus()}else us.focus()}
 us.addEventListener('click',()=>login(lg.hidden));$('lclose').addEventListener('click',()=>login(false));
-lg.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
-$('forgot').addEventListener('click',e=>{e.preventDefault();$('lmsg').textContent='Gerçek sitede e-postana şifre sıfırlama bağlantısı gönderilecek.'});
-$('lform').addEventListener('submit',e=>{e.preventDefault();const em=$('em').value.trim(),pw=$('pw').value;
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('lmsg').textContent='Geçerli bir e-posta adresi yaz.';$('em').focus();return}
-  if(pw.length<8){$('lmsg').textContent='Şifre en az 8 karakter olmalı.';$('pw').focus();return}
-  $('lmsg').textContent=mode==='up'?'Prototip: kayıt henüz çalışmıyor, üyelik sistemi gerçek sitede kurulacak.':'Prototip: giriş henüz çalışmıyor, üyelik sistemi gerçek sitede kurulacak.'});
+const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
+const ASVG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
+const HSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+const FB={apiKey:'',authDomain:'',projectId:'',appId:''}; // Firebase web ayarları; boşken giriş kapalı
+let fbHazir=null,KUL=null,HES=null,bekleyenFav=null;
+function fbYukle(){
+  if(!FB.apiKey)return Promise.reject(new Error('kapali'));
+  if(fbHazir)return fbHazir;
+  const v='10.12.5',js=n=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=`https://www.gstatic.com/firebasejs/${v}/firebase-${n}-compat.js`;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  fbHazir=js('app').then(()=>Promise.all([js('auth'),js('firestore')])).then(()=>new Promise(ok=>{
+    firebase.initializeApp(FB);let ilk=true;
+    firebase.auth().onAuthStateChanged(async u=>{KUL=u;try{localStorage.setItem('tb-oturum',u?'1':'')}catch(e){}
+      HES=null;if(u){try{await hesapOku()}catch(e){}}
+      if(u&&bekleyenFav){const p=P[bekleyenFav];bekleyenFav=null;if(p&&HES&&!(HES.favoriler||{})[p.id])await favDegis(p)}
+      hesapDegisti();if(ilk){ilk=false;ok()}});
+  }));
+  fbHazir.catch(()=>{fbHazir=null});
+  return fbHazir;
+}
+const hDoc=()=>firebase.firestore().collection('kullanicilar').doc(KUL.uid);
+async function hesapOku(){
+  const d=await hDoc().get();
+  if(d.exists){HES=d.data();if(!HES.favoriler)HES.favoriler={}}
+  else{HES={eposta:KUL.email||'',ad:KUL.displayName||'',izin:false,favoriler:{},olusturma:Date.now()};await hDoc().set(HES)}
+}
+function hesapDegisti(){
+  const ad=KUL&&(KUL.displayName||KUL.email||'?');
+  us.innerHTML=KUL?`<span class="uav">${esc(ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span>`:us.dataset.ikon;
+  us.setAttribute('aria-label',KUL?'Hesabım':'Giriş yap');
+  if(!lg.hidden)hesapCiz();
+  document.querySelectorAll('[data-fav]').forEach(favBtn);
+  if(location.hash==='#favoriler')favSayfa();
+}
+us.dataset.ikon=us.innerHTML;
+function lmsg(t){const m=$('lmsg');if(m)m.textContent=t}
+function hesapCiz(){
+  const b=$('lbody');
+  if(KUL&&HES){const n=Object.keys(HES.favoriler||{}).length;$('lt').textContent='Hesabım';
+    b.innerHTML=`<div class="hes"><span class="hav">${esc((KUL.displayName||KUL.email||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</span><div><b>${esc(KUL.displayName||'')}</b><small>${esc(KUL.email||'')}</small></div></div>
+      <a class="primary" href="#favoriler">${HSVG.replace('<svg','<svg width="20" height="20"')}Favorilerim (${n})</a>
+      <label class="izin"><input type="checkbox" data-izin ${HES.izin?'checked':''}> <span>Favorilerimin fiyatı düşünce bana e-posta gönder</span></label>
+      <p class="msg" id="lmsg" aria-live="polite"></p>
+      <button type="button" class="lnk" id="cikis">Çıkış yap</button><button type="button" class="lnk" id="hsil">Hesabımı sil</button>`;
+    return}
+  $('lt').textContent='Giriş yap';
+  b.innerHTML=`<p class="lsub">Favori ürünlerini kaydet, fiyatı düşünce e-posta ile haber al.</p>
+    <button type="button" class="sso" id="gGiris" ${FB.apiKey?'':'disabled'}>${GSVG}Google ile devam et${FB.apiKey?'':' <small>· yakında</small>'}</button>
+    <button type="button" class="sso ap" disabled>${ASVG}Apple ile devam et <small>· yakında</small></button>
+    <p class="msg" id="lmsg" aria-live="polite">${KUL&&!HES?'Hesap bilgilerin yükleniyor…':''}</p>
+    <ul class="perks"><li>Favori ürünlerini her cihazda gör</li><li>Fiyatı düşünce e-posta ile haber al</li></ul>
+    <p class="note">Devam ederek <a href="#kosullar">Kullanım Koşulları</a>'nı kabul etmiş ve <a href="#kvkk">KVKK Aydınlatma Metni</a>'ni okumuş olursun.</p>`;
+}
+async function googleGiris(){
+  lmsg('');
+  try{await fbYukle()}catch(e){lmsg('Giriş şu an açılamadı. İnternet bağlantını kontrol edip tekrar dene.');return}
+  const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  try{await firebase.auth().signInWithPopup(pr)}
+  catch(e){const c=e&&e.code||'';
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await firebase.auth().signInWithRedirect(pr)}catch(x){lmsg('Giriş yapılamadı. Tekrar dene.')}}
+    else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')lmsg('Giriş yapılamadı. Tekrar dene.')}
+}
+async function izinDegis(v){if(!KUL||!HES)return;try{await hDoc().update({izin:v});HES.izin=v;lmsg(v?'Fiyat düşünce e-posta göndereceğiz.':'Fiyat e-postaları kapatıldı.')}catch(e){lmsg('Kaydedilemedi, tekrar dene.')}
+  document.querySelectorAll('[data-izin]').forEach(x=>x.checked=!!HES.izin)}
+async function hesapSil(){
+  if(!confirm('Hesabın ve favorilerin kalıcı olarak silinecek. Emin misin?'))return;
+  try{await hDoc().delete();try{await KUL.delete()}catch(e){if(e.code==='auth/requires-recent-login'){await KUL.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());await KUL.delete()}else throw e}
+    lmsg('');login(false);alert('Hesabın silindi.')}catch(e){lmsg('Hesap silinemedi. Çıkış yapıp tekrar giriş yaptıktan sonra yeniden dene.')}
+}
+lg.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('#gGiris'))googleGiris();
+  else if(t.closest('#cikis'))firebase.auth().signOut();
+  else if(t.closest('#hsil'))hesapSil();
+  else if(t.closest('a[href^="#"]'))login(false)});
+document.addEventListener('change',e=>{if(e.target.matches('[data-izin]'))izinDegis(e.target.checked)});
+/* Favoriler */
+function favBtn(b){const on=!!(HES&&HES.favoriler&&HES.favoriler[b.dataset.fav]);b.setAttribute('aria-pressed',on);b.innerHTML=HSVG+(on?'Favorilerde':'Favorilere ekle')}
+async function favDegis(p){
+  if(!KUL||!HES)return;
+  const on=!!HES.favoriler[p.id],yol='favoriler.'+p.id;
+  try{if(on){await hDoc().update({[yol]:firebase.firestore.FieldValue.delete()});delete HES.favoriler[p.id]}
+    else{const v={ad:String(p.baslik||p.name).slice(0,140),img:p.img||'',fiyat:p.min,eklendi:Date.now()};await hDoc().update({[yol]:v});HES.favoriler[p.id]=v}}
+  catch(e){alert('Favori kaydedilemedi, tekrar dene.')}
+  document.querySelectorAll('[data-fav]').forEach(favBtn);
+}
+app.addEventListener('click',async e=>{
+  if(e.target.closest('[data-login]')){e.stopPropagation();login(true);return}
+  const b=e.target.closest('[data-fav]');if(b){const p=P[b.dataset.fav];if(!p)return;
+    if(!FB.apiKey){alert('Favoriler çok yakında açılacak.');return}
+    if(!KUL){e.stopPropagation();bekleyenFav=p.id;login(true);lmsg('Favorilere eklemek için giriş yap.');return}
+    favDegis(p);return}
+  const x=e.target.closest('[data-fsil]');if(x&&KUL&&HES){const id=x.dataset.fsil;try{await hDoc().update({['favoriler.'+id]:firebase.firestore.FieldValue.delete()});delete HES.favoriler[id]}catch(err){}favSayfa()}
+});
+function favSayfa(){
+  const ust=`<section class="band hero"><div class="in"><div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><span>Favorilerim</span></div><h1>Favorilerim</h1>`;
+  if(!FB.apiKey){app.innerHTML=ust+'<p class="lead">Favoriler çok yakında açılacak.</p></div></section>';return}
+  if(!KUL||!HES){app.innerHTML=ust+`<p class="lead">Favorilerini görmek için giriş yap.</p><button type="button" class="primary" style="padding:0 22px" data-login>Giriş yap</button></div></section>`;
+    let o='';try{o=localStorage.getItem('tb-oturum')}catch(e){}if(o==='1')fbYukle().catch(()=>{});return}
+  const l=Object.entries(HES.favoriler||{}).sort((a,b)=>(b[1].eklendi||0)-(a[1].eklendi||0));
+  app.innerHTML=ust+`<p class="lead">${l.length?`${l.length} ürün. Şimdiki fiyat, eklediğin günkü (ya da son haber verdiğimiz) fiyatla karşılaştırılır.`:'Henüz favori ürünün yok. Bir ürünün sayfasındaki <b>Favorilere ekle</b> düğmesine dokun.'}</p>
+    <div class="izkut"><label class="izin"><input type="checkbox" data-izin ${HES.izin?'checked':''}> <span>Favorilerimin fiyatı düşünce bana e-posta gönder (${esc(KUL.email||'')})</span></label></div>
+    <div class="fvl">${l.map(([id,f])=>{const p=P[id],now=p?p.min:null,d=now!=null&&f.fiyat>now?f.fiyat-now:0;
+      return`<div class="fvr">${(p&&p.img)||f.img?`<img src="${esc((p&&p.img)||f.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span></span>'}
+        <div><h3>${p?`<a href="#${p.id}">${esc(p.baslik||p.name)}</a>`:esc(f.ad)}</h3><span class="fp">${now!=null?`Şimdi <b>${tl0(now)} ₺</b>${d?` · <span class="dus">${tl0(d)} ₺ düştü</span>`:''}`:'Şu an satışta bulunamadı'}</span></div>
+        <button type="button" class="x" data-fsil="${esc(id)}" aria-label="Favorilerden çıkar">×</button></div>`}).join('')}</div></div></section>`;
+}
+try{if(FB.apiKey&&localStorage.getItem('tb-oturum')==='1')fbYukle().catch(()=>{})}catch(e){}
 document.addEventListener('click',e=>{if(!lg.hidden&&!lg.contains(e.target)&&!us.contains(e.target))login(false)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(false);else if(document.body.classList.contains('open'))menu(false)});
 app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur);if($('mpanel')&&!$('mpanel').hidden)brandList(cur)});

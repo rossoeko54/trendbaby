@@ -59,6 +59,18 @@ jobs:
           git pull --rebase -q origin main
           git push
 
+      - name: Fiyat bildirimlerini gonder
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          if [ -z "$FIREBASE_SA" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then echo "Fiyat bildirimi kapali"; exit 0; fi
+          pip install -q firebase-admin
+          python fiyat_alarm.py
+
       - uses: actions/configure-pages@v5
       - name: Yayin klasorunu hazirla
         run: |
