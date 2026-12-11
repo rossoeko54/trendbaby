@@ -1,2 +1,5 @@
-https://www.gratis.com/ HTTP 200, 776502 karakter -> ornekler/w-gratis-com-.html
-robots izin vermiyor: https://www.babymall.com.tr/
+https://www.gratis.com/anne-bebek/bebek-bezi-c-50706 HTTP 200, 429274 karakter -> ornekler/w-gratis-com-anne-bebek-bebek-bezi-c-50706.html
+https://www.gratis.com/anne-bebek/bebek-cocuk-sampuanlari-c-5070201 HTTP 200, 576159 karakter -> ornekler/w-gratis-com-anne-bebek-bebek-cocuk-sampuanlari-c-5070201.html
+https://www.rossmann.com.tr/anne-bebek HTTP 200, 1915118 karakter -> ornekler/w-rossmann-com-tr-anne-bebek.html
+https://www.joker.com.tr/collections/bebek-arabasi-puset HTTP 200, 671171 karakter -> ornekler/w-joker-com-tr-collections-bebek-arabasi-puset.html
+https://www.joker.com.tr/ HTTP 200, 609674 karakter -> ornekler/w-joker-com-tr-.html
