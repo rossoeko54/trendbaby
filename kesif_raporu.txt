@@ -1,4 +1,1 @@
-https://www.gratis.com/anne-bebek/bebek-cocuk-sampuanlari-c-5070201?page=2 HTTP 200, 410369 karakter -> ornekler/w-gratis-com-anne-bebek-bebek-cocuk-sampuanlari-c-5070201-page-2.html
-https://www.joker.com.tr/collections/bebek-arabasi-puset/products.json?limit=250 HTTP 200, 5087729 karakter -> ornekler/w-joker-com-tr-collections-bebek-arabasi-puset-products-json-limit-250.html
-https://www.joker.com.tr/collections/oto-koltuklari/products.json?limit=250 HTTP 200, 1596118 karakter -> ornekler/w-joker-com-tr-collections-oto-koltuklari-products-json-limit-250.html
-https://www.joker.com.tr/collections/ana-kucaklari-ve-oto-koltuklari/products.json?limit=250 HTTP 200, 857516 karakter -> ornekler/w-joker-com-tr-collections-ana-kucaklari-ve-oto-koltuklari-products-json-limit-250.html
+https://www.trendyol.com/anne-bebek-bakim-x-c101414 HTTP 200, 2662064 karakter -> ornekler/w-trendyol-com-anne-bebek-bakim-x-c101414.html
