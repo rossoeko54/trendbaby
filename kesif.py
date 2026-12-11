@@ -52,6 +52,12 @@ def site_tara(kok):
         yaz("robots.txt okunamadı:", h)
         return
     yaz("robots.txt HTTP", kod)
+    if robots_izin(kok + "/"):
+        try:
+            ak, ah = getir(kok + "/", 3_000_000)
+            yaz("Ana sayfa HTTP", ak, f"{len(ah)} karakter", "(bot engeli olabilir)" if ak in (403, 429) or len(ah) < 5000 else "")
+        except Exception as h:
+            yaz("Ana sayfa açılamadı:", h)
     grup, ilgili, sitemaps = False, [], []
     for satir in robots.splitlines():
         s = satir.strip()
@@ -68,7 +74,7 @@ def site_tara(kok):
 
     bulunan, bakilan = set(), 0
     kuyruk = list(sitemaps)
-    while kuyruk and bakilan < 25:
+    while kuyruk and bakilan < 8:
         sm = kuyruk.pop(0)
         if not robots_izin(sm):
             continue
@@ -113,7 +119,10 @@ def indir(urller):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--indir", nargs="*")
+    ap.add_argument("--siteler", nargs="*")
     a = ap.parse_args()
+    if a.siteler:
+        SITELER = a.siteler
     if a.indir:
         indir(a.indir)
     else:

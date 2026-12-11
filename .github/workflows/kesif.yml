@@ -7,6 +7,10 @@ on:
         description: "Indirilecek sayfa adresleri (bosluklu). Bos birakilirsa robots ve site haritasi taranir."
         required: false
         default: ""
+      siteler:
+        description: "Taranacak magaza adresleri (bosluklu). Bos birakilirsa varsayilan liste."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -28,8 +32,11 @@ jobs:
         continue-on-error: true
         env:
           INDIR: ${{ github.event.inputs.indir }}
+          SITELER: ${{ github.event.inputs.siteler }}
         run: |
-          if [ -n "$INDIR" ]; then python kesif.py --indir $INDIR; else python kesif.py; fi
+          if [ -n "$INDIR" ]; then python kesif.py --indir $INDIR
+          elif [ -n "$SITELER" ]; then python kesif.py --siteler $SITELER
+          else python kesif.py; fi
       - name: Raporu kaydet
         run: |
           git config user.name "trendbaby-bot"
