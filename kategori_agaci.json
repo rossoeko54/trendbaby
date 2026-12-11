@@ -1,0 +1,661 @@
+[
+ {
+  "id": 101414,
+  "ad": "Anne & Bebek Bakım",
+  "url": "https://www.trendyol.com/anne-bebek-bakim-x-c101414",
+  "ust": null,
+  "derinlik": 0,
+  "cocuk": [
+   105559,
+   103755,
+   165848,
+   109116,
+   144856,
+   144858,
+   144841,
+   144855,
+   144857,
+   103752,
+   144854
+  ]
+ },
+ {
+  "id": 103752,
+  "ad": "Beslenme Emzirme",
+  "url": "https://www.trendyol.com/beslenme-emzirme-x-c103752",
+  "ust": null,
+  "derinlik": 0,
+  "cocuk": []
+ },
+ {
+  "id": 144841,
+  "ad": "Bebek Beslenme Ve Emzirme",
+  "url": "https://www.trendyol.com/bebek-beslenme-ve-emzirme-x-c144841",
+  "ust": null,
+  "derinlik": 0,
+  "cocuk": [
+   103753,
+   105500,
+   103763
+  ]
+ },
+ {
+  "id": 1355,
+  "ad": "Çocuk Gereçleri",
+  "url": "https://www.trendyol.com/cocuk-gerecleri-x-c1355",
+  "ust": null,
+  "derinlik": 0,
+  "cocuk": [
+   103710,
+   1014,
+   103731,
+   103742,
+   103751,
+   103737,
+   103735,
+   171237,
+   1111,
+   103740,
+   166271,
+   103741,
+   164080
+  ]
+ },
+ {
+  "id": 105325,
+  "ad": "Bebek Odası Takımı",
+  "url": "https://www.trendyol.com/bebek-odasi-takimi-x-c105325",
+  "ust": null,
+  "derinlik": 0,
+  "cocuk": []
+ },
+ {
+  "id": 105559,
+  "ad": "Bebek Bakım ve Kozmetik",
+  "url": "https://www.trendyol.com/bebek-bakim-ve-kozmetik-x-c105559",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": [
+   103769,
+   144837,
+   108959,
+   103770,
+   144836,
+   103771,
+   105562,
+   144840,
+   103774,
+   105560,
+   144838,
+   103772,
+   105561
+  ]
+ },
+ {
+  "id": 103755,
+  "ad": "Biberon & Emzik",
+  "url": "https://www.trendyol.com/biberon-emzik-x-c103755",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": [
+   165849,
+   165850,
+   172421
+  ]
+ },
+ {
+  "id": 165848,
+  "ad": "Beslenme Gereçleri",
+  "url": "https://www.trendyol.com/beslenme-gerecleri-x-c165848",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": [
+   103754,
+   103766,
+   103756,
+   103757,
+   103761
+  ]
+ },
+ {
+  "id": 109116,
+  "ad": "Anne Bakım",
+  "url": "https://www.trendyol.com/anne-bakim-x-c109116",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": [
+   103759,
+   103760,
+   103780
+  ]
+ },
+ {
+  "id": 144856,
+  "ad": "Burun Aspiratörü",
+  "url": "https://www.trendyol.com/burun-aspiratoru-x-c144856",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 144858,
+  "ad": "Bebek Temizlik",
+  "url": "https://www.trendyol.com/bebek-temizlik-x-c144858",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": [
+   109104,
+   142564,
+   109105,
+   109103
+  ]
+ },
+ {
+  "id": 144855,
+  "ad": "Bebek Temizleme Pamuğu",
+  "url": "https://www.trendyol.com/bebek-temizleme-pamugu-x-c144855",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 144857,
+  "ad": "Damla, Serum, Sprey",
+  "url": "https://www.trendyol.com/damla-serum-sprey-x-c144857",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 144854,
+  "ad": "Bebek Ateş Ölçer",
+  "url": "https://www.trendyol.com/et-bebek-x-c144069",
+  "ust": 101414,
+  "derinlik": 1,
+  "cocuk": [
+   144069
+  ]
+ },
+ {
+  "id": 103753,
+  "ad": "Bebek Maması",
+  "url": "https://www.trendyol.com/bebek-mamalari-x-c103753",
+  "ust": 144841,
+  "derinlik": 1,
+  "cocuk": [
+   109354,
+   105481,
+   105482,
+   105483
+  ]
+ },
+ {
+  "id": 105500,
+  "ad": "Bebek Ek Besin",
+  "url": "https://www.trendyol.com/bebek-ek-besin-x-c105500",
+  "ust": 144841,
+  "derinlik": 1,
+  "cocuk": [
+   105504,
+   105501,
+   105502,
+   105503
+  ]
+ },
+ {
+  "id": 103763,
+  "ad": "Süt Arttırıcı İçecekler",
+  "url": "https://www.trendyol.com/sut-arttirici-icecekler-x-c103763",
+  "ust": 144841,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 103710,
+  "ad": "Park Yatak ve Oyun Parkı",
+  "url": "https://www.trendyol.com/park-yatak-ve-oyun-parki-x-c103710",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 1014,
+  "ad": "Bebek Bakım Çantası",
+  "url": "https://www.trendyol.com/bebek-bakim-cantasi-x-c1014",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 103731,
+  "ad": "Ana Kucağı",
+  "url": "https://www.trendyol.com/ana-kucagi-x-c103731",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 103742,
+  "ad": "Bebek Güvenliği",
+  "url": "https://www.trendyol.com/bebek-guvenligi-x-c103742",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": [
+   103747,
+   103745,
+   103746,
+   103744,
+   103743
+  ]
+ },
+ {
+  "id": 103751,
+  "ad": "Bebek Odası Aksesuarları",
+  "url": "https://www.trendyol.com/bebek-odasi-aksesuarlari-x-c103751",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 103737,
+  "ad": "Bebek Salıncağı & Hoppala",
+  "url": "https://www.trendyol.com/bebek-salincagi-ve-hoppala-x-c103737",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 103735,
+  "ad": "Bebek Arabası & Puset",
+  "url": "https://www.trendyol.com/bebek-arabasi-puset-x-c103735",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": [
+   103126,
+   103732,
+   164866,
+   103734,
+   1154,
+   103733,
+   166247
+  ]
+ },
+ {
+  "id": 171237,
+  "ad": "Mama Sandalyesi ve Aksesuarları",
+  "url": "https://www.trendyol.com/mama-sandalyesi-ve-aksesuarlari-x-c171237",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": [
+   103765,
+   1111,
+   164080
+  ]
+ },
+ {
+  "id": 1111,
+  "ad": "Mama Sandalyesi",
+  "url": "https://www.trendyol.com/mama-sandalyesi-x-c1111",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 103740,
+  "ad": "Portbebe&Kanguru&Sling",
+  "url": "https://www.trendyol.com/portbebe-kanguru-sling-x-c103740",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 166271,
+  "ad": "Oto Koltuğu ve Aksesuarları",
+  "url": "https://www.trendyol.com/oto-koltugu-ve-aksesuarlari-x-c166271",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": [
+   103739,
+   103738
+  ]
+ },
+ {
+  "id": 103741,
+  "ad": "Yürüteç",
+  "url": "https://www.trendyol.com/yurutec-x-c103741",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 164080,
+  "ad": "Mama Sandalyesi Aksesuarı",
+  "url": "https://www.trendyol.com/mama-sandalyesi-aksesuari-x-c164080",
+  "ust": 1355,
+  "derinlik": 1,
+  "cocuk": []
+ },
+ {
+  "id": 103769,
+  "ad": "Bebek Krem & Yağlar",
+  "url": "https://www.trendyol.com/bebek-krem-yaglar-x-c103769",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 144837,
+  "ad": "Bebek Bezi ve Islak Mendil",
+  "url": "https://www.trendyol.com/bebek-bezi-ve-islak-mendil-x-c144837",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": [
+   101411,
+   1363
+  ]
+ },
+ {
+  "id": 108959,
+  "ad": "Bebek Bakım Seti",
+  "url": "https://www.trendyol.com/bebek-bakim-seti-x-c108959",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103770,
+  "ad": "Bakım Ürünleri",
+  "url": "https://www.trendyol.com/diger-bebek-bakim-urunleri-x-c103770",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 144836,
+  "ad": "Bebek Bakım Örtüsü",
+  "url": "https://www.trendyol.com/bebek-bakim-ortusu-x-c144836",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103771,
+  "ad": "Bebek Tarağı ve Fırçası",
+  "url": "https://www.trendyol.com/bebek-taragi-ve-fircasi-x-c103771",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105562,
+  "ad": "Bebek Şampuanı",
+  "url": "https://www.trendyol.com/bebek-sampuani-x-c105562",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 144840,
+  "ad": "Diğer Bebek Sağlık Ürünleri",
+  "url": "https://www.trendyol.com/diger-bebek-saglik-urunleri-x-c144840",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103774,
+  "ad": "Bebek Pudrası ve Kolonyası",
+  "url": "https://www.trendyol.com/bebek-pudrasi-ve-kolonyasi-x-c103774",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105560,
+  "ad": "Bebek Diş Fırçası",
+  "url": "https://www.trendyol.com/bebek-dis-fircasi-x-c105560",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 144838,
+  "ad": "Bebek Diş Macunu",
+  "url": "https://www.trendyol.com/bebek-dis-macunu-x-c144838",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103772,
+  "ad": "Bebek Güneş Kremi",
+  "url": "https://www.trendyol.com/bebek-gunes-kremi-x-c103772",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105561,
+  "ad": "Bebek Sabunu",
+  "url": "https://www.trendyol.com/bebek-sabunu-x-c105561",
+  "ust": 105559,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 165849,
+  "ad": "Biberon",
+  "url": "https://www.trendyol.com/biberon-x-c165849",
+  "ust": 103755,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 165850,
+  "ad": "Emzik",
+  "url": "https://www.trendyol.com/emzik-x-c165850",
+  "ust": 103755,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 172421,
+  "ad": "Emzik Askısı ve Zinciri",
+  "url": "https://www.trendyol.com/emzik-askisi-ve-zinciri-x-c172421",
+  "ust": 103755,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103754,
+  "ad": "Beslenme Aksesuarı",
+  "url": "https://www.trendyol.com/beslenme-aksesuari-x-c103754",
+  "ust": 165848,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103766,
+  "ad": "Mama Seti",
+  "url": "https://www.trendyol.com/yemek-setleri-x-c103766",
+  "ust": 165848,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103756,
+  "ad": "Alıştırma Bardağı",
+  "url": "https://www.trendyol.com/alistirma-bardaklari-x-c103756",
+  "ust": 165848,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103757,
+  "ad": "Biberon Isıtıcı & Sterilizatör",
+  "url": "https://www.trendyol.com/biberon-isitici-sterilizator-x-c103757",
+  "ust": 165848,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103761,
+  "ad": "Mama Isıtıcı ve Hazırlayıcı",
+  "url": "https://www.trendyol.com/mama-isitici-hazirlayicilar-x-c103761",
+  "ust": 165848,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103759,
+  "ad": "Göğüs Pedi & Koruyucu",
+  "url": "https://www.trendyol.com/gogus-pedleri-koruyucular-x-c103759",
+  "ust": 109116,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103760,
+  "ad": "Göğüs Pompası",
+  "url": "https://www.trendyol.com/gogus-pompalari-x-c103760",
+  "ust": 109116,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103780,
+  "ad": "Göğüs Ucu Kremi",
+  "url": "https://www.trendyol.com/gogus-ucu-kremi-x-c103780",
+  "ust": 109116,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 109104,
+  "ad": "Bebek Deterjanı",
+  "url": "https://www.trendyol.com/bebek-deterjani-x-c109104",
+  "ust": 144858,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 142564,
+  "ad": "Biberon Emzik Temizleyici",
+  "url": "https://www.trendyol.com/biberon-emzik-temizleyici-x-c142564",
+  "ust": 144858,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 109105,
+  "ad": "Bebek Çamaşır Yumuşatıcısı",
+  "url": "https://www.trendyol.com/bebek-camasir-yumusaticisi-x-c109105",
+  "ust": 144858,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 109103,
+  "ad": "Bebek Leke Çıkarıcı",
+  "url": "https://www.trendyol.com/bebek-leke-cikarici-x-c109103",
+  "ust": 144858,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 144069,
+  "ad": "Et Bebek",
+  "url": "https://www.trendyol.com/et-bebek-x-c144069",
+  "ust": 144854,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 109354,
+  "ad": "Bebek Sütü",
+  "url": "https://www.trendyol.com/bebek-sutu-x-c109354",
+  "ust": 103753,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105481,
+  "ad": "Devam Sütü",
+  "url": "https://www.trendyol.com/devam-sutu-x-c105481",
+  "ust": 103753,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105482,
+  "ad": "Kaşık Maması",
+  "url": "https://www.trendyol.com/kasik-mamasi-x-c105482",
+  "ust": 103753,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105483,
+  "ad": "Kavanoz Maması",
+  "url": "https://www.trendyol.com/kavanoz-mamasi-x-c105483",
+  "ust": 103753,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105504,
+  "ad": "Bebek Ek Gıdalar",
+  "url": "https://www.trendyol.com/bebek-ek-gidalar-x-c105504",
+  "ust": 105500,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105501,
+  "ad": "Bebek Bisküvisi",
+  "url": "https://www.trendyol.com/bebek-biskuvisi-x-c105501",
+  "ust": 105500,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105502,
+  "ad": "Bebek Çorbası",
+  "url": "https://www.trendyol.com/bebek-corbasi-x-c105502",
+  "ust": 105500,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 105503,
+  "ad": "Bebek Suyu, Meyve Suyu ve Çayı",
+  "url": "https://www.trendyol.com/bebek-suyu-meyve-suyu-ve-cayi-x-c105503",
+  "ust": 105500,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103747,
+  "ad": "Telsiz & Kamera & Dedektör",
+  "url": "https://www.trendyol.com/telsiz-kamera-dedektor-x-c103747",
+  "ust": 103742,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103745,
+  "ad": "Koruyucu Tekstil",
+  "url": "https://www.trendyol.com/koruyucu-tekstil-x-c103745",
+  "ust": 103742,
+  "derinlik": 2,
+  "cocuk": []
+ },
+ {
+  "id": 103746,
+  "ad": "Koruyucu ve Kilit",
+  "url": "https://www.trendyol.com/koruyucu-ve-kilit-x-c103746",
+  "ust": 103742,
+  "derinlik": 2,
+  "cocuk": []
+ }
+]
