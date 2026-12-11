@@ -23,8 +23,35 @@ def _sayi(s):
     return float(s.replace(".", "").replace(",", ".")) if s else None
 
 
+COK_KELIMELI = ["philips avent", "dr.brown's", "dr. brown's", "uni baby", "maxi-cosi", "maxi cosi", "britax römer",
+                "baby plus", "wee baby", "4 baby", "mamma force", "kiwi baby", "baby care", "baby's green", "genel markalar"]
+
+
+def genel(baslik):
+    """Bebek arabası, oto koltuğu gibi numarası/gramajı olmayan ürünler: her farklı ilan adı ayrı ürün,
+    aynı adla satılan ilanlar tek üründe birleşir."""
+    t = re.sub(r"\s+", " ", baslik).strip(" -|")
+    if len(t) < 6:
+        return None
+    w = t.split(" ")
+    if len(w) > 1 and kucuk(w[0]) == kucuk(w[1]):          # "MAXİ-COSİ Maxi-Cosi ..." tekrarını at
+        t = " ".join(w[1:])
+    k = kucuk(t)
+    cok = next((m for m in COK_KELIMELI if k.startswith(m)), None)
+    marka = t[:len(cok)] if cok else t.split(" ")[0]
+    if kucuk(marka) == "genel markalar":
+        marka, t = "Diğer", t[len("genel markalar"):].strip()
+    marka = marka.strip(" ,.-")
+    ad = t if len(t) <= 100 else t[:97].rstrip() + "…"
+    anahtar = "genel|" + re.sub(r"[^a-z0-9çğıöşü]+", "-", kucuk(t)).strip("-")
+    return {"anahtar": anahtar, "ad": ad, "marka": marka, "seri": "", "numara": None,
+            "miktar": None, "birim": "", "adet": 1}
+
+
 def ayir(baslik, grup):
     """Ürün adını parçalara ayırır. Ayrılamazsa None döner."""
+    if grup == "genel":
+        return genel(baslik)
     t = kucuk(baslik)
     marka = next((m for m, b in MARKALAR[grup].items() if any(re.search(rf"(?<![a-zçğıöşü]){re.escape(a)}(?![a-zçğıöşü])", t) for a in b["adlar"])), None)
     if not marka:

@@ -113,6 +113,17 @@ def sayfa_ilanlari(html, temel):
     return ilanlar
 
 
+def uygun(il, kat):
+    """Kategoriye ait olmayan aksesuarları ve çok ucuz ilanları ayıklar."""
+    b = katalog.kucuk(il["baslik"])
+    if il["fiyat"] < kat.get("min_fiyat", 0):
+        return False
+    if any(k in b for k in kat.get("dislanan", [])):
+        return False
+    gerekli = kat.get("gerekli")
+    return not gerekli or any(k in b for k in gerekli)
+
+
 def kategori_tara(kat, sinir=None):
     ilanlar, ilk = [], True
     for sayfa in range(1, (sinir or kat.get("en_fazla_sayfa", 10)) + 1):
@@ -140,7 +151,7 @@ def kategori_tara(kat, sinir=None):
             break
         for il in yeni:
             il["magaza"] = "Trendyol"
-        ilanlar += yeni
+        ilanlar += [il for il in yeni if uygun(il, kat)]
     return ilanlar
 
 
@@ -172,7 +183,8 @@ def main():
     if not tum and FIYATLAR.exists():
         print("\nHiç ürün okunamadı, önceki fiyatlar.json korunuyor.")
         return
-    FIYATLAR.write_text(json.dumps({"guncelleme": simdi(), "ozet": ozet, "urunler": tum},
+    meta = [{"kategori": k["kategori"], "ad": k.get("site_ad", k["ad"]), "grup": k.get("site_grup", "b")} for k in kategoriler]
+    FIYATLAR.write_text(json.dumps({"guncelleme": simdi(), "kategoriler": meta, "ozet": ozet, "urunler": tum},
                                    ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nToplam {len(tum)} ürün {FIYATLAR.name} dosyasına yazıldı.")
 
