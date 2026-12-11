@@ -179,7 +179,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .best{display:inline-block;width:max-content;background:#1d3a8a;color:#fff;font:800 12px Nunito,sans-serif;border-radius:6px;padding:2px 8px;margin-bottom:2px}
 .price{background:var(--tag);color:#1b1b1b;padding:10px 14px;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;min-width:150px;border-left:2px dashed rgba(0,0,0,.25)}
 .price .eu{display:inline-flex;align-items:center;gap:5px;background:#1d3a8a;color:#fff;font:800 13px Nunito,sans-serif;border-radius:999px;padding:3px 10px 3px 5px;white-space:nowrap}.price .eu svg{width:18px;height:18px}
-.rozet.alt{margin:0}.tumb{margin:-4px 0 14px}.best.alt{background:#e8ebf5;color:#33405f}.digerbtn{margin-top:12px;border:0;cursor:pointer}.tumb a{font-weight:800;color:var(--field)}.rozet .na{background:var(--card);color:var(--mut)}
+.rozet.alt{margin:0}.tumb{margin:-4px 0 14px}.numsec{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.nb{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}.nb small{font:600 12px 'Nunito Sans',sans-serif;color:var(--mut);margin-left:4px}.nb[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}.nb[aria-pressed=true] small{color:#dfe6ff}#fcount{scroll-margin-top:84px}.best.alt{background:#e8ebf5;color:#33405f}.digerbtn{margin-top:12px;border:0;cursor:pointer}.tumb a{font-weight:800;color:var(--field)}.rozet .na{background:var(--card);color:var(--mut)}
 .price .u{font:900 clamp(22px,4vw,30px)/1 Nunito,sans-serif;white-space:nowrap}
 .price .u small{font-size:13px;font-weight:800}
 .price .p{font-size:13px;white-space:nowrap}
@@ -308,8 +308,8 @@ function boyAyir(ad){
 }
 function aileAdi(u,kid){
   const m=String(u.marka||''),sr=u.seri?' '+u.seri:'';
-  if(kid==='bebek-bezi'&&u.numara!=null&&u.miktar)return[`${m}${sr} Bebek Bezi ${u.numara} Numara`,`${u.miktar} adet`];
-  if(u.numara!=null&&u.miktar&&u.birim)return[`${m}${sr} ${u.numara} Numara`,`${u.miktar} ${u.birim}`+(u.adet>1?` × ${u.adet}`:'')];
+  if(kid==='bebek-bezi'&&u.numara!=null&&u.miktar)return[`${m}${sr} Bebek Bezi`,`${u.miktar} adet`];
+  if(u.numara!=null&&u.miktar&&u.birim)return[`${m}${sr}${u.birim==='ml'&&!/sıvı/i.test(sr)?' Sıvı':''} Bebek Sütü`,`${u.miktar} ${u.birim}`+(u.adet>1?` × ${u.adet}`:'')];
   return boyAyir(String(u.ad||''));
 }
 function aileAnahtar(an){
@@ -339,7 +339,8 @@ function aileKur(){
   }
 }
 const aileler=c=>Object.values(A).filter(f=>f.c===c);
-const aileMeta=f=>f.vars.length>1?`${f.vars.length} boyut · ${esc(f.offers[0].s)}`:`${f.vars[0].v?esc(f.vars[0].v)+' · ':''}${esc(f.offers[0].s)} · ${f.offers.length} ${f.real?'ilan':'mağaza'}`;
+const aileNum=f=>{const n=[...new Set(f.vars.map(v=>v.num).filter(Boolean))].sort((a,b)=>parseFloat(a)-parseFloat(b)||a.length-b.length);return n.length>1?`${n[0]}–${n[n.length-1]} numara · `:n.length?`${n[0]} numara · `:''};
+const aileMeta=f=>f.vars.length>1?`${aileNum(f)}${f.vars.length} seçenek`:`${f.vars[0].v?esc(f.vars[0].v)+' · ':''}${esc(f.offers[0].s)} · ${f.offers.length} ${f.real?'ilan':'mağaza'}`;
 const thumb=p=>p.img?`<img class="th" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc((p.b||p.name||'?').charAt(0).toLocaleUpperCase('tr-TR'))}">`:`<span class="th ph" aria-hidden="true">${esc((p.b||p.name||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</span>`;
 const SIRA=['bebek-bezi','bebek-sutu','islak-mendil','puset','oto-koltugu','ana-kucagi','biberon-emzik','sampuan-banyo','gogus-pompasi'];
 const sira=(a,b)=>((SIRA.indexOf(a.id)+1)||99)-((SIRA.indexOf(b.id)+1)||99);
@@ -473,17 +474,29 @@ function cat(c){
   $('list').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;kPg=+b.dataset.pg;rows(c);$('count').scrollIntoView({block:'start'})});
   cur=c;rows(c);
 }
+const numSira=(a,b)=>parseFloat(a)-parseFloat(b)||a.length-b.length;
+let fNum={},fPg={};
 function aile(f){
-  const c=f.c;
+  const c=f.c,nums=[...new Set(f.vars.map(v=>v.num).filter(Boolean))].sort(numSira);
+  if(nums.length>1&&!(f.id in fNum)){let k='';try{k=localStorage.getItem('tb-num-'+c.id)||''}catch(e){}fNum[f.id]=nums.includes(k)?k:'hepsi'}
+  const secili=nums.length>1?fNum[f.id]:'hepsi',liste=f.vars.filter(v=>secili==='hepsi'||v.num===secili);
+  const [pg,parca]=sayfaKes(liste,fPg[f.id]||1);fPg[f.id]=pg;
+  const etiket=v=>(v.num&&secili==='hepsi'?`${v.num} Numara · `:'')+(v.v||v.name);
+  const say=n=>f.vars.filter(v=>v.num===n).length;
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><span class="kik">${ikon(c.id)}</span><div class="in">
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
     ${f.img?`<img class="big" src="${esc(f.img)}" alt="${esc(f.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(f.name)}</h1>
-    <p class="lead">${f.vars.length} boyut bulundu. Her boyutun en ucuz fiyatı gösteriliyor, en ucuzdan pahalıya sıralı.</p>
-    <div class="list">${f.vars.map((v,i)=>`<div class="row vrow">
-      <div class="who">${thumb(v)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3><a href="#${v.id}">${esc(v.v||v.name)}</a></h3><span class="meta">${(v.sat||v.offers).length} satıcı</span></div></div>
+    <p class="lead">${nums.length>1?'Numarayı seç. ':''}Her seçeneğin en ucuz fiyatı gösteriliyor, en ucuzdan pahalıya sıralı.</p>
+    ${nums.length>1?`<div class="numsec" role="group" aria-label="Numara seç">${['hepsi',...nums].map(n=>`<button type="button" class="nb" data-n="${esc(n)}" aria-pressed="${n===secili}">${n==='hepsi'?'Tümü':esc(n)+' Numara'} <small>${n==='hepsi'?f.vars.length:say(n)}</small></button>`).join('')}</div>`:''}
+    <p class="count" id="fcount">${liste.length} seçenek${liste.length>SAYFA?` · sayfa ${pg}/${Math.ceil(liste.length/SAYFA)}`:''}</p>
+    <div class="list" id="flist">${parca.map((v,i)=>`<div class="row vrow">
+      <div class="who">${thumb(v)}<div class="txt">${i===0&&pg===1?'<span class="best">En uygun</span>':''}<h3><a href="#${v.id}">${esc(etiket(v))}</a></h3><span class="meta">${(v.sat||v.offers).length} satıcı</span></div></div>
       <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(v.min)} <small>₺</small></span></div>
-      <div class="sat"><ul>${v.sat?v.sat.slice(0,3).map(x=>`<li>${esc(x.ad)}${x.pu?` <span class="spu">Puan ${pf(x.pu)}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join(''):v.offers.slice(0,3).map(x=>`<li>${esc(x.s)}${x.pu?` <span class="spu">★ ${pf(x.pu)}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join('')}${(v.sat||v.offers).length>3?`<li class="sd">+${(v.sat||v.offers).length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">${ETIKET}Satıcıları gör</a></div></div>`).join('')}</div>${note(c)}
+      <div class="sat"><ul>${v.sat?v.sat.slice(0,3).map(x=>`<li>${esc(x.ad)}${x.pu?` <span class="spu">Puan ${pf(x.pu)}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join(''):v.offers.slice(0,3).map(x=>`<li>${esc(x.s)}${x.pu?` <span class="spu">★ ${pf(x.pu)}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join('')}${(v.sat||v.offers).length>3?`<li class="sd">+${(v.sat||v.offers).length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">${ETIKET}Satıcıları gör</a></div></div>`).join('')}${sayfalar(liste.length,pg)}</div>${note(c)}
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
+  const ns=app.querySelector('.numsec');
+  if(ns)ns.addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;fNum[f.id]=b.dataset.n;fPg[f.id]=1;try{localStorage.setItem('tb-num-'+c.id,b.dataset.n)}catch(e){}aile(f);$('fcount').scrollIntoView({block:'start'})});
+  $('flist').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;fPg[f.id]=+b.dataset.pg;aile(f);$('fcount').scrollIntoView({block:'start'})});
 }
 function satSatiri(x,i,mn){
   return`<div class="row">
@@ -503,7 +516,7 @@ function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><span class="kik">${ikon(p.c.id)}</span><div class="in">
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a>${p.a&&p.a.vars.length>1?`<span>/</span><a href="#${p.a.id}">${esc(p.a.name)}</a>`:''}</div>
-    ${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(p.name)}</h1>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">Bu ürünün ${p.a.vars.length} boyutunu karşılaştır →</a></p>`:''}${p.sat?saticiSayfasi(p):`<p class="lead">${o.length>1?`${o.length} ${c.real?'ilan':'mağaza'} bulundu, en ucuzdan pahalıya sıralı.`:`1 ${c.real?'ilan':'mağaza'} bulundu.`}</p>
+    ${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(p.name)}</h1>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">${esc(p.a.name)}: tüm seçenekler (${p.a.vars.length}) →</a></p>`:''}${p.sat?saticiSayfasi(p):`<p class="lead">${o.length>1?`${o.length} ${c.real?'ilan':'mağaza'} bulundu, en ucuzdan pahalıya sıralı.`:`1 ${c.real?'ilan':'mağaza'} bulundu.`}</p>
     <div class="sum${p.max>p.min?'':' iki'}"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div>${p.max>p.min?`<div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(p.max-p.min)} ₺</b></div>`:`<div><span>${c.real?'İlan':'Mağaza'}</span><b>${o.length}</b></div>`}</div>
     <div class="list">${o.map((x,i)=>`<div class="row">
       <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0&&o.length>1?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}${x.kb||x.pu?`<span class="rozet">${x.kb?'<span class="kb">Kargo bedava</span>':''}${x.pu?`<span class="pu" aria-label="${String(x.pu).replace('.',',')} puan, ${x.yo} değerlendirme"><b aria-hidden="true">★</b> ${String(x.pu).replace('.',',')} <small aria-hidden="true">(${x.yo.toLocaleString('tr-TR')})</small></span>`:''}</span>`:''}</div></div>
@@ -607,9 +620,9 @@ function yukle(d){
       u.ad=String(u.ad||'').replace(/\\(['"])/g,'$1');
       const [an,av]=aileAdi(u,kid);
       const sat=saticiBul(offers);
-      P[id]={id,c,real:true,an,v:av,sat,b:String(u.marka||''),s:bez?String(u.numara):undefined,name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:Math.min(offers[0].p,sat?sat[0].p:Infinity),max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0)};
+      P[id]={id,c,real:true,an,v:av,sat,num:u.numara!=null&&(bez||u.miktar)?String(u.numara):undefined,b:String(u.marka||''),name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:Math.min(offers[0].p,sat?sat[0].p:Infinity),max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0)};
     }
-    c.sz=bez?[...new Set(prods(c).map(p=>p.s))].sort((a,b)=>parseFloat(a)-parseFloat(b)||a.length-b.length):null;
+    c.sz=null;
   }
   aileKur();drawer();return true;
 }
