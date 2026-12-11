@@ -310,10 +310,13 @@ function boyAyir(ad){
   const etiket=parca.map(x=>olcu&&/^\d+( adet|'li)$/.test(x)?'× '+parseInt(x):x).join(' ');
   return ad2.length>=4&&parca.length?[ad2,etiket]:[ad,''];
 }
+const TURLER=[['cocuk devam sutu','Çocuk Devam Sütü'],['devam sutu','Devam Sütü'],['bebek sutu','Bebek Sütü'],['biberon mamasi','Biberon Maması'],['bebek mamasi','Bebek Maması'],['bebek formulu','Bebek Formülü'],['mama','Bebek Maması']];
+function cogu(l){const say={};let en='',n=0;for(const x of l)if(x){say[x]=(say[x]||0)+1;if(say[x]>n){n=say[x];en=x}}return en}
+const turBul=basliklar=>cogu(basliklar.map(b=>{const t=norm(b);const k=TURLER.find(([a])=>t.includes(a));return k?k[1]:''}));
 function aileAdi(u,kid){
   const m=String(u.marka||''),sr=u.seri?' '+u.seri:'';
   if(kid==='bebek-bezi'&&u.numara!=null&&u.miktar)return[`${m}${sr} Bebek Bezi`,`${u.miktar} adet`];
-  if(u.numara!=null&&u.miktar&&u.birim)return[`${m}${sr}${u.birim==='ml'&&!/sıvı/i.test(sr)?' Sıvı':''} Bebek Sütü`,`${u.miktar} ${u.birim}`+(u.adet>1?` × ${u.adet}`:'')];
+  if(u.numara!=null&&u.miktar&&u.birim)return[`${m}${sr}${u.birim==='ml'&&!/sıvı/i.test(sr)?' Sıvı':''}`,`${u.miktar} ${u.birim}`+(u.adet>1?` × ${u.adet}`:'')];
   return boyAyir(String(u.ad||''));
 }
 function aileAnahtar(an){
@@ -340,7 +343,10 @@ function aileKur(){
     f.min=f.vars[0].min;f.max=Math.max(...f.vars.map(v=>v.max));
     f.img=(f.vars.find(v=>v.img)||{}).img||'';
     f.link=f.vars.length>1?f.id:f.vars[0].id;
-    for(const v of f.vars)v.baslik=v.v?`${f.name}${v.num?` ${v.num} Numara`:''} ${v.v}`:v.name;
+    if(f.vars.some(v=>v.taban)){
+      const base=f.name,ft=cogu(f.vars.map(v=>v.tur))||'Bebek Sütü';f.name=`${base} ${ft}`;
+      for(const v of f.vars){const vt=v.tur||ft;v.kisa=`${base} ${vt} ${v.v}`;v.baslik=`${base} ${vt}${v.num?` ${v.num} Numara`:''} ${v.v}`}
+    }else for(const v of f.vars){v.kisa=v.v?`${f.name} ${v.v}`:v.name;v.baslik=v.v?`${f.name}${v.num?` ${v.num} Numara`:''} ${v.v}`:v.name}
   }
 }
 const aileler=c=>Object.values(A).filter(f=>f.c===c);
@@ -486,7 +492,7 @@ function aile(f){
   if(nums.length>1&&!(f.id in fNum)){let k='';try{k=localStorage.getItem('tb-num-'+c.id)||''}catch(e){}fNum[f.id]=nums.includes(k)?k:'hepsi'}
   const secili=nums.length>1?fNum[f.id]:'hepsi',liste=f.vars.filter(v=>secili==='hepsi'||v.num===secili);
   const [pg,parca]=sayfaKes(liste,fPg[f.id]||1);fPg[f.id]=pg;
-  const etiket=v=>v.v?`${f.name} ${v.v}`:v.name;
+  const etiket=v=>v.kisa||v.name;
   const say=n=>f.vars.filter(v=>v.num===n).length;
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><div class="in">${f.img?`<img class="big" src="${esc(f.img)}" alt="${esc(f.name)}" referrerpolicy="no-referrer">`:''}
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
@@ -628,7 +634,8 @@ function yukle(d){
       u.ad=String(u.ad||'').replace(/\\(['"])/g,'$1');
       const [an,av]=aileAdi(u,kid);
       const sat=saticiBul(offers);
-      P[id]={id,c,real:true,an,v:av,sat,num:u.numara!=null&&(bez||u.miktar)?String(u.numara):undefined,b:String(u.marka||''),name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:Math.min(offers[0].p,sat?sat[0].p:Infinity),max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0)};
+      const taban=kid!=='bebek-bezi'&&u.numara!=null&&u.miktar&&u.birim;
+      P[id]={id,c,real:true,an,v:av,sat,taban,tur:taban?turBul(offers.map(o=>o.t)):'',num:u.numara!=null&&(bez||u.miktar)?String(u.numara):undefined,b:String(u.marka||''),name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:Math.min(offers[0].p,sat?sat[0].p:Infinity),max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0)};
     }
     c.sz=null;
   }
