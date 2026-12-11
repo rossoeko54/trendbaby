@@ -536,12 +536,12 @@ function satSatiri(x,i,mn,p){
       <div class="go"><span>${x.m&&x.m!==x.ad?esc(x.m)+' mağazası':esc(x.m||'Mağaza')+' sitesi'}</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
 }
 function saticiSayfasi(p){
-  const S=p.sat,mn=S[0].p,mx=S[S.length-1].p;
-  return`<p class="lead">${S.length>1?`${S.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'1 satıcı bulundu.'}</p>
-    <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tl0(mn)} ₺</b></div>${mx>mn?`<div><span>En pahalı</span><b>${tl0(mx)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
-    <div class="list">${S.slice(0,3).map((x,i)=>satSatiri(x,i,mn,p)).join('')}</div>
-    ${S.length>3?`<div class="list" id="digerSat" hidden style="margin-top:12px">${S.slice(3).map((x,i)=>satSatiri(x,i+3,mn,p)).join('')}</div>
-    <button type="button" class="btn digerbtn" onclick="this.previousElementSibling.hidden=false;this.remove()">${ETIKET}Diğer ${S.length-3} satıcıyı göster</button>`:''}`;
+  const S=p.sat.slice(0,3),mn=S[0].p,mx=S[S.length-1].p;
+  const bekliyor=S.length<3&&!p.offers.some(o=>o.s==='Trendyol'&&SAT[(o.url||'').split('?')[0]]);
+  return`<p class="lead">${S.length>1?`En ucuz ${S.length} satıcı, ucuzdan pahalıya sıralı.`:'Şimdilik 1 satıcı bulundu.'}</p>
+    <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tl0(mn)} ₺</b></div>${mx>mn?`<div><span>3. sıradaki</span><b>${tl0(mx)} ₺</b></div><div><span>Fark</span><b>${tl0(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
+    <div class="list">${S.map((x,i)=>satSatiri(x,i,mn,p)).join('')}</div>
+    ${bekliyor?'<p class="cnot" style="margin-top:12px">Bu ürünü satan diğer Trendyol satıcıları gece taramasında eklenecek.</p>':''}`;
 }
 function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
