@@ -1,1 +1,400 @@
-https://www.trendyol.com/johnson-s-baby/bebek-sampuani-200-ml-p-6581722 HTTP 200, 551745 karakter -> ornekler/w-trendyol-com-johnson-s-baby-bebek-sampuani-200-ml-p-6581722.html
+
+===== https://www.e-bebek.com =====
+robots.txt HTTP 403
+User-agent * kural sayısı: 0
+Site haritaları:
+Anne-bebek kategori adayları (0):
+
+===== https://www.pazarama.com =====
+robots.txt HTTP 403
+User-agent * kural sayısı: 0
+Site haritaları:
+Anne-bebek kategori adayları (0):
+
+===== https://www.pttavm.com =====
+robots.txt HTTP 403
+User-agent * kural sayısı: 0
+Site haritaları:
+Anne-bebek kategori adayları (0):
+
+===== https://www.migros.com.tr =====
+robots.txt HTTP 200
+Ana sayfa HTTP 200 215852 karakter 
+User-agent * kural sayısı: 2
+   Disallow: /arama
+   Disallow: /*espv
+Site haritaları: https://www.migros.com.tr/hermes/api/sitemaps/sitemap.xml
+  https://www.migros.com.tr/hermes/api/sitemaps/sitemap.xml HTTP 200: 13 adres, 13 alt harita
+  https://www.migros.com.tr/hermes/api/sitemaps/sitemap-categories-1.xml HTTP 200: 3416 adres, 0 alt harita
+  https://www.migros.com.tr/hermes/api/sitemaps/sitemap-brand-categories-1.xml HTTP 200: 42 adres, 0 alt harita
+  https://www.migros.com.tr/hermes/api/sitemaps/sitemap-brand-categories-2.xml HTTP 200: 40 adres, 0 alt harita
+  https://www.migros.com.tr/hermes/api/sitemaps/sitemap-brand-categories-3.xml HTTP 200: 0 adres, 0 alt harita
+Anne-bebek kategori adayları (47):
+   https://www.migros.com.tr/ana-kucagi-c-298a 
+   https://www.migros.com.tr/bebek-arabasi-c-11fe6 
+   https://www.migros.com.tr/bebek-bezi-c-ab 
+   https://www.migros.com.tr/bebek-bezleri-c-1117a 
+   https://www.migros.com.tr/bebek-mamasi-c-299b 
+   https://www.migros.com.tr/bebek-sampuani-c-2973 
+   https://www.migros.com.tr/biberon-c-2981 
+   https://www.migros.com.tr/devam-sutu-c-1136b 
+   https://www.migros.com.tr/elektronik/ana-kucagi-c-11feb 
+   https://www.migros.com.tr/elektronik/bebek-arabasi-c-11fde 
+   https://www.migros.com.tr/elektronik/bebek-bezi-c-11acb 
+   https://www.migros.com.tr/elektronik/bebek-mamasi-c-12341 
+   https://www.migros.com.tr/elektronik/biberon-c-1232a 
+   https://www.migros.com.tr/elektronik/emzik-c-1232b 
+   https://www.migros.com.tr/elektronik/oto-koltugu-c-11fea 
+   https://www.migros.com.tr/emzik-c-2982 
+   https://www.migros.com.tr/gogus-pompasi-c-2988 
+   https://www.migros.com.tr/hemen/bebek-bezi-c-112a8 
+   https://www.migros.com.tr/hemen/bebek-bezleri-c-11c97 
+   https://www.migros.com.tr/hemen/bebek-islak-mendil-c-122d7 
+   https://www.migros.com.tr/hemen/bebek-mamasi-c-112a9 
+   https://www.migros.com.tr/hemen/bebek-sampuani-c-11c9b 
+   https://www.migros.com.tr/hemen/biberon-c-122d4 
+   https://www.migros.com.tr/hemen/devam-sutu-c-11cad 
+   https://www.migros.com.tr/hemen/emzik-c-122d5 
+   https://www.migros.com.tr/hemen/gogus-pompasi-c-122ce 
+   https://www.migros.com.tr/hemen/islak-mendil-c-11c90 
+   https://www.migros.com.tr/hemen/kavanoz-mama-c-11cab 
+   https://www.migros.com.tr/hemen/mayo-bebek-bezi-c-11c9c 
+   https://www.migros.com.tr/hemen/pisik-kremi-c-11c9a 
+   https://www.migros.com.tr/islak-mendil-c-11fe7 
+   https://www.migros.com.tr/islak-mendil-c-49e 
+   https://www.migros.com.tr/kagit-islak-mendil-c-8d 
+   https://www.migros.com.tr/kavanoz-mama-c-1136d 
+   https://www.migros.com.tr/mayo-bebek-bezi-c-53d 
+   https://www.migros.com.tr/mion/bebek-bezi-c-11ead 
+   https://www.migros.com.tr/mion/bebek-mamasi-c-11eb1 
+   https://www.migros.com.tr/mion/bebek-sampuani-c-11ea8 
+   https://www.migros.com.tr/mion/biberon-c-11eb3 
+   https://www.migros.com.tr/mion/emzik-c-11eb4 
+   https://www.migros.com.tr/mion/islak-mendil-c-11ebb 
+   https://www.migros.com.tr/mion/islak-mendil-c-123da 
+   https://www.migros.com.tr/mion/pisik-kremi-c-11ea6 
+   https://www.migros.com.tr/oto-koltugu-c-298c 
+   https://www.migros.com.tr/pisik-kremi-c-11368 
+   https://www.migros.com.tr/puset-c-298e 
+   https://www.migros.com.tr/sleepy-b-1438/islak-mendil-c-49e 
+
+===== https://www.gratis.com =====
+robots.txt HTTP 200
+Ana sayfa HTTP 200 775746 karakter 
+User-agent * kural sayısı: 64
+   Allow: /
+   Disallow: /cart
+   Disallow: /checkout
+   Disallow: /profile
+   Disallow: /search
+   Disallow: /search/*
+   Disallow: /confirmation
+   Disallow: /wishlist
+   Disallow: *?query=*
+   Disallow: *?sortCode=*
+   Disallow: /my-account/*
+   Disallow: /login
+   Disallow: /logout
+   Disallow: *?sort=*
+   Disallow: *?priceRange=*
+   Disallow: *?inStock=*
+   Disallow: *?brand=*
+   Disallow: *?cesit=*
+   Disallow: *?tip=*
+   Disallow: *?bicakSayisi=*
+   Disallow: *?kullanim=*
+   Disallow: *?urunSerisi=*
+   Disallow: *?fircaKiliSertligi=*
+   Disallow: *?finish=*
+   Disallow: *?adet=*
+   Disallow: *?aroma=*
+   Disallow: *?materyal=*
+   Disallow: *?emicilik=*
+   Disallow: *?toplamAdet=*
+   Disallow: *?kalinlik=*
+   Disallow: *?boy=*
+   Disallow: *?hacim=*
+   Disallow: *?agirlik=*
+   Disallow: *?kilTipi=*
+   Disallow: *?islev=*
+   Disallow: *?gucW=*
+   Disallow: *?maksimumSicaklik=*
+   Disallow: *?iyonOzelligi=*
+   Disallow: *?masaCapi=*
+   Disallow: *?temizlikFircasi=*
+   Disallow: *?otomatikKapanma=*
+   Disallow: *?isiAyari=*
+   Disallow: *?hazneKapasitesi=*
+   Disallow: *?urunTuru=*
+   Disallow: *?urunCesidi=*
+   Disallow: *?miktar=*
+   Disallow: *?paketIcerigi=*
+   Disallow: *?kahveTuru=*
+   Disallow: *?bolge=*
+   Disallow: *?ogutulmeTuru=*
+   Disallow: *?cinsiyet=*
+   Disallow: *?malzeme=*
+   Disallow: *?ebat=*
+   Disallow: *?nevresimTipi=*
+   Disallow: *?tur=*
+   Disallow: *?sekil=*
+   Disallow: *?antiperspirant=*
+   Disallow: *?pudra=*
+   Disallow: *?alkolOrani=*
+   Disallow: *?siseMateryali=*
+   Disallow: *?tutuculukSertlik=*
+   Disallow: *?suBazli=*
+   Disallow: /blog?kategori=*
+   Disallow: /blog?sirala=*
+Site haritaları: https://www.gratis.com/sitemap.xml
+  https://www.gratis.com/sitemap.xml HTTP 200: 8 adres, 8 alt harita
+  https://www.gratis.com/sitemap/Category-tr-TRY.xml HTTP 200: 110 adres, 0 alt harita
+  https://www.gratis.com/sitemap/GhostCategory-tr-TRY.xml HTTP 200: 522 adres, 0 alt harita
+  https://www.gratis.com/sitemap/CategoryBrand-tr-TRY.xml HTTP 200: 1522 adres, 0 alt harita
+Anne-bebek kategori adayları (4):
+   https://www.gratis.com/anne-bebek/bebek-bezi-c-50706 
+   https://www.gratis.com/anne-bebek/bebek-islak-mendil-havlu-c-50701 
+   https://www.gratis.com/benri-b-60029-islak-mendil-c-5100301 
+   https://www.gratis.com/prima-b-60191-bebek-bezi-c-50706 
+
+===== https://www.watsons.com.tr =====
+robots.txt HTTP 403
+User-agent * kural sayısı: 0
+Site haritaları:
+Anne-bebek kategori adayları (0):
+
+===== https://www.rossmann.com.tr =====
+robots.txt HTTP 200
+Ana sayfa HTTP 200 1692501 karakter 
+User-agent * kural sayısı: 31
+   Disallow: /index.php/
+   Disallow: /catalog/product/
+   Disallow: /catalog/product/*
+   Disallow: /catalog/
+   Disallow: /catalog/product_compare/*
+   Disallow: /catalogsearch/result/*
+   Disallow: /checkout/*
+   Disallow: /customer/*
+   Disallow: /customer/account/
+   Disallow: /customer/account/login/
+   Disallow: /review/product/*
+   Disallow: /sales/*
+   Disallow: /productalert/*
+   Disallow: /cache_warmer/*
+   Disallow: /banner/ajax/*
+   Disallow: /inventory_catalog/
+   Disallow: /review/product/*
+   Disallow: *product_list_dir*
+   Disallow: /app/
+   Disallow: /bin/
+   Disallow: /dev/
+   Disallow: /lib/
+   Disallow: /phpserver/
+   Disallow: /pub/
+   Disallow: *?SID=*
+   Disallow: */wishlist/
+   Disallow: /*---*
+   Disallow: *?categoryId*
+   Disallow: *?dir*
+   Disallow: /skin-care-quiz
+   Disallow: /cekilis-kampanyasi
+Site haritaları: https://www.rossmann.com.tr/media/sitemap/sitemap.xml
+  https://www.rossmann.com.tr/media/sitemap/sitemap.xml HTTP 200: 2 adres, 2 alt harita
+Anne-bebek kategori adayları (0):
+
+===== https://www.joker.com.tr =====
+robots.txt HTTP 200
+Ana sayfa HTTP 200 609671 karakter 
+User-agent * kural sayısı: 65
+   Allow: /
+   Allow: /products/account
+   Allow: /products/orders
+   Allow: /products/checkout
+   Allow: /*/products/account
+   Allow: /*/products/orders
+   Allow: /*/products/checkout
+   Allow: /collections/account
+   Allow: /collections/orders
+   Allow: /collections/checkout
+   Allow: /*/collections/account
+   Allow: /*/collections/orders
+   Allow: /*/collections/checkout
+   Allow: /pages/checkout
+   Allow: /*/pages/checkout
+   Allow: /blogs/*account
+   Allow: /blogs/*orders
+   Allow: /blogs/*checkout
+   Allow: /*/blogs/*account
+   Allow: /*/blogs/*orders
+   Allow: /*/blogs/*checkout
+   Disallow: /admin
+   Disallow: /cart/
+   Disallow: /*/cart/
+   Disallow: /buy/
+   Disallow: /checkout
+   Disallow: /*/checkout
+   Disallow: /checkouts/
+   Disallow: /*/checkouts/
+   Disallow: /orders
+   Disallow: /*/orders
+   Allow: /account/login
+   Allow: /*/account/login
+   Disallow: /account
+   Disallow: /*/account
+   Disallow: /78933393455
+   Disallow: /cdn/wpm/*.js
+   Disallow: /services
+   Disallow: /sf_*
+   Disallow: /.well-known/shopify/monorail
+   Disallow: /cart.js
+   Disallow: /*/cart.js
+   Disallow: /recommendations/products
+   Disallow: /*/recommendations/products
+   Disallow: /collections/*sort_by*
+   Disallow: /*/collections/*sort_by*
+   Disallow: /collections/*+*
+   Disallow: /collections/*%2B*
+   Disallow: /collections/*%2b*
+   Disallow: /*/collections/*+*
+   Disallow: /*/collections/*%2B*
+   Disallow: /*/collections/*%2b*
+   Disallow: /collections/*filter*&*filter*
+   Disallow: /*/collections/*filter*&*filter*
+   Disallow: /blogs/*+*
+   Disallow: /blogs/*%2B*
+   Disallow: /blogs/*%2b*
+   Disallow: /*/blogs/*+*
+   Disallow: /*/blogs/*%2B*
+   Disallow: /*/blogs/*%2b*
+   Disallow: /*?*ls=*&ls=*
+   Disallow: /*?*ls%3*ls%3*
+   Disallow: /*?*oseid=*
+   Disallow: /*?*preview_theme_id=*
+   Disallow: /*?*preview_script_id=*
+Site haritaları: https://www.joker.com.tr/sitemap.xml
+  https://www.joker.com.tr/sitemap.xml HTTP 200: 7 adres, 4 alt harita
+Anne-bebek kategori adayları (0):
+
+===== https://www.civil.com.tr =====
+robots.txt okunamadı: HTTPSConnectionPool(host='www.civil.com.tr', port=443): Max retries exceeded with url: /robots.txt (Caused by SSLError(SSLError(1, '[SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)')))
+
+===== https://www.carrefoursa.com =====
+robots.txt HTTP 403
+User-agent * kural sayısı: 0
+Site haritaları:
+Anne-bebek kategori adayları (0):
+
+===== https://www.a101.com.tr =====
+robots.txt HTTP 200
+Ana sayfa HTTP 403 5305 karakter (bot engeli olabilir)
+User-agent * kural sayısı: 4
+   Disallow: /*opf=*
+   Disallow: /arama?
+   Disallow: /kapida/arama?
+   Disallow: /pati/arama?
+Site haritaları: https://www.a101.com.tr/sitemap.xml
+  https://www.a101.com.tr/sitemap.xml HTTP 403: 0 adres, 0 alt harita
+Anne-bebek kategori adayları (0):
+
+===== https://www.ciceksepeti.com =====
+robots.txt HTTP 200
+Ana sayfa HTTP 403 5345 karakter (bot engeli olabilir)
+User-agent * kural sayısı: 95
+   Disallow: /xy20/
+   Disallow: /*_rsc=*
+   Disallow: /siparis-satis-sozlesmesi*
+   Disallow: /siparis-guncelle*
+   Disallow: /odeme-yap*
+   Disallow: /distancesalescontract
+   Disallow: /ProductFilter
+   Disallow: /dijital-mesaj*
+   Disallow: /ver2
+   Disallow: /ver1
+   Disallow: /version
+   Disallow: /Product/ChangeCommentPage
+   Disallow: /*p1=*
+   Disallow: /yorum-servisi*
+   Disallow: /*?nav*
+   Disallow: /*&nav*
+   Disallow: /*priceId*
+   Disallow: /sepetim
+   Disallow: /*=tab_*
+   Disallow: /*bbs=*
+   Disallow: /*OM.zn*
+   Disallow: /*ReturnUrl*
+   Disallow: /*Common*
+   Disallow: /*?ver=11*
+   Disallow: /tum-urunler?df=*
+   Disallow: /tum-urunler?page=*
+   Disallow: /mobil-anasayfa-*
+   Disallow: /*-hidenav*
+   Disallow: *Customer*
+   Disallow: /?v500*
+   Disallow: /*qcat=*
+   Disallow: *qtext*
+   Disallow: */GetSalesInformation*
+   Disallow: */VoucherCampaigns*
+   Disallow: */GetCategoryJson*
+   Disallow: */GetLocationCityNameBy*
+   Disallow: /*utm_source=criteo*
+   Disallow: /*utm_source=rtbhouse*
+   Disallow: /*siparis-takip-anonim*
+   Disallow: /*firma-bilgileri*
+   Disallow: *?ok=*
+   Disallow: /*hesabim/siparislerim*
+   Disallow: /*yorum-servisi*
+   Disallow: /*urun-gorsel-onay*
+   Disallow: *entryid*
+   Disallow: /*Catalog/*
+   Disallow: */Product/*
+   Disallow: */product/*
+   Disallow: *r=product-detail*
+   Disallow: */suggest/*
+   Disallow: */Wallet/*
+   Disallow: */SellerQuestion/*
+   Disallow: /Banner*
+   Disallow: /Checkout*
+   Disallow: /Collection*
+   Disallow: /Contents*
+   Disallow: /*?v=*
+   Disallow: /Review*
+   Disallow: /Segment*
+   Disallow: /ShoppingCart*
+   Disallow: /Voucher*
+   Disallow: /Suggest/*
+   Disallow: /Home*
+   Disallow: /urun-kisisellestir*
+   Disallow: /logout*
+   Disallow: /hesabim*
+   Disallow: /sifremi-unuttum*
+   Disallow: /fatura*
+   Disallow: /user-menu*
+   Disallow: /RemoveFromCart*
+   Disallow: /sepetimi-bosalt*
+   Disallow: /teslimat-adresi*
+   Disallow: /odeme-sec*
+   Disallow: /Order*
+   Disallow: /kart-mesaji*
+   Disallow: /tesekkurler*
+   Disallow: /ek-urunler*
+   Disallow: /resources*
+   Disallow: /anket
+   Disallow: /anket-yorum
+   Disallow: /urun-gorsel-onay*
+   Disallow: /sikayet-gorsel-gonder*
+   Disallow: /legal-permission*
+   Disallow: /cdn-cgi*
+   Disallow: /*OM.exVisitorID=*
+   Disallow: /*freecargo=*
+   Disallow: /*hg=*
+   Disallow: /*dclid=*
+   Disallow: /*kactane=*
+   Disallow: /*sc_customer=*
+   Disallow: /*adgroupid=*
+   Disallow: /*tbs=*
+   Disallow: /*gtm_latency=*
+   Disallow: /*group=*
+   Disallow: /*ref=planb*
+Site haritaları: https://www.ciceksepeti.com/sitemap.xml
+  https://www.ciceksepeti.com/sitemap.xml HTTP 403: 0 adres, 0 alt harita
+Anne-bebek kategori adayları (0):
