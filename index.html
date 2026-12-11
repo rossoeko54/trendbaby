@@ -177,7 +177,9 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .row .who h3{font-size:19px}
 .row .meta{color:var(--mut);font-size:14px}
 .best{display:inline-block;width:max-content;background:#1d3a8a;color:#fff;font:800 12px Nunito,sans-serif;border-radius:6px;padding:2px 8px;margin-bottom:2px}
-.price{background:var(--tag);color:#1b1b1b;padding:10px 16px;display:grid;align-content:center;justify-items:end;min-width:150px;border-left:2px dashed rgba(0,0,0,.25)}
+.price{background:var(--tag);color:#1b1b1b;padding:10px 14px;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;min-width:150px;border-left:2px dashed rgba(0,0,0,.25)}
+.price .eu{display:inline-flex;align-items:center;gap:5px;background:#1d3a8a;color:#fff;font:800 13px Nunito,sans-serif;border-radius:999px;padding:3px 10px 3px 5px;white-space:nowrap}.price .eu svg{width:18px;height:18px}
+.rozet.alt{margin:0}.rozet .na{background:var(--card);color:var(--mut)}
 .price .u{font:900 clamp(22px,4vw,30px)/1 Nunito,sans-serif;white-space:nowrap}
 .price .u small{font-size:13px;font-weight:800}
 .price .p{font-size:13px;white-space:nowrap}
@@ -326,6 +328,14 @@ function home(){
   $('q').addEventListener('input',e=>{q=e.target.value;tiles()});
   $('rl').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;sPg=+b.dataset.pg;tiles();$('rc').scrollIntoView({block:'start'})});
 }
+function altBilgi(d,c){
+  const o=d.offers[0]||{},kb=d.offers.some(x=>x.kb),pu=o.pu?o:d.offers.find(x=>x.pu);
+  const parca=[];
+  if(kb)parca.push('<span class="kb">Kargo bedava</span>');
+  if(pu)parca.push(`<span class="pu"><b aria-hidden="true">★</b> ${String(pu.pu).replace('.',',')} <small>(${pu.yo.toLocaleString('tr-TR')})</small></span>`);
+  if(!parca.length)parca.push(`<span class="na">${d.offers.length} ${c.real?'ilan':'mağaza'}</span>`);
+  return`<span class="rozet alt">${parca.join('')}</span>`;
+}
 function rows(c){
   if(c.sz&&size!=='hepsi'&&!c.sz.includes(size))size=c.sz.includes('4')?'4':c.sz[0];
   if(c.sz)$('blbl').textContent=size==='hepsi'?'Tüm bedenler':size+' numara';
@@ -338,9 +348,9 @@ function rows(c){
   const [pg,parca]=sayfaKes(r,kPg);kPg=pg;const bas=(pg-1)*SAYFA;
   $('count').textContent=r.length?`${r.length} ürün · en ucuzdan pahalıya`+(r.length>SAYFA?` · sayfa ${pg}/${Math.ceil(r.length/SAYFA)}`:''):'';
   $('list').innerHTML=r.length?parca.map((d,j)=>{const i=bas+j;return`<a class="row" href="#${d.id}">
-    <div class="who">${thumb(d)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3>${esc(d.name)}</h3><span class="meta">${d.offers.length} ${c.real?'ilan':'mağazada'} · en ucuz ${esc(d.offers[0].s)}</span></div></div>
-    <div class="price"><span class="p">En ucuz</span><span class="u">${tl0(d.min)} <small>₺</small></span></div>
-    <div class="go"><span>${c.real?'Güncel fiyat':'Örnek fiyat'}</span><span class="more">Fiyatları gör →</span></div></a>`}).join('')+sayfalar(r.length,pg)
+    <div class="who">${thumb(d)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3>${esc(d.name)}</h3><span class="meta">${esc(d.offers[0].s)} · ${d.offers.length} ${c.real?'ilan':'mağaza'}</span></div></div>
+    <div class="price"><span class="eu"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg>En ucuz</span><span class="u">${tl0(d.min)} <small>₺</small></span></div>
+    <div class="go">${altBilgi(d,c)}<span class="more">Fiyatları gör →</span></div></a>`}).join('')+sayfalar(r.length,pg)
     :'<div class="empty">Bu filtrelere uyan ürün yok. <button type="button" class="clear" data-clr>Filtreleri temizle</button></div>';
 }
 function brandList(c){
