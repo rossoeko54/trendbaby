@@ -225,7 +225,267 @@
       "dozaj",
       "olcek",
       "biberon"
+    ],
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "kavanoz-mama",
+    "ad": "Kavanoz mama",
+    "site_ad": "Kavanoz mama",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/kavanoz-mamasi-x-c105483",
+    "en_fazla_sayfa": 4,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "kasik-mama",
+    "ad": "Kaşık maması",
+    "site_ad": "Kaşık maması",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/kasik-mamasi-x-c105482",
+    "en_fazla_sayfa": 4,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "ek-besin",
+    "ad": "Bebek ek besin",
+    "site_ad": "Ek besin",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-ek-besin-x-c105500",
+    "en_fazla_sayfa": 4,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "sut-arttirici",
+    "ad": "Süt arttırıcı içecekler",
+    "site_ad": "Süt arttırıcı içecek",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/sut-arttirici-icecekler-x-c103763",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "biberon-emzik",
+    "ad": "Biberon ve emzik",
+    "site_ad": "Biberon ve emzik",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/biberon-emzik-x-c103755",
+    "en_fazla_sayfa": 8,
+    "dislanan": [
+      "aski",
+      "zincir",
+      "tutacak",
+      "temizleyici",
+      "firca",
+      "kilif",
+      "koruyucu",
+      "klips",
+      "kurutucu",
+      "steriliz",
+      "isitici",
+      "termal",
+      "bardak",
+      "suzgec",
+      "meyve",
+      "dis kasiyici",
+      "tabak",
+      "yedek uc",
+      "termos",
+      "kabi",
+      "pipet",
+      "sikmali",
+      "saklama kabi",
+      "saklama kutusu",
+      "emzik kutusu"
+    ],
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "mama-sandalyesi",
+    "ad": "Mama sandalyesi",
+    "site_ad": "Mama sandalyesi",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/mama-sandalyesi-x-c1111",
+    "en_fazla_sayfa": 5,
+    "ana": "Beslenme ve Emzirme",
+    "min_fiyat": 400,
+    "dislanan": [
+      "minder",
+      "kilif",
+      "tepsi",
+      "kemer",
+      "ortu",
+      "yastik",
+      "yedek"
     ]
+  },
+  {
+    "kategori": "mama-onlugu",
+    "ad": "Mama önlüğü",
+    "site_ad": "Mama önlüğü",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/mama-onlugu-x-c103765",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "alistirma-bardagi",
+    "ad": "Alıştırma bardağı",
+    "site_ad": "Alıştırma bardağı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/alistirma-bardaklari-x-c103756",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme",
+    "dislanan": [
+      "yedek uc",
+      "pipet seti"
+    ]
+  },
+  {
+    "kategori": "biberon-temizleyici",
+    "ad": "Biberon temizleyici",
+    "site_ad": "Biberon temizleyici",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/biberon-emzik-temizleyici-x-c142564",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "sterilizator",
+    "ad": "Sterilizatör ve ısıtıcı",
+    "site_ad": "Sterilizatör & ısıtıcı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/biberon-isitici-sterilizator-x-c103757",
+    "en_fazla_sayfa": 4,
+    "ana": "Beslenme ve Emzirme",
+    "min_fiyat": 200,
+    "dislanan": [
+      "yedek",
+      "kapak",
+      "tablet",
+      "kablo",
+      "adaptor"
+    ]
+  },
+  {
+    "kategori": "yemek-seti",
+    "ad": "Bebek yemek seti",
+    "site_ad": "Yemek setleri",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/yemek-setleri-x-c103766",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "buharli-pisirici",
+    "ad": "Buharlı pişirici",
+    "site_ad": "Buharlı pişirici",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/buharli-pisirici-y-s3743",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme",
+    "min_fiyat": 300,
+    "dislanan": [
+      "yedek",
+      "kapak",
+      "sepet",
+      "hazne"
+    ]
+  },
+  {
+    "kategori": "termal-canta",
+    "ad": "Termal çanta",
+    "site_ad": "Termal çanta",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/termal-canta-x-c146258",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "emzirme-onlugu",
+    "ad": "Emzirme önlüğü",
+    "site_ad": "Emzirme önlüğü",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/emzirme-onlugu-y-s5605",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "emzirme-minderi",
+    "ad": "Emzirme minderi",
+    "site_ad": "Emzirme minderi",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/emzirme-yastigi-x-c103764",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme",
+    "dislanan": [
+      "kilifi",
+      "yedek kilif"
+    ]
+  },
+  {
+    "kategori": "gogus-pedi",
+    "ad": "Göğüs pedi",
+    "site_ad": "Göğüs pedi",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/gogus-pedleri-koruyucular-x-c103759",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "gogus-kremi",
+    "ad": "Göğüs ucu kremi",
+    "site_ad": "Göğüs kremi",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/gogus-ucu-kremi-x-c103780",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "gogus-pompasi",
+    "ad": "Göğüs pompası",
+    "site_ad": "Göğüs pompası",
+    "site_grup": "a",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/gogus-pompasi-x-c103760",
+    "en_fazla_sayfa": 5,
+    "min_fiyat": 250,
+    "gerekli": [
+      "pomp"
+    ],
+    "dislanan": [
+      "yedek",
+      "valf",
+      "membran",
+      "hortum",
+      "adaptor",
+      "konnektor",
+      "baslik",
+      "kablo",
+      "flans",
+      "toplama haznesi",
+      "fullset",
+      "parca",
+      "kapak"
+    ],
+    "ana": "Beslenme ve Emzirme"
   },
   {
     "kategori": "puset",
@@ -287,7 +547,8 @@
           "İkiz Bebek Arabaları"
         ]
       }
-    ]
+    ],
+    "ana": "Çocuk Araç & Gereç"
   },
   {
     "kategori": "oto-koltugu",
@@ -333,7 +594,8 @@
           "12 Yaşa Kadar Devam Oto Koltukları"
         ]
       }
-    ]
+    ],
+    "ana": "Çocuk Araç & Gereç"
   },
   {
     "kategori": "ana-kucagi",
@@ -380,70 +642,193 @@
           "Ev Tipi Ana Kucakları"
         ]
       }
-    ]
+    ],
+    "ana": "Çocuk Araç & Gereç"
   },
   {
-    "kategori": "biberon-emzik",
-    "ad": "Biberon ve emzik",
-    "site_ad": "Biberon ve emzik",
+    "kategori": "park-yatak",
+    "ad": "Park yatak ve oyun parkı",
+    "site_ad": "Park yatak",
     "site_grup": "b",
     "grup": "genel",
-    "trendyol": "https://www.trendyol.com/biberon-emzik-x-c103755",
-    "en_fazla_sayfa": 8,
+    "trendyol": "https://www.trendyol.com/park-yatak-ve-oyun-parki-x-c103710",
+    "en_fazla_sayfa": 4,
+    "ana": "Çocuk Araç & Gereç",
+    "min_fiyat": 500,
     "dislanan": [
-      "aski",
-      "zincir",
-      "tutacak",
-      "temizleyici",
-      "firca",
+      "cibinlik",
+      "sinek",
+      "carsaf",
+      "yatak ortusu",
+      "minder",
       "kilif",
-      "koruyucu",
-      "klips",
-      "kurutucu",
-      "steriliz",
-      "isitici",
-      "termal",
-      "bardak",
-      "suzgec",
-      "meyve",
-      "dis kasiyici",
-      "tabak",
-      "yedek uc",
-      "termos",
-      "kabi",
-      "pipet",
-      "sikmali",
-      "saklama kabi",
-      "saklama kutusu",
-      "emzik kutusu"
+      "oyuncak",
+      "yedek",
+      "ped"
     ]
   },
   {
-    "kategori": "gogus-pompasi",
-    "ad": "Göğüs pompası",
-    "site_ad": "Göğüs pompası",
-    "site_grup": "a",
+    "kategori": "portbebe-kanguru",
+    "ad": "Portbebe ve kanguru",
+    "site_ad": "Portbebe & kanguru",
+    "site_grup": "b",
     "grup": "genel",
-    "trendyol": "https://www.trendyol.com/gogus-pompasi-x-c103760",
-    "en_fazla_sayfa": 5,
-    "min_fiyat": 250,
-    "gerekli": [
-      "pomp"
-    ],
+    "trendyol": "https://www.trendyol.com/portbebe-kanguru-sling-x-c103740",
+    "en_fazla_sayfa": 4,
+    "ana": "Çocuk Araç & Gereç",
     "dislanan": [
-      "yedek",
-      "valf",
-      "membran",
-      "hortum",
-      "adaptor",
-      "konnektor",
-      "baslik",
-      "kablo",
-      "flans",
-      "toplama haznesi",
-      "fullset",
-      "parca",
-      "kapak"
+      "yagmurlu",
+      "kilif",
+      "onluk",
+      "pedi"
     ]
+  },
+  {
+    "kategori": "yurutec",
+    "ad": "Yürüteç",
+    "site_ad": "Yürüteç",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/yurutec-x-c103741",
+    "en_fazla_sayfa": 3,
+    "ana": "Çocuk Araç & Gereç",
+    "min_fiyat": 300,
+    "dislanan": [
+      "tekerlek",
+      "yedek",
+      "oyuncak paneli"
+    ]
+  },
+  {
+    "kategori": "salincak",
+    "ad": "Bebek salıncağı",
+    "site_ad": "Bebek salıncağı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-cocuk-odasi-x-c104510",
+    "en_fazla_sayfa": 3,
+    "ana": "Çocuk Araç & Gereç",
+    "min_fiyat": 300,
+    "dislanan": [
+      "cibinlik",
+      "yedek",
+      "kilif",
+      "adaptor"
+    ]
+  },
+  {
+    "kategori": "besik",
+    "ad": "Bebek beşiği",
+    "site_ad": "Beşik",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/besik-x-c104511",
+    "en_fazla_sayfa": 4,
+    "ana": "Bebek Odası",
+    "min_fiyat": 800,
+    "dislanan": [
+      "cibinlik",
+      "sinek",
+      "carsaf",
+      "nevresim",
+      "koruma",
+      "tampon",
+      "yatak ortusu",
+      "donence",
+      "oyuncak",
+      "kilif",
+      "minder"
+    ]
+  },
+  {
+    "kategori": "bebek-yatagi",
+    "ad": "Bebek yatağı",
+    "site_ad": "Bebek yatağı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-yatak-x-c144368",
+    "en_fazla_sayfa": 4,
+    "ana": "Bebek Odası",
+    "min_fiyat": 300,
+    "dislanan": [
+      "carsaf",
+      "alez",
+      "kilif",
+      "nevresim",
+      "ortu"
+    ]
+  },
+  {
+    "kategori": "nevresim",
+    "ad": "Bebek nevresim takımı",
+    "site_ad": "Nevresim takımı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-nevresim-takimi-x-c105583",
+    "en_fazla_sayfa": 4,
+    "ana": "Bebek Odası"
+  },
+  {
+    "kategori": "oyuncak-sepeti",
+    "ad": "Oyuncak sepeti",
+    "site_ad": "Oyuncak sepeti",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/oyuncak-sepeti-y-s4731",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Odası"
+  },
+  {
+    "kategori": "cibinlik",
+    "ad": "Bebek cibinlik",
+    "site_ad": "Cibinlik",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/cibinlik-x-c105489",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Odası",
+    "dislanan": [
+      "aparat",
+      "aski",
+      "cubugu"
+    ]
+  },
+  {
+    "kategori": "oyuncak-dolabi",
+    "ad": "Oyuncak dolabı",
+    "site_ad": "Oyuncak dolabı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/oyuncak-dolabi-x-c151225",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Odası",
+    "min_fiyat": 500
+  },
+  {
+    "kategori": "bebek-odasi-mobilya",
+    "ad": "Bebek odası mobilyaları",
+    "site_ad": "Bebek odası mobilyası",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-odasi-takimi-x-c105325",
+    "en_fazla_sayfa": 4,
+    "ana": "Bebek Odası",
+    "min_fiyat": 1000,
+    "dislanan": [
+      "kulp",
+      "yedek",
+      "sticker",
+      "duvar"
+    ]
+  },
+  {
+    "kategori": "oyun-mati",
+    "ad": "Bebek oyun matı",
+    "site_ad": "Oyun matı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/oyun-mati-y-s6326",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Odası"
   }
 ]

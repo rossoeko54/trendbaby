@@ -42,9 +42,9 @@ jobs:
       - name: Saticilari tara
         if: github.event_name != 'push'
         continue-on-error: true
-        timeout-minutes: 255
+        timeout-minutes: 195
         env:
-          SATICI_SURE: "14400"
+          SATICI_SURE: "10800"
         run: python saticilar.py
 
       - name: Fiyatlari kaydet
