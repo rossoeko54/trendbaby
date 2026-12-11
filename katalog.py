@@ -161,6 +161,8 @@ def birlestir(ilanlar, grup, kategori):
         u["teklifler"].sort(key=lambda x: x["fiyat"])
         u["en_ucuz"] = u["teklifler"][0]["fiyat"]
         u["resim"] = next((t["resim"] for t in u["teklifler"] if t.get("resim")), None)
+        if not u["resim"]:
+            continue  # resmi olmayan ürün siteye konmaz
         u["id"] = re.sub(r"[^a-z0-9]+", "-", kucuk(u["anahtar"]).translate(str.maketrans("çğıöşü", "cgiosu"))).strip("-")
         sonuc.append(u)
     sonuc.sort(key=lambda u: u["en_ucuz"])

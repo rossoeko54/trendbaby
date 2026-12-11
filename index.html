@@ -638,12 +638,13 @@ function yukle(d){
     for(const u of list){
       const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
       const gor=new Set(),offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&uygunMu(t.t||u.ad||'',t.p,kid)&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
-      if(!offers.length)continue;
+      const img=[u.resim,...offers.map(o=>o.img)].find(x=>/^https:\/\/[^\s"<>]+$/.test(x||''))||'';
+      if(!offers.length||!img)continue;   // resmi olmayan ürün listelenmez
       u.ad=String(u.ad||'').replace(/\\(['"])/g,'$1');
       const [an,av]=aileAdi(u,kid);
       const sat=saticiBul(offers);
       const taban=kid!=='bebek-bezi'&&u.numara!=null&&u.miktar&&u.birim;
-      P[id]={id,c,real:true,an,v:av,sat,taban,tur:taban?turBul(offers.map(o=>o.t)):'',num:u.numara!=null&&(bez||u.miktar)?String(u.numara):undefined,b:String(u.marka||''),name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:Math.min(offers[0].p,sat?sat[0].p:Infinity),max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0)};
+      P[id]={id,c,real:true,an,v:av,sat,taban,tur:taban?turBul(offers.map(o=>o.t)):'',num:u.numara!=null&&(bez||u.miktar)?String(u.numara):undefined,b:String(u.marka||''),name:String(u.ad||''),img,offers,min:Math.min(offers[0].p,sat?sat[0].p:Infinity),max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0)};
     }
     c.sz=null;
   }
