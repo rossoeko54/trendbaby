@@ -60,9 +60,14 @@ jobs:
           git push
 
       - uses: actions/configure-pages@v5
+      - name: Yayin klasorunu hazirla
+        run: |
+          mkdir -p _site
+          for f in index.html yonetim.html fiyatlar.json saticilar.json kategoriler.json robots.txt sitemap.xml CNAME; do [ -f "$f" ] && cp "$f" _site/; done
+          cp -r fonts _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deploy
         continue-on-error: true
         uses: actions/deploy-pages@v4

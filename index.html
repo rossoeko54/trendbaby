@@ -10,7 +10,6 @@
 <meta property="og:description" content="Anne ve bebek ürünlerini en uygun fiyatlarıyla bul.">
 <meta name="theme-color" content="#1d3a8a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%231d3a8a%22/%3E%3Cg%20transform=%22translate(6%206)%20scale(.52)%22%3E%3Cpath%20d=%22M30%2012h52a8%208%200%200%201%208%208v60a8%208%200%200%201-8%208H30L8%2056a9%209%200%200%201%200-12z%22%20fill=%22%23ffc928%22/%3E%3Ccircle%20cx=%2226%22%20cy=%2250%22%20r=%226%22%20fill=%22%231d3a8a%22/%3E%3Cpath%20d=%22M60%2074S40%2062%2040%2048a10%2010%200%200%201%2020-4%2010%2010%200%200%201%2020%204c0%2014-20%2026-20%2026z%22%20fill=%22%231d3a8a%22/%3E%3C/g%3E%3C/svg%3E">
-<meta name="claude:search" content="Anne ve bebek ürünleri (giyim hariç) için fiyat karşılaştırma sitesinin çalışan prototipi. Bebek bezi, ıslak mendil, ek gıda, puset, göğüs pompası, göğüs pedi gibi kategorilere ayrılmış; her kategori ürünleri markalarıyla en ucuzdan pahalıya sıralar, marka ve fiyat aralığı filtresi var. Market raf etiketini andıran sarı fiyat etiketleri, koyu mavi bant. Akakçe ya da Cimri benzeri, dar kategorili fiyat karşılaştırma sitesi.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: sıcak ama pratik bir para aracı; anne-babaya güven veren, net.
@@ -235,7 +234,7 @@ footer p{max-width:75ch;margin:0 auto 8px;text-align:center}
 <footer>
   <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a></nav>
   <p>Fiyatlar mağazalarda anlık değişebilir. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>
-  <p>© 2026 TrendBaby</p>
+  <p>© 2026 TrendBaby · Baştürk E-Ticaret</p>
 </footer>
 
 <script>
@@ -589,7 +588,7 @@ function product(p){
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
 const GC='trendbaby'; // GoatCounter kodu; boşken ziyaretçi sayacı kapalı (yonetim.html'deki ile aynı olmalı)
-const SAHIP={ad:'',eposta:'trendbabycomtr@gmail.com'};
+const SAHIP={ad:'Baştürk E-Ticaret',eposta:'trendbabycomtr@gmail.com'};
 const bil=(v,ad)=>v?esc(v):`<span class="bos">[${ad} eklenecek]</span>`;
 const GUNCEL='11 Aralık 2026';
 const YASAL={
@@ -607,12 +606,12 @@ kvkk:['KVKK Aydınlatma Metni',()=>`
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (“KVKK”) 10. maddesi uyarınca, trendbaby.com.tr sitesini ziyaret edenleri bilgilendirmek amacıyla hazırlanmıştır.</p>
 <h2>1. Veri sorumlusu</h2><p>Veri sorumlusu: ${bil(SAHIP.ad,'ad soyad / unvan')}. İletişim: ${bil(SAHIP.eposta,'e-posta adresi')}.</p>
 <h2>2. İşlenen kişisel veriler</h2><ul>
-<li><b>Teknik kayıtlar:</b> Siteyi ziyaret ettiğinde, sitenin barındırıldığı GitHub Pages hizmeti tarafından IP adresin, tarayıcı ve cihaz bilgilerin ile ziyaret zamanı gibi teknik kayıtlar tutulur.</li>
+<li><b>Teknik kayıtlar:</b> Siteyi ziyaret ettiğinde, sitenin barındırma (hosting) hizmeti sağlayıcısı tarafından IP adresin, tarayıcı ve cihaz bilgilerin ile ziyaret zamanı gibi teknik kayıtlar tutulur.</li>
 <li><b>İletişim bilgileri:</b> Bize e-posta ile ulaşırsan adın, e-posta adresin ve mesajının içeriği işlenir.</li></ul>
-<p>Sitede üyelik, ödeme ya da ziyaretçi takibi (analiz aracı) bulunmamaktadır. Bu nedenle bunların dışında kişisel veri toplanmaz.</p>
+<p>Sitede üyelik ve ödeme bulunmamaktadır.${GC?' Ziyaret sayılarını görmek için çerez kullanmayan ve IP adresini saklamayan bir ziyaret sayacı kullanılır; bu sayaç seni tanımlayan bir bilgi tutmaz.':''} Bunların dışında kişisel veri toplanmaz.</p>
 <h2>3. İşleme amaçları</h2><p>Sitenin güvenli ve kesintisiz çalışmasının sağlanması, kötüye kullanımın önlenmesi ve iletişim taleplerinin yanıtlanması.</p>
 <h2>4. Toplama yöntemi ve hukuki sebep</h2><p>Teknik kayıtlar site ziyareti sırasında otomatik yollarla, iletişim bilgileri ise e-posta yoluyla toplanır. Bu veriler, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca, temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati için işlenir.</p>
-<h2>5. Aktarım</h2><p>Teknik kayıtlar, barındırma hizmeti sağlayıcısı GitHub, Inc.'in yurt dışındaki (ABD) sunucularında işlenir. Bu aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak gerçekleştirilir. Kişisel veriler, yasal bir zorunluluk olması halinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir. Bunun dışında üçüncü kişilere aktarılmaz.</p>
+<h2>5. Aktarım</h2><p>Teknik kayıtlar, barındırma (hosting) hizmeti sağlayıcısının yurt dışındaki (ABD) sunucularında işlenir. Bu aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak gerçekleştirilir. Kişisel veriler, yasal bir zorunluluk olması halinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir. Bunun dışında üçüncü kişilere aktarılmaz.</p>
 <h2>6. Haklarınız</h2><p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğraman halinde zararın giderilmesini talep etme haklarına sahipsin.</p>
 <h2>7. Başvuru</h2><p>Bu haklarla ilgili taleplerini ${bil(SAHIP.eposta,'e-posta adresi')} adresine yazılı olarak iletebilirsin. Talebin en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>`],
 cerez:['Çerez Politikası',()=>`
