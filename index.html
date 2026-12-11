@@ -64,7 +64,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .primary{background:var(--tag);color:#1b1b1b}}
 .msg{margin:0;font-size:14px;min-height:1em}
 .perks{margin:0;padding:12px 0 0 18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-.drawer h4{margin:16px 20px 4px;font:800 13px Nunito,sans-serif;color:var(--mut)}
+.drawer h4{margin:16px 14px 6px;font:900 15px Nunito,sans-serif;color:#fff;background:var(--gr,#1d3a8a);border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:8px}.drawer h4 svg{width:22px;height:22px}
 .drawer a{display:flex;align-items:center;min-height:46px;padding:0 20px;color:var(--ink);text-decoration:none;font-weight:700;border-left:4px solid transparent}
 .drawer a:hover{background:var(--card)}
 .drawer a.on{border-left-color:var(--tag);background:var(--card)}
@@ -635,7 +635,8 @@ function route(){
   const el=!c&&!p&&h&&document.getElementById(h);
   el?el.scrollIntoView():window.scrollTo(0,0);
 }
-function drawer(){$('dlinks').innerHTML=gruplar().map(g=>`<h4>${esc(g)}</h4>`+C.filter(c=>vis(c)&&anaOf(c)===g).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')).join('')}
+const GRENK={'Bebek Bakım':'#1e6fd9','Beslenme ve Emzirme':'#0b8a7a','Çocuk Araç & Gereç':'#6f3fd8','Bebek Odası':'#c2255c'};
+function drawer(){$('dlinks').innerHTML=gruplar().map(g=>`<h4 style="--gr:${GRENK[g]||'#1d3a8a'}">${ETIKET}${esc(g)}</h4>`+C.filter(c=>vis(c)&&anaOf(c)===g).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')).join('')}
 drawer();
 let KAT={'bebek-bezi':{n:'Bebek bezi',g:'b'},'bebek-sutu':{n:'Bebek maması',g:'b'}};
 function yukle(d){
