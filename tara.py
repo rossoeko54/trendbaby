@@ -190,13 +190,14 @@ def sayfa_ilanlari(html, temel):
 
 def uygun(il, kat):
     """Kategoriye ait olmayan aksesuarları ve çok ucuz ilanları ayıklar."""
-    b = katalog.kucuk(il["baslik"])
+    b = katalog.katla(il["baslik"])
     if il["fiyat"] < kat.get("min_fiyat", 0):
         return False
-    if any(k in b for k in kat.get("dislanan", [])):
+    b = " " + b + " "
+    if any(katalog.katla(k) in b for k in kat.get("dislanan", [])):
         return False
     gerekli = kat.get("gerekli")
-    return not gerekli or any(k in b for k in gerekli)
+    return not gerekli or any(katalog.katla(k) in b for k in gerekli)
 
 
 def kategori_tara(kat, sinir=None):

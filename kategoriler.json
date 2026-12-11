@@ -6,7 +6,16 @@
     "site_grup": "b",
     "grup": "mama",
     "trendyol": "https://www.trendyol.com/bebek-sutu-x-c109354",
-    "en_fazla_sayfa": 15
+    "en_fazla_sayfa": 15,
+    "dislanan": [
+      "kabi",
+      "kasik",
+      "termos",
+      "saklama",
+      "dozaj",
+      "olcek",
+      "biberon"
+    ]
   },
   {
     "kategori": "bebek-bezi",
@@ -15,7 +24,15 @@
     "site_grup": "b",
     "grup": "bez",
     "trendyol": "https://www.trendyol.com/bebek-bezi-x-c1363",
-    "en_fazla_sayfa": 40
+    "en_fazla_sayfa": 40,
+    "dislanan": [
+      "kovasi",
+      "canta",
+      "alti acma",
+      "pisik",
+      "cop torbasi",
+      "yikanabilir bez kilif"
+    ]
   },
   {
     "kategori": "puset",
@@ -27,36 +44,43 @@
     "en_fazla_sayfa": 10,
     "min_fiyat": 1000,
     "dislanan": [
+      "yagmurlu",
       "sinek",
-      "şemsiye",
+      "cibinlik",
       "semsiye",
-      "örtü",
       "ortu",
-      "yağmurluk",
-      "yagmurluk",
       "tente",
+      "gunesli",
       "organizer",
-      "askı",
       "aski",
-      "bardaklık",
       "bardaklik",
       "minder",
-      "kılıf",
       "kilif",
       "oyuncak",
       "eldiven",
-      "ayak örtüsü",
       "tutacak",
       "kanca",
       "battaniye",
-      "çanta",
       "canta",
       "uyku tulumu",
-      "ayakkabı",
       "ayakkabi",
       "termos",
-      "ana kucağı örtüsü",
-      "yatak"
+      "yatak",
+      "kiti",
+      "renk paketi",
+      "unitesi",
+      "adaptor",
+      "aparat",
+      "yedek",
+      "vantilator",
+      "telefon tutucu",
+      "kol bandi",
+      "koruyucu",
+      "pedi",
+      "ayak destegi",
+      "puset ortusu",
+      "mandal",
+      "fan "
     ]
   },
   {
@@ -69,22 +93,29 @@
     "en_fazla_sayfa": 8,
     "min_fiyat": 800,
     "dislanan": [
-      "kılıf",
       "kilif",
       "koruyucu",
       "minder",
       "ayna",
       "organizer",
-      "yastık",
       "yastik",
-      "örtü",
       "ortu",
-      "güneşlik",
-      "guneslik",
-      "kemer ayar",
-      "çanta",
+      "gunesli",
       "canta",
-      "battaniye"
+      "battaniye",
+      "adaptor",
+      "isofix base",
+      "aparat",
+      "kafa destegi",
+      "tasima puset",
+      "tasiyici",
+      "bisiklet",
+      "kadro",
+      "yedek",
+      "kemer ayar",
+      "kemer tutucu",
+      "kemer koruyucu",
+      "kemer pedi"
     ]
   },
   {
@@ -97,14 +128,30 @@
     "en_fazla_sayfa": 5,
     "min_fiyat": 500,
     "dislanan": [
-      "kılıf",
       "kilif",
-      "örtü",
       "ortu",
       "minder",
       "sinek",
+      "cibinlik",
       "tente",
-      "oyuncak"
+      "oyuncak",
+      "organizer",
+      "sling",
+      "wrap",
+      "kanguru",
+      "babynest",
+      "baby nest",
+      " nest",
+      "yatak",
+      "hamak",
+      "yastik",
+      "adaptor",
+      "baza",
+      "base ",
+      "yagmurlu",
+      "gunesli",
+      "aparat",
+      "organizer canta"
     ]
   },
   {
@@ -118,7 +165,6 @@
     "gerekli": [
       "bebek",
       "baby",
-      "yenidoğan",
       "yenidogan",
       "sleepy",
       "molfix",
@@ -131,15 +177,16 @@
     ],
     "dislanan": [
       "kolonya",
-      "yüzey",
       "yuzey",
       "temizlik bezi",
-      "ağız mendil",
       "agiz mendil",
       "penye",
-      "müslin",
       "muslin",
-      "kova"
+      "kova",
+      "pamug",
+      "kapag",
+      "isitici",
+      "kutusu"
     ]
   },
   {
@@ -151,24 +198,31 @@
     "trendyol": "https://www.trendyol.com/biberon-emzik-x-c103755",
     "en_fazla_sayfa": 8,
     "dislanan": [
-      "askı",
       "aski",
       "zincir",
       "tutacak",
       "temizleyici",
-      "fırça",
       "firca",
-      "saklama kutusu",
-      "kılıf",
       "kilif",
       "koruyucu",
       "klips",
       "kurutucu",
-      "sterilizatör",
-      "sterilizator",
-      "isıtıcı",
+      "steriliz",
       "isitici",
-      "termal"
+      "termal",
+      "bardak",
+      "suzgec",
+      "meyve",
+      "dis kasiyici",
+      "tabak",
+      "yedek uc",
+      "termos",
+      "kabi",
+      "pipet",
+      "sikmali",
+      "saklama kabi",
+      "saklama kutusu",
+      "emzik kutusu"
     ]
   },
   {
@@ -178,7 +232,11 @@
     "site_grup": "b",
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-sampuani-x-c105562",
-    "en_fazla_sayfa": 5
+    "en_fazla_sayfa": 5,
+    "gerekli": [
+      "sampuan",
+      "shampoo"
+    ]
   },
   {
     "kategori": "gogus-pompasi",
@@ -189,19 +247,23 @@
     "trendyol": "https://www.trendyol.com/gogus-pompasi-x-c103760",
     "en_fazla_sayfa": 5,
     "min_fiyat": 250,
+    "gerekli": [
+      "pomp"
+    ],
     "dislanan": [
       "yedek",
       "valf",
       "membran",
       "hortum",
-      "adaptör",
       "adaptor",
-      "konnektör",
       "konnektor",
-      "başlık",
       "baslik",
-      "şarj kablosu",
-      "kablo"
+      "kablo",
+      "flans",
+      "toplama haznesi",
+      "fullset",
+      "parca",
+      "kapak"
     ]
   }
 ]

@@ -284,7 +284,15 @@ C.forEach((c,ci)=>c.it.forEach((i,k)=>{
 }));
 const prods=c=>Object.values(P).filter(p=>p.c===c);
 /* Aile: aynı ürünün farklı boyutları (Johnson's Bebek Şampuanı 200 ml / 500 ml) tek satırda toplanır. */
-const A={};let SAT={};
+const A={};let SAT={},KR={};
+/* Aksesuarları ayıklar (kategoriler.json'daki kurallarla, gece taramasıyla aynı mantık) */
+function uygunMu(baslik,fiyat,kid){
+  const r=KR[kid];if(!r)return true;
+  const b=' '+norm(baslik).replace(/\s+/g,' ')+' ';
+  if(r.min_fiyat&&fiyat<r.min_fiyat)return false;
+  if(Array.isArray(r.dislanan)&&r.dislanan.some(w=>b.includes(norm(w))))return false;
+  return !Array.isArray(r.gerekli)||!r.gerekli.length||r.gerekli.some(w=>b.includes(norm(w)));
+}
 const pf=v=>String(v).replace('.',',');
 function saticiBul(offers){
   const m={};
@@ -629,7 +637,7 @@ function yukle(d){
     const bez=kid==='bebek-bezi';
     for(const u of list){
       const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
-      const gor=new Set(),offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
+      const gor=new Set(),offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&uygunMu(t.t||u.ad||'',t.p,kid)&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
       if(!offers.length)continue;
       u.ad=String(u.ad||'').replace(/\\(['"])/g,'$1');
       const [an,av]=aileAdi(u,kid);
@@ -664,7 +672,7 @@ document.addEventListener('click',e=>{document.querySelectorAll('.msel').forEach
 addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&(t.classList.contains('big')||t.classList.contains('bimg')))t.remove()},true);
 aileKur();addEventListener('hashchange',route);route();
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([al('fiyatlar.json'),al('saticilar.json')]).then(([d,s])=>{SAT=s&&s.ilanlar&&typeof s.ilanlar==='object'?s.ilanlar:{};if(yukle(d))route()});
+Promise.all([al('fiyatlar.json'),al('saticilar.json'),al('kategoriler.json')]).then(([d,s,k])=>{if(Array.isArray(k))for(const x of k)if(x&&x.kategori)KR[x.kategori]=x;SAT=s&&s.ilanlar&&typeof s.ilanlar==='object'?s.ilanlar:{};if(yukle(d))route()});
 }
 </script>
 </body>

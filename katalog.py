@@ -20,6 +20,11 @@ def kucuk(s):
     return s.replace("I", "ı").replace("İ", "i").lower()
 
 
+def katla(s):
+    """Filtreler için: küçük harf ve Türkçe harfler sadeleşmiş (yağmurluğu -> yagmurlugu)."""
+    return re.sub(r"\s+", " ", kucuk(s).replace("i̇", "i").translate(str.maketrans("çğıöşü", "cgiosu")))
+
+
 def duz(s):
     """Karşılaştırma için: küçük harf, ı/i farkı yok (OPTIPRO = optıpro = optipro)."""
     return kucuk(s).replace("ı", "i").replace("i̇", "i")
