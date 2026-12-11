@@ -109,6 +109,14 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .ana .tiles,.ana #res{margin-left:auto;margin-right:auto;max-width:760px}.ana .grp{justify-content:space-between;align-items:center;max-width:760px;margin-left:auto;margin-right:auto}.ana .grp small.kban{white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;background:#1d3a8a;color:#fff;font:800 14px Nunito,sans-serif;border-radius:999px;padding:4px 14px 4px 6px}.kban svg{width:22px;height:22px}@media(max-width:520px){.ana .grp small.kban{font-size:13px;padding:3px 11px 3px 5px}.kban svg{width:18px;height:18px}}
 #res .count{margin-top:14px}
 .search input{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.acc{max-width:760px;margin:0 auto 12px;border-radius:18px;background:#fff;border:2px solid color-mix(in srgb,var(--gr) 22%,#fff);overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;margin:0;padding:14px 14px 14px 18px;display:flex;align-items:center;gap:10px;font-size:20px;border-left:7px solid var(--gr);-webkit-tap-highlight-color:transparent}
+.acc summary::-webkit-details-marker{display:none}.acc .gad{flex:1;min-width:0;color:var(--gr);font:800 1em/1.2 Nunito,sans-serif}
+.acc .ok{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--gr) 14%,#fff);position:relative;transition:transform .2s}
+.acc .ok::before{content:"";position:absolute;left:10px;top:8px;width:8px;height:8px;border-right:3px solid var(--gr);border-bottom:3px solid var(--gr);transform:rotate(45deg)}
+.acc[open] .ok{transform:rotate(180deg)}.acc[open] summary{border-bottom:1px solid #eef0f6}
+.acc .tiles{padding:12px}.ana .acc .grp small.kban{background:var(--gr)}
+@media(max-width:520px){.acc summary{font-size:18px;padding:12px 10px 12px 14px}.acc .tiles{padding:10px}}
 .grp{font-size:22px;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
 .grp small{font:600 14px "Nunito Sans",sans-serif;color:var(--mut)}
 .tiles{display:grid;gap:10px;max-width:760px}
@@ -424,7 +432,7 @@ function home(){
     <label class="search"><span class="sban">${ETIKET}Ürün ara</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""></label>
     <div id="res" hidden><p class="count" id="rc" aria-live="polite"></p><div class="tiles" id="rl"></div></div>
     <div id="groups">
-    <span id="anne-bebek"></span>${gruplar().map(g=>`<h2 class="grp" id="${gSlug(g)}">${esc(g)} <small class="kban">${ETIKET}${C.filter(c=>vis(c)&&anaOf(c)===g).length} kategori</small></h2><div class="tiles" data-g="${esc(g)}"></div>`).join('')}
+    <span id="anne-bebek"></span>${gruplar().map(g=>`<details class="acc" id="${gSlug(g)}" style="--gr:${GRENK[g]||'#1d3a8a'}"${ACIK.has(g)?' open':''} data-ac="${esc(g)}"><summary class="grp"><span class="gad">${esc(g)}</span><small class="kban">${ETIKET}${C.filter(c=>vis(c)&&anaOf(c)===g).length} kategori</small><span class="ok" aria-hidden="true"></span></summary><div class="tiles" data-g="${esc(g)}"></div></details>`).join('')}
     </div>
     ${C.some(c=>c.real)?`<p class="note">Fiyatlar her gece otomatik güncellenir (son güncelleme: ${esc(GUN)}).</p>`:SAMPLE}</div></section>`;
   $('q').value=q;tiles();
@@ -651,8 +659,11 @@ function route(){
   const on=p?p.c.id:c?c.id:h||'kategoriler';
   document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on));
   const el=!c&&!p&&h&&document.getElementById(h);
+  if(el&&el.tagName==='DETAILS'){el.open=true;ACIK.add(el.dataset.ac)}
   el?el.scrollIntoView():window.scrollTo(0,0);
 }
+const ACIK=new Set();
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.ac)d.open?ACIK.add(d.dataset.ac):ACIK.delete(d.dataset.ac)},true);
 const GRENK={'Bebek Bakım':'#1e6fd9','Beslenme ve Emzirme':'#0b8a7a','Çocuk Araç & Gereç':'#6f3fd8','Bebek Odası':'#c2255c'};
 function drawer(){$('dlinks').innerHTML=gruplar().map(g=>`<h4 style="--gr:${GRENK[g]||'#1d3a8a'}">${ETIKET}${esc(g)}</h4>`+C.filter(c=>vis(c)&&anaOf(c)===g).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')).join('')}
 drawer();
