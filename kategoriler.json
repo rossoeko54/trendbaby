@@ -155,14 +155,21 @@
     "site_ad": "Ateş ölçer",
     "site_grup": "b",
     "grup": "genel",
-    "trendyol": "https://www.trendyol.com/bebek-ates-olcer-x-c144854",
+    "trendyol": "https://www.trendyol.com/ates-olcer-x-c109252",
     "en_fazla_sayfa": 4,
     "ana": "Bebek Bakım",
     "dislanan": [
       "pil ",
       "kapak",
       "kilif",
-      "yedek"
+      "yedek",
+      "oda ",
+      "ortam",
+      "nem ",
+      "sicaklik olcer",
+      "sut ",
+      "banyo",
+      "termos"
     ],
     "gerekli": [
       "ates",
