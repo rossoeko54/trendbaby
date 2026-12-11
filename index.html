@@ -186,6 +186,15 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .go{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .row[href]{text-decoration:none}.row[href]:hover{box-shadow:0 0 0 3px var(--tag)}
 .more{color:var(--ink);font-weight:800;min-height:44px;display:flex;align-items:center}
+.btn,.go a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#1d3a8a;color:#fff;font:800 15px Nunito,sans-serif;border-radius:999px;padding:0 18px;min-height:44px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #0f2460}
+.btn:hover,.row[href]:hover .btn{background:#26489f}.go{padding:8px 16px}
+.btn.sm{font-size:13px;min-height:40px;padding:0 14px;box-shadow:none}
+.vrow .who h3 a{color:inherit;text-decoration:none}
+.sat{grid-column:1/-1;list-style:none;margin:0;padding:6px 16px 4px;display:grid;gap:6px;border-top:1px solid var(--line)}
+.sat li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:4px 0}
+.sat .sn{font-size:14px;color:var(--ink);min-width:0}.sat .sn b{color:var(--mut)}
+.sat .spu{color:#5c4400;font-size:12.5px;font-weight:700}.sat .skb{color:#11643a;font-size:12.5px;font-weight:700}
+.sat .sp{font:900 17px Nunito,sans-serif;white-space:nowrap}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin-bottom:14px}
 .sum.iki{grid-template-columns:repeat(2,minmax(0,1fr));max-width:350px}.ilan{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;color:var(--mut);margin-top:2px}.rozet{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rozet>span{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 8px;line-height:1.5}.rozet .kb{background:#e3f5ea;color:#11643a}.rozet .pu{background:#fff6d6;color:#5c4400}.rozet .pu b{color:#b37d00}.rozet small{font-weight:600}.price .fk{display:block;font-size:13px;font-weight:700;color:#7a5b00;margin-top:2px}
 .sum div{background:var(--card);border-radius:12px;padding:10px 12px;display:grid}
@@ -400,7 +409,7 @@ function rows(c){
   $('list').innerHTML=r.length?parca.map((d,j)=>{const i=bas+j;return`<a class="row" href="#${d.link}">
     <div class="who">${thumb(d)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3>${esc(d.name)}</h3><span class="meta">${aileMeta(d)}</span></div></div>
     <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(d.min)} <small>₺</small></span></div>
-    <div class="go">${altBilgi(d,c)}<span class="more">Fiyatları gör →</span></div></a>`}).join('')+sayfalar(r.length,pg)
+    <div class="go">${altBilgi(d,c)}<span class="btn">${d.vars&&d.vars.length>1?'Fiyatları gör':'Satıcıları gör'} →</span></div></a>`}).join('')+sayfalar(r.length,pg)
     :'<div class="empty">Bu filtrelere uyan ürün yok. <button type="button" class="clear" data-clr>Filtreleri temizle</button></div>';
 }
 function brandList(c){
@@ -458,10 +467,11 @@ function aile(f){
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
     ${f.img?`<img class="big" src="${esc(f.img)}" alt="${esc(f.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(f.name)}</h1>
     <p class="lead">${f.vars.length} boyut bulundu. Her boyutun en ucuz fiyatı gösteriliyor, en ucuzdan pahalıya sıralı.</p>
-    <div class="list">${f.vars.map((v,i)=>`<a class="row" href="#${v.id}">
-      <div class="who">${thumb(v)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3>${esc(v.v||v.name)}</h3><span class="meta">${esc(v.offers[0].s)} · ${v.offers.length} ${v.real?'ilan':'mağaza'}</span></div></div>
+    <div class="list">${f.vars.map((v,i)=>`<div class="row vrow">
+      <div class="who">${thumb(v)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3><a href="#${v.id}">${esc(v.v||v.name)}</a></h3><span class="meta">${v.offers.length} satıcı</span></div></div>
       <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(v.min)} <small>₺</small></span></div>
-      <div class="go">${altBilgi(v,c)}<span class="more">Fiyatları gör →</span></div></a>`).join('')}</div>${note(c)}
+      <ol class="sat">${v.offers.slice(0,3).map((x,k)=>`<li><span class="sn"><b>${k+1}.</b> ${esc(x.s)}${x.pu?` <span class="spu">★ ${String(x.pu).replace('.',',')}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</span><span class="sp">${tl0(x.p)} ₺</span>${x.url?`<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git</a>`:''}</li>`).join('')}</ol>
+      <div class="go"><span>${v.offers.length>3?`+${v.offers.length-3} satıcı daha`:''}</span><a class="btn" href="#${v.id}">Satıcıları gör →</a></div></div>`).join('')}</div>${note(c)}
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
 function product(p){
@@ -473,7 +483,7 @@ function product(p){
     <div class="list">${o.map((x,i)=>`<div class="row">
       <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0&&o.length>1?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}${x.kb||x.pu?`<span class="rozet">${x.kb?'<span class="kb">Kargo bedava</span>':''}${x.pu?`<span class="pu" aria-label="${String(x.pu).replace('.',',')} puan, ${x.yo} değerlendirme"><b aria-hidden="true">★</b> ${String(x.pu).replace('.',',')} <small aria-hidden="true">(${x.yo.toLocaleString('tr-TR')})</small></span>`:''}</span>`:''}</div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span>${x.p>p.min?`<span class="fk">+${tl0(x.p-p.min)} ₺</span>`:''}</div>
-      <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git →</a>`:`<a href="#${p.id}">Mağazaya git →</a>`}</div></div>`).join('')}</div>${note(c)}</div></section>
+      <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git →</a>`:`<a class="btn" href="#${p.id}">Mağazaya git →</a>`}</div></div>`).join('')}</div>${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki diğer ürünler</h2>
     <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.name)}</h3><span class="min">${x.offers.length} ${x.real?'ilan':'mağaza'} · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
