@@ -179,7 +179,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .best{display:inline-block;width:max-content;background:#1d3a8a;color:#fff;font:800 12px Nunito,sans-serif;border-radius:6px;padding:2px 8px;margin-bottom:2px}
 .price{background:var(--tag);color:#1b1b1b;padding:10px 14px;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;min-width:150px;border-left:2px dashed rgba(0,0,0,.25)}
 .price .eu{display:inline-flex;align-items:center;gap:5px;background:#1d3a8a;color:#fff;font:800 13px Nunito,sans-serif;border-radius:999px;padding:3px 10px 3px 5px;white-space:nowrap}.price .eu svg{width:18px;height:18px}
-.rozet.alt{margin:0}.tumb{margin:-4px 0 14px}.tumb a{font-weight:800;color:var(--field)}.rozet .na{background:var(--card);color:var(--mut)}
+.rozet.alt{margin:0}.tumb{margin:-4px 0 14px}.best.alt{background:#e8ebf5;color:#33405f}.digerbtn{margin-top:12px;border:0;cursor:pointer}.tumb a{font-weight:800;color:var(--field)}.rozet .na{background:var(--card);color:var(--mut)}
 .price .u{font:900 clamp(22px,4vw,30px)/1 Nunito,sans-serif;white-space:nowrap}
 .price .u small{font-size:13px;font-weight:800}
 .price .p{font-size:13px;white-space:nowrap}
@@ -280,7 +280,19 @@ C.forEach((c,ci)=>c.it.forEach((i,k)=>{
 }));
 const prods=c=>Object.values(P).filter(p=>p.c===c);
 /* Aile: aynı ürünün farklı boyutları (Johnson's Bebek Şampuanı 200 ml / 500 ml) tek satırda toplanır. */
-const A={};
+const A={};let SAT={};
+const pf=v=>String(v).replace('.',',');
+function saticiBul(offers){
+  const m={};
+  for(const o of offers){
+    const e=SAT[(o.url||'').split('?')[0]];if(!e||!Array.isArray(e.saticilar))continue;
+    for(const x of e.saticilar){
+      if(!x||typeof x.ad!=='string'||!(x.fiyat>0))continue;
+      const k=x.ad.toLocaleLowerCase('tr-TR'),y={ad:x.ad.slice(0,60),p:+x.fiyat,pu:x.puan>0&&x.puan<=10?+x.puan:0,kb:x.kargo_bedava===true,url:/^https:\/\/www\.trendyol\.com\/[^\s"<>]+$/.test(x.url||'')?x.url:(o.url||''),z:e.zaman};
+      if(!m[k]||y.p<m[k].p)m[k]=y}
+  }
+  const l=Object.values(m).sort((a,b)=>a.p-b.p);return l.length?l:null;
+}
 function boyAyir(ad){
   const parca=[];
   const re=/(\d+(?:[.,]\d+)?)\s*(ml|lt|l|gr|g|gram|adet|yaprak)(?![a-zçğıöşü])|(\d+)\s*['’`]?\s*(lık|lik|luk|lük|lı|li|lu|lü)(?![a-zçğıöşü])|(^|[\s\d])[x×]\s*(\d+)(?!\d)/gi;
@@ -468,21 +480,35 @@ function aile(f){
     ${f.img?`<img class="big" src="${esc(f.img)}" alt="${esc(f.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(f.name)}</h1>
     <p class="lead">${f.vars.length} boyut bulundu. Her boyutun en ucuz fiyatı gösteriliyor, en ucuzdan pahalıya sıralı.</p>
     <div class="list">${f.vars.map((v,i)=>`<div class="row vrow">
-      <div class="who">${thumb(v)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3><a href="#${v.id}">${esc(v.v||v.name)}</a></h3><span class="meta">${v.offers.length} satıcı</span></div></div>
+      <div class="who">${thumb(v)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3><a href="#${v.id}">${esc(v.v||v.name)}</a></h3><span class="meta">${(v.sat||v.offers).length} satıcı</span></div></div>
       <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(v.min)} <small>₺</small></span></div>
-      <div class="sat"><ul>${v.offers.slice(0,3).map(x=>`<li>${esc(x.s)}${x.pu?` <span class="spu">★ ${String(x.pu).replace('.',',')}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join('')}${v.offers.length>3?`<li class="sd">+${v.offers.length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">Satıcıları gör →</a></div></div>`).join('')}</div>${note(c)}
+      <div class="sat"><ul>${v.sat?v.sat.slice(0,3).map(x=>`<li>${esc(x.ad)}${x.pu?` <span class="spu">Puan ${pf(x.pu)}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join(''):v.offers.slice(0,3).map(x=>`<li>${esc(x.s)}${x.pu?` <span class="spu">★ ${pf(x.pu)}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join('')}${(v.sat||v.offers).length>3?`<li class="sd">+${(v.sat||v.offers).length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">Satıcıları gör →</a></div></div>`).join('')}</div>${note(c)}
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
+}
+function satSatiri(x,i,mn){
+  return`<div class="row">
+      <div class="who"><span class="th ph" aria-hidden="true">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><div class="txt">${i===0?'<span class="best">En uygun</span>':'<span class="best alt">Alternatif</span>'}<h3>${esc(x.ad)}</h3><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
+      <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span>${x.p>mn?`<span class="fk">+${tl0(x.p-mn)} ₺</span>`:''}</div>
+      <div class="go"><span>Trendyol mağazası</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git →</a>`:''}</div></div>`;
+}
+function saticiSayfasi(p){
+  const S=p.sat,mn=S[0].p,mx=S[S.length-1].p;
+  return`<p class="lead">${S.length>1?`${S.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'1 satıcı bulundu.'}</p>
+    <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tl0(mn)} ₺</b></div>${mx>mn?`<div><span>En pahalı</span><b>${tl0(mx)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
+    <div class="list">${S.slice(0,3).map((x,i)=>satSatiri(x,i,mn)).join('')}</div>
+    ${S.length>3?`<div class="list" id="digerSat" hidden style="margin-top:12px">${S.slice(3).map((x,i)=>satSatiri(x,i+3,mn)).join('')}</div>
+    <button type="button" class="btn digerbtn" onclick="this.previousElementSibling.hidden=false;this.remove()">Diğer ${S.length-3} satıcıyı göster</button>`:''}`;
 }
 function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><span class="kik">${ikon(p.c.id)}</span><div class="in">
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a>${p.a&&p.a.vars.length>1?`<span>/</span><a href="#${p.a.id}">${esc(p.a.name)}</a>`:''}</div>
-    ${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(p.name)}</h1>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">Bu ürünün ${p.a.vars.length} boyutunu karşılaştır →</a></p>`:''}<p class="lead">${o.length>1?`${o.length} ${c.real?'ilan':'mağaza'} bulundu, en ucuzdan pahalıya sıralı.`:`1 ${c.real?'ilan':'mağaza'} bulundu.`}</p>
+    ${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(p.name)}</h1>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">Bu ürünün ${p.a.vars.length} boyutunu karşılaştır →</a></p>`:''}${p.sat?saticiSayfasi(p):`<p class="lead">${o.length>1?`${o.length} ${c.real?'ilan':'mağaza'} bulundu, en ucuzdan pahalıya sıralı.`:`1 ${c.real?'ilan':'mağaza'} bulundu.`}</p>
     <div class="sum${p.max>p.min?'':' iki'}"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div>${p.max>p.min?`<div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(p.max-p.min)} ₺</b></div>`:`<div><span>${c.real?'İlan':'Mağaza'}</span><b>${o.length}</b></div>`}</div>
     <div class="list">${o.map((x,i)=>`<div class="row">
       <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0&&o.length>1?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}${x.kb||x.pu?`<span class="rozet">${x.kb?'<span class="kb">Kargo bedava</span>':''}${x.pu?`<span class="pu" aria-label="${String(x.pu).replace('.',',')} puan, ${x.yo} değerlendirme"><b aria-hidden="true">★</b> ${String(x.pu).replace('.',',')} <small aria-hidden="true">(${x.yo.toLocaleString('tr-TR')})</small></span>`:''}</span>`:''}</div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span>${x.p>p.min?`<span class="fk">+${tl0(x.p-p.min)} ₺</span>`:''}</div>
-      <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git →</a>`:`<a class="btn" href="#${p.id}">Mağazaya git →</a>`}</div></div>`).join('')}</div>${note(c)}</div></section>
+      <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git →</a>`:`<a class="btn" href="#${p.id}">Mağazaya git →</a>`}</div></div>`).join('')}</div>`}${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki diğer ürünler</h2>
     <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.name)}</h3><span class="min">${x.offers.length} ${x.real?'ilan':'mağaza'} · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
@@ -580,7 +606,8 @@ function yukle(d){
       if(!offers.length)continue;
       u.ad=String(u.ad||'').replace(/\\(['"])/g,'$1');
       const [an,av]=aileAdi(u,kid);
-      P[id]={id,c,real:true,an,v:av,b:String(u.marka||''),s:bez?String(u.numara):undefined,name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:offers[0].p,max:offers[offers.length-1].p};
+      const sat=saticiBul(offers);
+      P[id]={id,c,real:true,an,v:av,sat,b:String(u.marka||''),s:bez?String(u.numara):undefined,name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:Math.min(offers[0].p,sat?sat[0].p:Infinity),max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0)};
     }
     c.sz=bez?[...new Set(prods(c).map(p=>p.s))].sort((a,b)=>parseFloat(a)-parseFloat(b)||a.length-b.length):null;
   }
@@ -608,7 +635,8 @@ app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return
 document.addEventListener('click',e=>{document.querySelectorAll('.msel').forEach(m=>{const p=m.querySelector('.mpanel');if(p&&!p.hidden&&!m.contains(e.target)){p.hidden=true;m.querySelector('.mbtn').setAttribute('aria-expanded',false)}})});
 addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&(t.classList.contains('big')||t.classList.contains('bimg')))t.remove()},true);
 aileKur();addEventListener('hashchange',route);route();
-fetch('fiyatlar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(yukle(d))route()}).catch(()=>{});
+const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([al('fiyatlar.json'),al('saticilar.json')]).then(([d,s])=>{SAT=s&&s.ilanlar&&typeof s.ilanlar==='object'?s.ilanlar:{};if(yukle(d))route()});
 }
 </script>
 </body>

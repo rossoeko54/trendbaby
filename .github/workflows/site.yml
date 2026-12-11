@@ -38,12 +38,21 @@ jobs:
           pip install requests beautifulsoup4
           python tara.py
 
+      - name: Saticilari tara
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 165
+        env:
+          SATICI_SURE: "9000"
+        run: python saticilar.py
+
       - name: Fiyatlari kaydet
         if: github.event_name != 'push'
         run: |
           git config user.name "trendbaby-bot"
           git config user.email "bot@users.noreply.github.com"
           [ -f fiyatlar.json ] && git add fiyatlar.json
+          [ -f saticilar.json ] && git add saticilar.json || true
           [ -f okunamayan_sayfa.html ] && git add okunamayan_sayfa.html || true
           git diff --cached --quiet || git commit -m "Fiyatlar guncellendi"
           git push
