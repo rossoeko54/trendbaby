@@ -94,7 +94,15 @@ def _json_ilanlar(soup, temel):
                 f = fiyat_cevir(fy)
                 if f:
                     marka = x.get("brand", {}).get("name") if isinstance(x.get("brand"), dict) else x.get("brand")
-                    ilanlar.append({"baslik": f"{marka or ''} {ad}".strip(), "fiyat": f, "url": urljoin(temel, url)})
+                    res = x.get("images") or x.get("image") or None
+                    if isinstance(res, list):
+                        res = res[0] if res else None
+                    if isinstance(res, dict):
+                        res = res.get("url")
+                    if isinstance(res, str) and res.startswith("/"):
+                        res = "https://cdn.dsmcdn.com" + res
+                    ilanlar.append({"baslik": f"{marka or ''} {ad}".strip(), "fiyat": f, "url": urljoin(temel, url),
+                                    "resim": res if isinstance(res, str) and res.startswith("https://") else None})
             for v in x.values():
                 gez(v)
         elif isinstance(x, list):
@@ -113,6 +121,23 @@ def _json_ilanlar(soup, temel):
     return ilanlar
 
 
+def _resim(a):
+    """Ürün kartındaki küçük resmin adresini bulur."""
+    dugum = a
+    for _ in range(4):
+        for img in dugum.find_all("img"):
+            for k in ("src", "data-src", "data-original", "srcset"):
+                v = (img.get(k) or "").strip().split(" ")[0]
+                if v.startswith("//"):
+                    v = "https:" + v
+                if v.startswith("https://") and not v.endswith(".svg") and "placeholder" not in v:
+                    return v
+        if not dugum.parent:
+            break
+        dugum = dugum.parent
+    return None
+
+
 def sayfa_ilanlari(html, temel):
     soup = BeautifulSoup(html, "html.parser")
     ilanlar, gorulen = [], set()
@@ -124,7 +149,7 @@ def sayfa_ilanlari(html, temel):
         baslik, fiyat = _baslik(a, metin), _fiyat(a)
         if baslik and fiyat:
             gorulen.add(url)
-            ilanlar.append({"baslik": baslik, "fiyat": round(fiyat, 2), "url": url})
+            ilanlar.append({"baslik": baslik, "fiyat": round(fiyat, 2), "url": url, "resim": _resim(a)})
     if not ilanlar:
         ilanlar = _json_ilanlar(soup, temel)
     return ilanlar

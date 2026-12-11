@@ -141,11 +141,12 @@ def birlestir(ilanlar, grup, kategori):
             ayrilamayan.append(il["baslik"])
             continue
         u = urunler.setdefault(p["anahtar"], {**p, "kategori": kategori, "teklifler": []})
-        u["teklifler"].append({k: il[k] for k in ("magaza", "fiyat", "url", "baslik") if k in il})
+        u["teklifler"].append({k: il[k] for k in ("magaza", "fiyat", "url", "baslik", "resim") if il.get(k)})
     sonuc = []
     for u in urunler.values():
         u["teklifler"].sort(key=lambda x: x["fiyat"])
         u["en_ucuz"] = u["teklifler"][0]["fiyat"]
+        u["resim"] = next((t["resim"] for t in u["teklifler"] if t.get("resim")), None)
         u["id"] = re.sub(r"[^a-z0-9]+", "-", kucuk(u["anahtar"]).translate(str.maketrans("çğıöşü", "cgiosu"))).strip("-")
         sonuc.append(u)
     sonuc.sort(key=lambda u: u["en_ucuz"])

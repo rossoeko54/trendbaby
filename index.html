@@ -138,7 +138,13 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .chips button[aria-pressed=true]{background:var(--tag);border-color:var(--tag);color:#1b1b1b}
 .list{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--row);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.row .who{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.row .who{padding:12px 16px;display:flex;align-items:center;gap:12px}
+.txt{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.th{flex:none;width:56px;height:56px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.ph{display:grid;place-items:center;font:900 22px Nunito,sans-serif;color:#1d3a8a;background:#eef2ff;border-color:transparent}
+.tl{display:flex;align-items:center;gap:12px;min-width:0}
+.big{width:120px;height:120px;border-radius:14px;object-fit:contain;background:#fff;float:right;margin:0 0 10px 14px}
+@media(max-width:520px){.th{width:48px;height:48px}.big{width:96px;height:96px}}
 .row .who h3{font-size:19px}
 .row .meta{color:var(--mut);font-size:14px}
 .best{display:inline-block;width:max-content;background:#1d3a8a;color:#fff;font:800 12px Nunito,sans-serif;border-radius:6px;padding:2px 8px;margin-bottom:2px}
@@ -225,6 +231,7 @@ C.forEach((c,ci)=>c.it.forEach((i,k)=>{
   P[id]={id,c,b:i[0],s:i[5]!=null?String(i[5]):undefined,name,offers,min:offers[0].p,max:offers[n-1].p};
 }));
 const prods=c=>Object.values(P).filter(p=>p.c===c);
+const thumb=p=>p.img?`<img class="th" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc((p.b||p.name||'?').charAt(0).toLocaleUpperCase('tr-TR'))}">`:`<span class="th ph" aria-hidden="true">${esc((p.b||p.name||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</span>`;
 const cheap=c=>prods(c).reduce((a,p)=>p.min<a.min?p:a);
 const note=c=>c&&c.real?`<p class="note">Fiyatlar mağazalardan otomatik alınır. Son güncelleme: ${esc(GUN)}. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>`:SAMPLE;
 const SAMPLE='<p class="note">Örnek veriler: marka, mağaza ve fiyatlar gerçek değildir, prototip için uydurulmuştur.</p>';
@@ -240,7 +247,7 @@ function tiles(){
   const r=Object.values(P).filter(p=>{const t=low(`${p.name} ${p.c.n} ${G[p.c.g]}`),k=t.split(/[\s,×·]+/);
     return w.every(x=>/^\d+$/.test(x)?k.includes(x):t.includes(x))}).sort((x,y)=>x.min-y.min);
   $('rc').textContent=r.length?`${r.length} ürün bulundu · en ucuzdan pahalıya`:'';
-  $('rl').innerHTML=r.length?r.slice(0,40).map(p=>`<a class="tile" href="#${p.id}"><span><h3>${esc(p.name)}</h3><span class="min">${p.c.n} · ${p.offers.length} mağaza · en ucuz ${tl0(p.min)} ₺</span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')
+  $('rl').innerHTML=r.length?r.slice(0,40).map(p=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.name)}</h3><span class="min">${p.c.n} · ${p.offers.length} mağaza · en ucuz ${tl0(p.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')
     :`<div class="empty">"${q.trim().replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" için ürün bulunamadı. Marka adını ya da ürün türünü yazmayı dene.</div>`;
 }
 function home(){
@@ -266,7 +273,7 @@ function rows(c){
     .filter(d=>(!F.br.size||F.br.has(d.b))&&(isNaN(lo)||d.min>=lo)&&(isNaN(hi)||d.min<=hi)).sort((x,y)=>x.min-y.min);
   $('count').textContent=r.length?`${r.length} ürün · en ucuzdan pahalıya`:'';
   $('list').innerHTML=r.length?r.map((d,i)=>`<a class="row" href="#${d.id}">
-    <div class="who">${i===0?'<span class="best">En uygun</span>':''}<h3>${esc(d.name)}</h3><span class="meta">${d.offers.length} ${c.real?'ilan':'mağazada'} · en ucuz ${esc(d.offers[0].s)}</span></div>
+    <div class="who">${thumb(d)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3>${esc(d.name)}</h3><span class="meta">${d.offers.length} ${c.real?'ilan':'mağazada'} · en ucuz ${esc(d.offers[0].s)}</span></div></div>
     <div class="price"><span class="p">En ucuz</span><span class="u">${tl0(d.min)} <small>₺</small></span></div>
     <div class="go"><span>${c.real?'Güncel fiyat':'Örnek fiyat'}</span><span class="more">Fiyatları gör →</span></div></a>`).join('')
     :'<div class="empty">Bu filtrelere uyan ürün yok. <button type="button" class="clear" data-clr>Filtreleri temizle</button></div>';
@@ -316,14 +323,14 @@ function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
   app.innerHTML=`<section class="band hero"><div class="in">
     <div class="crumb"><a href="#kategoriler">Tüm kategoriler</a><span>/</span><a href="#${c.g==='b'?'bebek':'anne'}">${G[c.g]}</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
-    <h1>${esc(p.name)}</h1><p class="lead">${o.length} ${c.real?'ilanda':'mağazada'} satılıyor. Fiyatlar en ucuzdan pahalıya sıralı.</p>
+    ${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(p.name)}</h1><p class="lead">${o.length} ${c.real?'ilanda':'mağazada'} satılıyor. Fiyatlar en ucuzdan pahalıya sıralı.</p>
     <div class="sum"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div><div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fark</span><b>${tl0(p.max-p.min)} ₺</b></div></div>
     <div class="list">${o.map((x,i)=>`<div class="row">
-      <div class="who">${i===0?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3><span class="meta">${i?`En ucuzdan ${tl0(x.p-p.min)} ₺ pahalı`:'Bu ürünün en düşük fiyatı'}</span></div>
+      <div class="who"><div class="txt">${i===0?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3><span class="meta">${i?`En ucuzdan ${tl0(x.p-p.min)} ₺ pahalı`:'Bu ürünün en düşük fiyatı'}</span></div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
       <div class="go"><span>${x.url?'Güncel fiyat':'Örnek fiyat'}</span>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="sponsored noopener">Mağazaya git →</a>`:`<a href="#${p.id}">Mağazaya git →</a>`}</div></div>`).join('')}</div>${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki diğer ürünler</h2>
-    <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span><h3>${esc(x.name)}</h3><span class="min">${x.offers.length} mağaza · en ucuz ${tl0(x.min)} ₺</span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
+    <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.name)}</h3><span class="min">${x.offers.length} mağaza · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
 function route(){
@@ -353,7 +360,7 @@ function yukle(d){
       const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
       const offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0).sort((x,y)=>x.p-y.p);
       if(!offers.length)continue;
-      P[id]={id,c,real:true,b:String(u.marka||''),s:bez?String(u.numara):undefined,name:String(u.ad||''),offers,min:offers[0].p,max:offers[offers.length-1].p};
+      P[id]={id,c,real:true,b:String(u.marka||''),s:bez?String(u.numara):undefined,name:String(u.ad||''),img:/^https:\/\/[^\s"<>]+$/.test(u.resim||'')?u.resim:'',offers,min:offers[0].p,max:offers[offers.length-1].p};
     }
     c.sz=bez?[...new Set(prods(c).map(p=>p.s))].sort((a,b)=>parseFloat(a)-parseFloat(b)||a.length-b.length):null;
   }
@@ -379,6 +386,7 @@ document.addEventListener('click',e=>{if(!lg.hidden&&!lg.contains(e.target)&&!us
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(false);else if(document.body.classList.contains('open'))menu(false)});
 app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur);if($('mpanel')&&!$('mpanel').hidden)brandList(cur)});
 document.addEventListener('click',e=>{const p=$('mpanel');if(p&&!p.hidden&&!e.target.closest('.msel'))menuMarka(false)});
+addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&t.classList.contains('big'))t.remove()},true);
 addEventListener('hashchange',route);route();
 fetch('fiyatlar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(yukle(d))route()}).catch(()=>{});
 }
