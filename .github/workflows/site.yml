@@ -43,7 +43,8 @@ jobs:
         run: |
           git config user.name "trendbaby-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add fiyatlar.json okunamayan_sayfa.html 2>/dev/null || true
+          [ -f fiyatlar.json ] && git add fiyatlar.json
+          [ -f okunamayan_sayfa.html ] && git add okunamayan_sayfa.html || true
           git diff --cached --quiet || git commit -m "Fiyatlar guncellendi"
           git push
 
