@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ornekler/
+Disallow: /kesif_raporu.txt
+
+Sitemap: https://trendbaby.com.tr/sitemap.xml
