@@ -305,7 +305,7 @@ function saticiBul(offers){
       }
     }else{
       // satıcı bilgisi olmayan Trendyol ilanı ya da başka mağaza (Gratis, Joker): ilanın kendisi
-      ekle((o.s==='Trendyol'?'u:'+o.url:'m:'+o.s.toLocaleLowerCase('tr-TR')),{ad:o.s,m:o.s,p:o.p,pu:0,yi:o.pu||0,yo:o.yo||0,kb:o.kb,url:o.url||''});
+      ekle((o.s==='Trendyol'?'u:'+o.url:'m:'+o.s.toLocaleLowerCase('tr-TR')),{ad:o.s,m:o.s,p:o.p,pu:0,yi:o.pu||0,yo:o.yo||0,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
     }
   }
   const l=Object.values(m).sort((a,b)=>a.p-b.p);return l.length?l:null;
@@ -525,9 +525,10 @@ function aile(f){
   if(ns)ns.addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;fNum[f.id]=b.dataset.n;fPg[f.id]=1;try{localStorage.setItem('tb-num-'+c.id,b.dataset.n)}catch(e){}aile(f);$('fcount').scrollIntoView({block:'start'})});
   $('flist').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;fPg[f.id]=+b.dataset.pg;aile(f);$('fcount').scrollIntoView({block:'start'})});
 }
-function satSatiri(x,i,mn){
+function satSatiri(x,i,mn,p){
+  const ad=x.t||(p&&(p.baslik||p.name))||x.ad,img=x.img||(p&&p.img)||'';
   return`<div class="row">
-      <div class="who"><span class="th ph" aria-hidden="true">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><div class="txt">${i===0?'<span class="best">En uygun</span>':'<span class="best alt">Alternatif</span>'}<h3>${esc(x.ad)}</h3><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
+      <div class="who">${img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.ad.charAt(0))}">`:`<span class="th ph" aria-hidden="true">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}<div class="txt">${i===0?'<span class="best">En uygun</span>':'<span class="best alt">Alternatif</span>'}<h3>${esc(ad)}</h3><span class="meta">Satıcı: <b>${esc(x.ad)}</b>${x.m&&x.m!==x.ad?` · ${esc(x.m)}`:''}</span><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span>${x.p>mn?`<span class="fk">+${tl0(x.p-mn)} ₺</span>`:''}</div>
       <div class="go"><span>${x.m&&x.m!==x.ad?esc(x.m)+' mağazası':esc(x.m||'Mağaza')+' sitesi'}</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
 }
@@ -535,8 +536,8 @@ function saticiSayfasi(p){
   const S=p.sat,mn=S[0].p,mx=S[S.length-1].p;
   return`<p class="lead">${S.length>1?`${S.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'1 satıcı bulundu.'}</p>
     <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tl0(mn)} ₺</b></div>${mx>mn?`<div><span>En pahalı</span><b>${tl0(mx)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
-    <div class="list">${S.slice(0,3).map((x,i)=>satSatiri(x,i,mn)).join('')}</div>
-    ${S.length>3?`<div class="list" id="digerSat" hidden style="margin-top:12px">${S.slice(3).map((x,i)=>satSatiri(x,i+3,mn)).join('')}</div>
+    <div class="list">${S.slice(0,3).map((x,i)=>satSatiri(x,i,mn,p)).join('')}</div>
+    ${S.length>3?`<div class="list" id="digerSat" hidden style="margin-top:12px">${S.slice(3).map((x,i)=>satSatiri(x,i+3,mn,p)).join('')}</div>
     <button type="button" class="btn digerbtn" onclick="this.previousElementSibling.hidden=false;this.remove()">${ETIKET}Diğer ${S.length-3} satıcıyı göster</button>`:''}`;
 }
 function product(p){
