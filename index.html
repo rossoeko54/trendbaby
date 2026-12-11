@@ -608,11 +608,11 @@ function route(){
 }
 function drawer(){$('dlinks').innerHTML='<h4>Anne &amp; Bebek</h4>'+C.filter(vis).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')}
 drawer();
-let KAT={'bebek-bezi':{n:'Bebek bezi',g:'b'},'bebek-sutu':{n:'Bebek sütü',g:'b'}};
+let KAT={'bebek-bezi':{n:'Bebek bezi',g:'b'},'bebek-sutu':{n:'Bebek maması',g:'b'}};
 function yukle(d){
   if(!d||!Array.isArray(d.urunler)||!d.urunler.length)return false;
   try{GUN=new Date(d.guncelleme).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){GUN=''}
-  if(Array.isArray(d.kategoriler))for(const k of d.kategoriler)if(k&&/^[a-z0-9-]+$/.test(k.kategori||''))KAT[k.kategori]={n:String(k.ad||k.kategori),g:k.grup==='a'?'a':'b'};
+  if(Array.isArray(d.kategoriler))for(const k of d.kategoriler)if(k&&/^[a-z0-9-]+$/.test(k.kategori||''))KAT[k.kategori]={n:String(({'bebek-sutu':'Bebek maması'})[k.kategori]||k.ad||k.kategori),g:k.grup==='a'?'a':'b'};
   const gruplar={};
   for(const u of d.urunler){if(u&&KAT[u.kategori]&&Array.isArray(u.teklifler)&&u.teklifler.length)(gruplar[u.kategori]??=[]).push(u)}
   for(const [kid,list] of Object.entries(gruplar)){
