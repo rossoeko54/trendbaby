@@ -295,13 +295,18 @@ function uygunMu(baslik,fiyat,kid){
 }
 const pf=v=>String(v).replace('.',',');
 function saticiBul(offers){
-  const m={};
+  const m={},ekle=(k,y)=>{if(!m[k]||y.p<m[k].p)m[k]=y};
   for(const o of offers){
-    const e=SAT[(o.url||'').split('?')[0]];if(!e||!Array.isArray(e.saticilar))continue;
-    for(const x of e.saticilar){
-      if(!x||typeof x.ad!=='string'||!(x.fiyat>0))continue;
-      const k=x.ad.toLocaleLowerCase('tr-TR'),y={ad:x.ad.slice(0,60),p:+x.fiyat,pu:x.puan>0&&x.puan<=10?+x.puan:0,kb:x.kargo_bedava===true,url:/^https:\/\/www\.trendyol\.com\/[^\s"<>]+$/.test(x.url||'')?x.url:(o.url||''),z:e.zaman};
-      if(!m[k]||y.p<m[k].p)m[k]=y}
+    const e=o.s==='Trendyol'?SAT[(o.url||'').split('?')[0]]:null;
+    if(e&&Array.isArray(e.saticilar)&&e.saticilar.length){
+      for(const x of e.saticilar){
+        if(!x||typeof x.ad!=='string'||!(x.fiyat>0))continue;
+        ekle('t:'+x.ad.toLocaleLowerCase('tr-TR'),{ad:x.ad.slice(0,60),m:'Trendyol',p:+x.fiyat,pu:x.puan>0&&x.puan<=10?+x.puan:0,kb:x.kargo_bedava===true,url:/^https:\/\/www\.trendyol\.com\/[^\s"<>]+$/.test(x.url||'')?x.url:(o.url||''),z:e.zaman});
+      }
+    }else{
+      // satıcı bilgisi olmayan Trendyol ilanı ya da başka mağaza (Gratis, Joker): ilanın kendisi
+      ekle((o.s==='Trendyol'?'u:'+o.url:'m:'+o.s.toLocaleLowerCase('tr-TR')),{ad:o.s,m:o.s,p:o.p,pu:0,yi:o.pu||0,yo:o.yo||0,kb:o.kb,url:o.url||''});
+    }
   }
   const l=Object.values(m).sort((a,b)=>a.p-b.p);return l.length?l:null;
 }
@@ -522,9 +527,9 @@ function aile(f){
 }
 function satSatiri(x,i,mn){
   return`<div class="row">
-      <div class="who"><span class="th ph" aria-hidden="true">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><div class="txt">${i===0?'<span class="best">En uygun</span>':'<span class="best alt">Alternatif</span>'}<h3>${esc(x.ad)}</h3><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
+      <div class="who"><span class="th ph" aria-hidden="true">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><div class="txt">${i===0?'<span class="best">En uygun</span>':'<span class="best alt">Alternatif</span>'}<h3>${esc(x.ad)}</h3><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span>${x.p>mn?`<span class="fk">+${tl0(x.p-mn)} ₺</span>`:''}</div>
-      <div class="go"><span>Trendyol mağazası</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
+      <div class="go"><span>${x.m&&x.m!==x.ad?esc(x.m)+' mağazası':esc(x.m||'Mağaza')+' sitesi'}</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
 }
 function saticiSayfasi(p){
   const S=p.sat,mn=S[0].p,mx=S[S.length-1].p;

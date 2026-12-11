@@ -24,6 +24,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 import katalog
+import magazalar
 from fiyat_bot import BEKLEME, oturum, robots_izin, simdi, fiyat_cevir
 
 KLASOR = Path(__file__).resolve().parent
@@ -228,6 +229,16 @@ def kategori_tara(kat, sinir=None):
         for il in yeni:
             il["magaza"] = "Trendyol"
         ilanlar += [il for il in yeni if uygun(il, kat)]
+    if not sinir:  # deneme modunda diğer mağazalara gidilmez
+        for kaynak in kat.get("diger", []):
+            try:
+                diger = magazalar.kaynak_tara(kaynak)
+            except Exception as hata:
+                print(f"  ✗ {kaynak.get('magaza')}: {hata}")
+                continue
+            uyan = [il for il in diger if uygun(il, kat)]
+            print(f"  {kaynak.get('magaza')}: {len(uyan)} ilan")
+            ilanlar += uyan
     return ilanlar
 
 

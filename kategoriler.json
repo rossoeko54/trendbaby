@@ -32,6 +32,13 @@
       "pisik",
       "cop torbasi",
       "yikanabilir bez kilif"
+    ],
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "tip": "gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-bezi-c-50706"
+      }
     ]
   },
   {
@@ -81,6 +88,19 @@
       "puset ortusu",
       "mandal",
       "fan "
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "tip": "joker",
+        "koleksiyon": "bebek-arabasi-puset",
+        "turler": [
+          "Travel Sistem Bebek Arabası",
+          "Portbebeli Bebek Arabası Modelleri",
+          "Kabin Boy Bebek Arabaları",
+          "İkiz Bebek Arabaları"
+        ]
+      }
     ]
   },
   {
@@ -116,6 +136,17 @@
       "kemer tutucu",
       "kemer koruyucu",
       "kemer pedi"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "tip": "joker",
+        "koleksiyon": "oto-koltuklari",
+        "turler": [
+          "Bebek Oto Koltuğu",
+          "12 Yaşa Kadar Devam Oto Koltukları"
+        ]
+      }
     ]
   },
   {
@@ -152,6 +183,17 @@
       "gunesli",
       "aparat",
       "organizer canta"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "tip": "joker",
+        "koleksiyon": "ana-kucaklari-ve-oto-koltuklari",
+        "turler": [
+          "Tekerlekli Grup 0 Ana Kucakları",
+          "Ev Tipi Ana Kucakları"
+        ]
+      }
     ]
   },
   {
@@ -187,6 +229,13 @@
       "kapag",
       "isitici",
       "kutusu"
+    ],
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "tip": "gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-islak-mendil-havlu-c-50701"
+      }
     ]
   },
   {
@@ -236,6 +285,13 @@
     "gerekli": [
       "sampuan",
       "shampoo"
+    ],
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "tip": "gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-cocuk-sampuanlari-c-5070201"
+      }
     ]
   },
   {
