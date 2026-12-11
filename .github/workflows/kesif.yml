@@ -7,6 +7,10 @@ on:
         description: "Indirilecek sayfa adresleri (bosluklu). Bos birakilirsa robots ve site haritasi taranir."
         required: false
         default: ""
+      agac:
+        description: "Kategori agaci cikarilacak Trendyol kategori adresleri (bosluklu)"
+        required: false
+        default: ""
       siteler:
         description: "Taranacak magaza adresleri (bosluklu). Bos birakilirsa varsayilan liste."
         required: false
@@ -33,14 +37,16 @@ jobs:
         env:
           INDIR: ${{ github.event.inputs.indir }}
           SITELER: ${{ github.event.inputs.siteler }}
+          AGAC: ${{ github.event.inputs.agac }}
         run: |
-          if [ -n "$INDIR" ]; then python kesif.py --indir $INDIR
+          if [ -n "$AGAC" ]; then python agac.py $AGAC
+          elif [ -n "$INDIR" ]; then python kesif.py --indir $INDIR
           elif [ -n "$SITELER" ]; then python kesif.py --siteler $SITELER
           else python kesif.py; fi
       - name: Raporu kaydet
         run: |
           git config user.name "trendbaby-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add kesif_raporu.txt ornekler 2>/dev/null || git add kesif_raporu.txt || true
+          git add kesif_raporu.txt ornekler kategori_agaci.json 2>/dev/null || git add kesif_raporu.txt kategori_agaci.json 2>/dev/null || git add kesif_raporu.txt || true
           git diff --cached --quiet || git commit -m "Kesif raporu"
           git pull --rebase -q origin main && git push
