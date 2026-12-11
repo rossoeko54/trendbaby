@@ -190,10 +190,10 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .btn:hover,.row[href]:hover .btn{background:#26489f}.go{padding:8px 16px}
 .btn.sm{font-size:13px;min-height:40px;padding:0 14px;box-shadow:none}
 .vrow .who h3 a{color:inherit;text-decoration:none}
-.sat{grid-column:1/-1;list-style:none;margin:0;padding:6px 16px 4px;display:grid;gap:6px;border-top:1px solid var(--line)}
-.sat li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:4px 0}
-.sat .sn{font-size:14px;color:var(--ink);min-width:0}.sat .sn b{color:var(--mut)}
-.sat .spu{color:#5c4400;font-size:12.5px;font-weight:700}.sat .skb{color:#11643a;font-size:12.5px;font-weight:700}
+.sat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}
+.sat ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.sat li{font-size:15px;color:var(--ink)}.sat li.sd{font-size:13px;color:var(--mut)}
+.sat .spu{color:#5c4400;font-size:12.5px;font-weight:700;white-space:nowrap}.sat .skb{color:#11643a;font-size:12.5px;font-weight:700;white-space:nowrap}
 .sat .sp{font:900 17px Nunito,sans-serif;white-space:nowrap}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin-bottom:14px}
 .sum.iki{grid-template-columns:repeat(2,minmax(0,1fr));max-width:350px}.ilan{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;color:var(--mut);margin-top:2px}.rozet{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rozet>span{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 8px;line-height:1.5}.rozet .kb{background:#e3f5ea;color:#11643a}.rozet .pu{background:#fff6d6;color:#5c4400}.rozet .pu b{color:#b37d00}.rozet small{font-weight:600}.price .fk{display:block;font-size:13px;font-weight:700;color:#7a5b00;margin-top:2px}
@@ -470,8 +470,7 @@ function aile(f){
     <div class="list">${f.vars.map((v,i)=>`<div class="row vrow">
       <div class="who">${thumb(v)}<div class="txt">${i===0?'<span class="best">En uygun</span>':''}<h3><a href="#${v.id}">${esc(v.v||v.name)}</a></h3><span class="meta">${v.offers.length} satıcı</span></div></div>
       <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(v.min)} <small>₺</small></span></div>
-      <ol class="sat">${v.offers.slice(0,3).map((x,k)=>`<li><span class="sn"><b>${k+1}.</b> ${esc(x.s)}${x.pu?` <span class="spu">★ ${String(x.pu).replace('.',',')}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</span><span class="sp">${tl0(x.p)} ₺</span></li>`).join('')}</ol>
-      <div class="go"><span>${v.offers.length>3?`+${v.offers.length-3} satıcı daha`:''}</span><a class="btn" href="#${v.id}">Satıcıları gör →</a></div></div>`).join('')}</div>${note(c)}
+      <div class="sat"><ul>${v.offers.slice(0,3).map(x=>`<li>${esc(x.s)}${x.pu?` <span class="spu">★ ${String(x.pu).replace('.',',')}</span>`:''}${x.kb?' <span class="skb">Kargo bedava</span>':''}</li>`).join('')}${v.offers.length>3?`<li class="sd">+${v.offers.length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">Satıcıları gör →</a></div></div>`).join('')}</div>${note(c)}
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
 function product(p){
