@@ -145,7 +145,7 @@
     "site_ad": "Bebek tarağı",
     "site_grup": "b",
     "grup": "genel",
-    "trendyol": "https://www.trendyol.com/cocuk-bebek-taragi-ve-fircasi-x-g3-c103771",
+    "trendyol": "https://www.trendyol.com/bebek-taragi-ve-fircasi-x-c103771",
     "en_fazla_sayfa": 3,
     "ana": "Bebek Bakım"
   },
@@ -163,6 +163,11 @@
       "kapak",
       "kilif",
       "yedek"
+    ],
+    "gerekli": [
+      "ates",
+      "termometre",
+      "derece"
     ]
   },
   {
@@ -210,6 +215,106 @@
     ]
   },
   {
+    "kategori": "bakim-seti",
+    "ad": "Bebek bakım seti",
+    "site_ad": "Bebek bakım seti",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-bakim-seti-x-c108959",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "bakim-ortusu",
+    "ad": "Bakım örtüsü",
+    "site_ad": "Bakım örtüsü",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-bakim-ortusu-x-c144836",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "pudra-kolonya",
+    "ad": "Pudra & kolonya",
+    "site_ad": "Pudra & kolonya",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-pudrasi-ve-kolonyasi-x-c103774",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "dis-fircasi",
+    "ad": "Bebek diş fırçası",
+    "site_ad": "Bebek diş fırçası",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-dis-fircasi-x-c105560",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "dis-macunu",
+    "ad": "Bebek diş macunu",
+    "site_ad": "Bebek diş macunu",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-dis-macunu-x-c144838",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "gunes-kremi",
+    "ad": "Bebek güneş kremi",
+    "site_ad": "Bebek güneş kremi",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-gunes-kremi-x-c103772",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "camasir-yumusatici",
+    "ad": "Çamaşır yumuşatıcı",
+    "site_ad": "Çamaşır yumuşatıcı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-camasir-yumusaticisi-x-c109105",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "leke-cikarici",
+    "ad": "Leke çıkarıcı",
+    "site_ad": "Leke çıkarıcı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-leke-cikarici-x-c109103",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "damla-serum-sprey",
+    "ad": "Damla, serum & sprey",
+    "site_ad": "Damla, serum & sprey",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/damla-serum-sprey-x-c144857",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Bakım"
+  },
+  {
+    "kategori": "anne-bakim",
+    "ad": "Anne bakım",
+    "site_ad": "Anne bakım",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/anne-bakim-x-c109116",
+    "en_fazla_sayfa": 4,
+    "ana": "Bebek Bakım"
+  },
+  {
     "kategori": "bebek-sutu",
     "ad": "Bebek sütü ve devam sütü",
     "site_ad": "Bebek maması",
@@ -227,6 +332,25 @@
       "biberon"
     ],
     "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "devam-sutu",
+    "ad": "Devam sütü",
+    "site_ad": "Devam sütü",
+    "site_grup": "b",
+    "grup": "mama",
+    "trendyol": "https://www.trendyol.com/devam-sutu-x-c105481",
+    "en_fazla_sayfa": 10,
+    "ana": "Beslenme ve Emzirme",
+    "dislanan": [
+      "kabi",
+      "kasik",
+      "termos",
+      "saklama",
+      "dozaj",
+      "olcek",
+      "biberon"
+    ]
   },
   {
     "kategori": "kavanoz-mama",
@@ -249,13 +373,43 @@
     "ana": "Beslenme ve Emzirme"
   },
   {
-    "kategori": "ek-besin",
-    "ad": "Bebek ek besin",
-    "site_ad": "Ek besin",
+    "kategori": "ek-gida",
+    "ad": "Ek gıdalar",
+    "site_ad": "Ek gıdalar",
     "site_grup": "b",
     "grup": "genel",
-    "trendyol": "https://www.trendyol.com/bebek-ek-besin-x-c105500",
-    "en_fazla_sayfa": 4,
+    "trendyol": "https://www.trendyol.com/bebek-ek-gidalar-x-c105504",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "bebek-biskuvisi",
+    "ad": "Bebek bisküvisi",
+    "site_ad": "Bebek bisküvisi",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-biskuvisi-x-c105501",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "bebek-corbasi",
+    "ad": "Bebek çorbası",
+    "site_ad": "Bebek çorbası",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-corbasi-x-c105502",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "bebek-icecek",
+    "ad": "Bebek suyu, meyve suyu & çay",
+    "site_ad": "Bebek suyu, meyve suyu & çay",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-suyu-meyve-suyu-ve-cayi-x-c105503",
+    "en_fazla_sayfa": 3,
     "ana": "Beslenme ve Emzirme"
   },
   {
@@ -269,13 +423,14 @@
     "ana": "Beslenme ve Emzirme"
   },
   {
-    "kategori": "biberon-emzik",
-    "ad": "Biberon ve emzik",
-    "site_ad": "Biberon ve emzik",
+    "kategori": "biberon",
+    "ad": "Biberon",
+    "site_ad": "Biberon",
     "site_grup": "b",
     "grup": "genel",
-    "trendyol": "https://www.trendyol.com/biberon-emzik-x-c103755",
-    "en_fazla_sayfa": 8,
+    "trendyol": "https://www.trendyol.com/biberon-x-c165849",
+    "en_fazla_sayfa": 6,
+    "ana": "Beslenme ve Emzirme",
     "dislanan": [
       "aski",
       "zincir",
@@ -302,8 +457,79 @@
       "saklama kabi",
       "saklama kutusu",
       "emzik kutusu"
-    ],
+    ]
+  },
+  {
+    "kategori": "emzik",
+    "ad": "Emzik",
+    "site_ad": "Emzik",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/emzik-x-c165850",
+    "en_fazla_sayfa": 5,
+    "ana": "Beslenme ve Emzirme",
+    "dislanan": [
+      "aski",
+      "zincir",
+      "tutacak",
+      "temizleyici",
+      "firca",
+      "kilif",
+      "koruyucu",
+      "klips",
+      "kurutucu",
+      "steriliz",
+      "isitici",
+      "termal",
+      "bardak",
+      "suzgec",
+      "meyve",
+      "dis kasiyici",
+      "tabak",
+      "yedek uc",
+      "termos",
+      "kabi",
+      "pipet",
+      "sikmali",
+      "saklama kabi",
+      "saklama kutusu"
+    ]
+  },
+  {
+    "kategori": "emzik-askisi",
+    "ad": "Emzik askısı & zinciri",
+    "site_ad": "Emzik askısı & zinciri",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/emzik-askisi-ve-zinciri-x-c172421",
+    "en_fazla_sayfa": 3,
     "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "beslenme-aksesuari",
+    "ad": "Beslenme aksesuarı",
+    "site_ad": "Beslenme aksesuarı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/beslenme-aksesuari-x-c103754",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme"
+  },
+  {
+    "kategori": "mama-isitici",
+    "ad": "Mama ısıtıcı & hazırlayıcı",
+    "site_ad": "Mama ısıtıcı & hazırlayıcı",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/mama-isitici-hazirlayicilar-x-c103761",
+    "en_fazla_sayfa": 3,
+    "ana": "Beslenme ve Emzirme",
+    "min_fiyat": 200,
+    "dislanan": [
+      "yedek",
+      "kapak",
+      "filtre"
+    ]
   },
   {
     "kategori": "mama-sandalyesi",
@@ -702,10 +928,10 @@
   {
     "kategori": "salincak",
     "ad": "Bebek salıncağı",
-    "site_ad": "Bebek salıncağı",
+    "site_ad": "Salıncak & hoppala",
     "site_grup": "b",
     "grup": "genel",
-    "trendyol": "https://www.trendyol.com/bebek-cocuk-odasi-x-c104510",
+    "trendyol": "https://www.trendyol.com/bebek-salincagi-ve-hoppala-x-c103737",
     "en_fazla_sayfa": 3,
     "ana": "Çocuk Araç & Gereç",
     "min_fiyat": 300,
@@ -715,6 +941,45 @@
       "kilif",
       "adaptor"
     ]
+  },
+  {
+    "kategori": "telsiz-kamera",
+    "ad": "Bebek telsizi & kamera",
+    "site_ad": "Bebek telsizi & kamera",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/telsiz-kamera-dedektor-x-c103747",
+    "en_fazla_sayfa": 4,
+    "ana": "Çocuk Araç & Gereç",
+    "min_fiyat": 200,
+    "dislanan": [
+      "yedek",
+      "adaptor",
+      "kablo",
+      "aparat",
+      "tutucu",
+      "kilif"
+    ]
+  },
+  {
+    "kategori": "koruyucu-tekstil",
+    "ad": "Koruyucu tekstil",
+    "site_ad": "Koruyucu tekstil",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/koruyucu-tekstil-x-c103745",
+    "en_fazla_sayfa": 3,
+    "ana": "Çocuk Araç & Gereç"
+  },
+  {
+    "kategori": "koruyucu-kilit",
+    "ad": "Koruyucu & kilit",
+    "site_ad": "Koruyucu & kilit",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/koruyucu-ve-kilit-x-c103746",
+    "en_fazla_sayfa": 3,
+    "ana": "Çocuk Araç & Gereç"
   },
   {
     "kategori": "besik",
@@ -828,6 +1093,16 @@
     "site_grup": "b",
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/oyun-mati-y-s6326",
+    "en_fazla_sayfa": 3,
+    "ana": "Bebek Odası"
+  },
+  {
+    "kategori": "oda-aksesuari",
+    "ad": "Bebek odası aksesuarları",
+    "site_ad": "Bebek odası aksesuarları",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/bebek-odasi-aksesuarlari-x-c103751",
     "en_fazla_sayfa": 3,
     "ana": "Bebek Odası"
   }

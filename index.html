@@ -375,7 +375,7 @@ const DIGER='Diğer kategoriler';
 const anaOf=c=>(KR[c.id]&&KR[c.id].ana)||DIGER;
 const gSlug=g=>'g-'+norm(g).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function gruplar(){const l=[];for(const c of C.filter(vis).sort(sira)){const g=anaOf(c);if(!l.includes(g))l.push(g)}return l.sort((a,b)=>(a===DIGER)-(b===DIGER))}
-const vis=c=>prods(c).length&&(c.real||!C.some(x=>x.real));
+const vis=c=>prods(c).length&&(c.real||!C.some(x=>x.real))&&(!c.real||!Object.keys(KR).length||!!KR[c.id]);
 const cheap=c=>prods(c).reduce((a,p)=>p.min<a.min?p:a);
 const note=c=>c&&c.real?`<p class="note">Fiyatlar mağazalardan otomatik alınır. Son güncelleme: ${esc(GUN)}. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>`:SAMPLE;
 const SAMPLE='<p class="note">Örnek veriler: marka, mağaza ve fiyatlar gerçek değildir, prototip için uydurulmuştur.</p>';
