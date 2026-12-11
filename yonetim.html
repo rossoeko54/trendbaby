@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>TrendBaby – Yönetim</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{color-scheme:light;--ink:#14213d;--mut:#56627f;--field:#1d3a8a;--card:#f3f5fb;--line:#e1e6f1;--ok:#11643a;--okbg:#e3f5ea;--err:#b42318;--errbg:#fde8e6;--warn:#7a5b00;--warnbg:#fff6d6}
 *{box-sizing:border-box}
@@ -44,93 +44,222 @@ tfoot td{font-weight:800;background:#fafbfe}
 .adim ol{margin:6px 0 0;padding-left:20px}.adim li{margin:4px 0}
 .uyari{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;font-weight:600}
 .hata{background:var(--errbg);color:var(--err);border-radius:14px;padding:12px 14px;font-weight:600}
+.kilit{max-width:420px;margin:8vh auto 0;background:var(--card);border-radius:22px;padding:26px 22px;text-align:center}
+.kilit svg{width:54px;height:54px}.kilit h1{margin:10px 0 4px}
+.kilit form{display:grid;gap:10px;margin-top:16px}
+.kilit input{font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
+.kilit button{font:800 16px Nunito,sans-serif;background:var(--field);color:#fff;border:0;border-radius:999px;min-height:48px;cursor:pointer}
+.kilit .hata{margin-top:10px}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.canli{display:inline-flex;align-items:center;gap:7px;font:800 13px Nunito,sans-serif;border-radius:999px;padding:4px 12px;background:var(--okbg);color:var(--ok)}
+.canli i{width:9px;height:9px;border-radius:50%;background:#12b76a;animation:at 1.6s infinite}
+.canli.eski{background:var(--warnbg);color:var(--warn)}.canli.eski i{background:#f79009;animation:none}
+@keyframes at{50%{opacity:.25}}
+.secim{display:inline-flex;background:var(--card);border-radius:999px;padding:3px;gap:2px}
+.secim button{border:0;background:none;font:800 13.5px Nunito,sans-serif;color:var(--mut);border-radius:999px;padding:7px 13px;cursor:pointer}
+.secim button[aria-pressed=true]{background:var(--field);color:#fff}
+.grafik{display:flex;align-items:flex-end;gap:3px;height:150px;padding:10px 4px 0;border-bottom:1.5px solid var(--line)}
+.grafik div{flex:1;background:#1d3a8a;border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.grafik div.bu{background:#ffc928}
+.geks{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:4px}
+.cubuk{display:grid;gap:8px}.cubuk>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.cubuk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}.cubuk b{font:800 14.5px Nunito,sans-serif}
+.cubuk em{grid-column:1/-1;height:7px;border-radius:9px;background:var(--card);overflow:hidden;display:block}
+.cubuk em s{display:block;height:100%;background:#1d3a8a;border-radius:9px}
+.ikili{display:grid;gap:18px}@media(min-width:720px){.ikili{grid-template-columns:1fr 1fr}}
+.urun td:first-child{white-space:normal;min-width:180px}.urun small{display:block;color:var(--mut);font-size:12.5px}
+.yazdir{border:1.5px solid var(--field);background:#fff;color:var(--field);font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 16px;cursor:pointer}
+.cikis{border:0;background:none;color:#fff;font:700 14px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer}
+@media print{header,.yonet,.yazdir,.secim,.cikis,footer{display:none!important}main{padding:0}.kutu,.kart{break-inside:avoid}}
 footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 </style>
 </head>
 <body>
-<header><a href="/" aria-label="TrendBaby ana sayfa"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg><span class="ad">trend<b>baby</b></span></a><span>Yönetim</span></header>
+<header><a href="/" aria-label="TrendBaby ana sayfa"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg><span class="ad">trend<b>baby</b></span></a><span id="hsag">Yönetim</span></header>
 <main>
-<h1>Yönetim paneli</h1>
+<section class="kilit" id="kilit">
+<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg>
+<h1>Yönetim paneli</h1><p class="mut">Devam etmek için şifreni gir.</p>
+<form id="giris"><input type="password" id="sifre" autocomplete="current-password" placeholder="Şifre" aria-label="Şifre" required><button type="submit" id="gbtn">Giriş yap</button></form>
+<div id="kmsg" aria-live="polite"></div>
+</section>
+
+<div id="panel" hidden>
+<div class="ust"><h1>Yönetim paneli</h1><button type="button" class="yazdir" onclick="print()">Rapor olarak kaydet (PDF)</button></div>
 <p class="mut" id="ozet">Bilgiler yükleniyor…</p>
 
+<div class="ust"><h2>Ziyaretçiler ve tıklamalar</h2><span class="canli eski" id="canli"><i></i><span>Yükleniyor</span></span></div>
+<div id="analiz"><p class="mut">Yükleniyor…</p></div>
+<p class="mut yonet" style="margin-top:14px">Bu bölüm yaklaşık 15 dakikada bir yenilenir. Saniye saniye görmek için: <a href="https://trendbaby.goatcounter.com" target="_blank" rel="noopener">anlık ziyaretçi panelini aç</a> (sayaç hesabınla giriş yaparsın).</p>
+
+<h2>Site içeriği</h2>
 <div class="kartlar" id="kartlar"></div>
 
+<div class="yonet">
 <h2>Fiyatları şimdi güncelle</h2>
-<p class="mut">Fiyatlar her gece 00:00'da kendiliğinden güncellenir. Beklemek istemezsen taramayı elle başlatabilirsin. Tarama fiyatlar için yaklaşık 1 saat, satıcı bilgileriyle birlikte yaklaşık 3 saat sürer.</p>
+<p class="mut">Fiyatlar her gece 00:00'da kendiliğinden güncellenir. Beklemek istemezsen taramayı elle başlatabilirsin. Tarama fiyatlar için yaklaşık 1 saat, satıcı bilgileriyle birlikte yaklaşık 3–4 saat sürer.</p>
 <a class="btn" href="https://github.com/rossoeko54/trendbaby/actions/workflows/site.yml" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg>Taramayı başlat</a>
 <div class="adim"><b>Açılan tarama sayfasında:</b>
 <ol><li>Sağdaki <b>Run workflow</b> düğmesine dokun (telefonda sayfayı biraz sağa kaydırman gerekebilir).</li>
 <li>Açılan kutudaki yeşil <b>Run workflow</b> düğmesine dokun.</li>
 <li>Bu sayfaya dönüp "Son çalışmalar" bölümünde ilerlemeyi takip et.</li></ol></div>
-
 <h2>Son çalışmalar</h2>
 <div class="calisma" id="calisma"><p class="mut">Yükleniyor…</p></div>
+</div>
 
 <h2>Kategoriler</h2>
 <div class="kutu tbl"><table id="ktab"><thead><tr><th scope="col">Kategori</th><th scope="col">Ürün</th><th scope="col">İlan</th><th scope="col">Satıcı bilgisi</th><th scope="col">En ucuz</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
 
 <h2>Mağazalar</h2>
 <div class="kutu tbl"><table id="mtab"><thead><tr><th scope="col">Mağaza</th><th scope="col">İlan</th><th scope="col">Ürün</th><th scope="col">En ucuz olduğu ürün</th></tr></thead><tbody></tbody></table></div>
-
-<h2>Ziyaretçiler</h2>
-<div id="ziyaret"></div>
-
-<footer>Bu sayfa arama motorlarına kapalıdır. Gösterilen bilgiler sitedeki herkese açık fiyat dosyalarından okunur.</footer>
+<footer>Bu sayfa arama motorlarına kapalıdır ve şifreyle korunur. Ziyaret sayımında çerez kullanılmaz, kişisel veri tutulmaz.</footer>
+</div>
 </main>
 <script>
-const GC='trendbaby'; // GoatCounter kodu (ör. 'trendbaby'); index.html ile aynı olmalı
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const say=n=>Number(n).toLocaleString('tr-TR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=n=>Number(n||0).toLocaleString('tr-TR');
 const tl=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:0})+' ₺';
 const tarih=s=>{const d=new Date(s);return isNaN(d)?'—':d.toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})};
 const once=s=>{const dk=Math.round((Date.now()-new Date(s))/60000);if(isNaN(dk))return'';if(dk<1)return'az önce';if(dk<60)return dk+' dk önce';const sa=Math.round(dk/60);return sa<48?sa+' saat önce':Math.round(sa/24)+' gün önce'};
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const ADLAR={'bebek-sutu':'Bebek maması'};
+const VERI_URL=['https://raw.githubusercontent.com/rossoeko54/trendbaby/istatistik/yonetim-veri.json','/yonetim-veri.json'];
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
-Promise.all([al('fiyatlar.json'),al('saticilar.json')]).then(([f,s])=>{
-  if(!f||!Array.isArray(f.urunler)){$('ozet').innerHTML='<span class="hata">Fiyat dosyası okunamadı.</span>';return}
-  const U=f.urunler,ilanSay=U.reduce((a,u)=>a+u.teklifler.length,0);
-  const SI=(s&&s.ilanlar)||{},satli=new Set(Object.keys(SI));
-  const kat={},mag={};
-  for(const k of f.kategoriler||[])kat[k.kategori]={ad:ADLAR[k.kategori]||k.ad,u:0,i:0,s:0,min:Infinity};
-  for(const u of U){
-    const k=kat[u.kategori]||(kat[u.kategori]={ad:u.kategori,u:0,i:0,s:0,min:Infinity});
-    k.u++;k.i+=u.teklifler.length;k.min=Math.min(k.min,u.en_ucuz);
-    if(u.teklifler.some(t=>satli.has((t.url||'').split('?')[0])))k.s++;
-    const enUcuz=u.teklifler[0]&&u.teklifler[0].magaza;
-    const gorulen=new Set();
-    for(const t of u.teklifler){const m=t.magaza||'?';const x=mag[m]||(mag[m]={i:0,u:0,e:0});x.i++;if(!gorulen.has(m)){x.u++;gorulen.add(m)}}
-    if(enUcuz)mag[enUcuz].e++;
+/* ---- Şifre ---- */
+async function coz(sifre){
+  let paket=null;for(const u of VERI_URL){paket=await al(u+'?t='+Date.now());if(paket&&paket.veri)break}
+  if(!paket||!paket.veri)throw new Error('yok');
+  const ham=await crypto.subtle.importKey('raw',new TextEncoder().encode(sifre),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(paket.tuz),iterations:paket.tur},ham,{name:'AES-GCM',length:256},false,['decrypt']);
+  try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(paket.iv)},k,b64(paket.veri))))}
+  catch(e){throw new Error('sifre')}
+}
+let GIZ=null;
+async function ac(sifre,sessiz){
+  $('gbtn').disabled=true;$('gbtn').textContent='Kontrol ediliyor…';$('kmsg').innerHTML='';
+  try{GIZ=await coz(sifre);SIF=sifre;try{sessionStorage.setItem('tb-ys',sifre)}catch(e){}
+    $('kilit').hidden=true;$('panel').hidden=false;$('hsag').innerHTML='<button type="button" class="cikis" id="cikis">Çıkış</button>';
+    $('cikis').onclick=()=>{try{sessionStorage.removeItem('tb-ys')}catch(e){}location.reload()};
+    baslat()}
+  catch(e){try{sessionStorage.removeItem('tb-ys')}catch(x){}
+    if(!sessiz)$('kmsg').innerHTML=`<p class="hata">${e.message==='sifre'?'Şifre yanlış.':'Panel henüz kurulmadı ya da bilgiye şu an ulaşılamıyor.'}</p>`}
+  $('gbtn').disabled=false;$('gbtn').textContent='Giriş yap';
+}
+$('giris').addEventListener('submit',e=>{e.preventDefault();ac($('sifre').value)});
+try{const s=sessionStorage.getItem('tb-ys');if(s)ac(s,true)}catch(e){}
+
+/* ---- Ziyaret ve tıklama analizi ---- */
+let DONEM=7,SON=null;
+const bugunTR=()=>new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+function gun(d){return new Date(Date.parse(d+'T00:00:00Z')).getTime()}
+function topla(stats){const b=gun(bugunTR()),t={1:0,7:0,30:0};for(const s of stats||[]){const f=Math.round((b-gun(String(s.day).slice(0,10)))/864e5),n=+s.daily||0;for(const k of [1,7,30])if(f>=0&&f<k)t[k]+=n}return t}
+function isle(ham){
+  const bg=bugunTR(),gunler={},saat=Array(24).fill(0),sayfalar=[],urunler={},mag={};
+  for(const h of ham.hits||[]){
+    const t=topla(h.stats),yol=String(h.path||''),ad=String(h.title||'');
+    if(!h.event){for(const s of h.stats||[]){const g=String(s.day).slice(0,10);gunler[g]=(gunler[g]||0)+(+s.daily||0);if(g===bg&&Array.isArray(s.hourly))s.hourly.forEach((v,i)=>saat[i]+=+v||0)}
+      sayfalar.push({yol,ad,...t});continue}
+    const y=yol.replace(/^\/+|\/+$/g,'').split('/');let pid,m,ua;
+    if(y[0]==='tikla'&&y.length>=3){pid=y[1];m=y[2];ua=ad.split(' → ')[0].trim()||pid}
+    else if(y[0]==='magazaya-git'&&y.length>=2){pid='';m=y[1];ua=ad.split(' · ')[0].trim()}
+    else continue;
+    const x=mag[m]||(mag[m]={ad:m,1:0,7:0,30:0});for(const k of [1,7,30])x[k]+=t[k];
+    const key=pid||ua;if(!key)continue;
+    const u=urunler[key]||(urunler[key]={pid,ad:ua,1:0,7:0,30:0,m:{}});for(const k of [1,7,30])u[k]+=t[k];
+    u.m[m]=u.m[m]||{1:0,7:0,30:0};for(const k of [1,7,30])u.m[m][k]+=t[k];
   }
-  const satToplam=Object.values(kat).reduce((a,k)=>a+k.s,0);
-  $('ozet').textContent=`Son fiyat güncellemesi: ${tarih(f.guncelleme)} (${once(f.guncelleme)}). Sonraki otomatik güncelleme bu gece 00:00.`;
-  $('kartlar').innerHTML=[
-    ['Ürün',say(U.length),`${Object.keys(kat).length} kategori`],
-    ['İlan',say(ilanSay),`${Object.keys(mag).length} mağaza`],
-    ['Satıcı bilgisi',say(satToplam),`ürün · %${U.length?Math.round(satToplam/U.length*100):0}`],
-    ['Satıcı taraması',s&&s.guncelleme?once(s.guncelleme):'—',s&&s.guncelleme?tarih(s.guncelleme):'henüz yok']
-  ].map(([a,b,c])=>`<div class="kart"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
-  const kl=Object.values(kat).sort((a,b)=>b.u-a.u);
-  $('ktab').tBodies[0].innerHTML=kl.map(k=>`<tr><td>${esc(k.ad)}</td><td>${say(k.u)}</td><td>${say(k.i)}</td><td>${say(k.s)}</td><td>${k.min<Infinity?tl(k.min):'—'}</td></tr>`).join('');
-  $('ktab').tFoot.innerHTML=`<tr><td>Toplam</td><td>${say(U.length)}</td><td>${say(ilanSay)}</td><td>${say(satToplam)}</td><td></td></tr>`;
-  $('mtab').tBodies[0].innerHTML=Object.entries(mag).sort((a,b)=>b[1].i-a[1].i).map(([m,x])=>`<tr><td>${esc(m)}</td><td>${say(x.i)}</td><td>${say(x.u)}</td><td>${say(x.e)}</td></tr>`).join('');
-});
+  const seri=[];for(let i=29;i>=0;i--){const g=new Date(gun(bg)-i*864e5).toISOString().slice(0,10);seri.push({g,s:gunler[g]||0})}
+  const tp=k=>seri.slice(-k).reduce((a,x)=>a+x.s,0),tk=k=>Object.values(mag).reduce((a,x)=>a+x[k],0);
+  return{seri,saat,sayfalar,urunler:Object.values(urunler),mag:Object.values(mag),toplam:{1:tp(1),7:tp(7),30:tp(30)},tik:{1:tk(1),7:tk(7),30:tk(30)},liste:ham.listeler||{}};
+}
+let SIF='';
+async function analizYenile(tazele){
+  if(tazele&&SIF){try{GIZ=await coz(SIF)}catch(e){}}
+  const z=GIZ;if(!z)return;
+  if(!z.bagli){$('analiz').innerHTML=`<div class="uyari">Ziyaret istatistikleri henüz bağlı değil. Sayaç anahtarı eklendiğinde burada görünecek.</div>`;$('canli').hidden=true;return}
+  if(!z.ham){$('analiz').innerHTML=`<div class="hata">${esc(z.hata||'İstatistikler şu an alınamadı.')}</div>`;return}
+  SON=z.zaman?new Date(z.zaman):null;const dk=SON?(Date.now()-SON)/60000:1e9;
+  const c=$('canli');c.className='canli'+(dk<45?'':' eski');c.querySelector('span').textContent='Güncelleme: '+(SON?once(SON):'—');
+  ciz(isle(z.ham));
+}
+function cubuk(l,an){const mx=Math.max(1,...l.map(x=>x[1]));return l.length?`<div class="cubuk">${l.map(([a,n])=>`<div><span title="${esc(a)}">${esc(a)}</span><b>${say(n)}</b><em><s style="width:${Math.max(2,n/mx*100)}%"></s></em></div>`).join('')}</div>`:`<p class="mut">${an||'Henüz veri yok.'}</p>`}
+const DAD={1:'Bugün',7:'Son 7 gün',30:'Son 30 gün'};
+function ciz(a){
+  const k=DONEM,oran=a.toplam[k]?Math.round(a.tik[k]/a.toplam[k]*100):0,mx=Math.max(1,...a.seri.map(x=>x.s)),smx=Math.max(1,...a.saat);
+  const urun=a.urunler.filter(u=>u[k]).sort((x,y)=>y[k]-x[k]).slice(0,50),mag=a.mag.filter(m=>m[k]).sort((x,y)=>y[k]-x[k]);
+  const sayf=a.sayfalar.filter(s=>s[k]).sort((x,y)=>y[k]-x[k]).slice(0,20);
+  const L=n=>(a.liste[n]||[]).map(x=>[x.name||'(bilinmiyor)',+x.count||0]);
+  const sh=new Date(Date.now()+3*3600e3).getUTCHours();
+  $('analiz').innerHTML=`
+  <div class="secim" role="group" aria-label="Dönem">${[1,7,30].map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===k}">${DAD[d]}</button>`).join('')}</div>
+  <div class="kartlar" style="margin-top:12px">
+    <div class="kart"><span>Ziyaret · ${DAD[k].toLocaleLowerCase('tr-TR')}</span><b>${say(a.toplam[k])}</b><small>bugün ${say(a.toplam[1])}</small></div>
+    <div class="kart"><span>Mağazaya yönlendirme</span><b>${say(a.tik[k])}</b><small>"Mağazaya git" tıklaması</small></div>
+    <div class="kart"><span>Tıklama oranı</span><b>%${oran}</b><small>yönlendirme / ziyaret</small></div>
+    <div class="kart"><span>Son 30 gün</span><b>${say(a.toplam[30])}</b><small>${say(a.tik[30])} yönlendirme</small></div>
+  </div>
+  <h2>Günlük ziyaret (30 gün)</h2>
+  <div class="grafik" role="img" aria-label="Son 30 günün günlük ziyaret grafiği">${a.seri.map((x,i)=>`<div class="${i===29?'bu':''}" style="height:${x.s/mx*100}%" title="${x.g}: ${x.s}"></div>`).join('')}</div>
+  <div class="geks"><span>${new Date(a.seri[0].g).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</span><span>en yüksek ${say(mx)}</span><span>bugün</span></div>
+  <h2>Bugün saat saat</h2>
+  <div class="grafik" role="img" aria-label="Bugünün saatlik ziyaret grafiği">${a.saat.map((v,i)=>`<div class="${i===sh?'bu':''}" style="height:${v/smx*100}%" title="${i}:00 → ${v}"></div>`).join('')}</div>
+  <div class="geks"><span>00:00</span><span>12:00</span><span>23:00</span></div>
+  <h2>En çok tıklanan ürünler</h2>
+  ${urun.length?`<div class="kutu tbl urun"><table><thead><tr><th>Ürün</th><th>Tıklama</th></tr></thead><tbody>${urun.map(u=>`<tr><td>${u.pid?`<a href="/urun/${esc(u.pid.replace(/^p-/,''))}/" target="_blank" rel="noopener">${esc(u.ad)}</a>`:esc(u.ad)}<small>${Object.entries(u.m).filter(x=>x[1][k]).sort((x,y)=>y[1][k]-x[1][k]).map(([m,v])=>esc(m)+' '+say(v[k])).join(' · ')}</small></td><td>${say(u[k])}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Bu dönemde henüz ürün tıklaması yok.</p>'}
+  <h2>Mağazalara gönderilen ziyaretçi</h2>
+  ${cubuk(mag.map(m=>[m.ad,m[k]]),'Bu dönemde henüz yönlendirme yok.')}
+  <h2>En çok görüntülenen sayfalar</h2>
+  ${cubuk(sayf.map(s=>[s.ad||s.yol,s[k]]))}
+  <div class="ikili"><div><h2>Ziyaretçiler nereden geliyor</h2>${cubuk(L('toprefs'))}</div><div><h2>Şehir / ülke</h2>${cubuk(L('locations'))}</div>
+  <div><h2>Cihaz</h2>${cubuk(L('systems'))}</div><div><h2>Tarayıcı</h2>${cubuk(L('browsers'))}</div></div>
+  <p class="mut" style="margin-top:14px">Kaynak, cihaz ve konum bilgileri son 30 günü gösterir.</p>`;
+  $('analiz').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{DONEM=+b.dataset.d;ciz(a)});
+}
 
-const TUR={schedule:'Gece taraması',workflow_dispatch:'Elle başlatılan tarama',push:'Site güncellemesi'};
-al('https://api.github.com/repos/rossoeko54/trendbaby/actions/workflows/site.yml/runs?per_page=8').then(d=>{
-  const r=d&&d.workflow_runs;
-  if(!r){$('calisma').innerHTML='<p class="mut">Tarama bilgisi şu an alınamadı. Biraz sonra sayfayı yenile.</p>';return}
-  $('calisma').innerHTML=r.map(x=>{
-    const durum=x.status!=='completed'?['r-run','Çalışıyor']:x.conclusion==='success'?['r-ok','Başarılı']:x.conclusion==='cancelled'?['r-run','Durduruldu']:['r-err','Hata'];
-    const sure=x.status==='completed'?Math.max(1,Math.round((new Date(x.updated_at)-new Date(x.run_started_at||x.created_at))/60000))+' dk sürdü':once(x.run_started_at||x.created_at).replace('önce','önce başladı');
-    return`<a href="${esc(x.html_url)}" target="_blank" rel="noopener"><b>${TUR[x.event]||esc(x.event)}</b><span class="rozet ${durum[0]}">${durum[1]}</span><small>${tarih(x.created_at)} · ${sure}</small></a>`;
-  }).join('');
-});
-
-$('ziyaret').innerHTML=GC
-  ?`<p class="mut">Ziyaretçi sayısı, en çok bakılan sayfalar ve "Mağazaya git" tıklamaları GoatCounter panelinde görünür. Çerez kullanılmaz, kişisel veri tutulmaz.</p><a class="btn" href="https://${encodeURIComponent(GC)}.goatcounter.com" target="_blank" rel="noopener">Ziyaretçi panelini aç</a>`
-  :`<div class="uyari">Ziyaretçi sayacı henüz bağlı değil. goatcounter.com'da ücretsiz hesap açıp kodunu (örneğin <b>trendbaby</b>) bana yazdığında ziyaretçi sayısı ve en çok tıklanan ürünler burada görünecek.</div>`;
+/* ---- Site içeriği ---- */
+function baslat(){
+  analizYenile();setInterval(()=>{if(!document.hidden)analizYenile(true)},120000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)analizYenile(true)});
+  Promise.all([al('/fiyatlar.json'),al('/saticilar.json')]).then(([f,s])=>{
+    if(!f||!Array.isArray(f.urunler)){$('ozet').innerHTML='<span class="hata">Fiyat dosyası okunamadı.</span>';return}
+    const U=f.urunler,ilanSay=U.reduce((a,u)=>a+u.teklifler.length,0);
+    const SI=(s&&s.ilanlar)||{},satli=new Set(Object.keys(SI));
+    const kat={},mag={};
+    for(const k of f.kategoriler||[])kat[k.kategori]={ad:ADLAR[k.kategori]||k.ad,u:0,i:0,s:0,min:Infinity};
+    for(const u of U){
+      const k=kat[u.kategori]||(kat[u.kategori]={ad:u.kategori,u:0,i:0,s:0,min:Infinity});
+      k.u++;k.i+=u.teklifler.length;k.min=Math.min(k.min,u.en_ucuz);
+      if(u.teklifler.some(t=>satli.has((t.url||'').split('?')[0])))k.s++;
+      const enUcuz=u.teklifler[0]&&u.teklifler[0].magaza;const gorulen=new Set();
+      for(const t of u.teklifler){const m=t.magaza||'?';const x=mag[m]||(mag[m]={i:0,u:0,e:0});x.i++;if(!gorulen.has(m)){x.u++;gorulen.add(m)}}
+      if(enUcuz)mag[enUcuz].e++;
+    }
+    const satToplam=Object.values(kat).reduce((a,k)=>a+k.s,0);
+    $('ozet').textContent=`Son fiyat güncellemesi: ${tarih(f.guncelleme)} (${once(f.guncelleme)}). Sonraki otomatik güncelleme bu gece 00:00.`;
+    $('kartlar').innerHTML=[
+      ['Ürün',say(U.length),`${Object.keys(kat).length} kategori`],
+      ['İlan',say(ilanSay),`${Object.keys(mag).length} mağaza`],
+      ['Satıcı bilgisi',say(satToplam),`ürün · %${U.length?Math.round(satToplam/U.length*100):0}`],
+      ['Satıcı taraması',s&&s.guncelleme?once(s.guncelleme):'—',s&&s.guncelleme?tarih(s.guncelleme):'henüz yok']
+    ].map(([a,b,c])=>`<div class="kart"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
+    const kl=Object.values(kat).sort((a,b)=>b.u-a.u);
+    $('ktab').tBodies[0].innerHTML=kl.map(k=>`<tr><td>${esc(k.ad)}</td><td>${say(k.u)}</td><td>${say(k.i)}</td><td>${say(k.s)}</td><td>${k.min<Infinity?tl(k.min):'—'}</td></tr>`).join('');
+    $('ktab').tFoot.innerHTML=`<tr><td>Toplam</td><td>${say(U.length)}</td><td>${say(ilanSay)}</td><td>${say(satToplam)}</td><td></td></tr>`;
+    $('mtab').tBodies[0].innerHTML=Object.entries(mag).sort((a,b)=>b[1].i-a[1].i).map(([m,x])=>`<tr><td>${esc(m)}</td><td>${say(x.i)}</td><td>${say(x.u)}</td><td>${say(x.e)}</td></tr>`).join('');
+  });
+  const TUR={schedule:'Gece taraması',workflow_dispatch:'Elle başlatılan tarama',push:'Site güncellemesi'};
+  al('https://api.github.com/repos/rossoeko54/trendbaby/actions/workflows/site.yml/runs?per_page=8').then(d=>{
+    const r=d&&d.workflow_runs;
+    if(!r){$('calisma').innerHTML='<p class="mut">Tarama bilgisi şu an alınamadı. Biraz sonra sayfayı yenile.</p>';return}
+    $('calisma').innerHTML=r.map(x=>{
+      const durum=x.status!=='completed'?['r-run','Çalışıyor']:x.conclusion==='success'?['r-ok','Başarılı']:x.conclusion==='cancelled'?['r-run','Durduruldu']:['r-err','Hata'];
+      const sure=x.status==='completed'?Math.max(1,Math.round((new Date(x.updated_at)-new Date(x.run_started_at||x.created_at))/60000))+' dk sürdü':once(x.run_started_at||x.created_at).replace('önce','önce başladı');
+      return`<a href="${esc(x.html_url)}" target="_blank" rel="noopener"><b>${TUR[x.event]||esc(x.event)}</b><span class="rozet ${durum[0]}">${durum[1]}</span><small>${tarih(x.created_at)} · ${sure}</small></a>`;
+    }).join('');
+  });
+}
 </script>
 </body>
 </html>

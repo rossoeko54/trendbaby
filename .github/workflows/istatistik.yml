@@ -1,0 +1,36 @@
+name: Panel istatistikleri
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # yaklaşık 15 dakikada bir
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: istatistik
+  cancel-in-progress: true
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Istatistikleri topla ve sifrele
+        env:
+          ADMIN_SIFRE: ${{ secrets.ADMIN_SIFRE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          if [ -z "$ADMIN_SIFRE" ]; then echo "ADMIN_SIFRE yok, atlandi"; exit 0; fi
+          pip install -q cryptography
+          python istatistik.py /tmp/cikti
+          cd /tmp/cikti
+          git init -q -b istatistik
+          git add yonetim-veri.json
+          git -c user.name=trendbaby -c user.email=rossoeko54@users.noreply.github.com commit -qm "Panel verisi"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" istatistik

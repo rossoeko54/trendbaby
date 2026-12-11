@@ -913,9 +913,10 @@ if(GC){
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[rel~="sponsored"]');if(!a||!window.goatcounter||!window.goatcounter.count)return;
     let m='';try{m=new URL(a.href).hostname.replace(/^www\./,'')}catch(x){}
-    const ad=((a.closest('.row')||{}).querySelector?.('h3')||{}).textContent||'';
-    const urun=(document.querySelector('h1')||{}).textContent||'';
-    window.goatcounter.count({path:'magazaya-git/'+m,title:(urun+' · '+ad).slice(0,180),event:true});
+    const sat=((a.closest('.row')||{}).querySelector?.('.meta b')||{}).textContent||'';
+    const urun=((document.querySelector('h1')||{}).textContent||'').trim();
+    const pid=(YOL?yolId(location.pathname):location.hash.slice(1))||'diger';
+    window.goatcounter.count({path:'tikla/'+pid+'/'+m,title:(urun+' → '+m+(sat?' ('+sat.trim()+')':'')).slice(0,180),event:true});
   });
 }
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
