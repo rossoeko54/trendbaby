@@ -532,7 +532,7 @@ function satSatiri(x,i,mn,p){
   const ad=x.t||(p&&(p.baslik||p.name))||x.ad,img=x.img||(p&&p.img)||'';
   return`<div class="row">
       <div class="who">${img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.ad.charAt(0))}">`:`<span class="th ph" aria-hidden="true">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}<div class="txt">${i===0?'<span class="best">En uygun</span>':'<span class="best alt">Alternatif</span>'}<h3>${esc(ad)}</h3><span class="meta smeta">${sAv(x.ad)}<span>Satıcı: <b>${esc(x.ad)}</b>${x.m&&x.m!==x.ad?` · ${esc(x.m)}`:''}</span></span><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
-      <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span>${x.p>mn?`<span class="fk">+${tl0(x.p-mn)} ₺</span>`:''}</div>
+      <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
       <div class="go"><span>${x.m&&x.m!==x.ad?esc(x.m)+' mağazası':esc(x.m||'Mağaza')+' sitesi'}</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
 }
 function saticiSayfasi(p){
@@ -551,7 +551,7 @@ function product(p){
     <div class="sum${p.max>p.min?'':' iki'}"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div>${p.max>p.min?`<div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fiyat farkı</span><b>${tl0(p.max-p.min)} ₺</b></div>`:`<div><span>${c.real?'İlan':'Mağaza'}</span><b>${o.length}</b></div>`}</div>
     <div class="list">${o.map((x,i)=>`<div class="row">
       <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0&&o.length>1?'<span class="best">En ucuz</span>':''}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}${x.kb||x.pu?`<span class="rozet">${x.kb?'<span class="kb">Kargo bedava</span>':''}${x.pu?`<span class="pu" aria-label="${String(x.pu).replace('.',',')} puan, ${x.yo} değerlendirme"><b aria-hidden="true">★</b> ${String(x.pu).replace('.',',')} <small aria-hidden="true">(${x.yo.toLocaleString('tr-TR')})</small></span>`:''}</span>`:''}</div></div>
-      <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span>${x.p>p.min?`<span class="fk">+${tl0(x.p-p.min)} ₺</span>`:''}</div>
+      <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
       <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:`<a class="btn" href="#${p.id}">${ETIKET}Mağazaya git</a>`}</div></div>`).join('')}</div>`}${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki diğer ürünler</h2>
     <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.baslik||x.name)}</h3><span class="min">${x.offers.length} ${x.real?'ilan':'mağaza'} · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
