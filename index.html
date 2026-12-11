@@ -80,6 +80,7 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .fvr .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--mut)}
 .izkut{max-width:760px;background:#fff8db;border-radius:14px;padding:4px 14px;margin-top:14px}
 .msg{margin:0;font-size:14px;min-height:1em}
+.seo{background:var(--card)}.seo h2{font-size:22px;margin-bottom:8px}.seo p{max-width:75ch;color:var(--mut);margin:0 0 10px}.seol{display:flex;flex-wrap:wrap;gap:8px}.seol a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--ink);text-decoration:none}
 .perks{margin:0;padding:12px 0 0 18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .drawer h4{margin:16px 14px 6px;font:900 15px Nunito,sans-serif;color:#fff;background:var(--gr,#1d3a8a);border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:8px}.drawer h4 svg{width:22px;height:22px}
 .drawer a{display:flex;align-items:center;min-height:46px;padding:0 20px;color:var(--ink);text-decoration:none;font-weight:700;border-left:4px solid transparent}
@@ -498,6 +499,16 @@ function bosEkle(){
   }
   drawer();
 }
+function katYazi(c){
+  const ps=prods(c);if(!ps.length)return'';
+  const m=cheap(c),mx=ps.reduce((a,p)=>p.min>a?p.min:a,0),mr={};for(const p of ps)if(p.b&&p.b!=='Diğer')mr[p.b]=(mr[p.b]||0)+1;
+  const ust=Object.entries(mr).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+  const af=ust.map(b=>aileler(c).filter(f=>f.b===b).sort((x,y)=>x.min-y.min)[0]).filter(Boolean);
+  return`<section class="band seo"><div class="in"><h2>${esc(c.n)} fiyatları</h2>
+    <p>TrendBaby'de şu an <b>${ps.length} ${esc(c.n.toLocaleLowerCase('tr-TR'))}</b> ürününün fiyatı karşılaştırılıyor. En ucuz ${esc(c.n.toLocaleLowerCase('tr-TR'))} <b>${tl0(m.min)} TL</b>${m.b&&m.b!=='Diğer'?` ile ${esc(m.b)}`:''}, en pahalısı ${tl0(mx)} TL. Fiyatlar her gece mağazalardan otomatik alınır${GUN?` (son güncelleme: ${esc(GUN)})`:''}; ürünler en ucuzdan pahalıya sıralanır ve her ürün için en uygun satıcılar gösterilir.</p>
+    ${ust.length?`<p>En çok ürünü olan markalar: ${ust.map(esc).join(', ')}.</p>`:''}
+    ${af.length?`<div class="seol">${af.map(f=>`<a href="#${f.vars.length>1?f.id:f.vars[0].id}">${esc(f.name)}</a>`).join('')}</div>`:''}</div></section>`;
+}
 function cat(c){
   if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:''};
   const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps);
@@ -519,6 +530,7 @@ function cat(c){
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="list" id="list"></div>${note(c)}</div></section>
+  ${katYazi(c)}
   <section class="band"><div class="in"><h2>Diğer Anne &amp; Bebek kategorileri</h2>
     <div class="rel">${C.filter(x=>x.id!==c.id&&vis(x)).sort(sira).map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div></div></section>`;
   if(c.sz){
@@ -658,17 +670,75 @@ function iletisimForm(){
     location.href='mailto:'+SAHIP.eposta+'?subject='+encodeURIComponent('TrendBaby – '+konu)+'&body='+encodeURIComponent(govde);
   });
 }
+const YOL=!!document.querySelector('meta[name="tb-yol"]'),KOK='https://trendbaby.com.tr';
+const CAPA=id=>/^g-/.test(id)||id==='anne-bebek'||id==='kategoriler';
+function idYol(id){if(!id)return'/';if(id.startsWith('p-'))return'/urun/'+id.slice(2)+'/';if(id.startsWith('a-'))return'/seri/'+id.slice(2)+'/';if(CAPA(id))return'/#'+id;return'/'+id+'/'}
+function yolId(y){const m=String(y).match(/^\/(?:(urun|seri)\/)?([a-z0-9-]+)\/?$/);return m?(m[1]==='urun'?'p-':m[1]==='seri'?'a-':'')+m[2]:''}
+function linkler(k,zorla){if(!YOL&&!zorla)return;(k||document).querySelectorAll('a[href^="#"]').forEach(a=>{a.setAttribute('href',idYol(a.getAttribute('href').slice(1)))})}
+let kaydir=true;
 function route(){
-  const h=location.hash.slice(1),f=A[h],p=f?null:P[h],c=p||f?null:C.find(x=>x.id===h);
-  cur=null;if(YASAL[h]){yasal(h);window.scrollTo(0,0);return}
-  if(f){aile(f);document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+f.c.id));window.scrollTo(0,0);return}
-  if(h==='favoriler'){favSayfa();window.scrollTo(0,0);return}
+  let h=location.hash.slice(1),anc=h;
+  if(YOL){const y=yolId(location.pathname);
+    if(h&&!CAPA(h)&&!y){history.replaceState(null,'',idYol(h));route();return}
+    h=y;anc=location.hash.slice(1)}
+  ciz(h,anc);linkler(document);seoUygula(h);
+  if(YOL&&typeof sayac==='function')setTimeout(sayac,300);
+}
+function ciz(h,anc){
+  const sk=kaydir;kaydir=true;const yukari=()=>{if(sk)window.scrollTo(0,0)};
+  const f=A[h],p=f?null:P[h],c=p||f?null:C.find(x=>x.id===h);
+  const isa=id=>a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id||a.getAttribute('href')===idYol(id));
+  cur=null;if(YASAL[h]){yasal(h);yukari();return}
+  if(f){aile(f);document.querySelectorAll('#drawer a').forEach(isa(f.c.id));yukari();return}
+  if(h==='favoriler'){favSayfa();yukari();return}
   p?(product(p),document.querySelectorAll('[data-fav]').forEach(favBtn)):c?(prods(c).length?cat(c):bosKat(c)):home();
   const on=p?p.c.id:c?c.id:h||'kategoriler';
-  document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on));
-  const el=!c&&!p&&h&&document.getElementById(h);
+  document.querySelectorAll('#drawer a').forEach(isa(on));
+  const el=!c&&!p&&anc&&document.getElementById(anc);
   if(el&&el.tagName==='DETAILS'){el.open=true;ACIK.add(el.dataset.ac)}
-  el?el.scrollIntoView():window.scrollTo(0,0);
+  el?el.scrollIntoView():yukari();
+}
+const YIL=new Date().getFullYear();
+const bas=t=>String(t).split(' ').map(w=>w.charAt(0).toLocaleUpperCase('tr-TR')+w.slice(1)).join(' ');
+const kis=(t,n)=>t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t;
+const mk=(ad,id,url)=>({'@type':'ListItem',position:id,name:ad,item:url});
+function iz(l){return{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:l.map((x,i)=>mk(x[0],i+1,KOK+x[1]))}}
+function seo(h){
+  const f=A[h],p=f?null:P[h],c=p||f?null:C.find(x=>x.id===h),S='TrendBaby',ab=['Anne & Bebek','/'];
+  if(YASAL[h])return{t:YASAL[h][0]+' | '+S,d:YASAL[h][0]+' – TrendBaby anne ve bebek ürünleri fiyat karşılaştırma sitesi.',u:idYol(h)};
+  if(h==='favoriler')return{t:'Favorilerim | '+S,d:'Favori ürünlerin ve fiyatları.',u:'/favoriler/',ni:1};
+  if(p){const ad=p.baslik||p.name,n=p.offers.length+((p.sat&&p.sat.length)||0),u=idYol(p.id);
+    return{t:kis(`${ad} Fiyatı – En Ucuz ${tl0(p.min)} TL`,62)+' | '+S,d:kis(`${ad} en ucuz ${tl0(p.min)} TL. ${n>1?n+' satıcı ve mağaza fiyatını':'Fiyatını'} karşılaştır, en uygun teklife git. Fiyatlar her gece güncellenir.`,158),u,img:p.img,
+      ld:[{'@context':'https://schema.org','@type':'Product',name:ad,image:p.img?[p.img]:undefined,brand:p.b&&p.b!=='Diğer'?{'@type':'Brand',name:p.b}:undefined,category:p.c.n,url:KOK+u,
+        offers:{'@type':'AggregateOffer',priceCurrency:'TRY',lowPrice:+p.min.toFixed(2),highPrice:+Math.max(p.max||p.min,p.min).toFixed(2),offerCount:Math.max(1,n)}},
+        iz([ab,[anaOf(p.c),'/#'+gSlug(anaOf(p.c))],[p.c.n,idYol(p.c.id)],[ad,u]])]}}
+  if(f){const u=idYol(f.id),mn=Math.min(...f.vars.map(v=>v.min));
+    return{t:kis(`${f.name} Fiyatları – En Ucuz ${tl0(mn)} TL`,62)+' | '+S,d:kis(`${f.name}: ${f.vars.length} seçenek, en ucuz ${tl0(mn)} TL. Tüm boyut ve numaraların en uygun satıcılarını karşılaştır.`,158),u,img:f.img,
+      ld:[{'@context':'https://schema.org','@type':'ItemList',name:f.name,itemListElement:f.vars.slice(0,30).map((v,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(v.id)}))},
+        iz([ab,[anaOf(f.c),'/#'+gSlug(anaOf(f.c))],[f.c.n,idYol(f.c.id)],[f.name,u]])]}}
+  if(c){const u=idYol(c.id),ps=prods(c);
+    if(!ps.length)return{t:`${bas(c.n)} Fiyatları | ${S}`,d:`${c.n} fiyatları yakında TrendBaby'de.`,u,ni:1};
+    const m=cheap(c),mr=[...new Set(ps.map(x=>x.b).filter(b=>b&&b!=='Diğer'))].slice(0,4),ilk=aileler(c).sort((x,y)=>x.min-y.min).slice(0,20);
+    const B=bas(c.n),t1=`${B} Fiyatları ${YIL} – En Ucuz ${B}`;
+    return{t:(t1.length<=50?t1:`${B} Fiyatları ${YIL}`)+' | '+S,
+      d:kis(`${c.n} fiyatlarını karşılaştır: ${ps.length} ürün, en ucuz ${tl0(m.min)} TL${m.b&&m.b!=='Diğer'?' ('+m.b+')':''}. ${mr.length?mr.join(', ')+' ve diğer markalar':'Tüm markalar'} en ucuzdan pahalıya. Fiyatlar her gece güncellenir.`,158),u,img:m.img,
+      ld:[{'@context':'https://schema.org','@type':'ItemList',name:c.n+' fiyatları',numberOfItems:ps.length,itemListElement:ilk.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.vars.length>1?x.id:x.vars[0].id)}))},
+        iz([ab,[anaOf(c),'/#'+gSlug(anaOf(c))],[c.n,u]])]}}
+  const top=Object.values(P).filter(x=>x.real).length;
+  return{t:'TrendBaby – Bebek Bezi, Mama ve Bebek Ürünlerinde En Ucuz Fiyat',d:`${top?top.toLocaleString('tr-TR')+' anne ve bebek ürününün':'Anne ve bebek ürünlerinin'} fiyatını karşılaştır: bebek bezi, bebek maması, ıslak mendil, bebek arabası, oto koltuğu ve daha fazlası. Fiyatlar her gece güncellenir.`,u:'/',
+    ld:[{'@context':'https://schema.org','@type':'WebSite',name:'TrendBaby',url:KOK+'/',inLanguage:'tr-TR'},{'@context':'https://schema.org','@type':'Organization',name:'TrendBaby',legalName:'Baştürk E-Ticaret',url:KOK+'/',email:SAHIP.eposta}]};
+}
+function metaYaz(sec,ad,v,ozellik){let m=document.head.querySelector(sec);if(!v){if(m)m.remove();return}if(!m){m=document.createElement('meta');m.setAttribute(ozellik?'property':'name',ad);document.head.appendChild(m)}m.setAttribute('content',v)}
+function seoUygula(h){
+  let s;try{s=seo(h)}catch(e){return}
+  document.title=s.t;metaYaz('meta[name="description"]','description',s.d);
+  metaYaz('meta[property="og:title"]','og:title',s.t,1);metaYaz('meta[property="og:description"]','og:description',s.d,1);
+  metaYaz('meta[property="og:url"]','og:url',KOK+s.u,1);metaYaz('meta[property="og:image"]','og:image',s.img||'',1);
+  metaYaz('meta[name="robots"]','robots',s.ni?'noindex,follow':'');
+  let l=document.head.querySelector('link[rel="canonical"]');if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l)}l.href=KOK+s.u;
+  document.head.querySelectorAll('script[type="application/ld+json"]').forEach(x=>x.remove());
+  for(const j of s.ld||[]){const x=document.createElement('script');x.type='application/ld+json';x.textContent=JSON.stringify(j).replace(/</g,'\\u003c');document.head.appendChild(x)}
+  return s;
 }
 const ACIK=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.ac)d.open?ACIK.add(d.dataset.ac):ACIK.delete(d.dataset.ac)},true);
@@ -782,7 +852,7 @@ lg.addEventListener('click',e=>{const t=e.target;
   if(t.closest('#gGiris'))googleGiris();
   else if(t.closest('#cikis'))firebase.auth().signOut();
   else if(t.closest('#hsil'))hesapSil();
-  else if(t.closest('a[href^="#"]'))login(false)});
+  else if(t.closest('a[href^="#"],a[href^="/"]'))login(false)});
 document.addEventListener('change',e=>{if(e.target.matches('[data-izin]'))izinDegis(e.target.checked)});
 /* Favoriler */
 function favBtn(b){const on=!!(HES&&HES.favoriler&&HES.favoriler[b.dataset.fav]);b.setAttribute('aria-pressed',on);b.innerHTML=HSVG+(on?'Favorilerde':'Favorilere ekle')}
@@ -821,18 +891,25 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(fa
 app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur);if($('mpanel')&&!$('mpanel').hidden)brandList(cur)});
 document.addEventListener('click',e=>{document.querySelectorAll('.msel').forEach(m=>{const p=m.querySelector('.mpanel');if(p&&!p.hidden&&!m.contains(e.target)){p.hidden=true;m.querySelector('.mbtn').setAttribute('aria-expanded',false)}})});
 addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&(t.classList.contains('big')||t.classList.contains('bimg')))t.remove()},true);
-aileKur();addEventListener('hashchange',route);route();
+aileKur();addEventListener('hashchange',route);
+if(YOL){addEventListener('popstate',route);
+  document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest('a[href^="/"]');if(!a||a.target||a.hasAttribute('download'))return;
+    const u=new URL(a.href);if(u.origin!==location.origin||/\.(html|json|xml|txt)$/.test(u.pathname))return;
+    e.preventDefault();if(u.pathname+u.hash!==location.pathname+location.hash)history.pushState(null,'',u.pathname+u.hash);route()});
+  new MutationObserver(()=>linkler(document)).observe(document.body,{childList:true,subtree:true});linkler(document)}
+else route();
 /* Ziyaretçi sayacı: GoatCounter (çerezsiz, kişisel veri tutmaz). GC boşken hiçbir şey yüklenmez. */
 function sayac(){
   if(!GC||!window.goatcounter||!window.goatcounter.count)return;
-  const h=location.hash.slice(1);
+  const h=YOL?location.pathname.replace(/^\//,''):location.hash.slice(1);
   window.goatcounter.count({path:'/'+(h||''),title:(document.querySelector('h1')||{}).textContent||document.title});
 }
 if(GC){
   window.goatcounter={no_onload:true};
   const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
   sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';sc.onload=()=>setTimeout(sayac,300);document.head.appendChild(sc);
-  addEventListener('hashchange',()=>setTimeout(sayac,300));
+  if(!YOL)addEventListener('hashchange',()=>setTimeout(sayac,300));
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[rel~="sponsored"]');if(!a||!window.goatcounter||!window.goatcounter.count)return;
     let m='';try{m=new URL(a.href).hostname.replace(/^www\./,'')}catch(x){}
@@ -842,7 +919,13 @@ if(GC){
   });
 }
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([al('fiyatlar.json'),al('saticilar.json'),al('kategoriler.json')]).then(([d,s,k])=>{if(Array.isArray(k))for(const x of k)if(x&&x.kategori)KR[x.kategori]=x;SAT=s&&s.ilanlar&&typeof s.ilanlar==='object'?s.ilanlar:{};if(yukle(d)){bosEkle();route()}});
+const KD=YOL?'/':'';
+const VERI=Promise.all([al(KD+'fiyatlar.json'),al(KD+'saticilar.json'),al(KD+'kategoriler.json')]).then(([d,s,k])=>{if(Array.isArray(k))for(const x of k)if(x&&x.kategori)KR[x.kategori]=x;SAT=s&&s.ilanlar&&typeof s.ilanlar==='object'?s.ilanlar:{};if(yukle(d)){bosEkle();if(YOL)kaydir=false;route();return true}if(YOL)route();return false});
+/* Sayfa üretimi (yalnızca derleme sırasında, ?yap=1) */
+if(/[?&]yap=1/.test(location.search))window.__TB={hazir:VERI,
+  rotalar:()=>{const l=[''];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const f of Object.values(A))if(f.real&&f.vars.length>1)l.push(f.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
+  ciz:id=>{history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));ciz(id,id);document.querySelectorAll('details.acc').forEach(d=>d.open=false);
+    const s=seo(id),k=app.cloneNode(true),dr=$('dlinks').cloneNode(true);linkler(k,1);linkler(dr,1);return{id,yol:idYol(id),html:k.innerHTML,drawer:dr.innerHTML,seo:s}}};
 }
 </script>
 </body>
