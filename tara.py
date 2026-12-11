@@ -46,12 +46,29 @@ def _baslik(a, metin):
     return re.sub(r"\s+", " ", metin).strip()
 
 
+SONRA_DEGIL = re.compile(r"\s*(?:kupon|'\s*ye|’\s*ye|ye\b|indirim|i̇ndirim|üzeri|uzeri)", re.I)
+ONCE_DEGIL = re.compile(r"(?:plus ile|ile)\s*$", re.I)
+
+
+def fiyatlari_bul(metin):
+    """Karttaki gerçek satış fiyatlarını bulur. Kupon tutarlarını ("50 TL Kupon"), indirim eşiklerini
+    ("100 TL'ye %1 İndirim"), Trendyol Plus üyelik fiyatını ve /kg, /adet birim fiyatlarını atlar."""
+    sonuc = []
+    for m in FIYAT_RE.finditer(metin):
+        if SONRA_DEGIL.match(metin, m.end()):
+            continue
+        if ONCE_DEGIL.search(metin[max(0, m.start() - 12):m.start()]):
+            continue
+        d = fiyat_cevir(m[1])
+        if d and d >= 1:
+            sonuc.append(d)
+    return sonuc
+
+
 def _fiyat(dugum):
-    """Kartın içindeki fiyatlardan en düşüğünü alır (indirimli / sepette fiyat). /kg ve /adet fiyatlarını atlar."""
+    """Kartın içindeki fiyatlardan en düşüğünü alır (indirimli / sepette fiyat)."""
     for _ in range(5):
-        metin = dugum.get_text(" ", strip=True)
-        degerler = [fiyat_cevir(m[1]) for m in FIYAT_RE.finditer(metin)]
-        degerler = [d for d in degerler if d and d >= 1]
+        degerler = fiyatlari_bul(dugum.get_text(" ", strip=True))
         if degerler:
             return min(degerler)
         if not dugum.parent:
