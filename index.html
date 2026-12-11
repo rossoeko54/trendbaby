@@ -201,6 +201,7 @@ footer p{max-width:75ch;margin:0 auto 8px;text-align:center}
 .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 auto 12px;max-width:75ch}
 .flinks a{color:var(--ink);font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .flinks a:hover{text-decoration:underline}
+.cform{display:grid;gap:14px;margin:18px 0 22px;padding:18px;background:var(--card);border-radius:16px}.cform label{display:grid;gap:6px;font-weight:700;font-size:15px}.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;min-height:48px;box-sizing:border-box;width:100%}.cform textarea{resize:vertical}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--field);outline-offset:1px}.cbtn{font:800 17px Nunito,sans-serif;background:var(--field);color:#fff;border:0;border-radius:12px;min-height:50px;cursor:pointer}.cmsg{margin:0;color:#b42318;font-weight:600;min-height:0}.cmsg:empty{display:none}.cnot{margin:0;font-size:14px;color:var(--mut)!important}
 .doc{max-width:72ch}.doc h2{font-size:21px;margin:26px 0 8px}.doc p,.doc li{color:var(--ink);line-height:1.65}.doc ul{padding-left:20px}.doc .upd{color:var(--mut);font-size:14px}.doc .bos{background:#fff3bf;border-radius:4px;padding:0 4px}
 </style>
 <footer>
@@ -391,7 +392,7 @@ function product(p){
     <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.name)}</h3><span class="min">${x.offers.length} mağaza · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
-const SAHIP={ad:'',eposta:''};
+const SAHIP={ad:'',eposta:'trendbabycomtr@gmail.com'};
 const bil=(v,ad)=>v?esc(v):`<span class="bos">[${ad} eklenecek]</span>`;
 const GUNCEL='11 Aralık 2026';
 const YASAL={
@@ -424,11 +425,34 @@ cerez:['Çerez Politikası',()=>`
 <h2>3. Üçüncü taraflar</h2><p>Ürün görselleri mağazaların sunucularından yüklenir ve bu sunucular kendi politikaları çerçevesinde teknik veri işleyebilir. Bir mağaza bağlantısına tıkladığında o sitenin çerez politikası geçerli olur.</p>
 <h2>4. Değişiklikler</h2><p>İleride analiz veya ortaklık çerezleri kullanılırsa, bunlar için önceden iznin alınır ve bu politika güncellenir.</p>`],
 iletisim:['İletişim',()=>`
-<p>Görüş, öneri ve talepler için bize e-posta ile ulaşabilirsin:</p><p><b>${bil(SAHIP.eposta,'e-posta adresi')}</b></p>
-<p>Bir ürünün fiyatı ya da bilgisi hatalıysa veya hak sahibi olarak bir içeriğin kaldırılmasını istiyorsan, ilgili ürünün adını yazman yeterli.</p>`]};
+<p>Görüş, öneri ya da bir sorun için aşağıdaki formu doldurabilirsin. Hatalı bir fiyat gördüysen ürünün adını yazman yeterli.</p>
+<form class="cform" id="cform" novalidate>
+<label>Adın<input id="c_ad" type="text" autocomplete="name" maxlength="80" required></label>
+<label>E-posta adresin<input id="c_ep" type="email" autocomplete="email" inputmode="email" maxlength="120" required></label>
+<label>Konu<select id="c_konu"><option>Öneri</option><option>Hatalı fiyat veya ürün bilgisi</option><option>Ürün ya da kategori isteği</option><option>İş birliği</option><option>Diğer</option></select></label>
+<label>Mesajın<textarea id="c_msj" rows="6" maxlength="3000" required></textarea></label>
+<p class="cmsg" id="cmsg" role="status"></p>
+<button class="cbtn" type="submit">Gönder</button>
+<p class="cnot">Gönder'e dokununca telefonundaki e-posta uygulaması mesajın hazır olarak açılır, oradan göndermen yeterli. Bilgilerin bu sitede saklanmaz.</p>
+</form>
+<p>Doğrudan e-posta da gönderebilirsin: <a href="mailto:${esc(SAHIP.eposta)}"><b>${esc(SAHIP.eposta)}</b></a></p>`]};
 function yasal(k){
   const [b,f]=YASAL[k];
-  app.innerHTML=`<section class="band hero"><div class="in doc"><div class="crumb"><a href="#kategoriler">Ana sayfa</a><span>/</span><span>${b}</span></div><h1>${b}</h1><p class="upd">Son güncelleme: ${GUNCEL}</p>${f()}</div></section>`;
+  app.innerHTML=`<section class="band hero"><div class="in doc"><div class="crumb"><a href="#kategoriler">Ana sayfa</a><span>/</span><span>${b}</span></div><h1>${b}</h1>${k==='iletisim'?'':`<p class="upd">Son güncelleme: ${GUNCEL}</p>`}${f()}</div></section>`;
+  if(k==='iletisim')iletisimForm();
+}
+function iletisimForm(){
+  const f=$('cform'),m=$('cmsg');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const ad=$('c_ad').value.trim(),ep=$('c_ep').value.trim(),konu=$('c_konu').value,msj=$('c_msj').value.trim();
+    if(!ad){m.textContent='Lütfen adını yaz.';$('c_ad').focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ep)){m.textContent='Geçerli bir e-posta adresi yaz.';$('c_ep').focus();return}
+    if(msj.length<5){m.textContent='Lütfen mesajını yaz.';$('c_msj').focus();return}
+    const govde=msj+'\n\n— \nAd: '+ad+'\nE-posta: '+ep;
+    m.textContent='E-posta uygulaman açılıyor…';
+    location.href='mailto:'+SAHIP.eposta+'?subject='+encodeURIComponent('TrendBaby – '+konu)+'&body='+encodeURIComponent(govde);
+  });
 }
 function route(){
   const h=location.hash.slice(1),p=P[h],c=p?null:C.find(x=>x.id===h);
