@@ -224,7 +224,7 @@ def kategori_tara(kat, sinir=None):
         if not yeni:
             if sayfa == 1:
                 HATA_SAYFASI.write_text(r.text, encoding="utf-8")
-                print(f"  İlk sayfada ilan bulunamadı. Sayfa {HATA_SAYFASI.name} dosyasına kaydedildi, bu dosyayı Claude'a gönder.")
+                print(f"  İlk sayfada ilan bulunamadı. Sayfa {HATA_SAYFASI.name} dosyasına kaydedildi, bu dosyayı incelemeye gönder.")
             break
         for il in yeni:
             il["magaza"] = "Trendyol"
