@@ -1,6 +1,2 @@
-
-===== https://www.babymall.com.tr =====
-robots.txt HTTP 403
-User-agent * kural sayısı: 0
-Site haritaları:
-Anne-bebek kategori adayları (0):
+https://www.gratis.com/ HTTP 200, 776502 karakter -> ornekler/w-gratis-com-.html
+robots izin vermiyor: https://www.babymall.com.tr/
