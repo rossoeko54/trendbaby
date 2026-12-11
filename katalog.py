@@ -141,6 +141,8 @@ def birlestir(ilanlar, grup, kategori):
             ayrilamayan.append(il["baslik"])
             continue
         u = urunler.setdefault(p["anahtar"], {**p, "kategori": kategori, "teklifler": []})
+        if il.get("url") and any(t.get("url") == il["url"] for t in u["teklifler"]):
+            continue  # aynı ilan birden fazla sayfada çıktıysa bir kez say
         u["teklifler"].append({k: il[k] for k in ("magaza", "fiyat", "url", "baslik", "resim") if il.get(k)})
     sonuc = []
     for u in urunler.values():
