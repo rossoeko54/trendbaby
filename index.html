@@ -106,7 +106,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .ana>h1,.ana>p.lead{text-align:center;margin-left:auto;margin-right:auto}
 .ana .search{margin:0 auto 8px;display:grid;justify-items:center;gap:10px}.ana .search input{width:100%;text-align:center;font-size:16px}.ana .search input::placeholder{font-size:14px}
 .sban{display:inline-flex;align-items:center;gap:6px;background:#1d3a8a;color:#fff;font:800 16px Nunito,sans-serif;border-radius:999px;padding:5px 16px 5px 7px}.sban svg{width:24px;height:24px}
-.ana .tiles,.ana #res{margin-left:auto;margin-right:auto;max-width:760px}.ana .grp{justify-content:space-between;align-items:center;max-width:760px;margin-left:auto;margin-right:auto}.ana .grp small.kban{display:inline-flex;align-items:center;gap:6px;background:#1d3a8a;color:#fff;font:800 14px Nunito,sans-serif;border-radius:999px;padding:4px 14px 4px 6px}.kban svg{width:22px;height:22px}
+.ana .tiles,.ana #res{margin-left:auto;margin-right:auto;max-width:760px}.ana .grp{justify-content:space-between;align-items:center;max-width:760px;margin-left:auto;margin-right:auto}.ana .grp small.kban{white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;background:#1d3a8a;color:#fff;font:800 14px Nunito,sans-serif;border-radius:999px;padding:4px 14px 4px 6px}.kban svg{width:22px;height:22px}@media(max-width:520px){.ana .grp small.kban{font-size:13px;padding:3px 11px 3px 5px}.kban svg{width:18px;height:18px}}
 #res .count{margin-top:14px}
 .search input{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .grp{font-size:22px;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
@@ -375,12 +375,12 @@ const DIGER='Diğer kategoriler';
 const anaOf=c=>(KR[c.id]&&KR[c.id].ana)||DIGER;
 const gSlug=g=>'g-'+norm(g).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function gruplar(){const l=[];for(const c of C.filter(vis).sort(sira)){const g=anaOf(c);if(!l.includes(g))l.push(g)}return l.sort((a,b)=>(a===DIGER)-(b===DIGER))}
-const vis=c=>prods(c).length&&(c.real||!C.some(x=>x.real))&&(!c.real||!Object.keys(KR).length||!!KR[c.id]);
+const vis=c=>(prods(c).length||c.bos)&&(c.real||!C.some(x=>x.real))&&(!c.real||!Object.keys(KR).length||!!KR[c.id]);
 const cheap=c=>prods(c).reduce((a,p)=>p.min<a.min?p:a);
 const note=c=>c&&c.real?`<p class="note">Fiyatlar mağazalardan otomatik alınır. Son güncelleme: ${esc(GUN)}. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>`:SAMPLE;
 const SAMPLE='<p class="note">Örnek veriler: marka, mağaza ve fiyatlar gerçek değildir, prototip için uydurulmuştur.</p>';
 
-const RENK={'kavanoz-mama':'#ab942a','kasik-mama':'#58ab2a','ek-besin':'#2aab66','sut-arttirici':'#2a86ab','mama-sandalyesi':'#a22aab','mama-onlugu':'#ab2a4a','alistirma-bardagi':'#ab742a','biberon-temizleyici':'#78ab2a','sterilizator':'#2aab47','yemek-seti':'#2aa5ab','buharli-pisirici':'#2a3cab','termal-canta':'#832aab','emzirme-onlugu':'#ab2a6a','emzirme-minderi':'#ab552a','gogus-kremi':'#2eab2a','park-yatak':'#ab352a','portbebe-kanguru':'#ab9f2a','yurutec':'#4dab2a','salincak':'#2aab71','besik':'#2a7bab','bebek-yatagi':'#432aab','nevresim':'#ab2aa9','oyuncak-sepeti':'#ab2a3f','cibinlik':'#ab7f2a','oyuncak-dolabi':'#6dab2a','bebek-odasi-mobilya':'#2aab51','oyun-mati':'#2a9bab','bebek-krem-yag':'#d9480f','bebek-sabunu':'#1971c2','bebek-deterjani':'#0c8599','bebek-cantasi':'#ae3ec9','bebek-taragi':'#e8590c','ates-olcer':'#c92a2a','burun-aspiratoru':'#2b8a3e','temizleme-pamugu':'#5c7cfa','buhar-makinesi':'#1098ad','bebek-bezi':'#1e6fd9','bebek-sutu':'#0b8a7a','puset':'#6f3fd8','oto-koltugu':'#d0481a','ana-kucagi':'#c2255c','islak-mendil':'#0f8aa3','biberon-emzik':'#b85c00','sampuan-banyo':'#5f3dc4','gogus-pompasi':'#a61e4d','gogus-pedi':'#9c36b5','sut-saklama':'#1971c2','lohusa-pedi':'#c2255c','catlak-kremi':'#7048e8','ek-gida':'#2b8a3e','pisik-kremi':'#e8590c'};
+const RENK={'bakim-seti':'#1971c2','bakim-ortusu':'#0c8599','pudra-kolonya':'#2b8a3e','dis-fircasi':'#e8590c','dis-macunu':'#c2255c','gunes-kremi':'#7048e8','camasir-yumusatici':'#d9480f','leke-cikarici':'#0b7285','damla-serum-sprey':'#5c940d','anne-bakim':'#ae3ec9','devam-sutu':'#1864ab','bebek-biskuvisi':'#a61e4d','bebek-corbasi':'#087f5b','bebek-icecek':'#9c36b5','biberon':'#e67700','emzik':'#364fc7','emzik-askisi':'#c92a2a','beslenme-aksesuari':'#2f9e44','mama-isitici':'#6741d9','telsiz-kamera':'#0b8a7a','koruyucu-tekstil':'#b85c00','koruyucu-kilit':'#4263eb','oda-aksesuari':'#d6336c','kavanoz-mama':'#ab942a','kasik-mama':'#58ab2a','ek-besin':'#2aab66','sut-arttirici':'#2a86ab','mama-sandalyesi':'#a22aab','mama-onlugu':'#ab2a4a','alistirma-bardagi':'#ab742a','biberon-temizleyici':'#78ab2a','sterilizator':'#2aab47','yemek-seti':'#2aa5ab','buharli-pisirici':'#2a3cab','termal-canta':'#832aab','emzirme-onlugu':'#ab2a6a','emzirme-minderi':'#ab552a','gogus-kremi':'#2eab2a','park-yatak':'#ab352a','portbebe-kanguru':'#ab9f2a','yurutec':'#4dab2a','salincak':'#2aab71','besik':'#2a7bab','bebek-yatagi':'#432aab','nevresim':'#ab2aa9','oyuncak-sepeti':'#ab2a3f','cibinlik':'#ab7f2a','oyuncak-dolabi':'#6dab2a','bebek-odasi-mobilya':'#2aab51','oyun-mati':'#2a9bab','bebek-krem-yag':'#d9480f','bebek-sabunu':'#1971c2','bebek-deterjani':'#0c8599','bebek-cantasi':'#ae3ec9','bebek-taragi':'#e8590c','ates-olcer':'#c92a2a','burun-aspiratoru':'#2b8a3e','temizleme-pamugu':'#5c7cfa','buhar-makinesi':'#1098ad','bebek-bezi':'#1e6fd9','bebek-sutu':'#0b8a7a','puset':'#6f3fd8','oto-koltugu':'#d0481a','ana-kucagi':'#c2255c','islak-mendil':'#0f8aa3','biberon-emzik':'#b85c00','sampuan-banyo':'#5f3dc4','gogus-pompasi':'#a61e4d','gogus-pedi':'#9c36b5','sut-saklama':'#1971c2','lohusa-pedi':'#c2255c','catlak-kremi':'#7048e8','ek-gida':'#2b8a3e','pisik-kremi':'#e8590c'};
 const IKON={'puset':'<path d="M14 30h34c0 9-7 14-17 14S14 39 14 30z"/><path d="M14 30C14 18 22 12 32 12v18"/><path d="M48 30l6-12"/><circle cx="22" cy="51" r="5"/><circle cx="42" cy="51" r="5"/>',
 'bebek-bezi':'<path d="M10 18h44v8c0 14-10 24-22 24S10 40 10 26z"/><path d="M10 26h10M44 26h10"/>','kulot-bez':'<path d="M10 18h44v8c0 14-10 24-22 24S10 40 10 26z"/>',
 'bebek-sutu':'<rect x="18" y="18" width="28" height="38" rx="4"/><path d="M18 27h28"/><path d="M25 10h14v8H25z"/>','ek-gida':'<path d="M18 26h28v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z"/><path d="M16 20h32v6H16z"/>',
@@ -391,6 +391,7 @@ const VARS='<path d="M32 52S12 40 12 25a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 15-2
 const ikon=id=>`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${IKON[id]||VARS}</svg>`;
 const renk=id=>RENK[id]||'#1d3a8a';
 function tile(c){
+  if(!prods(c).length)return `<a class="ban" href="#${c.id}" style="--c:${renk(c.id)}"><span class="bt"><h3>${esc(c.n)}</h3><span class="bm">Fiyatlar bu gece eklenecek</span><span class="bn">Yakında</span></span><span class="bi">${ikon(c.id)}</span></a>`;
   const m=cheap(c),res=prods(c).filter(p=>p.img).sort((x,y)=>x.min-y.min).slice(0,3);
   return `<a class="ban" href="#${c.id}" style="--c:${renk(c.id)}"><span class="bt"><h3>${esc(c.n)}</h3><span class="bm">En ucuz ${m.b&&m.b!=='Diğer'?esc(m.b)+' · ':''}${tl0(m.min)} ₺</span><span class="bn">${prods(c).length} ürün</span></span>
     <span class="bi">${res.length?res.map(p=>`<img class="bimg" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')+`<span class="bsv">${ikon(c.id)}</span>`:ikon(c.id)}</span></a>`;
@@ -465,6 +466,23 @@ function brandList(c){
   $('brands').innerHTML=l.length?l.map(([b,n])=>`<label class="mrow"><input type="checkbox" value="${esc(b)}" ${F.br.has(b)?'checked':''}><span>${esc(b)}</span><small>${n}</small></label>`).join(''):'<p class="mnone">Eşleşen marka yok.</p>';
 }
 function menuMarka(o){const p=$('mpanel');if(!p)return;if(o&&$('bpanel')){$('bpanel').hidden=true;$('bbtn').setAttribute('aria-expanded',false)}p.hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o){$('mq').value='';brandList(cur);$('mq').focus()}}
+function bosKat(c){
+  app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><span class="kik">${ikon(c.id)}</span><div class="in">
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><span>${esc(c.n)}</span></div>
+    <h1>${esc(c.n)}</h1><p class="lead">Bu kategori yeni eklendi. Ürünler ve fiyatlar gece taramasında (00:00) mağazalardan alınıp burada en ucuzdan pahalıya sıralanacak.</p></div></section>
+    <section class="band"><div class="in"><div class="empty">Fiyatlar henüz hazır değil. Birkaç saat sonra tekrar bak.</div></div></section>`;
+}
+function bosEkle(){
+  for(const [id,k] of Object.entries(KR)){
+    let c=C.find(x=>x.id===id);
+    if(c&&c.real&&prods(c).length)continue;
+    if(!c){c={id,g:'b',u:null,it:[]};C.push(c)}
+    for(const x of Object.keys(P))if(P[x].c===c)delete P[x];
+    for(const x of Object.keys(A))if(A[x].c===c)delete A[x];
+    Object.assign(c,{real:true,bos:true,sz:null,t:'',n:String(k.site_ad||k.ad||id)});
+  }
+  drawer();
+}
 function cat(c){
   if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:''};
   const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps);
@@ -629,7 +647,7 @@ function route(){
   const h=location.hash.slice(1),f=A[h],p=f?null:P[h],c=p||f?null:C.find(x=>x.id===h);
   cur=null;if(YASAL[h]){yasal(h);window.scrollTo(0,0);return}
   if(f){aile(f);document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+f.c.id));window.scrollTo(0,0);return}
-  p?product(p):c?cat(c):home();
+  p?product(p):c?(prods(c).length?cat(c):bosKat(c)):home();
   const on=p?p.c.id:c?c.id:h||'kategoriler';
   document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on));
   const el=!c&&!p&&h&&document.getElementById(h);
@@ -649,7 +667,7 @@ function yukle(d){
     let c=C.find(x=>x.id===kid);
     if(!c){c={id:kid,g:KAT[kid].g,n:KAT[kid].n,u:null,it:[]};C.splice(0,0,c)}
     for(const k of Object.keys(P))if(P[k].c===c)delete P[k];
-    c.real=true;c.t='';c.n=KAT[kid].n;c.g=KAT[kid].g;
+    c.real=true;c.bos=false;c.t='';c.n=KAT[kid].n;c.g=KAT[kid].g;
     const bez=kid==='bebek-bezi';
     for(const u of list){
       const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
@@ -708,7 +726,7 @@ if(GC){
   });
 }
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-Promise.all([al('fiyatlar.json'),al('saticilar.json'),al('kategoriler.json')]).then(([d,s,k])=>{if(Array.isArray(k))for(const x of k)if(x&&x.kategori)KR[x.kategori]=x;SAT=s&&s.ilanlar&&typeof s.ilanlar==='object'?s.ilanlar:{};if(yukle(d))route()});
+Promise.all([al('fiyatlar.json'),al('saticilar.json'),al('kategoriler.json')]).then(([d,s,k])=>{if(Array.isArray(k))for(const x of k)if(x&&x.kategori)KR[x.kategori]=x;SAT=s&&s.ilanlar&&typeof s.ilanlar==='object'?s.ilanlar:{};if(yukle(d)){bosEkle();route()}});
 }
 </script>
 </body>
