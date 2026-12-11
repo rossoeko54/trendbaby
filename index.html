@@ -101,7 +101,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .search input{border:0;background:#fff;color:#14213d}
 .grp{font-size:22px;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
 .grp small{font:600 14px "Nunito Sans",sans-serif;color:#bcc8f2}
-.tiles{display:grid;gap:8px;max-width:760px}
+.tiles{display:grid;gap:10px;max-width:760px}
 .tile{background:var(--row);color:var(--ink);text-decoration:none;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;box-shadow:0 2px 0 rgba(0,0,0,.18);min-height:64px}
 .tile:hover{transform:translateX(3px);transition:transform .15s}
 .tile h3{font-size:19px}
@@ -132,6 +132,21 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .clear{justify-self:start;background:transparent;border:0;color:inherit;text-decoration:underline;min-height:44px;cursor:pointer;font-weight:700;padding:0}
 .count{font-weight:700;color:#d6defa;margin:0 0 10px}
 .more-btn{min-height:48px;border:0;border-radius:12px;background:var(--tag);color:#1b1b1b;font-weight:800;cursor:pointer;margin-top:4px}
+.ban{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:116px;border-radius:18px;padding:16px 18px;color:#fff;text-decoration:none;overflow:hidden;
+  background:radial-gradient(circle at 88% 20%,rgba(255,255,255,.22) 0 46px,transparent 47px),radial-gradient(circle at 70% 110%,rgba(255,255,255,.12) 0 70px,transparent 71px),linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 68%,#000));box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.ban:hover{transform:translateY(-2px);transition:transform .15s}
+.bt{display:grid;gap:3px;min-width:0}.ban h3{font-size:clamp(20px,4vw,24px);color:#fff}
+.bm{font-size:14px;color:rgba(255,255,255,.92)}
+.bn{width:max-content;margin-top:4px;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.bi{display:flex;align-items:center;position:relative;padding-left:18px;color:rgba(255,255,255,.9)}
+.bi svg{width:76px;height:76px}
+.bimg{width:62px;height:62px;border-radius:12px;background:#fff;object-fit:contain;margin-left:-18px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bimg+.bimg{transform:translateY(6px)}.bimg+.bimg+.bimg{transform:none}
+.bsv{display:none}.bi:not(:has(.bimg)) .bsv{display:block}
+.hero.kat{position:relative;overflow:hidden;background:radial-gradient(circle at 92% 8%,rgba(255,255,255,.16) 0 90px,transparent 91px),linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 62%,#000))}
+.kik{position:absolute;right:max(4vw,10px);top:18px;width:clamp(90px,18vw,150px);color:rgba(255,255,255,.22);pointer-events:none}.kik svg{width:100%;height:auto}
+.hero.kat .in{position:relative}
+@media(max-width:520px){.bimg{width:50px;height:50px;margin-left:-16px}.bi svg{width:60px;height:60px}.ban{min-height:104px;padding:14px}}
 .arr{font:900 28px Nunito,sans-serif;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chips span{font-weight:700;margin-right:4px}
@@ -234,20 +249,34 @@ C.forEach((c,ci)=>c.it.forEach((i,k)=>{
 }));
 const prods=c=>Object.values(P).filter(p=>p.c===c);
 const thumb=p=>p.img?`<img class="th" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc((p.b||p.name||'?').charAt(0).toLocaleUpperCase('tr-TR'))}">`:`<span class="th ph" aria-hidden="true">${esc((p.b||p.name||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</span>`;
+const SIRA=['bebek-bezi','bebek-sutu','islak-mendil','puset','oto-koltugu','ana-kucagi','biberon-emzik','sampuan-banyo','gogus-pompasi'];
+const sira=(a,b)=>((SIRA.indexOf(a.id)+1)||99)-((SIRA.indexOf(b.id)+1)||99);
+const vis=c=>prods(c).length&&(c.real||!C.some(x=>x.real));
 const cheap=c=>prods(c).reduce((a,p)=>p.min<a.min?p:a);
 const note=c=>c&&c.real?`<p class="note">Fiyatlar mağazalardan otomatik alınır. Son güncelleme: ${esc(GUN)}. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>`:SAMPLE;
 const SAMPLE='<p class="note">Örnek veriler: marka, mağaza ve fiyatlar gerçek değildir, prototip için uydurulmuştur.</p>';
 
+const RENK={'bebek-bezi':'#1e6fd9','bebek-sutu':'#0b8a7a','puset':'#6f3fd8','oto-koltugu':'#d0481a','ana-kucagi':'#c2255c','islak-mendil':'#0f8aa3','biberon-emzik':'#b85c00','sampuan-banyo':'#5f3dc4','gogus-pompasi':'#a61e4d','gogus-pedi':'#9c36b5','sut-saklama':'#1971c2','lohusa-pedi':'#c2255c','catlak-kremi':'#7048e8','ek-gida':'#2b8a3e','pisik-kremi':'#e8590c'};
+const IKON={'puset':'<path d="M14 30h34c0 9-7 14-17 14S14 39 14 30z"/><path d="M14 30C14 18 22 12 32 12v18"/><path d="M48 30l6-12"/><circle cx="22" cy="51" r="5"/><circle cx="42" cy="51" r="5"/>',
+'bebek-bezi':'<path d="M10 18h44v8c0 14-10 24-22 24S10 40 10 26z"/><path d="M10 26h10M44 26h10"/>','kulot-bez':'<path d="M10 18h44v8c0 14-10 24-22 24S10 40 10 26z"/>',
+'bebek-sutu':'<rect x="18" y="18" width="28" height="38" rx="4"/><path d="M18 27h28"/><path d="M25 10h14v8H25z"/>','ek-gida':'<path d="M18 26h28v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z"/><path d="M16 20h32v6H16z"/>',
+'oto-koltugu':'<path d="M20 12c8 0 10 6 10 14v14h16c4 0 6 3 6 6v6H22c-5 0-8-4-8-9V18c0-4 2-6 6-6z"/>','ana-kucagi':'<path d="M12 36c0 10 9 16 20 16s20-6 20-16z"/><path d="M14 36c2-14 10-22 20-22"/><path d="M18 26c8-6 20-6 28 4"/>',
+'islak-mendil':'<rect x="10" y="20" width="44" height="28" rx="8"/><ellipse cx="32" cy="25" rx="10" ry="4"/><path d="M28 23c2-6 8-8 12-6"/>','biberon-emzik':'<path d="M26 8h12v8H26z"/><path d="M24 16h16l2 6v30a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V22z"/><path d="M22 32h8M22 40h8"/>',
+'sampuan-banyo':'<rect x="20" y="22" width="24" height="34" rx="6"/><path d="M28 22v-8h8v8M36 14h8"/><circle cx="48" cy="9" r="3"/><circle cx="55" cy="17" r="2"/>','gogus-pompasi':'<path d="M14 18a14 10 0 0 1 28 0z"/><path d="M28 18v8"/><rect x="20" y="26" width="16" height="28" rx="4"/><path d="M42 30h8v6"/>'};
+const VARS='<path d="M32 52S12 40 12 25a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 15-20 27-20 27z"/>';
+const ikon=id=>`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${IKON[id]||VARS}</svg>`;
+const renk=id=>RENK[id]||'#1d3a8a';
 function tile(c){
-  const m=cheap(c);
-  return `<a class="tile" href="#${c.id}"><span><h3>${c.n}</h3><span class="min">En ucuz ${esc(m.b)} · ${tl0(m.min)} ₺ · ${prods(c).length} ürün</span></span><span class="arr" aria-hidden="true">›</span></a>`;
+  const m=cheap(c),res=prods(c).filter(p=>p.img).sort((x,y)=>x.min-y.min).slice(0,3);
+  return `<a class="ban" href="#${c.id}" style="--c:${renk(c.id)}"><span class="bt"><h3>${esc(c.n)}</h3><span class="bm">En ucuz ${m.b&&m.b!=='Diğer'?esc(m.b)+' · ':''}${tl0(m.min)} ₺</span><span class="bn">${prods(c).length} ürün</span></span>
+    <span class="bi">${res.length?res.map(p=>`<img class="bimg" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')+`<span class="bsv">${ikon(c.id)}</span>`:ikon(c.id)}</span></a>`;
 }
 function tiles(){
   const w=norm(q).trim().split(/\s+/).filter(Boolean);
   if(q!==sonQ){goster=60;sonQ=q}
   $('groups').hidden=!!w.length;$('res').hidden=!w.length;
-  if(!w.length){for(const g of ['b','a'])$('t-'+g).innerHTML=C.filter(c=>c.g===g&&prods(c).length).map(tile).join('');return}
-  const r=Object.values(P).filter(p=>{const t=norm(`${p.name} ${p.b} ${p.c.n} ${G[p.c.g]}`),k=t.split(/[\s,×·'’()\-\/]+/);
+  if(!w.length){for(const g of ['b','a'])$('t-'+g).innerHTML=C.filter(c=>c.g===g&&vis(c)).sort(sira).map(tile).join('');return}
+  const r=Object.values(P).filter(p=>vis(p.c)).filter(p=>{const t=norm(`${p.name} ${p.b} ${p.c.n} ${G[p.c.g]}`),k=t.split(/[\s,×·'’()\-\/]+/);
     return w.every(x=>/^\d+\+?$/.test(x)?k.includes(x):t.includes(x))}).sort((x,y)=>x.min-y.min);
   $('rc').textContent=r.length?`${r.length} ürün bulundu · en ucuzdan pahalıya`:'';
   $('rl').innerHTML=r.length?r.slice(0,goster).map(p=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.name)}</h3><span class="min">${p.c.n} · ${p.offers.length} ${p.real?'ilan':'mağaza'} · en ucuz ${tl0(p.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')
@@ -261,10 +290,10 @@ function home(){
     <label class="search">Ürün ara<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Örneğin Pamukçuk 4 numara, göğüs pompası" value=""></label>
     <div id="res" hidden><p class="count" id="rc" aria-live="polite"></p><div class="tiles" id="rl"></div></div>
     <div id="groups">
-    <h2 class="grp" id="bebek">Bebek <small>${C.filter(c=>c.g==='b').length} kategori</small></h2><div class="tiles" id="t-b"></div>
-    <h2 class="grp" id="anne">Anne <small>${C.filter(c=>c.g==='a').length} kategori</small></h2><div class="tiles" id="t-a"></div>
+    <h2 class="grp" id="bebek">Bebek <small>${C.filter(c=>c.g==='b'&&vis(c)).length} kategori</small></h2><div class="tiles" id="t-b"></div>
+    <h2 class="grp" id="anne">Anne <small>${C.filter(c=>c.g==='a'&&vis(c)).length} kategori</small></h2><div class="tiles" id="t-a"></div>
     </div>
-    ${C.some(c=>c.real)?`<p class="note">${C.filter(c=>c.real).map((c,i)=>i?low(c.n):c.n).join(' ve ')} fiyatları gerçek ve her gece güncellenir (son güncelleme: ${esc(GUN)}). Diğer kategoriler henüz örnek veridir.</p>`:SAMPLE}</div></section>`;
+    ${C.some(c=>c.real)?`<p class="note">Fiyatlar her gece otomatik güncellenir (son güncelleme: ${esc(GUN)}).</p>`:SAMPLE}</div></section>`;
   $('q').value=q;tiles();
   $('q').addEventListener('input',e=>{q=e.target.value;tiles()});
   $('rl').addEventListener('click',e=>{if(e.target.id==='dahafazla'){goster+=60;tiles()}});
@@ -294,7 +323,7 @@ function menuMarka(o){const p=$('mpanel');if(!p)return;p.hidden=!o;$('mbtn').set
 function cat(c){
   if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:''};
   const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps);
-  app.innerHTML=`<section class="band hero"><div class="in">
+  app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><span class="kik">${ikon(c.id)}</span><div class="in">
     <div class="crumb"><a href="#kategoriler">Tüm kategoriler</a><span>/</span><a href="#${c.g==='b'?'bebek':'anne'}">${G[c.g]}</a><span>/</span><span>${c.n}</span></div>
     <h1>${c.n}</h1><p class="lead">${c.sz?'Bedeni seç, istersen marka ve fiyatla daralt.':'Marka ve fiyatla daralt.'} Ürünler en ucuzdan pahalıya sıralı.</p>
     <div class="filters">
@@ -311,7 +340,7 @@ function cat(c){
     <p class="count" id="count" aria-live="polite"></p>
     <div class="list" id="list"></div>${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${G[c.g]} grubundaki diğer kategoriler</h2>
-    <div class="rel">${C.filter(x=>x.g===c.g&&x.id!==c.id).map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div></div></section>`;
+    <div class="rel">${C.filter(x=>x.g===c.g&&x.id!==c.id&&vis(x)).map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div></div></section>`;
   if(c.sz)$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;try{localStorage.setItem('bb-size',size)}catch(e){}
     $('sizes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===size));rows(c);if(!$('mpanel').hidden)brandList(c)});
   $('mbtn').addEventListener('click',()=>menuMarka($('mpanel').hidden));
@@ -326,7 +355,7 @@ function cat(c){
 }
 function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,6);
-  app.innerHTML=`<section class="band hero"><div class="in">
+  app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><span class="kik">${ikon(p.c.id)}</span><div class="in">
     <div class="crumb"><a href="#kategoriler">Tüm kategoriler</a><span>/</span><a href="#${c.g==='b'?'bebek':'anne'}">${G[c.g]}</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
     ${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(p.name)}</h1><p class="lead">${o.length} ${c.real?'ilanda':'mağazada'} satılıyor. Fiyatlar en ucuzdan pahalıya sıralı.</p>
     <div class="sum"><div><span>En ucuz</span><b>${tl0(p.min)} ₺</b></div><div><span>En pahalı</span><b>${tl0(p.max)} ₺</b></div><div><span>Fark</span><b>${tl0(p.max-p.min)} ₺</b></div></div>
@@ -346,7 +375,7 @@ function route(){
   const el=!c&&!p&&h&&document.getElementById(h);
   el?el.scrollIntoView():window.scrollTo(0,0);
 }
-function drawer(){$('dlinks').innerHTML=['b','a'].map(g=>`<h4>${G[g]}</h4>`+C.filter(c=>c.g===g&&prods(c).length).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')).join('')}
+function drawer(){$('dlinks').innerHTML=['b','a'].map(g=>`<h4>${G[g]}</h4>`+C.filter(c=>c.g===g&&vis(c)).sort(sira).map(c=>`<a href="#${c.id}">${c.n}</a>`).join('')).join('')}
 drawer();
 let KAT={'bebek-bezi':{n:'Bebek bezi',g:'b'},'bebek-sutu':{n:'Bebek sütü',g:'b'}};
 function yukle(d){
@@ -391,7 +420,7 @@ document.addEventListener('click',e=>{if(!lg.hidden&&!lg.contains(e.target)&&!us
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(false);else if(document.body.classList.contains('open'))menu(false)});
 app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur);if($('mpanel')&&!$('mpanel').hidden)brandList(cur)});
 document.addEventListener('click',e=>{const p=$('mpanel');if(p&&!p.hidden&&!e.target.closest('.msel'))menuMarka(false)});
-addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&t.classList.contains('big'))t.remove()},true);
+addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&(t.classList.contains('big')||t.classList.contains('bimg')))t.remove()},true);
 addEventListener('hashchange',route);route();
 fetch('fiyatlar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(yukle(d))route()}).catch(()=>{});
 }
