@@ -553,6 +553,7 @@ function product(p){
     <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.baslik||x.name)}</h3><span class="min">${x.offers.length} ${x.real?'ilan':'mağaza'} · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
+const GC=''; // GoatCounter kodu; boşken ziyaretçi sayacı kapalı (yonetim.html'deki ile aynı olmalı)
 const SAHIP={ad:'',eposta:'trendbabycomtr@gmail.com'};
 const bil=(v,ad)=>v?esc(v):`<span class="bos">[${ad} eklenecek]</span>`;
 const GUNCEL='11 Aralık 2026';
@@ -581,7 +582,7 @@ kvkk:['KVKK Aydınlatma Metni',()=>`
 <h2>7. Başvuru</h2><p>Bu haklarla ilgili taleplerini ${bil(SAHIP.eposta,'e-posta adresi')} adresine yazılı olarak iletebilirsin. Talebin en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>`],
 cerez:['Çerez Politikası',()=>`
 <p>Bu politika, trendbaby.com.tr sitesinde çerez ve benzeri teknolojilerin kullanımını açıklar.</p>
-<h2>1. Çerez kullanıyor muyuz?</h2><p>Hayır. TrendBaby çerez kullanmaz ve ziyaretçi takibi ya da reklam amaçlı izleme yapmaz.</p>
+<h2>1. Çerez kullanıyor muyuz?</h2><p>Hayır. TrendBaby çerez kullanmaz ve reklam amaçlı izleme yapmaz.</p>${GC?'<h2>Ziyaret istatistikleri</h2><p>Kaç kişinin siteyi ziyaret ettiğini ve hangi mağaza bağlantılarına tıklandığını toplu olarak görmek için GoatCounter kullanılır. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni tanımlayan bir bilgi tutmaz; yalnızca ziyaret edilen sayfa, tarayıcı türü, ekran boyutu ve ülke gibi toplu bilgiler sayılır.</p>':''}
 <h2>2. Tarayıcıda saklanan bilgi</h2><p>Bebek bezi kategorisinde seçtiğin beden, bir sonraki ziyaretinde hatırlanması için tarayıcının yerel depolama alanında saklanır. Bu bilgi kimliğinle ilişkilendirilmez ve sunucuya gönderilmez. Tarayıcı ayarlarından site verilerini temizleyerek silebilirsin.</p>
 <h2>3. Üçüncü taraflar</h2><p>Ürün görselleri mağazaların sunucularından yüklenir ve bu sunucular kendi politikaları çerçevesinde teknik veri işleyebilir. Bir mağaza bağlantısına tıkladığında o sitenin çerez politikası geçerli olur.</p>
 <h2>4. Değişiklikler</h2><p>İleride analiz veya ortaklık çerezleri kullanılırsa, bunlar için önceden iznin alınır ve bu politika güncellenir.</p>`],
@@ -677,6 +678,25 @@ app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return
 document.addEventListener('click',e=>{document.querySelectorAll('.msel').forEach(m=>{const p=m.querySelector('.mpanel');if(p&&!p.hidden&&!m.contains(e.target)){p.hidden=true;m.querySelector('.mbtn').setAttribute('aria-expanded',false)}})});
 addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&(t.classList.contains('big')||t.classList.contains('bimg')))t.remove()},true);
 aileKur();addEventListener('hashchange',route);route();
+/* Ziyaretçi sayacı: GoatCounter (çerezsiz, kişisel veri tutmaz). GC boşken hiçbir şey yüklenmez. */
+function sayac(){
+  if(!GC||!window.goatcounter||!window.goatcounter.count)return;
+  const h=location.hash.slice(1);
+  window.goatcounter.count({path:'/'+(h||''),title:(document.querySelector('h1')||{}).textContent||document.title});
+}
+if(GC){
+  window.goatcounter={no_onload:true};
+  const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';sc.onload=()=>setTimeout(sayac,300);document.head.appendChild(sc);
+  addEventListener('hashchange',()=>setTimeout(sayac,300));
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[rel~="sponsored"]');if(!a||!window.goatcounter||!window.goatcounter.count)return;
+    let m='';try{m=new URL(a.href).hostname.replace(/^www\./,'')}catch(x){}
+    const ad=((a.closest('.row')||{}).querySelector?.('h3')||{}).textContent||'';
+    const urun=(document.querySelector('h1')||{}).textContent||'';
+    window.goatcounter.count({path:'magazaya-git/'+m,title:(urun+' · '+ad).slice(0,180),event:true});
+  });
+}
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 Promise.all([al('fiyatlar.json'),al('saticilar.json'),al('kategoriler.json')]).then(([d,s,k])=>{if(Array.isArray(k))for(const x of k)if(x&&x.kategori)KR[x.kategori]=x;SAT=s&&s.ilanlar&&typeof s.ilanlar==='object'?s.ilanlar:{};if(yukle(d))route()});
 }
