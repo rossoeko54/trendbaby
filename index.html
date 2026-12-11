@@ -131,6 +131,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .range input{border:0;background:#fff;color:#14213d}
 .clear{justify-self:start;background:transparent;border:0;color:inherit;text-decoration:underline;min-height:44px;cursor:pointer;font-weight:700;padding:0}
 .count{font-weight:700;color:#d6defa;margin:0 0 10px}
+.more-btn{min-height:48px;border:0;border-radius:12px;background:var(--tag);color:#1b1b1b;font-weight:800;cursor:pointer;margin-top:4px}
 .arr{font:900 28px Nunito,sans-serif;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chips span{font-weight:700;margin-right:4px}
@@ -218,8 +219,9 @@ const $=id=>document.getElementById(id),app=$('app');
 const tl=v=>v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const tl0=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:0});
 const low=s=>s.toLocaleLowerCase('tr-TR');
+const norm=s=>low(String(s)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
-let cur=null,size='4',GUN='',q='',F={id:'',br:new Set(),lo:'',hi:''};
+let goster=60,sonQ='',cur=null,size='4',GUN='',q='',F={id:'',br:new Set(),lo:'',hi:''};
 try{const s=localStorage.getItem('bb-size');if(s)size=s}catch(e){}
 C.forEach(c=>{if(c.sz)c.sz=c.sz.map(String)});
 const P={},ST=['Mağaza A','Mağaza B','Mağaza C','Mağaza D','Mağaza E','Mağaza F'],FX=[0,.03,.05,.08,.11,.14];
@@ -241,14 +243,16 @@ function tile(c){
   return `<a class="tile" href="#${c.id}"><span><h3>${c.n}</h3><span class="min">En ucuz ${esc(m.b)} · ${tl0(m.min)} ₺ · ${prods(c).length} ürün</span></span><span class="arr" aria-hidden="true">›</span></a>`;
 }
 function tiles(){
-  const w=low(q).trim().split(/\s+/).filter(Boolean);
+  const w=norm(q).trim().split(/\s+/).filter(Boolean);
+  if(q!==sonQ){goster=60;sonQ=q}
   $('groups').hidden=!!w.length;$('res').hidden=!w.length;
   if(!w.length){for(const g of ['b','a'])$('t-'+g).innerHTML=C.filter(c=>c.g===g&&prods(c).length).map(tile).join('');return}
-  const r=Object.values(P).filter(p=>{const t=low(`${p.name} ${p.c.n} ${G[p.c.g]}`),k=t.split(/[\s,×·]+/);
-    return w.every(x=>/^\d+$/.test(x)?k.includes(x):t.includes(x))}).sort((x,y)=>x.min-y.min);
+  const r=Object.values(P).filter(p=>{const t=norm(`${p.name} ${p.b} ${p.c.n} ${G[p.c.g]}`),k=t.split(/[\s,×·'’()\-\/]+/);
+    return w.every(x=>/^\d+\+?$/.test(x)?k.includes(x):t.includes(x))}).sort((x,y)=>x.min-y.min);
   $('rc').textContent=r.length?`${r.length} ürün bulundu · en ucuzdan pahalıya`:'';
-  $('rl').innerHTML=r.length?r.slice(0,40).map(p=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.name)}</h3><span class="min">${p.c.n} · ${p.offers.length} mağaza · en ucuz ${tl0(p.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')
-    :`<div class="empty">"${q.trim().replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')}" için ürün bulunamadı. Marka adını ya da ürün türünü yazmayı dene.</div>`;
+  $('rl').innerHTML=r.length?r.slice(0,goster).map(p=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.name)}</h3><span class="min">${p.c.n} · ${p.offers.length} ${p.real?'ilan':'mağaza'} · en ucuz ${tl0(p.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')
+      +(r.length>goster?`<button type="button" class="more-btn" id="dahafazla">Daha fazla göster (${r.length-goster} ürün daha)</button>`:'')
+    :`<div class="empty">"${esc(q.trim())}" için ürün bulunamadı. Marka adını ya da ürün türünü yazmayı dene.</div>`;
 }
 function home(){
   app.innerHTML=`<section class="band hero" id="kategoriler"><div class="in">
@@ -263,6 +267,7 @@ function home(){
     ${C.some(c=>c.real)?`<p class="note">${C.filter(c=>c.real).map((c,i)=>i?low(c.n):c.n).join(' ve ')} fiyatları gerçek ve her gece güncellenir (son güncelleme: ${esc(GUN)}). Diğer kategoriler henüz örnek veridir.</p>`:SAMPLE}</div></section>`;
   $('q').value=q;tiles();
   $('q').addEventListener('input',e=>{q=e.target.value;tiles()});
+  $('rl').addEventListener('click',e=>{if(e.target.id==='dahafazla'){goster+=60;tiles()}});
 }
 function rows(c){
   if(c.sz&&!c.sz.includes(size))size=c.sz[0];
@@ -281,8 +286,8 @@ function rows(c){
 function brandList(c){
   const say={};for(const p of prods(c))if(!c.sz||p.s===size)say[p.b]=(say[p.b]||0)+1;
   for(const b of F.br)say[b]??=0;
-  const q=low($('mq').value.trim());
-  const l=Object.entries(say).filter(([b])=>!q||low(b).includes(q)).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'tr'));
+  const q=norm($('mq').value.trim());
+  const l=Object.entries(say).filter(([b])=>!q||norm(b).includes(q)).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'tr'));
   $('brands').innerHTML=l.length?l.map(([b,n])=>`<label class="mrow"><input type="checkbox" value="${esc(b)}" ${F.br.has(b)?'checked':''}><span>${esc(b)}</span><small>${n}</small></label>`).join(''):'<p class="mnone">Eşleşen marka yok.</p>';
 }
 function menuMarka(o){const p=$('mpanel');if(!p)return;p.hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o){$('mq').value='';brandList(cur);$('mq').focus()}}
