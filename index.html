@@ -488,14 +488,17 @@ function aile(f){
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
     ${f.img?`<img class="big" src="${esc(f.img)}" alt="${esc(f.name)}" referrerpolicy="no-referrer">`:''}<h1>${esc(f.name)}</h1>
     <p class="lead">${nums.length>1?'Numarayı seç. ':''}Her seçeneğin en ucuz fiyatı gösteriliyor, en ucuzdan pahalıya sıralı.</p>
-    ${nums.length>1?`<div class="numsec" role="group" aria-label="Numara seç">${['hepsi',...nums].map(n=>`<button type="button" class="nb" data-n="${esc(n)}" aria-pressed="${n===secili}">${n==='hepsi'?'Tümü':esc(n)+' Numara'} <small>${n==='hepsi'?f.vars.length:say(n)}</small></button>`).join('')}</div>`:''}
+    ${nums.length>1?`<div class="filters"><div class="fl"><span class="ft" id="nlbl">Numara</span>
+      <div class="msel"><button type="button" class="mbtn" id="nbtn" aria-expanded="false" aria-controls="npanel" aria-labelledby="nlbl nsec"><span id="nsec">${secili==='hepsi'?'Tüm numaralar':esc(secili)+' Numara'}</span><span aria-hidden="true">▾</span></button>
+      <div class="mpanel" id="npanel" hidden><div class="mlist" role="listbox" aria-label="Numara seç">${['hepsi',...nums].map(n=>`<button type="button" role="option" class="mrow bz nb" data-n="${esc(n)}" aria-selected="${n===secili}"><span class="rad" aria-hidden="true"></span><span>${n==='hepsi'?'Tüm numaralar':esc(n)+' Numara'}</span><small>${n==='hepsi'?f.vars.length:say(n)}</small></button>`).join('')}</div></div></div></div></div>`:''}
     <p class="count" id="fcount">${liste.length} seçenek${liste.length>SAYFA?` · sayfa ${pg}/${Math.ceil(liste.length/SAYFA)}`:''}</p>
     <div class="list" id="flist">${parca.map((v,i)=>`<div class="row vrow">
       <div class="who">${thumb(v)}<div class="txt"><span class="etk">${i===0&&pg===1?'<span class="best">En uygun</span>':''}${v.num&&secili==='hepsi'?`<span class="best alt">${esc(v.num)} Numara</span>`:''}</span><h3><a href="#${v.id}">${esc(etiket(v))}</a></h3><span class="meta">${(v.sat||v.offers).length} satıcı</span></div></div>
       <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(v.min)} <small>₺</small></span></div>
       <div class="sat"><ul>${v.sat?v.sat.slice(0,3).map(x=>`<li><span class="sad">${esc(x.ad)}</span>${x.pu?`<span class="spu">Puan ${pf(x.pu)}</span>`:''}${x.kb?'<span class="skb">Kargo bedava</span>':''}</li>`).join(''):v.offers.slice(0,3).map(x=>`<li><span class="sad">${esc(x.s)}</span>${x.pu?`<span class="spu">★ ${pf(x.pu)}</span>`:''}${x.kb?'<span class="skb">Kargo bedava</span>':''}</li>`).join('')}${(v.sat||v.offers).length>3?`<li class="sd">+${(v.sat||v.offers).length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">${ETIKET}Satıcıları gör</a></div></div>`).join('')}${sayfalar(liste.length,pg)}</div>${note(c)}
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
-  const ns=app.querySelector('.numsec');
+  if($('nbtn')){$('nbtn').addEventListener('click',()=>{const o=$('npanel').hidden;$('npanel').hidden=!o;$('nbtn').setAttribute('aria-expanded',o)})}
+  const ns=$('npanel');
   if(ns)ns.addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;fNum[f.id]=b.dataset.n;fPg[f.id]=1;try{localStorage.setItem('tb-num-'+c.id,b.dataset.n)}catch(e){}aile(f);$('fcount').scrollIntoView({block:'start'})});
   $('flist').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;fPg[f.id]=+b.dataset.pg;aile(f);$('fcount').scrollIntoView({block:'start'})});
 }
