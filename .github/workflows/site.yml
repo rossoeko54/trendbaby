@@ -64,4 +64,10 @@ jobs:
         with:
           path: .
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # GitHub bazen "No artifacts named github-pages" hatası veriyor; bekleyip bir kez daha dene
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
