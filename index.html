@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrendBaby prototipi</title>
 <meta name="claude:search" content="Anne ve bebek ürünleri (giyim hariç) için fiyat karşılaştırma sitesinin çalışan prototipi. Bebek bezi, ıslak mendil, ek gıda, puset, göğüs pompası, göğüs pedi gibi kategorilere ayrılmış; her kategori ürünleri markalarıyla en ucuzdan pahalıya sıralar, marka ve fiyat aralığı filtresi var. Market raf etiketini andıran sarı fiyat etiketleri, koyu mavi bant. Akakçe ya da Cimri benzeri, dar kategorili fiyat karşılaştırma sitesi.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: sıcak ama pratik bir para aracı; anne-babaya güven veren, net.
    IDEA: market rafındaki sarı fiyat etiketi; her ürün bir raf etiketi gibi.
    PICTURE: kategori rafı ilk ekranda; her kategoride sarı etiketlerde büyük fiyat.
    COLOUR and TYPE: koyu mavi bant, beyaz zemin, raf etiketi sarısı; Nunito 800 + Nunito Sans.
    LAYOUT: ana sayfa kategori ızgarası, her kategori kendi sayfası (#bebek-bezi gibi). */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#14213d,#eef1fb);--mut:light-dark(#56627f,#a9b3cf);--field:light-dark(#1d3a8a,#13275e);--tag:#ffd84d;--card:light-dark(#f3f5fb,#151d40);--line:light-dark(#e1e6f1,#28325c);--row:light-dark(#fff,#1a2452)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#14213d;--mut:#56627f;--field:#1d3a8a;--tag:#ffd84d;--card:#f3f5fb;--line:#e1e6f1;--row:#fff}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
@@ -92,29 +91,29 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 </aside>
 
 <style>
-.hero{background:var(--field);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero{background:var(--bg);color:var(--ink);padding-top:clamp(20px,3vw,40px)}
 .hero h1{font-size:clamp(32px,5vw,48px)}
-.hero p.lead{color:#d6defa;max-width:62ch;margin:10px 0 18px;font-size:17px}
-.hero .note{color:#bcc8f2;margin-top:14px}
+.hero p.lead{color:var(--mut);max-width:62ch;margin:10px 0 18px;font-size:17px}
+.hero .note{color:var(--mut);margin-top:14px}
 .search{max-width:560px;margin-bottom:8px;font-size:16px}
 #res .count{margin-top:14px}
-.search input{border:0;background:#fff;color:#14213d}
+.search input{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .grp{font-size:22px;margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
-.grp small{font:600 14px "Nunito Sans",sans-serif;color:#bcc8f2}
+.grp small{font:600 14px "Nunito Sans",sans-serif;color:var(--mut)}
 .tiles{display:grid;gap:10px;max-width:760px}
-.tile{background:var(--row);color:var(--ink);text-decoration:none;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;box-shadow:0 2px 0 rgba(0,0,0,.18);min-height:64px}
+.tile{background:var(--row);color:var(--ink);text-decoration:none;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border:1px solid var(--line);box-shadow:0 2px 6px rgba(20,33,61,.06);min-height:64px}
 .tile:hover{transform:translateX(3px);transition:transform .15s}
 .tile h3{font-size:19px}
 .tile .min{font-size:14px;color:var(--mut)}
 .un{display:inline-block;width:max-content;background:var(--tag);color:#1b1b1b;font-weight:800;font-size:13px;border-radius:6px;padding:2px 8px;white-space:nowrap}
-.empty{background:rgba(255,255,255,.1);border-radius:14px;padding:18px;color:#dfe6ff}
-.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;margin-bottom:10px;color:#bcc8f2}
-.crumb a{color:#fff;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.empty{background:var(--card);border-radius:14px;padding:18px;color:var(--mut)}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;margin-bottom:10px;color:var(--mut)}
+.crumb a{color:var(--ink);font-weight:700;min-height:32px;display:inline-flex;align-items:center}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
-.filters{display:grid;gap:14px;margin-bottom:14px;background:rgba(255,255,255,.08);border-radius:16px;padding:14px 16px}
+.filters{display:grid;gap:14px;margin-bottom:14px;background:var(--card);border-radius:16px;padding:14px 16px}
 .fl{display:grid;gap:6px}.ft{font-weight:800}
 .msel{position:relative;max-width:360px}
-.mbtn{min-height:44px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;color:#14213d;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
+.mbtn{min-height:44px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
 .mpanel{position:absolute;z-index:15;left:0;right:0;top:calc(100% + 6px);background:var(--bg);color:var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px;display:grid;gap:8px}
 .mpanel[hidden]{display:none}
 .mlist{max-height:min(300px,50vh);overflow-y:auto;display:grid;overscroll-behavior:contain}
@@ -122,15 +121,19 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .mrow:hover{background:var(--card)}
 .mrow input{width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:#1d3a8a}
 .mrow small{color:var(--mut);font-size:13px}
+.bz{width:100%;border:0;background:transparent;color:var(--ink);text-align:left;font:600 16px "Nunito Sans",sans-serif}
+.bz[aria-selected=true]{background:var(--card);font-weight:800}
+.rad{width:20px;height:20px;border-radius:50%;border:2px solid #9aa6c3;display:inline-block}
+.bz[aria-selected=true] .rad{border-color:#1d3a8a;box-shadow:inset 0 0 0 4px #fff;background:#1d3a8a}
 .mnone{margin:8px 6px;color:var(--mut)}
 .mfoot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
 .mfoot button{min-height:44px;border:0;background:transparent;font-weight:800;color:var(--ink);cursor:pointer;padding:0 8px}
 .mchips{display:flex;flex-wrap:wrap;gap:6px}.mchips:empty{display:none}
 .mchips button{min-height:36px;border:0;border-radius:999px;background:var(--tag);color:#1b1b1b;font-weight:800;padding:0 12px;cursor:pointer}
 .range{display:flex;gap:8px;align-items:center;max-width:360px}
-.range input{border:0;background:#fff;color:#14213d}
+.range input{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .clear{justify-self:start;background:transparent;border:0;color:inherit;text-decoration:underline;min-height:44px;cursor:pointer;font-weight:700;padding:0}
-.count{font-weight:700;color:#d6defa;margin:0 0 10px}
+.count{font-weight:700;color:var(--mut);margin:0 0 10px}
 .more-btn{min-height:48px;border:0;border-radius:12px;background:var(--tag);color:#1b1b1b;font-weight:800;cursor:pointer;margin-top:4px}
 .ban{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:116px;border-radius:18px;padding:16px 18px;color:#fff;text-decoration:none;overflow:hidden;
   background:radial-gradient(circle at 88% 20%,rgba(255,255,255,.22) 0 46px,transparent 47px),radial-gradient(circle at 70% 110%,rgba(255,255,255,.12) 0 70px,transparent 71px),linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 68%,#000));box-shadow:0 3px 0 rgba(0,0,0,.22)}
@@ -143,17 +146,18 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .bimg{width:62px;height:62px;border-radius:12px;background:#fff;object-fit:contain;margin-left:-18px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .bimg+.bimg{transform:translateY(6px)}.bimg+.bimg+.bimg{transform:none}
 .bsv{display:none}.bi:not(:has(.bimg)) .bsv{display:block}
-.hero.kat{position:relative;overflow:hidden;background:radial-gradient(circle at 92% 8%,rgba(255,255,255,.16) 0 90px,transparent 91px),linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 62%,#000))}
-.kik{position:absolute;right:max(4vw,10px);top:18px;width:clamp(90px,18vw,150px);color:rgba(255,255,255,.22);pointer-events:none}.kik svg{width:100%;height:auto}
+.hero.kat{position:relative;overflow:hidden;background:var(--bg);border-top:6px solid var(--c)}
+.hero.kat h1{color:var(--c)}
+.kik{position:absolute;right:max(4vw,10px);top:18px;width:clamp(90px,18vw,150px);color:color-mix(in srgb,var(--c) 22%,transparent);pointer-events:none}.kik svg{width:100%;height:auto}
 .hero.kat .in{position:relative}
 @media(max-width:520px){.bimg{width:50px;height:50px;margin-left:-16px}.bi svg{width:60px;height:60px}.ban{min-height:104px;padding:14px}}
 .arr{font:900 28px Nunito,sans-serif;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chips span{font-weight:700;margin-right:4px}
-.chips button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.chips button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:800;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--tag);border-color:var(--tag);color:#1b1b1b}
 .list{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--row);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--row);color:var(--ink);border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 2px 6px rgba(20,33,61,.06)}
 .row .who{padding:12px 16px;display:flex;align-items:center;gap:12px}
 .txt{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
 .th{flex:none;width:56px;height:56px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line)}
@@ -172,8 +176,8 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .row[href]{text-decoration:none}.row[href]:hover{box-shadow:0 0 0 3px var(--tag)}
 .more{color:var(--ink);font-weight:800;min-height:44px;display:flex;align-items:center}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin-bottom:14px}
-.sum div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;display:grid}
-.sum span{font-size:13px;color:#bcc8f2}.sum b{font:900 clamp(18px,3.5vw,24px) Nunito,sans-serif;white-space:nowrap}
+.sum div{background:var(--card);border-radius:12px;padding:10px 12px;display:grid}
+.sum span{font-size:13px;color:var(--mut)}.sum b{font:900 clamp(18px,3.5vw,24px) Nunito,sans-serif;white-space:nowrap}
 .go a{color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center}
 @media(max-width:520px){.price{min-width:118px;padding:10px 12px}.row .who{padding:12px}}
 </style>
@@ -186,11 +190,16 @@ input,select{width:100%;min-height:44px;border-radius:10px;border:1.5px solid va
 .rel a{border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:700}
 .rel a:hover{border-color:var(--ink)}
 footer{background:var(--card);padding:28px max(5vw,16px);font-size:14px;color:var(--mut)}
-footer p{max-width:75ch;margin:0 auto 8px}
+footer p{max-width:75ch;margin:0 auto 8px;text-align:center}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 auto 12px;max-width:75ch}
+.flinks a{color:var(--ink);font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.flinks a:hover{text-decoration:underline}
+.doc{max-width:72ch}.doc h2{font-size:21px;margin:26px 0 8px}.doc p,.doc li{color:var(--ink);line-height:1.65}.doc ul{padding-left:20px}.doc .upd{color:var(--mut);font-size:14px}.doc .bos{background:#fff3bf;border-radius:4px;padding:0 4px}
 </style>
 <footer>
-  <p><strong>Ortaklık bildirimi:</strong> Bu sitedeki bazı mağaza linkleri ortaklık linkidir. Bu linklerden alışveriş yaparsan sana ek bir maliyet olmadan küçük bir komisyon kazanabiliriz. Sıralama yalnızca fiyata göre yapılır.</p>
+  <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a></nav>
   <p>Fiyatlar mağazalarda anlık değişebilir. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>
+  <p>© 2026 TrendBaby</p>
 </footer>
 
 <script>
@@ -299,11 +308,12 @@ function home(){
   $('rl').addEventListener('click',e=>{if(e.target.id==='dahafazla'){goster+=60;tiles()}});
 }
 function rows(c){
-  if(c.sz&&!c.sz.includes(size))size=c.sz[0];
+  if(c.sz&&size!=='hepsi'&&!c.sz.includes(size))size=c.sz.includes('4')?'4':c.sz[0];
+  if(c.sz)$('blbl').textContent=size==='hepsi'?'Tüm bedenler':size+' numara';
   $('mlbl').textContent=F.br.size?`${F.br.size} marka seçili`:'Tüm markalar';
   $('mchips').innerHTML=[...F.br].map(b=>`<button type="button" data-b="${esc(b)}" aria-label="${esc(b)} filtresini kaldır">${esc(b)} ×</button>`).join('');
   const lo=parseFloat(F.lo),hi=parseFloat(F.hi);
-  const r=prods(c).filter(p=>!c.sz||p.s===size)
+  const r=prods(c).filter(p=>!c.sz||size==='hepsi'||p.s===size)
     .filter(d=>(!F.br.size||F.br.has(d.b))&&(isNaN(lo)||d.min>=lo)&&(isNaN(hi)||d.min<=hi)).sort((x,y)=>x.min-y.min);
   $('count').textContent=r.length?`${r.length} ürün · en ucuzdan pahalıya`:'';
   $('list').innerHTML=r.length?r.map((d,i)=>`<a class="row" href="#${d.id}">
@@ -313,13 +323,13 @@ function rows(c){
     :'<div class="empty">Bu filtrelere uyan ürün yok. <button type="button" class="clear" data-clr>Filtreleri temizle</button></div>';
 }
 function brandList(c){
-  const say={};for(const p of prods(c))if(!c.sz||p.s===size)say[p.b]=(say[p.b]||0)+1;
+  const say={};for(const p of prods(c))if(!c.sz||size==='hepsi'||p.s===size)say[p.b]=(say[p.b]||0)+1;
   for(const b of F.br)say[b]??=0;
   const q=norm($('mq').value.trim());
   const l=Object.entries(say).filter(([b])=>!q||norm(b).includes(q)).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'tr'));
   $('brands').innerHTML=l.length?l.map(([b,n])=>`<label class="mrow"><input type="checkbox" value="${esc(b)}" ${F.br.has(b)?'checked':''}><span>${esc(b)}</span><small>${n}</small></label>`).join(''):'<p class="mnone">Eşleşen marka yok.</p>';
 }
-function menuMarka(o){const p=$('mpanel');if(!p)return;p.hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o){$('mq').value='';brandList(cur);$('mq').focus()}}
+function menuMarka(o){const p=$('mpanel');if(!p)return;if(o&&$('bpanel')){$('bpanel').hidden=true;$('bbtn').setAttribute('aria-expanded',false)}p.hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o){$('mq').value='';brandList(cur);$('mq').focus()}}
 function cat(c){
   if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:''};
   const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps);
@@ -327,7 +337,9 @@ function cat(c){
     <div class="crumb"><a href="#kategoriler">Tüm kategoriler</a><span>/</span><a href="#${c.g==='b'?'bebek':'anne'}">${G[c.g]}</a><span>/</span><span>${c.n}</span></div>
     <h1>${c.n}</h1><p class="lead">${c.sz?'Bedeni seç, istersen marka ve fiyatla daralt.':'Marka ve fiyatla daralt.'} Ürünler en ucuzdan pahalıya sıralı.</p>
     <div class="filters">
-      ${c.sz?`<div class="fl"><span class="ft">Beden</span><div class="chips" id="sizes" role="group" aria-label="Beden seç">${c.sz.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div></div>`:''}
+      ${c.sz?`<div class="fl"><span class="ft">Beden</span>
+        <div class="msel"><button type="button" class="mbtn" id="bbtn" aria-expanded="false" aria-controls="bpanel"><span id="blbl"></span><span aria-hidden="true">▾</span></button>
+          <div class="mpanel" id="bpanel" hidden><div class="mlist" id="sizes" role="listbox" aria-label="Beden seç"></div></div></div></div>`:''}
       <div class="fl"><span class="ft">Marka</span>
         <div class="msel"><button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mpanel"><span id="mlbl">Tüm markalar</span><span aria-hidden="true">▾</span></button>
           <div class="mpanel" id="mpanel" hidden><input id="mq" type="search" placeholder="Marka ara" autocomplete="off" aria-label="Marka ara">
@@ -341,8 +353,13 @@ function cat(c){
     <div class="list" id="list"></div>${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${G[c.g]} grubundaki diğer kategoriler</h2>
     <div class="rel">${C.filter(x=>x.g===c.g&&x.id!==c.id&&vis(x)).map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div></div></section>`;
-  if(c.sz)$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;try{localStorage.setItem('bb-size',size)}catch(e){}
-    $('sizes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===size));rows(c);if(!$('mpanel').hidden)brandList(c)});
+  if(c.sz){
+    const bedenList=()=>{const say={hepsi:prods(c).length};for(const p of prods(c))say[p.s]=(say[p.s]||0)+1;
+      $('sizes').innerHTML=['hepsi',...c.sz].map(z=>`<button type="button" role="option" class="mrow bz" data-s="${esc(z)}" aria-selected="${z===size}"><span class="rad" aria-hidden="true"></span><span>${z==='hepsi'?'Tüm bedenler':esc(z)+' numara'}</span><small>${say[z]||0}</small></button>`).join('')};
+    $('bbtn').addEventListener('click',()=>{const o=$('bpanel').hidden;$('bpanel').hidden=!o;$('bbtn').setAttribute('aria-expanded',o);if(o){bedenList();menuMarka(false)}});
+    $('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;try{localStorage.setItem('bb-size',size)}catch(e){}
+      $('bpanel').hidden=true;$('bbtn').setAttribute('aria-expanded',false);rows(c)});
+  }
   $('mbtn').addEventListener('click',()=>menuMarka($('mpanel').hidden));
   $('mq').addEventListener('input',()=>brandList(c));
   $('brands').addEventListener('change',e=>{const v=e.target.value;if(e.target.checked)F.br.add(v);else F.br.delete(v);rows(c)});
@@ -367,9 +384,48 @@ function product(p){
     <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.name)}</h3><span class="min">${x.offers.length} mağaza · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
+const SAHIP={ad:'',eposta:''};
+const bil=(v,ad)=>v?esc(v):`<span class="bos">[${ad} eklenecek]</span>`;
+const GUNCEL='11 Aralık 2026';
+const YASAL={
+kosullar:['Kullanım Koşulları',()=>`
+<p>Bu koşullar trendbaby.com.tr sitesinin (“TrendBaby”) kullanımına ilişkindir. Siteyi kullanarak bu koşulları kabul etmiş sayılırsın.</p>
+<h2>1. Hizmetin niteliği</h2><p>TrendBaby, anne ve bebek ürünlerinin çevrim içi mağazalardaki fiyatlarını karşılaştıran bir bilgi sitesidir. TrendBaby ürün satmaz. Ürünler, linkleri verilen mağazalarda satılır.</p>
+<h2>2. Fiyat ve ürün bilgileri</h2><p>Fiyatlar ve ürün bilgileri mağazaların herkese açık sayfalarından otomatik olarak, günde bir kez alınır. Fiyatlar mağazalarda anlık değişebilir. Kargo, kupon ve kampanya koşulları gösterilen fiyata dahil olmayabilir. Bilgilerin doğruluğu ve güncelliği garanti edilmez. Satın almadan önce mağazadaki güncel fiyatı ve ürün bilgisini kontrol etmelisin.</p>
+<h2>3. Mağazalar ve üçüncü taraf siteler</h2><p>“Mağazaya git” bağlantıları seni başka sitelere götürür. Satın alma, ödeme, teslimat, iade ve garanti işlemleri sen ile ilgili mağaza arasındadır ve o sitenin koşullarına tabidir. TrendBaby bu işlemlerden sorumlu değildir.</p>
+<h2>4. Reklam ve komisyon</h2><p>Sitedeki bazı mağaza bağlantıları ortaklık (satış ortaklığı) bağlantısı olabilir. Bu bağlantılar üzerinden yapılan alışverişlerden TrendBaby, sana ek bir maliyet doğurmadan komisyon alabilir. Ürünlerin sıralaması yalnızca fiyata göre yapılır ve komisyondan etkilenmez.</p>
+<h2>5. Fikri mülkiyet</h2><p>Marka adları, ürün adları ve ürün görselleri hak sahiplerine aittir ve yalnızca ürünü tanıtmak amacıyla gösterilir. Sitenin tasarımı ve özgün içerikleri TrendBaby'ye aittir. Hak sahibiysen ve bir içeriğin kaldırılmasını istiyorsan bize yazabilirsin.</p>
+<h2>6. Kullanım kuralları</h2><p>Siteyi yasalara uygun kullanmayı, siteye ve altyapısına zarar verecek ya da çalışmasını aksatacak işlemlerden kaçınmayı kabul edersin.</p>
+<h2>7. Değişiklikler ve uygulanacak hukuk</h2><p>TrendBaby bu koşulları güncelleyebilir. Güncel metin her zaman bu sayfada yayınlanır. Bu koşullara Türkiye Cumhuriyeti kanunları uygulanır.</p>
+<h2>8. İletişim</h2><p>${bil(SAHIP.eposta,'e-posta adresi')}</p>`],
+kvkk:['KVKK Aydınlatma Metni',()=>`
+<p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (“KVKK”) 10. maddesi uyarınca, trendbaby.com.tr sitesini ziyaret edenleri bilgilendirmek amacıyla hazırlanmıştır.</p>
+<h2>1. Veri sorumlusu</h2><p>Veri sorumlusu: ${bil(SAHIP.ad,'ad soyad / unvan')}. İletişim: ${bil(SAHIP.eposta,'e-posta adresi')}.</p>
+<h2>2. İşlenen kişisel veriler</h2><ul>
+<li><b>Teknik kayıtlar:</b> Siteyi ziyaret ettiğinde, sitenin barındırıldığı GitHub Pages hizmeti tarafından IP adresin, tarayıcı ve cihaz bilgilerin ile ziyaret zamanı gibi teknik kayıtlar tutulur.</li>
+<li><b>İletişim bilgileri:</b> Bize e-posta ile ulaşırsan adın, e-posta adresin ve mesajının içeriği işlenir.</li></ul>
+<p>Sitede üyelik, ödeme ya da ziyaretçi takibi (analiz aracı) bulunmamaktadır. Bu nedenle bunların dışında kişisel veri toplanmaz.</p>
+<h2>3. İşleme amaçları</h2><p>Sitenin güvenli ve kesintisiz çalışmasının sağlanması, kötüye kullanımın önlenmesi ve iletişim taleplerinin yanıtlanması.</p>
+<h2>4. Toplama yöntemi ve hukuki sebep</h2><p>Teknik kayıtlar site ziyareti sırasında otomatik yollarla, iletişim bilgileri ise e-posta yoluyla toplanır. Bu veriler, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca, temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati için işlenir.</p>
+<h2>5. Aktarım</h2><p>Teknik kayıtlar, barındırma hizmeti sağlayıcısı GitHub, Inc.'in yurt dışındaki (ABD) sunucularında işlenir. Bu aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak gerçekleştirilir. Kişisel veriler, yasal bir zorunluluk olması halinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir. Bunun dışında üçüncü kişilere aktarılmaz.</p>
+<h2>6. Haklarınız</h2><p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğraman halinde zararın giderilmesini talep etme haklarına sahipsin.</p>
+<h2>7. Başvuru</h2><p>Bu haklarla ilgili taleplerini ${bil(SAHIP.eposta,'e-posta adresi')} adresine yazılı olarak iletebilirsin. Talebin en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>`],
+cerez:['Çerez Politikası',()=>`
+<p>Bu politika, trendbaby.com.tr sitesinde çerez ve benzeri teknolojilerin kullanımını açıklar.</p>
+<h2>1. Çerez kullanıyor muyuz?</h2><p>Hayır. TrendBaby çerez kullanmaz ve ziyaretçi takibi ya da reklam amaçlı izleme yapmaz.</p>
+<h2>2. Tarayıcıda saklanan bilgi</h2><p>Bebek bezi kategorisinde seçtiğin beden, bir sonraki ziyaretinde hatırlanması için tarayıcının yerel depolama alanında saklanır. Bu bilgi kimliğinle ilişkilendirilmez ve sunucuya gönderilmez. Tarayıcı ayarlarından site verilerini temizleyerek silebilirsin.</p>
+<h2>3. Üçüncü taraflar</h2><p>Ürün görselleri mağazaların sunucularından yüklenir ve bu sunucular kendi politikaları çerçevesinde teknik veri işleyebilir. Bir mağaza bağlantısına tıkladığında o sitenin çerez politikası geçerli olur.</p>
+<h2>4. Değişiklikler</h2><p>İleride analiz veya ortaklık çerezleri kullanılırsa, bunlar için önceden iznin alınır ve bu politika güncellenir.</p>`],
+iletisim:['İletişim',()=>`
+<p>Görüş, öneri ve talepler için bize e-posta ile ulaşabilirsin:</p><p><b>${bil(SAHIP.eposta,'e-posta adresi')}</b></p>
+<p>Bir ürünün fiyatı ya da bilgisi hatalıysa veya hak sahibi olarak bir içeriğin kaldırılmasını istiyorsan, ilgili ürünün adını yazman yeterli.</p>`]};
+function yasal(k){
+  const [b,f]=YASAL[k];
+  app.innerHTML=`<section class="band hero"><div class="in doc"><div class="crumb"><a href="#kategoriler">Ana sayfa</a><span>/</span><span>${b}</span></div><h1>${b}</h1><p class="upd">Son güncelleme: ${GUNCEL}</p>${f()}</div></section>`;
+}
 function route(){
   const h=location.hash.slice(1),p=P[h],c=p?null:C.find(x=>x.id===h);
-  cur=null;p?product(p):c?cat(c):home();
+  cur=null;if(YASAL[h]){yasal(h);window.scrollTo(0,0);return}p?product(p):c?cat(c):home();
   const on=p?p.c.id:c?c.id:h||'kategoriler';
   document.querySelectorAll('#drawer a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on));
   const el=!c&&!p&&h&&document.getElementById(h);
@@ -419,7 +475,7 @@ $('lform').addEventListener('submit',e=>{e.preventDefault();const em=$('em').val
 document.addEventListener('click',e=>{if(!lg.hidden&&!lg.contains(e.target)&&!us.contains(e.target))login(false)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(false);else if(document.body.classList.contains('open'))menu(false)});
 app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur);if($('mpanel')&&!$('mpanel').hidden)brandList(cur)});
-document.addEventListener('click',e=>{const p=$('mpanel');if(p&&!p.hidden&&!e.target.closest('.msel'))menuMarka(false)});
+document.addEventListener('click',e=>{document.querySelectorAll('.msel').forEach(m=>{const p=m.querySelector('.mpanel');if(p&&!p.hidden&&!m.contains(e.target)){p.hidden=true;m.querySelector('.mbtn').setAttribute('aria-expanded',false)}})});
 addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&(t.classList.contains('big')||t.classList.contains('bimg')))t.remove()},true);
 addEventListener('hashchange',route);route();
 fetch('fiyatlar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(yukle(d))route()}).catch(()=>{});
