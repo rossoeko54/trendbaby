@@ -53,6 +53,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           [ -f fiyatlar.json ] && git add fiyatlar.json
           [ -f saticilar.json ] && git add saticilar.json || true
+          [ -f gecmis.json ] && git add gecmis.json || true
           [ -f okunamayan_sayfa.html ] && git add okunamayan_sayfa.html || true
           git diff --cached --quiet || git commit -m "Fiyatlar guncellendi"
           git pull --rebase -q origin main
@@ -78,7 +79,7 @@ jobs:
           if [ $? -ne 0 ] || [ ! -f _site/index.html ]; then
             echo "Sayfa uretimi basarisiz, tek sayfalik site yayinlaniyor"
             rm -rf _site && mkdir -p _site
-            for f in index.html yonetim.html fiyatlar.json saticilar.json kategoriler.json robots.txt sitemap.xml CNAME; do [ -f "$f" ] && cp "$f" _site/; done
+            for f in index.html yonetim.html fiyatlar.json saticilar.json kategoriler.json gecmis.json robots.txt sitemap.xml CNAME; do [ -f "$f" ] && cp "$f" _site/; done
             cp -r fonts _site/
             [ -d medya ] && cp -r medya _site/
           fi

@@ -30,7 +30,9 @@ from fiyat_bot import BEKLEME, oturum, robots_izin, simdi, fiyat_cevir
 KLASOR = Path(__file__).resolve().parent
 KATEGORILER = KLASOR / "kategoriler.json"
 FIYATLAR = KLASOR / "fiyatlar.json"
+GECMIS = KLASOR / "gecmis.json"
 HATA_SAYFASI = KLASOR / "okunamayan_sayfa.html"
+GECMIS_GUN = 45
 
 FIYAT_RE = re.compile(r"(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*TL(?!\s*/)")
 KES = ["Kargo Bedava", "Hızlı Teslimat", "Bugün Kargoda", "Başarılı Satıcı", "Yetkili Satıcı",
@@ -245,6 +247,50 @@ def kategori_tara(kat, sinir=None):
     return ilanlar
 
 
+def gecmis_guncelle(urunler):
+    """Her ürünün günlük en ucuz fiyatını son GECMIS_GUN gün için gecmis.json'a kaydeder."""
+    bugun = simdi()[:10]
+    try:
+        g = json.loads(GECMIS.read_text(encoding="utf-8")) if GECMIS.exists() else {}
+    except (OSError, ValueError):
+        g = {}
+    gunler = list(g.get("gunler") or [])
+    fiyat = dict(g.get("fiyat") or {})
+    if gunler and gunler[-1] == bugun:
+        idx = len(gunler) - 1
+    else:
+        gunler.append(bugun)
+        idx = len(gunler) - 1
+    if len(gunler) > GECMIS_GUN:
+        kay = len(gunler) - GECMIS_GUN
+        gunler = gunler[kay:]
+        idx -= kay
+        yeni_f = {}
+        for pid, l in fiyat.items():
+            k = [[max(0, d - kay), p] for d, p in l if d >= kay]
+            if not k and l:
+                k = [[0, l[-1][1]]]
+            if k:
+                yeni_f[pid] = k
+        fiyat = yeni_f
+    aktif = set()
+    for u in urunler:
+        p = round(float(u.get("en_ucuz") or 0))
+        if p < MIN_FIYAT:
+            continue
+        pid = "p-" + re.sub(r"[^a-z0-9-]+", "-", str(u.get("id") or "").lower())
+        aktif.add(pid)
+        l = fiyat.get(pid) or []
+        if l and l[-1][0] == idx:
+            l[-1][1] = p
+        elif not l or l[-1][1] != p:
+            l.append([idx, p])
+        fiyat[pid] = l
+    fiyat = {pid: l for pid, l in fiyat.items() if pid in aktif}
+    GECMIS.write_text(json.dumps({"gunler": gunler, "fiyat": fiyat}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Fiyat geçmişi güncellendi: {len(fiyat)} ürün, {len(gunler)} gün.")
+
+
 def main():
     ap = argparse.ArgumentParser(description="TrendBaby kategori tarayıcı")
     ap.add_argument("--dene", type=int, metavar="N", help="sadece N. kategorinin ilk sayfasını dene")
@@ -276,6 +322,7 @@ def main():
     meta = [{"kategori": k["kategori"], "ad": k.get("site_ad", k["ad"]), "grup": k.get("site_grup", "b")} for k in kategoriler]
     FIYATLAR.write_text(json.dumps({"guncelleme": simdi(), "kategoriler": meta, "ozet": ozet, "urunler": tum},
                                    ensure_ascii=False, indent=2), encoding="utf-8")
+    gecmis_guncelle(tum)
     print(f"\nToplam {len(tum)} ürün {FIYATLAR.name} dosyasına yazıldı.")
 
 

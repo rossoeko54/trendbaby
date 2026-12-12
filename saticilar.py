@@ -27,6 +27,8 @@ SATICILAR = KOK / "saticilar.json"
 ANAHTAR = 'window["__envoy__SHARED_PROPS"]='
 EN_FAZLA_SATICI = 8
 ESKIME_GUN = 10
+ONCELIKLI = ["bebek-bezi", "bebek-sutu", "islak-mendil", "puset", "oto-koltugu",
+             "ana-kucagi", "biberon", "emzik", "sampuan-banyo", "gogus-pompasi"]
 
 
 def _fiyat(v):
@@ -99,16 +101,20 @@ def main():
 
     urunler = json.loads(FIYATLAR.read_text(encoding="utf-8"))["urunler"]
     eski = json.loads(SATICILAR.read_text(encoding="utf-8")).get("ilanlar", {}) if SATICILAR.exists() else {}
-    hedef = []
+    hedef, oncelik = [], {}
     for u in urunler:
         t = min(u["teklifler"], key=lambda x: x["fiyat"])
         url = (t.get("url") or "").split("?")[0]
         if re.match(r"^https://www\.trendyol\.com/.+-p-\d+$", url):
             hedef.append(url)
+            kat = u.get("kategori") or ""
+            p = ONCELIKLI.index(kat) if kat in ONCELIKLI else 99
+            if p < oncelik.get(url, 99):
+                oncelik[url] = p
     hedef = list(dict.fromkeys(hedef))
     sinir = datetime.now(timezone.utc) - timedelta(days=ESKIME_GUN)
     ilanlar = {u: e for u, e in eski.items() if u in hedef and datetime.fromisoformat(e["zaman"]) > sinir}
-    sira = sorted(hedef, key=lambda u: ilanlar.get(u, {}).get("zaman", ""))
+    sira = sorted(hedef, key=lambda u: (oncelik.get(u, 99), ilanlar.get(u, {}).get("zaman", "")))
 
     sure = int(os.environ.get("SATICI_SURE", "9000"))
     bitis, sayi, ilk = time.time() + sure, 0, True

@@ -57,7 +57,14 @@ def genel(baslik):
         marka, t = "Diğer", t[len("genel markalar"):].strip()
     marka = marka.strip(" ,.-")
     ad = t if len(t) <= 100 else t[:97].rstrip() + "…"
-    anahtar = "genel|" + re.sub(r"[^a-z0-9çğıöşü]+", "-", kucuk(t)).strip("-")
+    # Çapraz mağaza eşleştirme için dolgu kelimeleri ve tekrarları temizle
+    DOLGU = {"avantaj", "avantajli", "ekonomik", "firsat", "hediyeli", "kampanya", "paket", "paketi", "set", "seti", "ozel", "orijinal", "yeni"}
+    kelimeler = [x for x in re.split(r"[^a-z0-9]+", katla(t)) if x and x not in DOLGU]
+    temiz = []
+    for x in kelimeler:
+        if not temiz or temiz[-1] != x:
+            temiz.append(x)
+    anahtar = "genel|" + "-".join(temiz)
     return {"anahtar": anahtar, "ad": ad, "marka": marka, "seri": "", "numara": None,
             "miktar": None, "birim": "", "adet": 1}
 

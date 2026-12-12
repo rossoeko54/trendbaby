@@ -20,7 +20,7 @@ from pathlib import Path
 
 KOK = "https://trendbaby.com.tr"
 CIKTI = Path("_site")
-KOPYALA = ["fiyatlar.json", "saticilar.json", "kategoriler.json", "CNAME", "yonetim.html"]
+KOPYALA = ["fiyatlar.json", "saticilar.json", "kategoriler.json", "gecmis.json", "CNAME", "yonetim.html"]
 
 
 def kaynak_ayir(src):
@@ -83,6 +83,8 @@ def bas_yaz(kalip, s):
         ek.append(f'<meta name="twitter:image" content="{e(s["img"])}">')
     if s.get("ni"):
         ek.append('<meta name="robots" content="noindex,follow">')
+    if s.get("kat"):
+        ek.append(f'<meta name="tb-kat" content="{e(s["kat"])}">')
     for j in s.get("ld") or []:
         ek.append('<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False).replace("<", "\\u003c") + "</script>")
     ek.append('<link rel="preconnect" href="https://cdn.dsmcdn.com">')
@@ -107,6 +109,27 @@ def main():
     for f in KOPYALA:
         if Path(f).exists():
             shutil.copy(f, CIKTI / f)
+    # Kategori bazlı küçük JSON dosyaları (mobil hızlı açılış için)
+    if Path("fiyatlar.json").exists():
+        (CIKTI / "veri" / "k").mkdir(parents=True, exist_ok=True)
+        fveri = json.loads(Path("fiyatlar.json").read_text(encoding="utf-8"))
+        sveri = json.loads(Path("saticilar.json").read_text(encoding="utf-8")).get("ilanlar", {}) if Path("saticilar.json").exists() else {}
+        kurun = {}
+        for u in fveri.get("urunler") or []:
+            kurun.setdefault(u.get("kategori"), []).append(u)
+        for kid, ul in kurun.items():
+            if not kid:
+                continue
+            ksat = {}
+            for u in ul:
+                for t in u.get("teklifler") or []:
+                    u0 = (t.get("url") or "").split("?")[0]
+                    if u0 in sveri:
+                        ksat[u0] = sveri[u0]
+            (CIKTI / "veri" / "k" / f"{kid}.json").write_text(
+                json.dumps({"guncelleme": fveri.get("guncelleme"), "kategoriler": fveri.get("kategoriler"),
+                            "urunler": ul, "saticilar": ksat}, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8")
     shutil.copytree("fonts", CIKTI / "fonts")
     if Path("medya").exists():
         shutil.copytree("medya", CIKTI / "medya")
