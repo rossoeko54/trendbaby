@@ -236,9 +236,6 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .deals h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px;color:#7a5200}
 .deals .tiles{gap:8px}
 .dtag{background:#0b8a3e;color:#fff;font:800 12px Nunito,sans-serif;border-radius:999px;padding:2px 8px;white-space:nowrap;margin-left:6px}
-.pops{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:560px;margin:2px auto 12px}
-.pops button{min-height:34px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 13.5px "Nunito Sans",sans-serif;cursor:pointer}
-.pops button:hover{border-color:var(--field);color:var(--field);background:#f3f6ff}
 .qfl{display:flex;flex-wrap:wrap;gap:8px}
 .qchip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
 .qchip[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
@@ -577,13 +574,11 @@ function tiles(){
       +sayfalar(r.length,pg)
     :`<div class="empty">"${esc(q.trim())}" için ürün bulunamadı. Marka adını ya da ürün türünü yazmayı dene.</div>`;
 }
-const POP_ARA=['Prima 4 numara','Aptamil 1','Sleepy ıslak mendil','Bebek arabası','Oto koltuğu','Göğüs pompası'];
 function home(){
   app.innerHTML=`<section class="band hero" id="kategoriler"><div class="in ana">
     <h1>Anne &amp; bebek ürünlerini en uygun fiyatlarıyla bul</h1>
     <p class="lead">Ürünün adını yaz ya da bir kategoriye dokun. Ürünler markalarıyla birlikte en ucuzdan pahalıya sıralanır.</p>
     <form class="search" id="sform" role="search" autocomplete="off"><button type="button" class="sban" id="sban">${ETIKET}Ürün ara</button><div class="srow"><input id="q" name="tb_ara" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" aria-label="Ürün ara" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""><button type="button" class="sbtn" id="sbtn" aria-label="Ara"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Ara</span></button></div></form>
-    <div class="pops" id="pops" aria-label="Popüler aramalar">${POP_ARA.map(x=>`<button type="button" data-pop="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <div id="res" hidden><div class="sbar"><p class="count" id="rc" aria-live="polite"></p><button type="button" class="clear sclr" id="sclr">Aramayı temizle</button></div><div class="tiles" id="rl"></div></div>
     ${(()=>{const gu=gununUrunleri();return gu.length?`<div class="gun" id="gunun"><div class="ghd"><h2>Günün 4 Ürünü</h2><small>En çok değerlendirilenler</small></div><div class="ggrid">${gu.map(({p,yo,pu})=>`<a class="gcard" href="#${p.id}"><img src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="gkat">${esc(p.c.n)}</span><h3>${esc(p.baslik||p.name)}</h3><span class="gmeta">★ ${pf(pu)} (${yo>=1000?(yo/1000).toFixed(1).replace('.',',')+'B':yo})</span><span class="gfiy"><span>${tl0(p.min)} ₺</span>${p.bp?`<small>${esc(p.bp.t.replace(' ₺ ',''))}</small>`:''}</span></a>`).join('')}</div></div>`:''})()}
     ${(()=>{const fs=firsatlar();return fs.length?`<div class="deals" id="deals"><h2>Bugün en çok ucuzlayanlar</h2><div class="tiles">${fs.map(({p,prev,oran})=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.baslik||p.name)}</h3><span class="min">${esc(p.c.n)} · <s>${tl0(prev)} ₺</s> → <b>${tl0(p.min)} ₺</b><span class="dtag">-%${oran}</span></span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div></div>`:''})()}
@@ -596,7 +591,6 @@ function home(){
   $('sform').addEventListener('submit',e=>e.preventDefault());
   $('sbtn').addEventListener('click',araYap);
   $('sban').addEventListener('click',araYap);
-  $('pops').addEventListener('click',e=>{const b=e.target.closest('[data-pop]');if(!b)return;$('q').value=b.dataset.pop;araYap()});
   $('sclr').addEventListener('click',()=>{q='';$('q').value='';sPg=1;tiles();$('q').focus()});
   $('rl').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;sPg=+b.dataset.pg;tiles();$('rc').scrollIntoView({block:'start'})});
 }
