@@ -36,10 +36,13 @@ def guncel_fiyatlar():
     for u in d.get("urunler", []):
         l = []
         for t in u.get("teklifler") or []:
-            if isinstance(t.get("fiyat"), (int, float)) and t["fiyat"] > 0:
+            u0 = (t.get("url") or "").split("?")[0]
+            if (sat.get(u0) or {}).get("tukendi"):
+                continue
+            if isinstance(t.get("fiyat"), (int, float)) and t["fiyat"] >= 10:
                 l.append(float(t["fiyat"]))
-            for s in (sat.get(t.get("url") or "") or {}).get("saticilar", []):
-                if isinstance(s.get("fiyat"), (int, float)) and s["fiyat"] > 0:
+            for s in (sat.get(u0) or {}).get("saticilar", []):
+                if isinstance(s.get("fiyat"), (int, float)) and s["fiyat"] >= 10:
                     l.append(float(s["fiyat"]))
         if l:
             fiyat[pid_yap(u.get("id"))] = min(l)
@@ -57,13 +60,14 @@ def eposta(alici, ad, dusenler):
     m["Subject"] = (f"Favorindeki {dusenler[0][1]} ucuzladı" if len(dusenler) == 1
                     else f"Favorilerinde {len(dusenler)} ürünün fiyatı düştü")
     selam = f"Merhaba {ad.split()[0]}," if ad else "Merhaba,"
-    satir = [f"- {u}: {tl(e)} → {tl(y)}  {SITE}#{p}" for p, u, e, y in dusenler]
+    urun_url = lambda p: f"{SITE}urun/{p[2:]}/" if p.startswith("p-") else f"{SITE}#{p}"
+    satir = [f"- {u}: {tl(e)} → {tl(y)}  {urun_url(p)}" for p, u, e, y in dusenler]
     alt = ("Bu e-postayı TrendBaby hesabında fiyat bildirimini açtığın için aldın. "
-           f"Kapatmak için: {SITE}#favoriler\nBaştürk E-Ticaret · trendbaby.com.tr")
+           f"Kapatmak için: {SITE}favoriler/\nBaştürk E-Ticaret · trendbaby.com.tr")
     m.set_content(f"{selam}\n\nFavorilerindeki şu ürünlerin en ucuz fiyatı düştü:\n\n"
                   + "\n".join(satir) + "\n\nFiyatlar mağazalarda anlık değişebilir, satın almadan önce kontrol et.\n\n" + alt)
     kal = "".join(
-        f'<tr><td style="padding:10px 0;border-bottom:1px solid #eee"><a href="{SITE}#{html.escape(p)}" '
+        f'<tr><td style="padding:10px 0;border-bottom:1px solid #eee"><a href="{html.escape(urun_url(p))}" '
         f'style="color:#1d3a8a;font-weight:700;text-decoration:none">{html.escape(u)}</a><br>'
         f'<span style="color:#888;text-decoration:line-through">{tl(e)}</span> '
         f'<b style="color:#0b8a3e;font-size:18px">{tl(y)}</b></td></tr>' for p, u, e, y in dusenler)
@@ -75,7 +79,7 @@ def eposta(alici, ad, dusenler):
         f'<table style="width:100%;border-collapse:collapse">{kal}</table>'
         f'<p style="color:#666;font-size:13px">Fiyatlar mağazalarda anlık değişebilir, satın almadan önce kontrol et.</p>'
         f'<p style="color:#888;font-size:12px">Bu e-postayı TrendBaby hesabında fiyat bildirimini açtığın için aldın. '
-        f'<a href="{SITE}#favoriler">Bildirimi kapat</a><br>Baştürk E-Ticaret · trendbaby.com.tr</p></div>',
+        f'<a href="{SITE}favoriler/">Bildirimi kapat</a><br>Baştürk E-Ticaret · trendbaby.com.tr</p></div>',
         subtype="html")
     return m
 

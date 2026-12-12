@@ -95,6 +95,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 <h2>Site içeriği</h2>
 <div class="kartlar" id="kartlar"></div>
 
+<h2>Sistem sağlığı</h2>
+<div id="saglik"><p class="mut">Yükleniyor…</p></div>
+
 <div class="yonet">
 <h2>Fiyatları şimdi güncelle</h2>
 <p class="mut">Fiyatlar her gece 00:00'da kendiliğinden güncellenir. Beklemek istemezsen taramayı elle başlatabilirsin. Tarama fiyatlar için yaklaşık 1 saat, satıcı bilgileriyle birlikte yaklaşık 3–4 saat sürer.</p>
@@ -222,10 +225,11 @@ function ciz(a){
 function baslat(){
   analizYenile();setInterval(()=>{if(!document.hidden)analizYenile(true)},120000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)analizYenile(true)});
-  Promise.all([al('/fiyatlar.json'),al('/saticilar.json')]).then(([f,s])=>{
+  Promise.all([al('/fiyatlar.json'),al('/saticilar.json'),al('/sistem_raporu.json')]).then(([f,s,r])=>{
     if(!f||!Array.isArray(f.urunler)){$('ozet').innerHTML='<span class="hata">Fiyat dosyası okunamadı.</span>';return}
     const U=f.urunler,ilanSay=U.reduce((a,u)=>a+u.teklifler.length,0);
     const SI=(s&&s.ilanlar)||{},satli=new Set(Object.keys(SI));
+    const tukenen=Object.values(SI).filter(x=>x&&x.tukendi).length;
     const kat={},mag={};
     for(const k of f.kategoriler||[])kat[k.kategori]={ad:ADLAR[k.kategori]||k.ad,u:0,i:0,s:0,min:Infinity};
     for(const u of U){
@@ -248,6 +252,18 @@ function baslat(){
     $('ktab').tBodies[0].innerHTML=kl.map(k=>`<tr><td>${esc(k.ad)}</td><td>${say(k.u)}</td><td>${say(k.i)}</td><td>${say(k.s)}</td><td>${k.min<Infinity?tl(k.min):'—'}</td></tr>`).join('');
     $('ktab').tFoot.innerHTML=`<tr><td>Toplam</td><td>${say(U.length)}</td><td>${say(ilanSay)}</td><td>${say(satToplam)}</td><td></td></tr>`;
     $('mtab').tBodies[0].innerHTML=Object.entries(mag).sort((a,b)=>b[1].i-a[1].i).map(([m,x])=>`<tr><td>${esc(m)}</td><td>${say(x.i)}</td><td>${say(x.u)}</td><td>${say(x.e)}</td></tr>`).join('');
+    if(r){
+      const dk=Math.max(1,Math.round((r.sure_sn||0)/60)),hataTop=Object.values(r.hatalar||{}).reduce((a,b)=>a+b,0);
+      const kor=(r.korunan_kategoriler||[]).length;
+      $('saglik').innerHTML=`<div class="kartlar">
+        <div class="kart"><span>Son tarama süresi</span><b>${dk} dk</b><small>${r.guncelleme?tarih(r.guncelleme):'—'}</small></div>
+        <div class="kart"><span>Çapraz eşleşen</span><b>${say(r.capraz_eslesen||0)}</b><small>çoklu mağaza ürünü</small></div>
+        <div class="kart"><span>Stoksuz elenen</span><b>${say(tukenen)}</b><small>otomatik gizlendi</small></div>
+        <div class="kart"><span>Hata / korunan</span><b>${say(hataTop)} / ${say(kor)}</b><small>HTTP hata · korunan kat.</small></div>
+      </div>${kor?`<p class="mut" style="margin-top:8px">Kısmi kesinti korumasıyla saklanan kategoriler: ${r.korunan_kategoriler.map(x=>esc(x.kategori)).join(', ')}.</p>`:''}`;
+    }else{
+      $('saglik').innerHTML=`<p class="mut">Detaylı sistem raporu bir sonraki gece taramasından sonra burada görünecek (şu an stoksuz elenen ilan: ${say(tukenen)}).</p>`;
+    }
   });
   const TUR={schedule:'Gece taraması',workflow_dispatch:'Elle başlatılan tarama',push:'Site güncellemesi'};
   al('https://api.github.com/repos/rossoeko54/trendbaby/actions/workflows/site.yml/runs?per_page=8').then(d=>{

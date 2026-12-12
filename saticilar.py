@@ -72,6 +72,8 @@ def sayfa_saticilari(html, temel):
     except ValueError:
         return None
     ml = ((veri or {}).get("product") or {}).get("merchantListing") or {}
+    if not ml:
+        return None
     liste = []
     ilk = _satici(ml.get("merchant"), ml.get("winnerVariant") or {}, temel)
     if ilk:
@@ -154,11 +156,15 @@ def main():
         if r.status_code in (403, 429):
             print(f"  ✗ HTTP {r.status_code}: site istekleri sınırladı, tarama durduruldu.")
             break
+        if r.status_code == 404:
+            ilanlar[url] = {"zaman": simdi(), "saticilar": [], "tukendi": True}
+            sayi += 1
+            continue
         if r.status_code != 200:
             continue
         sat = sayfa_saticilari(r.text, url)
-        if sat:
-            ilanlar[url] = {"zaman": simdi(), "saticilar": sat}
+        if sat is not None:
+            ilanlar[url] = {"zaman": simdi(), "saticilar": sat, **({"tukendi": True} if not sat else {})}
             sayi += 1
             if sayi % 50 == 0:
                 _kaydet(ilanlar)

@@ -573,6 +573,9 @@ function tiles(){
   $('rl').innerHTML=r.length?parca.map(p=>`<a class="tile" href="#${p.link}"><span class="tl">${thumb(p)}<span><h3>${esc(p.name)}</h3><span class="min">${p.c.n} · ${aileMeta(p)} · en ucuz ${tl0(p.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')
       +sayfalar(r.length,pg)
     :`<div class="empty">"${esc(q.trim())}" için ürün bulunamadı. Marka adını ya da ürün türünü yazmayı dene.</div>`;
+  if(!r.length&&q.trim()&&window.goatcounter&&window.goatcounter.count){
+    window.goatcounter.count({path:'bulunamayan/'+norm(q.trim()).replace(/[^a-z0-9]+/g,'-').slice(0,60),title:'Bulunamayan arama: '+q.trim().slice(0,80),event:true});
+  }
 }
 function home(){
   app.innerHTML=`<section class="band hero" id="kategoriler"><div class="in ana">
@@ -945,7 +948,7 @@ function yukle(d){
     const bez=kid==='bebek-bezi';
     for(const u of list){
       const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
-      const gor=new Set(),offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&uygunMu(t.t||u.ad||'',t.p,kid)&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
+      const gor=new Set(),offers=u.teklifler.map(t=>({s:String(t.magaza||'Mağaza'),p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&!(t.url&&SAT[t.url.split('?')[0]]&&SAT[t.url.split('?')[0]].tukendi)&&uygunMu(t.t||u.ad||'',t.p,kid)&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
       const img=[u.resim,...offers.map(o=>o.img)].find(x=>/^https:\/\/[^\s"<>]+$/.test(x||''))||'';
       if(!offers.length||!img)continue;   // resmi olmayan ürün listelenmez
       u.ad=String(u.ad||'').replace(/\\(['"])/g,'$1');
