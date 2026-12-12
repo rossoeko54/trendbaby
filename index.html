@@ -68,7 +68,7 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .primary{background:var(--tag);color:#1b1b1b}}
 .lsub{margin:6px 0 14px;color:var(--mut);font-size:15px}
 .sso{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;font:700 16px/1 "Nunito Sans",sans-serif;cursor:pointer;margin-bottom:10px;border:1.5px solid #dadce0;background:#fff;color:#1f1f1f}
-.sso svg{width:20px;height:20px;flex-shrink:0}.sso.ap{background:#000;color:#fff;border-color:#000}.sso:disabled{opacity:.45;cursor:default}
+.sso svg{width:20px;height:20px;flex-shrink:0}.sso:disabled{opacity:.45;cursor:default}
 .sso small{font-weight:600;opacity:.8}
 .hes{display:flex;align-items:center;gap:12px;margin:8px 0 14px}.hes b{display:block}.hes small{color:var(--mut);word-break:break-all}
 .hav{width:44px;height:44px;border-radius:50%;background:#ffc928;color:#1d3a8a;display:grid;place-content:center;font:800 20px Nunito,sans-serif;flex-shrink:0}
@@ -969,7 +969,6 @@ const lg=$('login'),us=$('user');
 function login(o){lg.hidden=!o;us.setAttribute('aria-expanded',o);document.body.classList.toggle('lopen',o);if(o){menu(false,true);hesapCiz();if(FB.apiKey&&!KUL)fbYukle().catch(()=>{});const f=lg.querySelector('button:not([disabled]),a');if(f)f.focus()}else us.focus()}
 us.addEventListener('click',()=>login(lg.hidden));$('lclose').addEventListener('click',()=>login(false));
 const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
-const ASVG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
 const HSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
 const FB={apiKey:'',authDomain:'',projectId:'',appId:''}; // Firebase web ayarları; boşken giriş kapalı
 let fbHazir=null,KUL=null,HES=null,bekleyenFav=null;
@@ -1015,9 +1014,8 @@ function hesapCiz(){
   const yn=Object.keys(favHarita()).length;
   $('lt').textContent='Favoriler & Hesap';
   b.innerHTML=`<a class="primary" href="#favoriler" style="margin-bottom:12px">${HSVG.replace('<svg','<svg width="20" height="20"')}Favorilerim (${yn})</a>
-    <p class="lsub">Favorilerin bu cihazda anında saklanır. E-posta ile fiyat düşüş bildirimi yakında:</p>
+    <p class="lsub">${FB.apiKey?'Google hesabınla giriş yap, favorilerin her cihazda saklansın ve fiyatı düşünce haber al:':'Favorilerin bu cihazda anında saklanır. Google ile giriş yakında aktif olacak:'}</p>
     <button type="button" class="sso" id="gGiris" ${FB.apiKey?'':'disabled'}>${GSVG}Google ile devam et${FB.apiKey?'':' <small>· yakında</small>'}</button>
-    <button type="button" class="sso ap" disabled>${ASVG}Apple ile devam et <small>· yakında</small></button>
     <p class="msg" id="lmsg" aria-live="polite">${KUL&&!HES?'Hesap bilgilerin yükleniyor…':''}</p>
     <ul class="perks"><li>Favori ürünlerini tek dokunuşla kaydet</li><li>Fiyatı düşen ürünleri Favorilerim'de gör</li></ul>
     <p class="note">Devam ederek <a href="#kosullar">Kullanım Koşulları</a>'nı kabul etmiş ve <a href="#kvkk">KVKK Aydınlatma Metni</a>'ni okumuş olursun.</p>`;
