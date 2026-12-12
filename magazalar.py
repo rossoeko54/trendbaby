@@ -91,27 +91,39 @@ def gratis(url, en_fazla=10):
     return ilanlar
 
 
-# ---------- Joker (Shopify, koleksiyonun herkese açık ürün listesi) ----------
+# ---------- Shopify mağazaları (Joker, Civil, WelcomeBaby, BebekHouse) ----------
 
-def joker(koleksiyon, turler, en_fazla=6):
+SHOPIFY_MAGAZALAR = {
+    "joker": ("Joker", "https://www.joker.com.tr"),
+    "civil": ("Civil", "https://www.civilim.com"),
+    "welcomebaby": ("WelcomeBaby", "https://www.welcomebaby.com.tr"),
+    "bebekhouse": ("BebekHouse", "https://www.bebekhouse.com"),
+}
+
+
+def shopify(magaza, kok, koleksiyon, turler=None, en_fazla=6):
     ilanlar = []
     for sayfa in range(1, en_fazla + 1):
-        html = _getir(f"https://www.joker.com.tr/collections/{koleksiyon}/products.json?limit=250&page={sayfa}")
+        html = _getir(f"{kok}/collections/{koleksiyon}/products.json?limit=250&page={sayfa}")
         if not html:
             break
         try:
             urunler = json.loads(html).get("products") or []
         except ValueError:
             break
-        print(f"  Joker {koleksiyon} sayfa {sayfa}: {len(urunler)} ürün")
+        print(f"  {magaza} {koleksiyon} sayfa {sayfa}: {len(urunler)} ürün")
         for p in urunler:
             if turler and p.get("product_type") not in turler:
                 continue
-            fiyatlar = [float(v["price"]) for v in p.get("variants") or [] if v.get("available") and v.get("price")]
+            fiyatlar = [float(v["price"]) for v in p.get("variants") or [] if v.get("available") and v.get("price") and float(v["price"]) >= 10]
             if not fiyatlar or not p.get("handle") or not p.get("title"):
                 continue
-            il = {"magaza": "Joker", "baslik": p["title"].strip(), "fiyat": round(min(fiyatlar), 2),
-                  "url": f"https://www.joker.com.tr/products/{p['handle']}"}
+            baslik = p["title"].strip()
+            vendor = (p.get("vendor") or "").strip()
+            if vendor and vendor.lower() not in ("genel", "diğer", "diger", magaza.lower()) and not baslik.lower().startswith(vendor.lower()):
+                baslik = f"{vendor} {baslik}"
+            il = {"magaza": magaza, "baslik": baslik, "fiyat": round(min(fiyatlar), 2),
+                  "url": f"{kok}/products/{p['handle']}"}
             resim = next((x.get("src") for x in p.get("images") or [] if x.get("src")), None)
             if resim and resim.startswith("https://"):
                 il["resim"] = resim
@@ -121,12 +133,18 @@ def joker(koleksiyon, turler, en_fazla=6):
     return ilanlar
 
 
+def joker(koleksiyon, turler, en_fazla=6):
+    return shopify("Joker", "https://www.joker.com.tr", koleksiyon, turler, en_fazla)
+
+
 def kaynak_tara(k):
     """kategoriler.json'daki bir 'diger' kaydını okur."""
-    if k.get("tip") == "gratis":
+    tip = (k.get("tip") or k.get("magaza") or "").lower()
+    if tip == "gratis":
         return gratis(k["url"])
-    if k.get("tip") == "joker":
-        return joker(k["koleksiyon"], set(k.get("turler") or []))
+    if tip in SHOPIFY_MAGAZALAR:
+        magaza, kok = SHOPIFY_MAGAZALAR[tip]
+        return shopify(magaza, kok, k["koleksiyon"], set(k.get("turler") or []))
     return []
 
 

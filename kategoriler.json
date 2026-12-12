@@ -20,6 +20,16 @@
         "magaza": "Gratis",
         "tip": "gratis",
         "url": "https://www.gratis.com/anne-bebek/bebek-bezi-c-50706"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-bezi"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "bebek-bezi"
       }
     ],
     "ana": "Bebek Bakım"
@@ -63,6 +73,21 @@
         "magaza": "Gratis",
         "tip": "gratis",
         "url": "https://www.gratis.com/anne-bebek/bebek-islak-mendil-havlu-c-50701"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "islak-mendil"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "islak-mendil"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "islak-mendil"
       }
     ],
     "ana": "Bebek Bakım"
@@ -84,6 +109,16 @@
         "magaza": "Gratis",
         "tip": "gratis",
         "url": "https://www.gratis.com/anne-bebek/bebek-cocuk-sampuanlari-c-5070201"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-sampuan"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "sabun-sampuan"
       }
     ],
     "ana": "Bebek Bakım"
@@ -100,11 +135,43 @@
     "diger": [
       {
         "magaza": "Gratis",
-        "url": "https://www.gratis.com/anne-bebek/bebek-kremleri-yaglar-losyonlar-c-5070302"
+        "url": "https://www.gratis.com/anne-bebek/bebek-kremleri-yaglar-losyonlar-c-5070302",
+        "tip": "gratis"
       },
       {
         "magaza": "Gratis",
-        "url": "https://www.gratis.com/anne-bebek/pisik-kremi-pudralar-c-5070301"
+        "url": "https://www.gratis.com/anne-bebek/pisik-kremi-pudralar-c-5070301",
+        "tip": "gratis"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-bakim-kremi"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-yagi"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "pisik-kremi-ve-pudralar"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "bebek-yagi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "pisik-kremleri"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "krem-pisik-kremi"
       }
     ]
   },
@@ -120,7 +187,8 @@
     "diger": [
       {
         "magaza": "Gratis",
-        "url": "https://www.gratis.com/anne-bebek/bebek-sabunlari-c-5070202"
+        "url": "https://www.gratis.com/anne-bebek/bebek-sabunlari-c-5070202",
+        "tip": "gratis"
       }
     ]
   },
@@ -140,7 +208,23 @@
     "diger": [
       {
         "magaza": "Gratis",
-        "url": "https://www.gratis.com/anne-bebek/bebek-cocuk-camasir-deterjanlari-c-50704"
+        "url": "https://www.gratis.com/anne-bebek/bebek-cocuk-camasir-deterjanlari-c-50704",
+        "tip": "gratis"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-camasir-deterjanlari"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "deterjan"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "camasir-deterjani"
       }
     ]
   },
@@ -163,6 +247,17 @@
     "diger": [
       {
         "magaza": "Joker",
+        "koleksiyon": "bakim-cantalari",
+        "tip": "joker"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-bakim-cantasi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
         "koleksiyon": "bakim-cantalari"
       }
     ]
@@ -203,6 +298,23 @@
       "ates",
       "termometre",
       "derece"
+    ],
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "ates-olcer"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "ates-olcer"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "ates-olcer"
+      }
     ]
   },
   {
@@ -220,6 +332,13 @@
       "ucu",
       "uclari",
       "hortum"
+    ],
+    "diger": [
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "burun-aspiratorleri"
+      }
     ]
   },
   {
@@ -247,6 +366,18 @@
       "filtre",
       "esans",
       "yag"
+    ],
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "buhar-makinesi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "buhar-makineleri"
+      }
     ]
   },
   {
@@ -267,7 +398,24 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-bakim-ortusu-x-c144836",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "alt-acmalar"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "alt-acma-minderleri"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "alt-acma"
+      }
+    ]
   },
   {
     "kategori": "pudra-kolonya",
@@ -281,11 +429,13 @@
     "diger": [
       {
         "magaza": "Gratis",
-        "url": "https://www.gratis.com/anne-bebek/bebek-kolonyasi-c-5070303"
+        "url": "https://www.gratis.com/anne-bebek/bebek-kolonyasi-c-5070303",
+        "tip": "gratis"
       },
       {
         "magaza": "Gratis",
-        "url": "https://www.gratis.com/anne-bebek/pisik-kremi-pudralar-c-5070301"
+        "url": "https://www.gratis.com/anne-bebek/pisik-kremi-pudralar-c-5070301",
+        "tip": "gratis"
       }
     ]
   },
@@ -297,7 +447,19 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-dis-fircasi-x-c105560",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "dis-fircasi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "dis-fircasi"
+      }
+    ]
   },
   {
     "kategori": "dis-macunu",
@@ -307,7 +469,19 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-dis-macunu-x-c144838",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "dis-macunu"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "dis-macunu"
+      }
+    ]
   },
   {
     "kategori": "gunes-kremi",
@@ -376,7 +550,14 @@
       "olcek",
       "biberon"
     ],
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-mamasi"
+      }
+    ]
   },
   {
     "kategori": "devam-sutu",
@@ -405,7 +586,19 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/kavanoz-mamasi-x-c105483",
     "en_fazla_sayfa": 4,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "kavanoz-mamalar"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "kavanoz-mamalari-3"
+      }
+    ]
   },
   {
     "kategori": "kasik-mama",
@@ -415,7 +608,14 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/kasik-mamasi-x-c105482",
     "en_fazla_sayfa": 4,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "kasik-mamasi-3"
+      }
+    ]
   },
   {
     "kategori": "ek-gida",
@@ -502,6 +702,23 @@
       "saklama kabi",
       "saklama kutusu",
       "emzik kutusu"
+    ],
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "biberon"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "biberonlar"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "biberon"
+      }
     ]
   },
   {
@@ -542,7 +759,18 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "dis-kasiyici-yalanci-emzik"
+        "koleksiyon": "dis-kasiyici-yalanci-emzik",
+        "tip": "joker"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "emzikler"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "emzikler"
       }
     ]
   },
@@ -568,7 +796,8 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "beslenme-gerecleri"
+        "koleksiyon": "beslenme-gerecleri",
+        "tip": "joker"
       }
     ]
   },
@@ -610,6 +839,22 @@
     "diger": [
       {
         "magaza": "Joker",
+        "koleksiyon": "mama-sandalyesi",
+        "tip": "joker"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "mama-sandalyesi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "mama-sandalyeleri"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
         "koleksiyon": "mama-sandalyesi"
       }
     ]
@@ -626,7 +871,8 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "beslenme-gerecleri-ve-onlukler"
+        "koleksiyon": "beslenme-gerecleri-ve-onlukler",
+        "tip": "joker"
       }
     ]
   },
@@ -642,6 +888,18 @@
     "dislanan": [
       "yedek uc",
       "pipet seti"
+    ],
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bardak-alistirma-bardagi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "alistirma-bardaklari"
+      }
     ]
   },
   {
@@ -652,7 +910,19 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/biberon-emzik-temizleyici-x-c142564",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "biberon-ve-emzik-temizleyici"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "emzik-ve-biberon-deterjani"
+      }
+    ]
   },
   {
     "kategori": "sterilizator",
@@ -670,6 +940,13 @@
       "tablet",
       "kablo",
       "adaptor"
+    ],
+    "diger": [
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "sterilizatorler"
+      }
     ]
   },
   {
@@ -717,7 +994,19 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/emzirme-onlugu-y-s5605",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "emzirme-onlukleri"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "emzirme-onlugu"
+      }
+    ]
   },
   {
     "kategori": "emzirme-minderi",
@@ -735,7 +1024,8 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "hamilelik-ve-emzirme-yastiklari"
+        "koleksiyon": "hamilelik-ve-emzirme-yastiklari",
+        "tip": "joker"
       }
     ]
   },
@@ -747,7 +1037,24 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/gogus-pedleri-koruyucular-x-c103759",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "gogus-pedi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "gogus-pedleri"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "gogus-pedi"
+      }
+    ]
   },
   {
     "kategori": "gogus-kremi",
@@ -757,7 +1064,24 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/gogus-ucu-kremi-x-c103780",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "gogus-kremi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "gogus-ucu-kremi"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "gogus-kremi"
+      }
+    ]
   },
   {
     "kategori": "gogus-pompasi",
@@ -786,7 +1110,24 @@
       "parca",
       "kapak"
     ],
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "gogus-pompasi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "gogus-pompalari"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "gogus-pompasi"
+      }
+    ]
   },
   {
     "kategori": "puset",
@@ -847,6 +1188,16 @@
           "Kabin Boy Bebek Arabaları",
           "İkiz Bebek Arabaları"
         ]
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-arabasi"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "bebek-arabasi"
       }
     ],
     "ana": "Çocuk Araç & Gereç"
@@ -894,6 +1245,16 @@
           "Bebek Oto Koltuğu",
           "12 Yaşa Kadar Devam Oto Koltukları"
         ]
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "oto-koltugu"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "oto-koltugu"
       }
     ],
     "ana": "Çocuk Araç & Gereç"
@@ -942,6 +1303,16 @@
           "Tekerlekli Grup 0 Ana Kucakları",
           "Ev Tipi Ana Kucakları"
         ]
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "ana-kucagi"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "ana-kucagi-salincak"
       }
     ],
     "ana": "Çocuk Araç & Gereç"
@@ -970,6 +1341,12 @@
     "diger": [
       {
         "magaza": "Joker",
+        "koleksiyon": "park-yataklar",
+        "tip": "joker"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
         "koleksiyon": "park-yataklar"
       }
     ]
@@ -992,11 +1369,28 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "bebek-tasiyici-kangurular"
+        "koleksiyon": "bebek-tasiyici-kangurular",
+        "tip": "joker"
       },
       {
         "magaza": "Joker",
-        "koleksiyon": "portbebeler"
+        "koleksiyon": "portbebeler",
+        "tip": "joker"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "kanguru"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "kanguru-ve-sling"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "kanguru"
       }
     ]
   },
@@ -1031,6 +1425,18 @@
       "yedek",
       "kilif",
       "adaptor"
+    ],
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "salincak"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "salincaklar"
+      }
     ]
   },
   {
@@ -1050,6 +1456,13 @@
       "aparat",
       "tutucu",
       "kilif"
+    ],
+    "diger": [
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-telsizi-ve-kameralar"
+      }
     ]
   },
   {
@@ -1074,7 +1487,8 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "seyahat-ve-guvenlik"
+        "koleksiyon": "seyahat-ve-guvenlik",
+        "tip": "joker"
       }
     ]
   },
@@ -1104,7 +1518,23 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "anne-yani-besikleri"
+        "koleksiyon": "anne-yani-besikleri",
+        "tip": "joker"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "besikler"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "besik"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "besik"
       }
     ]
   },
@@ -1138,7 +1568,23 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "nevresim-takimi"
+        "koleksiyon": "nevresim-takimi",
+        "tip": "joker"
+      },
+      {
+        "tip": "civil",
+        "magaza": "Civil",
+        "koleksiyon": "bebek-nevresim-takimi"
+      },
+      {
+        "tip": "welcomebaby",
+        "magaza": "WelcomeBaby",
+        "koleksiyon": "nevresim-takimlari"
+      },
+      {
+        "tip": "bebekhouse",
+        "magaza": "BebekHouse",
+        "koleksiyon": "nevresim"
       }
     ]
   },
@@ -1207,7 +1653,8 @@
     "diger": [
       {
         "magaza": "Joker",
-        "koleksiyon": "oyun-halilari-ve-aktivite-merkezi"
+        "koleksiyon": "oyun-halilari-ve-aktivite-merkezi",
+        "tip": "joker"
       }
     ]
   },
