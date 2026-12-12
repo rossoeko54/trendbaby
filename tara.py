@@ -18,6 +18,7 @@ import json
 import random
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -31,6 +32,7 @@ KLASOR = Path(__file__).resolve().parent
 KATEGORILER = KLASOR / "kategoriler.json"
 FIYATLAR = KLASOR / "fiyatlar.json"
 GECMIS = KLASOR / "gecmis.json"
+RAPOR = KLASOR / "sistem_raporu.json"
 HATA_SAYFASI = KLASOR / "okunamayan_sayfa.html"
 GECMIS_GUN = 45
 
@@ -208,42 +210,48 @@ def uygun(il, kat):
 
 def kategori_tara(kat, sinir=None):
     ilanlar, ilk = [], True
-    for sayfa in range(1, (sinir or kat.get("en_fazla_sayfa", 10)) + 1):
-        url = kat["trendyol"] + (f"?pi={sayfa}" if sayfa > 1 else "")
-        if not robots_izin(url):
-            print(f"  robots.txt izin vermiyor: {url}")
-            break
-        if not ilk:
-            time.sleep(random.uniform(*BEKLEME))
-        ilk = False
-        try:
-            r = oturum.get(url, timeout=25)
-        except Exception as hata:
-            print(f"  ✗ {url}: {hata}")
-            break
-        if r.status_code != 200:
-            print(f"  ✗ {url}: HTTP {r.status_code} (site botu engellemiş olabilir)")
-            break
-        yeni = sayfa_ilanlari(r.text, url)
-        print(f"  sayfa {sayfa}: {len(yeni)} ilan")
-        if not yeni:
-            if sayfa == 1:
-                HATA_SAYFASI.write_text(r.text, encoding="utf-8")
-                print(f"  İlk sayfada ilan bulunamadı. Sayfa {HATA_SAYFASI.name} dosyasına kaydedildi, bu dosyayı incelemeye gönder.")
-            break
-        for il in yeni:
-            il["magaza"] = "Trendyol"
-        ilanlar += [il for il in yeni if uygun(il, kat)]
-    if not sinir:  # deneme modunda diğer mağazalara gidilmez
-        for kaynak in kat.get("diger", []):
+    diger_kaynak = [] if sinir else list(kat.get("diger") or [])
+    havuz = ThreadPoolExecutor(max_workers=1) if diger_kaynak else None
+    diger_fut = havuz.submit(magazalar.kaynaklari_tara, diger_kaynak) if havuz else None
+    try:
+        for sayfa in range(1, (sinir or kat.get("en_fazla_sayfa", 10)) + 1):
+            url = kat["trendyol"] + (f"?pi={sayfa}" if sayfa > 1 else "")
+            if not robots_izin(url):
+                print(f"  robots.txt izin vermiyor: {url}")
+                break
+            if not ilk:
+                time.sleep(random.uniform(*BEKLEME))
+            ilk = False
             try:
-                diger = magazalar.kaynak_tara(kaynak)
+                r = oturum.get(url, timeout=25)
             except Exception as hata:
-                print(f"  ✗ {kaynak.get('magaza')}: {hata}")
-                continue
-            uyan = [il for il in diger if uygun(il, kat)]
-            print(f"  {kaynak.get('magaza')}: {len(uyan)} ilan")
-            ilanlar += uyan
+                print(f"  ✗ {url}: {hata}")
+                break
+            if r.status_code != 200:
+                print(f"  ✗ {url}: HTTP {r.status_code} (site botu engellemiş olabilir)")
+                break
+            yeni = sayfa_ilanlari(r.text, url)
+            print(f"  sayfa {sayfa}: {len(yeni)} ilan")
+            if not yeni:
+                if sayfa == 1:
+                    HATA_SAYFASI.write_text(r.text, encoding="utf-8")
+                    print(f"  İlk sayfada ilan bulunamadı. Sayfa {HATA_SAYFASI.name} dosyasına kaydedildi, bu dosyayı incelemeye gönder.")
+                break
+            for il in yeni:
+                il["magaza"] = "Trendyol"
+            ilanlar += [il for il in yeni if uygun(il, kat)]
+        if diger_fut:
+            try:
+                diger = diger_fut.result()
+                uyan = [il for il in diger if uygun(il, kat)]
+                if uyan:
+                    print(f"  diğer mağazalar: {len(uyan)} ilan")
+                ilanlar += uyan
+            except Exception as hata:
+                print(f"  ✗ diğer mağazalar: {hata}")
+    finally:
+        if havuz:
+            havuz.shutdown(wait=False)
     return ilanlar
 
 
@@ -306,13 +314,28 @@ def main():
         print(f"{len(ilanlar)} ilan -> {len(urunler)} ürün, ayrılamayan {len(ayrilamayan)}")
         return
 
-    tum, ozet = [], []
+    baslangic = time.time()
+    eski_kat = {}
+    if FIYATLAR.exists():
+        try:
+            for u in json.loads(FIYATLAR.read_text(encoding="utf-8")).get("urunler") or []:
+                eski_kat.setdefault(u.get("kategori"), []).append(u)
+        except (OSError, ValueError):
+            eski_kat = {}
+
+    tum, ozet, korunan = [], [], []
     for kat in kategoriler:
+        kid = kat["kategori"]
         print(f"\n{kat['ad']}")
         ilanlar = kategori_tara(kat)
-        urunler, ayrilamayan = katalog.birlestir(ilanlar, kat["grup"], kat["kategori"])
+        urunler, ayrilamayan = katalog.birlestir(ilanlar, kat["grup"], kid)
+        eski = eski_kat.get(kid) or []
+        if len(eski) >= 10 and len(urunler) < len(eski) * 0.4:
+            print(f"  ⚠ {kid}: yeni tarama çok düşük ({len(urunler)} < {len(eski)}), önceki veri korundu.")
+            urunler = eski
+            korunan.append({"kategori": kid, "eski": len(eski), "yeni": len(ilanlar)})
         tum += urunler
-        ozet.append({"kategori": kat["kategori"], "ilan": len(ilanlar), "urun": len(urunler),
+        ozet.append({"kategori": kid, "ilan": len(ilanlar), "urun": len(urunler),
                      "ayrilamayan": ayrilamayan[:50]})
         print(f"  {len(ilanlar)} ilan -> {len(urunler)} ürün ({len(ayrilamayan)} ilan ayrılamadı)")
 
@@ -323,7 +346,25 @@ def main():
     FIYATLAR.write_text(json.dumps({"guncelleme": simdi(), "kategoriler": meta, "ozet": ozet, "urunler": tum},
                                    ensure_ascii=False, indent=2), encoding="utf-8")
     gecmis_guncelle(tum)
-    print(f"\nToplam {len(tum)} ürün {FIYATLAR.name} dosyasına yazıldı.")
+    magaza_say = {}
+    capraz = 0
+    for u in tum:
+        ms = {t.get("magaza") for t in u.get("teklifler") or [] if t.get("magaza")}
+        if len(ms) > 1:
+            capraz += 1
+        for m in ms:
+            magaza_say[m] = magaza_say.get(m, 0) + 1
+    rapor = {
+        "guncelleme": simdi(),
+        "sure_sn": round(time.time() - baslangic),
+        "toplam_urun": len(tum),
+        "capraz_eslesen": capraz,
+        "magazalar": magaza_say,
+        "korunan_kategoriler": korunan,
+        "hatalar": dict(magazalar.HATA_SAYAC),
+    }
+    RAPOR.write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nToplam {len(tum)} ürün {FIYATLAR.name} dosyasına yazıldı ({capraz} çapraz eşleşme, {rapor['sure_sn']} sn).")
 
 
 if __name__ == "__main__":

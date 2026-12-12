@@ -154,6 +154,67 @@ def bez_adet(t):
     return n * carpan
 
 
+_DOLGU = {"avantaj", "avantajli", "ekonomik", "firsat", "hediyeli", "kampanya", "paket", "paketi",
+          "set", "seti", "ozel", "orijinal", "yeni", "ve", "ile", "icin", "bebek", "cocuk", "anne"}
+
+
+def _olcu_imza(baslik):
+    """Başlıktaki gramaj/hacim/adet/boyut imzasını çıkarır (200 ml ile 500 ml birleşmesin diye)."""
+    t = katla(baslik)
+    parca = []
+    for m in re.finditer(r"(\d+(?:[.,]\d+)?)\s*(ml|lt|l|gr|g|gram|kg|adet|yaprak|cm)\b", t):
+        s, u = m[1].replace(",", "."), m[2]
+        if u in ("gr", "gram"):
+            u = "g"
+        elif u == "lt":
+            u = "l"
+        parca.append(f"{s}{u}")
+    for m in re.finditer(r"(\d{1,3})\s*[x×]\s*(\d{1,3})", t):
+        parca.append(f"{m[1]}x{m[2]}")
+    return "|".join(sorted(set(parca)))
+
+
+def _tok(baslik, marka):
+    mk = set(re.split(r"[^a-z0-9]+", katla(marka)))
+    return {w for w in re.split(r"[^a-z0-9]+", katla(baslik)) if len(w) >= 2 and w not in _DOLGU and w not in mk}
+
+
+def _capraz_birlestir(urunler):
+    """Farklı mağazalardaki aynı marka + aynı ölçü + yüksek kelime benzerlikli (Jaccard >= 0.72) ürünleri birleştirir."""
+    gruplar = {}
+    for u in urunler:
+        mk = katla(u.get("marka") or "")
+        if not mk or mk in ("diger", "genel"):
+            continue
+        gruplar.setdefault((mk, _olcu_imza(u["ad"])), []).append(u)
+    birlesik = set()
+    for liste in gruplar.values():
+        if len(liste) < 2:
+            continue
+        toklar = [_tok(u["ad"], u["marka"]) for u in liste]
+        magazalar = [{t.get("magaza") for t in u["teklifler"]} for u in liste]
+        for i in range(len(liste)):
+            if id(liste[i]) in birlesik or len(toklar[i]) < 2:
+                continue
+            for j in range(i + 1, len(liste)):
+                if id(liste[j]) in birlesik or len(toklar[j]) < 2:
+                    continue
+                if not (magazalar[j] - magazalar[i]):
+                    continue  # sadece farklı mağazadan gelen ilanları birleştir
+                ortak = len(toklar[i] & toklar[j])
+                birlesim = len(toklar[i] | toklar[j])
+                if ortak >= 2 and (ortak / birlesim) >= 0.72:
+                    mevcut_url = {t.get("url") for t in liste[i]["teklifler"] if t.get("url")}
+                    for t in liste[j]["teklifler"]:
+                        if not t.get("url") or t["url"] not in mevcut_url:
+                            liste[i]["teklifler"].append(t)
+                            if t.get("url"):
+                                mevcut_url.add(t["url"])
+                    magazalar[i] |= magazalar[j]
+                    birlesik.add(id(liste[j]))
+    return [u for u in urunler if id(u) not in birlesik]
+
+
 def birlestir(ilanlar, grup, kategori):
     """ilanlar: [{"baslik", "fiyat", "url", "magaza"}] -> ürün listesi, her üründe teklifler en ucuzdan pahalıya"""
     urunler, ayrilamayan = {}, []
@@ -166,8 +227,11 @@ def birlestir(ilanlar, grup, kategori):
         if il.get("url") and any(t.get("url") == il["url"] for t in u["teklifler"]):
             continue  # aynı ilan birden fazla sayfada çıktıysa bir kez say
         u["teklifler"].append({k: il[k] for k in ("magaza", "fiyat", "url", "baslik", "resim", "kargo_bedava", "hizli", "puan", "yorum") if il.get(k)})
+    liste = list(urunler.values())
+    if grup == "genel":
+        liste = _capraz_birlestir(liste)
     sonuc = []
-    for u in urunler.values():
+    for u in liste:
         u["teklifler"].sort(key=lambda x: x["fiyat"])
         u["en_ucuz"] = u["teklifler"][0]["fiyat"]
         u["resim"] = next((t["resim"] for t in u["teklifler"] if t.get("resim")), None)

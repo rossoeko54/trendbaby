@@ -13,27 +13,57 @@ import json
 import random
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse
 
-from fiyat_bot import BEKLEME, oturum, robots_izin
+import requests
+
+from fiyat_bot import BEKLEME, UA, robots_izin
 
 NEXT_RE = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
-_ilk = {"istek": True}
+_kilit = threading.Lock()
+_son_istek = {}
+_yerel = threading.local()
+HATA_SAYAC = {}
 
 
-def _getir(url):
+def _oturum():
+    s = getattr(_yerel, "s", None)
+    if s is None:
+        s = requests.Session()
+        s.headers.update({"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9"})
+        _yerel.s = s
+    return s
+
+
+def _bekle(host, aralik):
+    with _kilit:
+        simdi = time.monotonic()
+        hedef = _son_istek.get(host, 0.0) + random.uniform(*aralik)
+        bekleme = max(0.0, hedef - simdi)
+        _son_istek[host] = simdi + bekleme
+    if bekleme > 0:
+        time.sleep(bekleme)
+
+
+def _getir(url, aralik=BEKLEME):
     if not robots_izin(url):
         print(f"  robots.txt izin vermiyor: {url}")
         return None
-    if not _ilk["istek"]:
-        time.sleep(random.uniform(*BEKLEME))
-    _ilk["istek"] = False
+    host = urlparse(url).netloc.lower()
+    _bekle(host, aralik)
     try:
-        r = oturum.get(url, timeout=30)
+        r = _oturum().get(url, timeout=30)
     except Exception as hata:
+        with _kilit:
+            HATA_SAYAC[host] = HATA_SAYAC.get(host, 0) + 1
         print(f"  ✗ {url}: {hata}")
         return None
     if r.status_code != 200:
+        with _kilit:
+            HATA_SAYAC[host] = HATA_SAYAC.get(host, 0) + 1
         print(f"  ✗ {url}: HTTP {r.status_code}")
         return None
     return r.text
@@ -79,7 +109,7 @@ def gratis_sayfa(html):
 def gratis(url, en_fazla=10):
     ilanlar, gorulen = [], set()
     for sayfa in range(1, en_fazla + 1):
-        html = _getir(url + (f"?page={sayfa}" if sayfa > 1 else ""))
+        html = _getir(url + (f"?page={sayfa}" if sayfa > 1 else ""), aralik=(5, 9))
         if not html:
             break
         yeni = [il for il in gratis_sayfa(html) if il["url"] not in gorulen]
@@ -104,7 +134,7 @@ SHOPIFY_MAGAZALAR = {
 def shopify(magaza, kok, koleksiyon, turler=None, en_fazla=6):
     ilanlar = []
     for sayfa in range(1, en_fazla + 1):
-        html = _getir(f"{kok}/collections/{koleksiyon}/products.json?limit=250&page={sayfa}")
+        html = _getir(f"{kok}/collections/{koleksiyon}/products.json?limit=250&page={sayfa}", aralik=(2, 4))
         if not html:
             break
         try:
@@ -146,6 +176,27 @@ def kaynak_tara(k):
         magaza, kok = SHOPIFY_MAGAZALAR[tip]
         return shopify(magaza, kok, k["koleksiyon"], set(k.get("turler") or []))
     return []
+
+
+def kaynaklari_tara(kaynaklar):
+    """Farklı mağaza kaynaklarını domain bazlı hız sınırını koruyarak paralel tarar."""
+    if not kaynaklar:
+        return []
+    if len(kaynaklar) == 1:
+        try:
+            return kaynak_tara(kaynaklar[0])
+        except Exception as hata:
+            print(f"  ✗ {kaynaklar[0].get('magaza')}: {hata}")
+            return []
+    sonuc = []
+    with ThreadPoolExecutor(max_workers=min(4, len(kaynaklar))) as havuz:
+        futlar = [(k, havuz.submit(kaynak_tara, k)) for k in kaynaklar]
+        for k, f in futlar:
+            try:
+                sonuc += f.result()
+            except Exception as hata:
+                print(f"  ✗ {k.get('magaza')}: {hata}")
+    return sonuc
 
 
 if __name__ == "__main__":

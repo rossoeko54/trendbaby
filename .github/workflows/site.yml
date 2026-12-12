@@ -34,6 +34,7 @@ jobs:
       - name: Fiyatlari tara
         if: github.event_name != 'push'
         continue-on-error: true
+        timeout-minutes: 120
         run: |
           pip install requests beautifulsoup4
           python tara.py
@@ -41,9 +42,9 @@ jobs:
       - name: Saticilari tara
         if: github.event_name != 'push'
         continue-on-error: true
-        timeout-minutes: 195
+        timeout-minutes: 130
         env:
-          SATICI_SURE: "10800"
+          SATICI_SURE: "7200"
         run: python saticilar.py
 
       - name: Fiyatlari kaydet
@@ -54,6 +55,7 @@ jobs:
           [ -f fiyatlar.json ] && git add fiyatlar.json
           [ -f saticilar.json ] && git add saticilar.json || true
           [ -f gecmis.json ] && git add gecmis.json || true
+          [ -f sistem_raporu.json ] && git add sistem_raporu.json || true
           [ -f okunamayan_sayfa.html ] && git add okunamayan_sayfa.html || true
           git diff --cached --quiet || git commit -m "Fiyatlar guncellendi"
           git pull --rebase -q origin main
@@ -73,6 +75,7 @@ jobs:
 
       - uses: actions/configure-pages@v5
       - name: Sayfalari olustur
+        timeout-minutes: 30
         run: |
           set +e
           pip install -q playwright && python -m playwright install --with-deps chromium && python sayfalar.py

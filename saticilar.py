@@ -15,6 +15,7 @@ import json
 import os
 import random
 import re
+import signal
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -90,6 +91,12 @@ def sayfa_saticilari(html, temel):
     return sonuc[:EN_FAZLA_SATICI]
 
 
+def _kaydet(ilanlar):
+    gecici = SATICILAR.with_suffix(".json.tmp")
+    gecici.write_text(json.dumps({"guncelleme": simdi(), "ilanlar": ilanlar}, ensure_ascii=False), encoding="utf-8")
+    os.replace(gecici, SATICILAR)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dosya")
@@ -116,11 +123,23 @@ def main():
     ilanlar = {u: e for u, e in eski.items() if u in hedef and datetime.fromisoformat(e["zaman"]) > sinir}
     sira = sorted(hedef, key=lambda u: (oncelik.get(u, 99), ilanlar.get(u, {}).get("zaman", "")))
 
-    sure = int(os.environ.get("SATICI_SURE", "9000"))
+    dur = {"evet": False}
+
+    def _kapat(sig, _frame):
+        dur["evet"] = True
+        print(f"  Sinyal alındı ({sig}), mevcut veriler kaydedilip çıkılıyor...")
+
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        try:
+            signal.signal(sig, _kapat)
+        except (OSError, ValueError):
+            pass
+
+    sure = int(os.environ.get("SATICI_SURE", "7200"))
     bitis, sayi, ilk = time.time() + sure, 0, True
     print(f"{len(hedef)} ürün sayfası, {len(ilanlar)} tanesinin bilgisi güncel. Süre sınırı {sure // 60} dk.")
     for url in sira:
-        if time.time() > bitis:
+        if dur["evet"] or time.time() > bitis:
             break
         if not robots_izin(url):
             continue
@@ -142,8 +161,9 @@ def main():
             ilanlar[url] = {"zaman": simdi(), "saticilar": sat}
             sayi += 1
             if sayi % 50 == 0:
-                print(f"  {sayi} ürün sayfası okundu")
-    SATICILAR.write_text(json.dumps({"guncelleme": simdi(), "ilanlar": ilanlar}, ensure_ascii=False), encoding="utf-8")
+                _kaydet(ilanlar)
+                print(f"  {sayi} ürün sayfası okundu (ara kayıt alındı)")
+    _kaydet(ilanlar)
     print(f"{sayi} ürün sayfası okundu, toplam {len(ilanlar)} ürünün satıcı bilgisi var.")
 
 
