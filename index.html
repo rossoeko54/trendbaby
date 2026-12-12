@@ -242,6 +242,20 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .qfl{display:flex;flex-wrap:wrap;gap:8px}
 .qchip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
 .qchip[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.gun{max-width:760px;margin:10px auto 18px}
+.gun .ghd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.gun h2{font-size:19px;margin:0;color:var(--ink);display:flex;align-items:center;gap:6px}
+.gun .ghd small{font:700 13px "Nunito Sans",sans-serif;color:var(--mut)}
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:680px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 6px rgba(20,33,61,.05);transition:transform .15s,border-color .15s}
+.gcard:hover{transform:translateY(-2px);border-color:var(--tag)}
+.gcard img{width:100%;height:108px;object-fit:contain;background:#fff;border-radius:10px}
+.gcard .gkat{font:700 11.5px "Nunito Sans",sans-serif;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard h3{font:800 14px/1.25 Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.gcard .gmeta{font:700 12px "Nunito Sans",sans-serif;color:#5c4400;background:#fff6d6;border-radius:999px;padding:2px 8px;width:max-content;max-width:100%;white-space:nowrap}
+.gcard .gfiy{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:4px;background:var(--tag);color:#1b1b1b;border-radius:10px;padding:6px 10px;font:900 17px/1 Nunito,sans-serif}
+.gcard .gfiy small{font:700 11px "Nunito Sans",sans-serif;opacity:.85}
 .sum div{background:var(--card);border-radius:12px;padding:10px 12px;display:grid}
 .sum span{font-size:13px;color:var(--mut)}.sum b{font:900 clamp(18px,3.5vw,24px) Nunito,sans-serif;white-space:nowrap}
 .go a{color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center}
@@ -525,10 +539,36 @@ function araListe(){
   });
   return ARA;
 }
+function gununUrunleri(){
+  const aday=[];
+  for(const p of Object.values(P)){
+    if(!p.real||!p.img||!(p.min>=10))continue;
+    let yo=0,pu=0;
+    for(const o of p.offers){if((o.yo||0)>yo){yo=o.yo;pu=o.pu||0}}
+    if(yo>=200&&pu>=4.4)aday.push({p,yo,pu});
+  }
+  aday.sort((a,b)=>b.yo-a.yo);
+  const katlar=new Map();
+  for(const x of aday){
+    const l=katlar.get(x.p.c.id)||[];
+    if(l.length<3){l.push(x);katlar.set(x.p.c.id,l)}
+  }
+  const gun=new Date().getDate();
+  const sec=[],gor=new Set();
+  for(const l of katlar.values()){
+    const x=l[gun%l.length]||l[0];
+    if(gor.has(x.p.name))continue;
+    gor.add(x.p.name);sec.push(x);
+    if(sec.length===4)break;
+  }
+  return sec;
+}
 function tiles(){
   const w=norm(q).trim().split(/\s+/).filter(Boolean);
   if(q!==sonQ){sPg=1;sonQ=q}
   $('groups').hidden=!!w.length;$('res').hidden=!w.length;
+  if($('gunun'))$('gunun').hidden=!!w.length;
+  if($('deals'))$('deals').hidden=!!w.length;
   if(!w.length){document.querySelectorAll('#groups .tiles[data-g]').forEach(el=>{if(!el.childElementCount)el.innerHTML=C.filter(c=>vis(c)&&anaOf(c)===el.dataset.g).sort(sira).map(tile).join('')});return}
   const r=araListe().filter(o=>w.every(x=>/^\d+\+?$/.test(x)?o.k.has(x):o.t.includes(x))).map(o=>o.p);
   const [pg,parca]=sayfaKes(r,sPg);sPg=pg;
@@ -545,6 +585,7 @@ function home(){
     <form class="search" id="sform" role="search" autocomplete="off"><button type="button" class="sban" id="sban">${ETIKET}Ürün ara</button><div class="srow"><input id="q" name="tb_ara" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" aria-label="Ürün ara" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""><button type="button" class="sbtn" id="sbtn" aria-label="Ara"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Ara</span></button></div></form>
     <div class="pops" id="pops" aria-label="Popüler aramalar">${POP_ARA.map(x=>`<button type="button" data-pop="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <div id="res" hidden><div class="sbar"><p class="count" id="rc" aria-live="polite"></p><button type="button" class="clear sclr" id="sclr">Aramayı temizle</button></div><div class="tiles" id="rl"></div></div>
+    ${(()=>{const gu=gununUrunleri();return gu.length?`<div class="gun" id="gunun"><div class="ghd"><h2>Günün 4 Ürünü</h2><small>En çok değerlendirilenler</small></div><div class="ggrid">${gu.map(({p,yo,pu})=>`<a class="gcard" href="#${p.id}"><img src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="gkat">${esc(p.c.n)}</span><h3>${esc(p.baslik||p.name)}</h3><span class="gmeta">★ ${pf(pu)} (${yo>=1000?(yo/1000).toFixed(1).replace('.',',')+'B':yo})</span><span class="gfiy"><span>${tl0(p.min)} ₺</span>${p.bp?`<small>${esc(p.bp.t.replace(' ₺ ',''))}</small>`:''}</span></a>`).join('')}</div></div>`:''})()}
     ${(()=>{const fs=firsatlar();return fs.length?`<div class="deals" id="deals"><h2>Bugün en çok ucuzlayanlar</h2><div class="tiles">${fs.map(({p,prev,oran})=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.baslik||p.name)}</h3><span class="min">${esc(p.c.n)} · <s>${tl0(prev)} ₺</s> → <b>${tl0(p.min)} ₺</b><span class="dtag">-%${oran}</span></span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div></div>`:''})()}
     <div id="groups">
     <span id="anne-bebek"></span>${gruplar().map(g=>`<details class="acc" id="${gSlug(g)}" style="--gr:${GRENK[g]||'#1d3a8a'}"${ACIK.has(g)?' open':''} data-ac="${esc(g)}"><summary class="grp"><span class="gad">${esc(g)}</span><small class="kban">${ETIKET}${C.filter(c=>vis(c)&&anaOf(c)===g).length} kategori</small><span class="ok" aria-hidden="true"></span></summary><div class="tiles" data-g="${esc(g)}"></div></details>`).join('')}
