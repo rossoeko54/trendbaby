@@ -316,7 +316,7 @@ C.forEach((c,ci)=>c.it.forEach((i,k)=>{
 }));
 const prods=c=>Object.values(P).filter(p=>p.c===c);
 /* Aile: aynı ürünün farklı boyutları (Johnson's Bebek Şampuanı 200 ml / 500 ml) tek satırda toplanır. */
-const A={};let SAT={},KR={},ARA=null,GEC={gunler:[],fiyat:{}};
+const A={};let SAT={},KR={},ARA=null,GEC={gunler:[],fiyat:{}},TAM=false,TAM_P=null;
 const AFF={trendyol:'',gratis:'',joker:''}; // Gelir ortaklığı şablonu: '{url}' veya '{url_enc}' (boşken doğrudan link)
 function magazaUrl(url,mag){
   if(!url)return'';
@@ -1032,7 +1032,6 @@ if(GC){
 }
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const KD=YOL?'/':'';
-let TAM=false,TAM_P=null;
 function tumVeriYukle(){
   if(TAM)return Promise.resolve(true);
   if(TAM_P)return TAM_P;
