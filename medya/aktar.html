@@ -1,0 +1,7 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="robots" content="noindex"><title>TrendBaby medya</title>
+<p id="d" style="font:16px sans-serif">Hazırlanıyor…</p>
+<script>
+const d=document.getElementById('d'),f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z0-9.-]/gi,'');
+if(!f||!window.opener){d.textContent='Bu sayfa yalnızca aktarım içindir.'}
+else fetch('/medya/'+f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{window.opener.postMessage({tb:'medya',ad:f,b},'https://www.instagram.com',[b]);d.textContent='Aktarıldı.';setTimeout(()=>window.close(),800)}).catch(()=>d.textContent='Dosya alınamadı.');
+</script></html>

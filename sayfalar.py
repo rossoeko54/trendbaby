@@ -106,6 +106,8 @@ def main():
         if Path(f).exists():
             shutil.copy(f, CIKTI / f)
     shutil.copytree("fonts", CIKTI / "fonts")
+    if Path("medya").exists():
+        shutil.copytree("medya", CIKTI / "medya")
 
     class Sessiz(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
@@ -158,7 +160,7 @@ def main():
         + "".join(f"  <url><loc>{KOK}{html.escape(y)}</loc><lastmod>{bugun}</lastmod></url>\n" for y in harita)
         + "</urlset>\n", encoding="utf-8")
     (CIKTI / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nDisallow: /yonetim.html\nDisallow: /favoriler/\n\n"
+        "User-agent: *\nAllow: /\nDisallow: /yonetim.html\nDisallow: /favoriler/\nDisallow: /medya/\n\n"
         f"Sitemap: {KOK}/sitemap.xml\n", encoding="utf-8")
     boyut = sum(f.stat().st_size for f in CIKTI.rglob("*") if f.is_file())
     print(f"{len(gor)} sayfa yazıldı, site haritasında {len(harita)} adres, toplam {boyut / 1e6:.1f} MB")
