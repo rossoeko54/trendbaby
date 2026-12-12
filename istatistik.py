@@ -32,6 +32,11 @@ def api(yol, anahtar, **q):
             if e.code == 429 and deneme < 3:
                 time.sleep(3 * (deneme + 1))
                 continue
+            try:
+                govde = e.read().decode("utf-8", "replace")[:300]
+            except Exception:
+                govde = ""
+            print(f"API hatası {e.code} ({yol}): {govde}")
             raise
     return {}
 
@@ -93,7 +98,9 @@ def main():
         try:
             veri["ham"] = ham_veri(anahtar)
         except Exception as e:
-            veri["hata"] = f"Ziyaret istatistikleri alınamadı ({type(e).__name__}). Anahtarın istatistik okuma izni olduğundan emin ol."
+            kod = getattr(e, "code", "")
+            veri["hata"] = (f"Ziyaret istatistikleri alınamadı ({type(e).__name__} {kod}). "
+                            + ("Sayaç anahtarı geçersiz ya da 'Read statistics' izni yok." if kod in (401, 403) else "Birazdan tekrar denenecek."))
             print(veri["hata"])
     CIKTI.mkdir(parents=True, exist_ok=True)
     (CIKTI / "yonetim-veri.json").write_text(json.dumps(sifrele(veri, sifre)), encoding="utf-8")
