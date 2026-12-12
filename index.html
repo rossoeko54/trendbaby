@@ -970,7 +970,7 @@ function login(o){lg.hidden=!o;us.setAttribute('aria-expanded',o);document.body.
 us.addEventListener('click',()=>login(lg.hidden));$('lclose').addEventListener('click',()=>login(false));
 const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 const HSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
-const FB={apiKey:'',authDomain:'',projectId:'',appId:''}; // Firebase web ayarları; boşken giriş kapalı
+const FB={apiKey:'AIzaSyAtPX3K7qzkFeJwS14t9MLPn6Q8W_vP6IY',authDomain:'trendbaby-4999a.firebaseapp.com',projectId:'trendbaby-4999a',appId:'1:590387673550:web:e176dd47629a8cf303139f'}; // Firebase web ayarları
 let fbHazir=null,KUL=null,HES=null,bekleyenFav=null;
 function fbYukle(){
   if(!FB.apiKey)return Promise.reject(new Error('kapali'));
