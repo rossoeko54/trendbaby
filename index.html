@@ -12,6 +12,9 @@
 <meta name="theme-color" content="#1d3a8a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%231d3a8a%22/%3E%3Cg%20transform=%22translate(6%206)%20scale(.52)%22%3E%3Cpath%20d=%22M30%2012h52a8%208%200%200%201%208%208v60a8%208%200%200%201-8%208H30L8%2056a9%209%200%200%201%200-12z%22%20fill=%22%23ffc928%22/%3E%3Ccircle%20cx=%2226%22%20cy=%2250%22%20r=%226%22%20fill=%22%231d3a8a%22/%3E%3Cpath%20d=%22M60%2074S40%2062%2040%2048a10%2010%200%200%201%2020-4%2010%2010%200%200%201%2020%204c0%2014-20%2026-20%2026z%22%20fill=%22%231d3a8a%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="medya/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TrendBaby">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: sıcak ama pratik bir para aracı; anne-babaya güven veren, net.
@@ -233,6 +236,12 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .deals h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px;color:#7a5200}
 .deals .tiles{gap:8px}
 .dtag{background:#0b8a3e;color:#fff;font:800 12px Nunito,sans-serif;border-radius:999px;padding:2px 8px;white-space:nowrap;margin-left:6px}
+.pops{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:560px;margin:2px auto 12px}
+.pops button{min-height:34px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 13.5px "Nunito Sans",sans-serif;cursor:pointer}
+.pops button:hover{border-color:var(--field);color:var(--field);background:#f3f6ff}
+.qfl{display:flex;flex-wrap:wrap;gap:8px}
+.qchip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
+.qchip[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
 .sum div{background:var(--card);border-radius:12px;padding:10px 12px;display:grid}
 .sum span{font-size:13px;color:var(--mut)}.sum b{font:900 clamp(18px,3.5vw,24px) Nunito,sans-serif;white-space:nowrap}
 .go a{color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center}
@@ -303,7 +312,7 @@ const tl0=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:0});
 const low=s=>s.toLocaleLowerCase('tr-TR');
 const norm=s=>low(String(s)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
-const SAYFA=20;let sPg=1,kPg=1,kSig='',sonQ='',cur=null,size='4',GUN='',q='',F={id:'',br:new Set(),lo:'',hi:'',sort:'min'};
+const SAYFA=20;let sPg=1,kPg=1,kSig='',sonQ='',cur=null,size='4',GUN='',q='',F={id:'',br:new Set(),lo:'',hi:'',sort:'min',kb:false,pu:false};
 try{const s=localStorage.getItem('bb-size');if(s)size=s}catch(e){}
 C.forEach(c=>{if(c.sz)c.sz=c.sz.map(String)});
 const P={},ST=['Mağaza A','Mağaza B','Mağaza C','Mağaza D','Mağaza E','Mağaza F'],FX=[0,.03,.05,.08,.11,.14];
@@ -316,7 +325,8 @@ C.forEach((c,ci)=>c.it.forEach((i,k)=>{
 }));
 const prods=c=>Object.values(P).filter(p=>p.c===c);
 /* Aile: aynı ürünün farklı boyutları (Johnson's Bebek Şampuanı 200 ml / 500 ml) tek satırda toplanır. */
-const A={};let SAT={},KR={},ARA=null,GEC={gunler:[],fiyat:{}},TAM=false,TAM_P=null;
+const A={},M={};let SAT={},KR={},ARA=null,GEC={gunler:[],fiyat:{}},TAM=false,TAM_P=null;
+const mSlug=b=>'m-'+norm(b).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const AFF={trendyol:'',gratis:'',joker:''}; // Gelir ortaklığı şablonu: '{url}' veya '{url_enc}' (boşken doğrudan link)
 function magazaUrl(url,mag){
   if(!url)return'';
@@ -459,6 +469,13 @@ function aileKur(){
       for(const v of f.vars){const vt=v.tur||ft;v.kisa=`${base} ${vt} ${v.v}`;v.baslik=`${base} ${vt}${v.num?` ${v.num} Numara`:''} ${v.v}`}
     }else for(const v of f.vars){v.kisa=v.v?`${f.name} ${v.v}`:v.name;v.baslik=v.v?`${f.name}${v.num?` ${v.num} Numara`:''} ${v.v}`:v.name}
   }
+  for(const k of Object.keys(M))delete M[k];
+  for(const f of Object.values(A)){
+    if(!f.real||!f.b||f.b==='Diğer'||f.b.length<2)continue;
+    const mid=mSlug(f.b);if(mid.length<4)continue;
+    (M[mid]??={id:mid,name:f.b,items:[]}).items.push(f);
+  }
+  for(const m of Object.values(M))m.items.sort((x,y)=>x.min-y.min);
 }
 const aileler=c=>Object.values(A).filter(f=>f.c===c);
 const aileNum=f=>{const n=[...new Set(f.vars.map(v=>v.num).filter(Boolean))].sort((a,b)=>parseFloat(a)-parseFloat(b)||a.length-b.length);return n.length>1?`${n[0]}–${n[n.length-1]} numara · `:n.length?`${n[0]} numara · `:''};
@@ -520,11 +537,13 @@ function tiles(){
       +sayfalar(r.length,pg)
     :`<div class="empty">"${esc(q.trim())}" için ürün bulunamadı. Marka adını ya da ürün türünü yazmayı dene.</div>`;
 }
+const POP_ARA=['Prima 4 numara','Aptamil 1','Sleepy ıslak mendil','Bebek arabası','Oto koltuğu','Göğüs pompası'];
 function home(){
   app.innerHTML=`<section class="band hero" id="kategoriler"><div class="in ana">
     <h1>Anne &amp; bebek ürünlerini en uygun fiyatlarıyla bul</h1>
     <p class="lead">Ürünün adını yaz ya da bir kategoriye dokun. Ürünler markalarıyla birlikte en ucuzdan pahalıya sıralanır.</p>
     <form class="search" id="sform" role="search" autocomplete="off"><button type="button" class="sban" id="sban">${ETIKET}Ürün ara</button><div class="srow"><input id="q" name="tb_ara" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" aria-label="Ürün ara" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""><button type="button" class="sbtn" id="sbtn" aria-label="Ara"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Ara</span></button></div></form>
+    <div class="pops" id="pops" aria-label="Popüler aramalar">${POP_ARA.map(x=>`<button type="button" data-pop="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <div id="res" hidden><div class="sbar"><p class="count" id="rc" aria-live="polite"></p><button type="button" class="clear sclr" id="sclr">Aramayı temizle</button></div><div class="tiles" id="rl"></div></div>
     ${(()=>{const fs=firsatlar();return fs.length?`<div class="deals" id="deals"><h2>Bugün en çok ucuzlayanlar</h2><div class="tiles">${fs.map(({p,prev,oran})=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.baslik||p.name)}</h3><span class="min">${esc(p.c.n)} · <s>${tl0(prev)} ₺</s> → <b>${tl0(p.min)} ₺</b><span class="dtag">-%${oran}</span></span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div></div>`:''})()}
     <div id="groups">
@@ -536,6 +555,7 @@ function home(){
   $('sform').addEventListener('submit',e=>e.preventDefault());
   $('sbtn').addEventListener('click',araYap);
   $('sban').addEventListener('click',araYap);
+  $('pops').addEventListener('click',e=>{const b=e.target.closest('[data-pop]');if(!b)return;$('q').value=b.dataset.pop;araYap()});
   $('sclr').addEventListener('click',()=>{q='';$('q').value='';sPg=1;tiles();$('q').focus()});
   $('rl').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;sPg=+b.dataset.pg;tiles();$('rc').scrollIntoView({block:'start'})});
 }
@@ -556,9 +576,11 @@ function rows(c){
   $('mchips').innerHTML=[...F.br].map(b=>`<button type="button" data-b="${esc(b)}" aria-label="${esc(b)} filtresini kaldır">${esc(b)} ×</button>`).join('');
   const lo=parseFloat(F.lo),hi=parseFloat(F.hi);
   const r=aileler(c).filter(p=>!c.sz||size==='hepsi'||p.s===size)
-    .filter(d=>(!F.br.size||F.br.has(d.b))&&(isNaN(lo)||d.min>=lo)&&(isNaN(hi)||d.min<=hi))
+    .filter(d=>(!F.br.size||F.br.has(d.b))&&(isNaN(lo)||d.min>=lo)&&(isNaN(hi)||d.min<=hi)
+      &&(!F.kb||d.offers.some(o=>o.kb)||d.vars.some(v=>v.sat&&v.sat.some(s=>s.kb)))
+      &&(!F.pu||d.offers.some(o=>o.pu>=4.5)||d.vars.some(v=>v.sat&&v.sat.some(s=>s.pu>=9||s.yi>=4.5))))
     .sort((x,y)=>F.sort==='bp'?((x.bp??Infinity)-(y.bp??Infinity)||x.min-y.min):(x.min-y.min));
-  const sig=[c.id,size,[...F.br].sort().join('|'),F.lo,F.hi,F.sort].join('~');if(sig!==kSig){kSig=sig;kPg=1}
+  const sig=[c.id,size,[...F.br].sort().join('|'),F.lo,F.hi,F.sort,F.kb?1:0,F.pu?1:0].join('~');if(sig!==kSig){kSig=sig;kPg=1}
   const [pg,parca]=sayfaKes(r,kPg);kPg=pg;const bas=(pg-1)*SAYFA;
   $('count').textContent=r.length?`${r.length} ürün · ${F.sort==='bp'?'birim fiyata göre':'en ucuzdan pahalıya'}`+(r.length>SAYFA?` · sayfa ${pg}/${Math.ceil(r.length/SAYFA)}`:''):'';
   $('list').innerHTML=r.length?parca.map((d,j)=>{const i=bas+j;return`<a class="row" href="#${d.link}">
@@ -600,11 +622,11 @@ function katYazi(c){
   const af=ust.map(b=>aileler(c).filter(f=>f.b===b).sort((x,y)=>x.min-y.min)[0]).filter(Boolean);
   return`<section class="band seo"><div class="in"><h2>${esc(c.n)} fiyatları</h2>
     <p>TrendBaby'de şu an <b>${ps.length} ${esc(c.n.toLocaleLowerCase('tr-TR'))}</b> ürününün fiyatı karşılaştırılıyor. En ucuz ${esc(c.n.toLocaleLowerCase('tr-TR'))} <b>${tl0(m.min)} TL</b>${m.b&&m.b!=='Diğer'?` ile ${esc(m.b)}`:''}, en pahalısı ${tl0(mx)} TL. Fiyatlar her gece mağazalardan otomatik alınır${GUN?` (son güncelleme: ${esc(GUN)})`:''}; ürünler en ucuzdan pahalıya sıralanır ve her ürün için en uygun satıcılar gösterilir.</p>
-    ${ust.length?`<p>En çok ürünü olan markalar: ${ust.map(esc).join(', ')}.</p>`:''}
+    ${ust.length?`<p>En çok ürünü olan markalar: ${ust.map(b=>{const mid=mSlug(b);return M[mid]&&M[mid].items.length>=5?`<a href="#${mid}">${esc(b)}</a>`:esc(b)}).join(', ')}.</p>`:''}
     ${af.length?`<div class="seol">${af.map(f=>`<a href="#${f.vars.length>1?f.id:f.vars[0].id}">${esc(f.name)}</a>`).join('')}</div>`:''}</div></section>`;
 }
 function cat(c){
-  if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:'',sort:'min'};
+  if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:'',sort:'min',kb:false,pu:false};
   const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps),birimVar=aileler(c).some(f=>f.bp!=null);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(c.id)}"><span class="kik">${ikon(c.id)}</span><div class="in">
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><span>${c.n}</span></div>
@@ -621,6 +643,7 @@ function cat(c){
         <div class="mchips" id="mchips"></div></div>
       <div class="fl"><span class="ft">Fiyat (₺)</span><div class="range"><input id="lo" type="number" inputmode="numeric" min="0" aria-label="En az fiyat" placeholder="En az ${tl0(mn)}" value="${F.lo}"><span>–</span><input id="hi" type="number" inputmode="numeric" min="0" aria-label="En çok fiyat" placeholder="En çok ${tl0(mx)}" value="${F.hi}"></div></div>
       ${birimVar?`<div class="fl"><span class="ft">Sıralama</span><div class="sortb" id="sortb" role="group" aria-label="Sıralama"><button type="button" data-sort="min" aria-pressed="${F.sort!=='bp'}">Paket fiyatı</button><button type="button" data-sort="bp" aria-pressed="${F.sort==='bp'}">Birim fiyat</button></div></div>`:''}
+      <div class="fl"><span class="ft">Hızlı filtre</span><div class="qfl"><button type="button" class="qchip" id="fkb" aria-pressed="${F.kb}">Kargo bedava</button><button type="button" class="qchip" id="fpu" aria-pressed="${F.pu}">4,5★ ve üzeri</button></div></div>
       <button type="button" class="clear" data-clr>Filtreleri temizle</button>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
@@ -644,6 +667,8 @@ function cat(c){
   $('lo').addEventListener('input',e=>{F.lo=e.target.value;rows(c)});
   $('hi').addEventListener('input',e=>{F.hi=e.target.value;rows(c)});
   if($('sortb'))$('sortb').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;F.sort=b.dataset.sort;$('sortb').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sort===F.sort));rows(c)});
+  $('fkb').addEventListener('click',()=>{F.kb=!F.kb;$('fkb').setAttribute('aria-pressed',F.kb);rows(c)});
+  $('fpu').addEventListener('click',()=>{F.pu=!F.pu;$('fpu').setAttribute('aria-pressed',F.pu);rows(c)});
   $('list').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;kPg=+b.dataset.pg;rows(c);$('count').scrollIntoView({block:'start'})});
   cur=c;rows(c);
 }
@@ -770,8 +795,28 @@ function iletisimForm(){
 }
 const YOL=!!document.querySelector('meta[name="tb-yol"]'),KOK='https://trendbaby.com.tr';
 const CAPA=id=>/^g-/.test(id)||id==='anne-bebek'||id==='kategoriler';
-function idYol(id){if(!id)return'/';if(id.startsWith('p-'))return'/urun/'+id.slice(2)+'/';if(id.startsWith('a-'))return'/seri/'+id.slice(2)+'/';if(CAPA(id))return'/#'+id;return'/'+id+'/'}
-function yolId(y){const m=String(y).match(/^\/(?:(urun|seri)\/)?([a-z0-9-]+)\/?$/);return m?(m[1]==='urun'?'p-':m[1]==='seri'?'a-':'')+m[2]:''}
+let mKat={},mPg={};
+function markaSayfa(m){
+  const kats=[...new Set(m.items.map(f=>f.c.id))].map(id=>C.find(x=>x.id===id)).filter(Boolean);
+  const sec=mKat[m.id]||'hepsi';
+  const liste=m.items.filter(f=>sec==='hepsi'||f.c.id===sec);
+  const [pg,parca]=sayfaKes(liste,mPg[m.id]||1);mPg[m.id]=pg;
+  app.innerHTML=`<section class="band hero kat" style="--c:#1d3a8a"><div class="in">
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><span>${esc(m.name)}</span></div>
+    <h1>${esc(m.name)} Fiyatları</h1>
+    <p class="lead">${m.items.length} ${esc(m.name)} ürünü en ucuzdan pahalıya sıralı. Fiyatlar her gece güncellenir.</p>
+    ${kats.length>1?`<div class="qfl" id="mkats" style="margin-bottom:14px"><button type="button" class="qchip" data-mk="hepsi" aria-pressed="${sec==='hepsi'}">Tümü (${m.items.length})</button>${kats.map(c=>`<button type="button" class="qchip" data-mk="${esc(c.id)}" aria-pressed="${sec===c.id}">${esc(c.n)}</button>`).join('')}</div>`:''}
+    <p class="count" id="mcount">${liste.length} ürün · en ucuzdan pahalıya${liste.length>SAYFA?` · sayfa ${pg}/${Math.ceil(liste.length/SAYFA)}`:''}</p>
+    <div class="list" id="mlist">${parca.map((d,j)=>`<a class="row" href="#${d.link}">
+      <div class="who">${thumb(d)}<div class="txt">${j===0&&pg===1?'<span class="best">En uygun</span>':''}<h3>${esc(d.name)}</h3><span class="meta">${esc(d.c.n)} · ${aileMeta(d)}</span></div></div>
+      <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(d.min)} <small>₺</small></span>${d.bpt?`<span class="bp">${esc(d.bpt)}</span>`:''}</div>
+      <div class="go">${altBilgi(d,d.c)}<span class="btn">${ETIKET}${d.vars&&d.vars.length>1?'Fiyatları gör':'Satıcıları gör'}</span></div></a>`).join('')}${sayfalar(liste.length,pg)}</div>
+    ${note(m.items[0]&&m.items[0].c)}</div></section>`;
+  if($('mkats'))$('mkats').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mKat[m.id]=b.dataset.mk;mPg[m.id]=1;markaSayfa(m)});
+  $('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;mPg[m.id]=+b.dataset.pg;markaSayfa(m);$('mcount').scrollIntoView({block:'start'})});
+}
+function idYol(id){if(!id)return'/';if(id.startsWith('p-'))return'/urun/'+id.slice(2)+'/';if(id.startsWith('a-'))return'/seri/'+id.slice(2)+'/';if(id.startsWith('m-'))return'/marka/'+id.slice(2)+'/';if(CAPA(id))return'/#'+id;return'/'+id+'/'}
+function yolId(y){const m=String(y).match(/^\/(?:(urun|seri|marka)\/)?([a-z0-9-]+)\/?$/);return m?(m[1]==='urun'?'p-':m[1]==='seri'?'a-':m[1]==='marka'?'m-':'')+m[2]:''}
 function linkler(k,zorla){if(!YOL&&!zorla)return;(k||document).querySelectorAll('a[href^="#"]').forEach(a=>{a.setAttribute('href',idYol(a.getAttribute('href').slice(1)))})}
 let kaydir=true;
 function route(){
@@ -784,10 +829,11 @@ function route(){
 }
 function ciz(h,anc){
   const sk=kaydir;kaydir=true;const yukari=()=>{if(sk)window.scrollTo(0,0)};
-  const f=A[h],p=f?null:P[h],c=p||f?null:C.find(x=>x.id===h);
+  const f=A[h],m=f?null:M[h],p=f||m?null:P[h],c=p||f||m?null:C.find(x=>x.id===h);
   const isa=id=>a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id||a.getAttribute('href')===idYol(id));
   cur=null;if(YASAL[h]){yasal(h);yukari();return}
   if(f){aile(f);document.querySelectorAll('#drawer a').forEach(isa(f.c.id));yukari();return}
+  if(m){markaSayfa(m);document.querySelectorAll('#drawer a').forEach(isa(''));yukari();return}
   if(h==='favoriler'){favSayfa();yukari();return}
   if(!TAM&&h&&!CAPA(h)&&(!p&&(!c||!prods(c).length))){app.innerHTML='<section class="band hero"><div class="in"><h1>Yükleniyor…</h1></div></section>';tumVeriYukle().then(()=>route());yukari();return}
   p?(product(p),document.querySelectorAll('[data-fav]').forEach(favBtn)):c?(prods(c).length?cat(c):bosKat(c)):home();
@@ -803,9 +849,14 @@ const kis=(t,n)=>t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t;
 const mk=(ad,id,url)=>({'@type':'ListItem',position:id,name:ad,item:url});
 function iz(l){return{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:l.map((x,i)=>mk(x[0],i+1,KOK+x[1]))}}
 function seo(h){
-  const f=A[h],p=f?null:P[h],c=p||f?null:C.find(x=>x.id===h),S='TrendBaby',ab=['Anne & Bebek','/'],OG=KOK+'/medya/og.png';
+  const f=A[h],m=f?null:M[h],p=f||m?null:P[h],c=p||f||m?null:C.find(x=>x.id===h),S='TrendBaby',ab=['Anne & Bebek','/'],OG=KOK+'/medya/og.png';
   if(YASAL[h])return{t:YASAL[h][0]+' | '+S,d:YASAL[h][0]+' – TrendBaby anne ve bebek ürünleri fiyat karşılaştırma sitesi.',u:idYol(h),img:OG};
   if(h==='favoriler')return{t:'Favorilerim | '+S,d:'Favori ürünlerin ve fiyatları.',u:'/favoriler/',ni:1,img:OG};
+  if(m){const u=idYol(m.id),mn=m.items[0].min,ilk=m.items.slice(0,20);
+    return{t:kis(`${m.name} Fiyatları ${YIL} – En Ucuz ${m.name}`,62)+' | '+S,
+      d:kis(`${m.name} anne ve bebek ürünlerini karşılaştır: ${m.items.length} ürün, en ucuz ${tl0(mn)} TL. Fiyatlar her gece güncellenir.`,158),u,img:m.items[0].img||OG,
+      ld:[{'@context':'https://schema.org','@type':'ItemList',name:m.name+' fiyatları',numberOfItems:m.items.length,itemListElement:ilk.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.link)}))},
+        iz([ab,[m.name,u]])]}}
   if(p){const ad=p.baslik||p.name,n=(p.sat&&p.sat.length)||p.offers.length,u=idYol(p.id);
     return{t:kis(`${ad} Fiyatı – En Ucuz ${tl0(p.min)} TL`,62)+' | '+S,d:kis(`${ad} en ucuz ${tl0(p.min)} TL. ${n>1?n+' satıcı ve mağaza fiyatını':'Fiyatını'} karşılaştır, en uygun teklife git. Fiyatlar her gece güncellenir.`,158),u,img:p.img||OG,kat:p.c.id,
       ld:[{'@context':'https://schema.org','@type':'Product',name:ad,image:p.img?[p.img]:undefined,brand:p.b&&p.b!=='Diğer'?{'@type':'Brand',name:p.b}:undefined,category:p.c.n,url:KOK+u,
@@ -999,7 +1050,7 @@ function favSayfa(){
 try{if(FB.apiKey&&localStorage.getItem('tb-oturum')==='1')fbYukle().catch(()=>{})}catch(e){}
 document.addEventListener('click',e=>{if(!lg.hidden&&!lg.contains(e.target)&&!us.contains(e.target))login(false)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(false);else if(document.body.classList.contains('open'))menu(false)});
-app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';rows(cur);if($('mpanel')&&!$('mpanel').hidden)brandList(cur)});
+app.addEventListener('click',e=>{if(!e.target.closest('[data-clr]')||!cur)return;F.br.clear();F.lo=F.hi='';F.kb=F.pu=false;const l=$('lo'),h=$('hi');if(l)l.value='';if(h)h.value='';if($('fkb'))$('fkb').setAttribute('aria-pressed',false);if($('fpu'))$('fpu').setAttribute('aria-pressed',false);rows(cur);if($('mpanel')&&!$('mpanel').hidden)brandList(cur)});
 document.addEventListener('click',e=>{document.querySelectorAll('.msel').forEach(m=>{const p=m.querySelector('.mpanel');if(p&&!p.hidden&&!m.contains(e.target)){p.hidden=true;m.querySelector('.mbtn').setAttribute('aria-expanded',false)}})});
 addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('th')){const s=document.createElement('span');s.className='th ph';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.i||'?';t.replaceWith(s)}else if(t&&t.tagName==='IMG'&&(t.classList.contains('big')||t.classList.contains('bimg')))t.remove()},true);
 aileKur();addEventListener('hashchange',route);
@@ -1060,7 +1111,7 @@ const VERI=(async()=>{
 })();
 /* Sayfa üretimi (yalnızca derleme sırasında, ?yap=1) */
 if(/[?&]yap=1/.test(location.search))window.__TB={hazir:VERI,
-  rotalar:()=>{const l=[''];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const f of Object.values(A))if(f.real&&f.vars.length>1)l.push(f.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
+  rotalar:()=>{const l=[''];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const m of Object.values(M))if(m.items.length>=5)l.push(m.id);for(const f of Object.values(A))if(f.real&&f.vars.length>1)l.push(f.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
   ciz:id=>{history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));ciz(id,id);document.querySelectorAll('details.acc').forEach(d=>d.open=false);
     const s=seo(id),k=app.cloneNode(true),dr=$('dlinks').cloneNode(true);linkler(k,1);linkler(dr,1);return{id,yol:idYol(id),html:k.innerHTML,drawer:dr.innerHTML,seo:s}}};
 }

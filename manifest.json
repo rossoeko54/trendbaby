@@ -1,0 +1,23 @@
+{
+  "name": "TrendBaby – Anne & Bebek Fiyat Karşılaştırma",
+  "short_name": "TrendBaby",
+  "description": "Anne ve bebek ürünlerinde en uygun fiyatları karşılaştır.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d3a8a",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/medya/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/medya/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

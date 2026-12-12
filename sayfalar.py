@@ -20,7 +20,7 @@ from pathlib import Path
 
 KOK = "https://trendbaby.com.tr"
 CIKTI = Path("_site")
-KOPYALA = ["fiyatlar.json", "saticilar.json", "kategoriler.json", "gecmis.json", "CNAME", "yonetim.html"]
+KOPYALA = ["fiyatlar.json", "saticilar.json", "kategoriler.json", "gecmis.json", "manifest.json", "CNAME", "yonetim.html"]
 
 
 def kaynak_ayir(src):
@@ -46,6 +46,7 @@ def kaynak_ayir(src):
     kalip = re.sub(r"<style>.*?</style>\n?", stil, kalip, flags=re.S)
     kalip = kalip.replace('href="fonts/fonts.css"', 'href="/fonts/fonts.css"')
     kalip = kalip.replace('href="medya/apple-touch-icon.png"', 'href="/medya/apple-touch-icon.png"')
+    kalip = kalip.replace('href="manifest.json"', 'href="/manifest.json"')
     kalip = kalip.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="tb-yol" content="1">', 1)
     return kalip, css, js
 
@@ -57,6 +58,8 @@ def id_yol(i):
         return f"/urun/{i[2:]}/"
     if i.startswith("a-"):
         return f"/seri/{i[2:]}/"
+    if i.startswith("m-"):
+        return f"/marka/{i[2:]}/"
     if i.startswith("g-") or i in ("anne-bebek", "kategoriler"):
         return f"/#{i}"
     return f"/{i}/"
