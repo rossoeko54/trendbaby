@@ -96,7 +96,17 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-krem-yaglar-x-c103769",
     "en_fazla_sayfa": 8,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-kremleri-yaglar-losyonlar-c-5070302"
+      },
+      {
+        "magaza": "Gratis",
+        "url": "https://www.gratis.com/anne-bebek/pisik-kremi-pudralar-c-5070301"
+      }
+    ]
   },
   {
     "kategori": "bebek-sabunu",
@@ -106,7 +116,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-sabunu-x-c105561",
     "en_fazla_sayfa": 5,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-sabunlari-c-5070202"
+      }
+    ]
   },
   {
     "kategori": "bebek-deterjani",
@@ -120,6 +136,12 @@
     "dislanan": [
       "kapak",
       "olcek"
+    ],
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-cocuk-camasir-deterjanlari-c-50704"
+      }
     ]
   },
   {
@@ -137,6 +159,12 @@
       "aski aparat",
       "kanca",
       "organizer"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "bakim-cantalari"
+      }
     ]
   },
   {
@@ -249,7 +277,17 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-pudrasi-ve-kolonyasi-x-c103774",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "diger": [
+      {
+        "magaza": "Gratis",
+        "url": "https://www.gratis.com/anne-bebek/bebek-kolonyasi-c-5070303"
+      },
+      {
+        "magaza": "Gratis",
+        "url": "https://www.gratis.com/anne-bebek/pisik-kremi-pudralar-c-5070301"
+      }
+    ]
   },
   {
     "kategori": "dis-fircasi",
@@ -500,6 +538,12 @@
       "sikmali",
       "saklama kabi",
       "saklama kutusu"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "dis-kasiyici-yalanci-emzik"
+      }
     ]
   },
   {
@@ -520,7 +564,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/beslenme-aksesuari-x-c103754",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "beslenme-gerecleri"
+      }
+    ]
   },
   {
     "kategori": "mama-isitici",
@@ -556,6 +606,12 @@
       "ortu",
       "yastik",
       "yedek"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "mama-sandalyesi"
+      }
     ]
   },
   {
@@ -566,7 +622,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/mama-onlugu-x-c103765",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "beslenme-gerecleri-ve-onlukler"
+      }
+    ]
   },
   {
     "kategori": "alistirma-bardagi",
@@ -669,6 +731,12 @@
     "dislanan": [
       "kilifi",
       "yedek kilif"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "hamilelik-ve-emzirme-yastiklari"
+      }
     ]
   },
   {
@@ -898,6 +966,12 @@
       "oyuncak",
       "yedek",
       "ped"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "park-yataklar"
+      }
     ]
   },
   {
@@ -914,6 +988,16 @@
       "kilif",
       "onluk",
       "pedi"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "bebek-tasiyici-kangurular"
+      },
+      {
+        "magaza": "Joker",
+        "koleksiyon": "portbebeler"
+      }
     ]
   },
   {
@@ -986,7 +1070,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/koruyucu-ve-kilit-x-c103746",
     "en_fazla_sayfa": 3,
-    "ana": "Çocuk Araç & Gereç"
+    "ana": "Çocuk Araç & Gereç",
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "seyahat-ve-guvenlik"
+      }
+    ]
   },
   {
     "kategori": "besik",
@@ -1010,6 +1100,12 @@
       "oyuncak",
       "kilif",
       "minder"
+    ],
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "anne-yani-besikleri"
+      }
     ]
   },
   {
@@ -1038,7 +1134,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-nevresim-takimi-x-c105583",
     "en_fazla_sayfa": 4,
-    "ana": "Bebek Odası"
+    "ana": "Bebek Odası",
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "nevresim-takimi"
+      }
+    ]
   },
   {
     "kategori": "oyuncak-sepeti",
@@ -1101,7 +1203,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/oyun-mati-y-s6326",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Odası"
+    "ana": "Bebek Odası",
+    "diger": [
+      {
+        "magaza": "Joker",
+        "koleksiyon": "oyun-halilari-ve-aktivite-merkezi"
+      }
+    ]
   },
   {
     "kategori": "oda-aksesuari",
