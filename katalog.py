@@ -35,7 +35,10 @@ def _sayi(s):
 
 
 COK_KELIMELI = ["philips avent", "dr.brown's", "dr. brown's", "uni baby", "maxi-cosi", "maxi cosi", "britax römer",
-                "baby plus", "wee baby", "4 baby", "mamma force", "kiwi baby", "baby care", "baby's green", "genel markalar"]
+                "baby plus", "baby me", "baby turco", "baby home", "baby icon", "baby i̇con", "baby boroosh",
+                "baby hope", "baby mom", "baby time", "baby dove", "baby lock", "baby darling", "baby vera",
+                "baby & me", "baby goat", "pure baby", "evy baby", "johnson's baby", "johnsons baby",
+                "wee baby", "4 baby", "mamma force", "kiwi baby", "baby care", "baby's green", "genel markalar"]
 
 
 def genel(baslik):

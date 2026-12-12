@@ -45,6 +45,7 @@ def kaynak_ayir(src):
 
     kalip = re.sub(r"<style>.*?</style>\n?", stil, kalip, flags=re.S)
     kalip = kalip.replace('href="fonts/fonts.css"', 'href="/fonts/fonts.css"')
+    kalip = kalip.replace('href="medya/apple-touch-icon.png"', 'href="/medya/apple-touch-icon.png"')
     kalip = kalip.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="tb-yol" content="1">', 1)
     return kalip, css, js
 
@@ -79,6 +80,7 @@ def bas_yaz(kalip, s):
           '<meta name="twitter:card" content="summary_large_image">']
     if s.get("img"):
         ek.append(f'<meta property="og:image" content="{e(s["img"])}">')
+        ek.append(f'<meta name="twitter:image" content="{e(s["img"])}">')
     if s.get("ni"):
         ek.append('<meta name="robots" content="noindex,follow">')
     for j in s.get("ld") or []:

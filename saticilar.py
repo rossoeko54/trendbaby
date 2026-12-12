@@ -33,7 +33,7 @@ def _fiyat(v):
     p = (v or {}).get("price") or {}
     for k in ("discountedPrice", "sellingPrice"):
         x = (p.get(k) or {}).get("value")
-        if isinstance(x, (int, float)) and x > 0:
+        if isinstance(x, (int, float)) and x >= 10:
             return round(float(x), 2)
     return None
 

@@ -51,6 +51,9 @@ SONRA_DEGIL = re.compile(r"\s*(?:kupon|'\s*ye|’\s*ye|ye\b|indirim|i̇ndirim|ü
 ONCE_DEGIL = re.compile(r"(?:plus ile|ile)\s*$", re.I)
 
 
+MIN_FIYAT = 10
+
+
 def fiyatlari_bul(metin):
     """Karttaki gerçek satış fiyatlarını bulur. Kupon tutarlarını ("50 TL Kupon"), indirim eşiklerini
     ("100 TL'ye %1 İndirim"), Trendyol Plus üyelik fiyatını ve /kg, /adet birim fiyatlarını atlar."""
@@ -61,7 +64,7 @@ def fiyatlari_bul(metin):
         if ONCE_DEGIL.search(metin[max(0, m.start() - 12):m.start()]):
             continue
         d = fiyat_cevir(m[1])
-        if d and d >= 1:
+        if d and d >= MIN_FIYAT:
             sonuc.append(d)
     return sonuc
 
@@ -192,7 +195,7 @@ def sayfa_ilanlari(html, temel):
 def uygun(il, kat):
     """Kategoriye ait olmayan aksesuarları ve çok ucuz ilanları ayıklar."""
     b = katalog.katla(il["baslik"])
-    if il["fiyat"] < kat.get("min_fiyat", 0):
+    if il["fiyat"] < max(MIN_FIYAT, kat.get("min_fiyat", 0)):
         return False
     b = " " + b + " "
     if any(katalog.katla(k) in b for k in kat.get("dislanan", [])):
