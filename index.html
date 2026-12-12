@@ -347,8 +347,9 @@ function magazaUrl(url,mag){
   return t.includes('{url_enc}')?t.replace('{url_enc}',encodeURIComponent(url)):t.includes('{url}')?t.replace('{url}',url):t+encodeURIComponent(url);
 }
 function tlK(v){return v<10?v.toFixed(2).replace('.',','):v<100?v.toFixed(1).replace('.',','):Math.round(v).toLocaleString('tr-TR')}
-function birimHesapla(u,minP){
-  if(!(minP>0))return null;
+const BIRIM_KAT=new Set(['bebek-bezi','islak-mendil','temizleme-pamugu','bakim-ortusu','gogus-pedi','bebek-sutu','devam-sutu','kavanoz-mama','kasik-mama','ek-gida','bebek-biskuvisi','bebek-corbasi','bebek-icecek','sut-arttirici','sampuan-banyo','bebek-krem-yag','bebek-sabunu','bebek-deterjani','camasir-yumusatici','leke-cikarici','biberon-temizleyici','pudra-kolonya','dis-macunu','gunes-kremi','gogus-kremi','damla-serum-sprey']);
+function birimHesapla(u,kid,minP){
+  if(!BIRIM_KAT.has(kid)||!(minP>0))return null;
   let qty=0,unit='';
   if(u.miktar>0&&u.birim){qty=Number(u.miktar)*(Number(u.adet)||1);unit=String(u.birim).toLocaleLowerCase('tr-TR')}
   else{
@@ -958,7 +959,7 @@ function yukle(d){
       let mk=String(u.marka||'');
       if(mk==='Baby'){const m2=String(u.ad||'').match(/^Baby\s+(?:&\s+\S+|\S+)/i);if(m2&&!/^Baby\s+(?:bebek|toz|süt|mama|bez)/i.test(m2[0]))mk=m2[0]}
       const minP=Math.min(offers[0].p,sat?sat[0].p:Infinity);
-      P[id]={id,c,real:true,an,v:av,sat,taban,tur:taban?turBul(offers.map(o=>o.t)):'',num:u.numara!=null&&(bez||u.miktar)?String(u.numara):undefined,b:mk,name:String(u.ad||''),img,offers,min:minP,max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0),bp:birimHesapla(u,minP)};
+      P[id]={id,c,real:true,an,v:av,sat,taban,tur:taban?turBul(offers.map(o=>o.t)):'',num:u.numara!=null&&(bez||u.miktar)?String(u.numara):undefined,b:mk,name:String(u.ad||''),img,offers,min:minP,max:Math.max(offers[offers.length-1].p,sat?sat[sat.length-1].p:0),bp:birimHesapla(u,kid,minP)};
     }
     c.sz=null;
   }
