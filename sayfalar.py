@@ -20,7 +20,7 @@ from pathlib import Path
 
 KOK = "https://trendbaby.com.tr"
 CIKTI = Path("_site")
-KOPYALA = ["fiyatlar.json", "saticilar.json", "kategoriler.json", "gecmis.json", "sistem_raporu.json", "manifest.json", "CNAME", "yonetim.html"]
+KOPYALA = ["fiyatlar.json", "saticilar.json", "kategoriler.json", "gecmis.json", "sistem_raporu.json", "manifest.json", "sw.js", "CNAME", "yonetim.html"]
 
 
 def kaynak_ayir(src):
