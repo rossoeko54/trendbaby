@@ -270,26 +270,15 @@ footer{background:var(--card);padding:28px max(5vw,16px);font-size:14px;color:va
 footer p{max-width:75ch;margin:0 auto 8px;text-align:center}
 .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 auto 12px;max-width:75ch}
 .flinks a{color:var(--ink);font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-.flinks a:hover,.flinks button:hover{text-decoration:underline}
-.flinks button{border:0;background:none;padding:0;color:var(--field);font-weight:800;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
-.pwa{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;max-width:520px;margin:0 auto;background:#1d3a8a;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(20,33,61,.32);display:flex;align-items:center;gap:10px}
-.pwa[hidden]{display:none}.pwa svg{width:34px;height:34px;flex-shrink:0}.pwa .pt{flex:1;min-width:0;line-height:1.3}.pwa .pt b{display:block;font:800 15px Nunito,sans-serif}.pwa .pt small{font-size:12.5px;color:#dfe6ff}
-.pwa .pyuk{border:0;border-radius:999px;background:#ffc928;color:#14213d;font:800 14px Nunito,sans-serif;padding:8px 16px;min-height:38px;cursor:pointer;white-space:nowrap;flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center}
-.pwa .pkp{border:0;background:transparent;color:#dfe6ff;font-size:22px;line-height:1;width:34px;height:34px;cursor:pointer;border-radius:8px;flex-shrink:0}
+.flinks a:hover{text-decoration:underline}
 .cform{display:grid;gap:14px;margin:18px 0 22px;padding:18px;background:var(--card);border-radius:16px}.cform label{display:grid;gap:6px;font-weight:700;font-size:15px}.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;min-height:48px;box-sizing:border-box;width:100%}.cform textarea{resize:vertical}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--field);outline-offset:1px}.cbtn{font:800 17px Nunito,sans-serif;background:var(--field);color:#fff;border:0;border-radius:12px;min-height:50px;cursor:pointer}.cmsg{margin:0;color:#b42318;font-weight:600;min-height:0}.cmsg:empty{display:none}.cnot{margin:0;font-size:14px;color:var(--mut)!important}
 .doc{max-width:72ch}.doc h2{font-size:21px;margin:26px 0 8px}.doc p,.doc li{color:var(--ink);line-height:1.65}.doc ul{padding-left:20px}.doc .upd{color:var(--mut);font-size:14px}.doc .bos{background:#fff3bf;border-radius:4px;padding:0 4px}
 </style>
 <footer>
-  <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a><a id="pwaFoot" href="https://github.com/rossoeko54/trendbaby/releases/latest/download/trendbaby.apk" hidden>Android Uygulamasını İndir</a></nav>
+  <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a></nav>
   <p>Fiyatlar mağazalarda anlık değişebilir. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>
   <p>© 2026 TrendBaby · Baştürk E-Ticaret</p>
 </footer>
-<div class="pwa" id="pwa" role="region" aria-label="Android uygulamasını indir" hidden>
-  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg>
-  <div class="pt"><b>TrendBaby Android Uygulaması</b><small>Ücretsiz indir, tek dokunuşla aç</small></div>
-  <a class="pyuk" id="pwaBtn" href="https://github.com/rossoeko54/trendbaby/releases/latest/download/trendbaby.apk">İndir (.apk)</a>
-  <button type="button" class="pkp" id="pwaKapat" aria-label="Kapat">×</button>
-</div>
 
 <script>
 {
@@ -1170,18 +1159,6 @@ const VERI=(async()=>{
   if(YOL)route();return false;
 })();
 /* Sayfa üretimi (yalnızca derleme sırasında, ?yap=1) */
-if(!/[?&]yap=1/.test(location.search)){
-  if('serviceWorker' in navigator)navigator.serviceWorker.register(KD+'sw.js').catch(()=>{});
-  const ua=navigator.userAgent||'';
-  const android=/Android/i.test(ua)&&!/TrendBabyApp/i.test(ua);
-  const pwaBar=$('pwa'),pwaFoot=$('pwaFoot');
-  const kapatildi=()=>{try{const t=+localStorage.getItem('tb-apk-kapat')||0;return Date.now()-t<14*864e5}catch(e){return false}};
-  if(android){
-    if(pwaFoot)pwaFoot.hidden=false;
-    if(pwaBar&&!kapatildi())pwaBar.hidden=false;
-    const pkp=$('pwaKapat');if(pkp)pkp.addEventListener('click',()=>{pwaBar.hidden=true;try{localStorage.setItem('tb-apk-kapat',String(Date.now()))}catch(e){}});
-  }
-}
 if(/[?&]yap=1/.test(location.search))window.__TB={hazir:VERI,
   rotalar:()=>{const l=[''];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const m of Object.values(M))if(m.items.length>=5)l.push(m.id);for(const f of Object.values(A))if(f.real&&f.vars.length>1)l.push(f.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
   ciz:id=>{history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));ciz(id,id);document.querySelectorAll('details.acc').forEach(d=>d.open=false);
