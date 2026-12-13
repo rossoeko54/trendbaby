@@ -2,7 +2,7 @@ name: Fiyatlari guncelle ve siteyi yayinla
 
 on:
   schedule:
-    - cron: "0 21 * * *"   # Türkiye saatiyle her gece 00:00 (GitHub saatleri UTC)
+    - cron: "0 9,21 * * *" # Türkiye saatiyle günde 2 kez: öğlen 12:00 ve gece 00:00 (UTC+3)
   workflow_dispatch:         # Actions sekmesinden elle çalıştırmak için
   push:
     branches: [main]         # siteyi değiştirince hemen yayınla (fiyat taraması yapmadan)

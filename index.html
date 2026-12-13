@@ -589,7 +589,7 @@ function home(){
     <div id="groups">
     <span id="anne-bebek"></span>${gruplar().map(g=>`<details class="acc" id="${gSlug(g)}" style="--gr:${GRENK[g]||'#1d3a8a'}"${ACIK.has(g)?' open':''} data-ac="${esc(g)}"><summary class="grp"><span class="gad">${esc(g)}</span><small class="kban">${ETIKET}${C.filter(c=>vis(c)&&anaOf(c)===g).length} kategori</small><span class="ok" aria-hidden="true"></span></summary><div class="tiles" data-g="${esc(g)}"></div></details>`).join('')}
     </div>
-    ${C.some(c=>c.real)?`<p class="note">Fiyatlar her gece otomatik güncellenir (son güncelleme: ${esc(GUN)}).</p>`:SAMPLE}</div></section>`;
+    ${C.some(c=>c.real)?`<p class="note">Fiyatlar günde 2 kez (00:00 ve 12:00) otomatik güncellenir (son güncelleme: ${esc(GUN)}).</p>`:SAMPLE}</div></section>`;
   $('q').value=q;tiles();
   const araYap=()=>{q=$('q').value.trim();sPg=1;if(!TAM&&q){$('groups').hidden=true;$('res').hidden=false;$('rc').textContent='Aranıyor…';$('rl').innerHTML='';tumVeriYukle().then(()=>tiles());return}tiles()};
   $('sform').addEventListener('submit',e=>e.preventDefault());

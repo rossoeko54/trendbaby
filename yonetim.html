@@ -100,7 +100,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 
 <div class="yonet">
 <h2>Fiyatları şimdi güncelle</h2>
-<p class="mut">Fiyatlar her gece 00:00'da kendiliğinden güncellenir. Beklemek istemezsen taramayı elle başlatabilirsin. Tarama fiyatlar için yaklaşık 1 saat, satıcı bilgileriyle birlikte yaklaşık 3–4 saat sürer.</p>
+<p class="mut">Fiyatlar günde 2 kez (öğlen 12:00 ve gece 00:00) kendiliğinden güncellenir. Beklemek istemezsen taramayı elle başlatabilirsin.</p>
 <a class="btn" href="https://github.com/rossoeko54/trendbaby/actions/workflows/site.yml" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg>Taramayı başlat</a>
 <div class="adim"><b>Açılan tarama sayfasında:</b>
 <ol><li>Sağdaki <b>Run workflow</b> düğmesine dokun (telefonda sayfayı biraz sağa kaydırman gerekebilir).</li>
@@ -241,7 +241,7 @@ function baslat(){
       if(enUcuz)mag[enUcuz].e++;
     }
     const satToplam=Object.values(kat).reduce((a,k)=>a+k.s,0);
-    $('ozet').textContent=`Son fiyat güncellemesi: ${tarih(f.guncelleme)} (${once(f.guncelleme)}). Sonraki otomatik güncelleme bu gece 00:00.`;
+    $('ozet').textContent=`Son fiyat güncellemesi: ${tarih(f.guncelleme)} (${once(f.guncelleme)}). Otomatik güncelleme: her gün 12:00 ve 00:00.`;
     $('kartlar').innerHTML=[
       ['Ürün',say(U.length),`${Object.keys(kat).length} kategori`],
       ['İlan',say(ilanSay),`${Object.keys(mag).length} mağaza`],
