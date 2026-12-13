@@ -1,0 +1,22 @@
+{
+  "guncelleme": "2026-12-13T12:47:16+03:00",
+  "sure_sn": 3074,
+  "toplam_urun": 9865,
+  "capraz_eslesen": 218,
+  "magazalar": {
+    "Trendyol": 8062,
+    "BebekHouse": 357,
+    "Civil": 819,
+    "Gratis": 70,
+    "WelcomeBaby": 586,
+    "Joker": 202
+  },
+  "korunan_kategoriler": [
+    {
+      "kategori": "mama-isitici",
+      "eski": 51,
+      "yeni": 17
+    }
+  ],
+  "hatalar": {}
+}
