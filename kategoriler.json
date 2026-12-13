@@ -928,6 +928,18 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "mama-sandalyesi"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "KraftBaby",
+        "marka_onek": "Kraft",
+        "url": "https://www.kraftbaby.com/mama-sandalyeleri"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "EleleBaby",
+        "marka_onek": "Elele",
+        "url": "https://www.elelebaby.com/mama-sandalyesi"
       }
     ]
   },
@@ -1323,6 +1335,18 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "bebek-arabasi"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "KraftBaby",
+        "marka_onek": "Kraft",
+        "url": "https://www.kraftbaby.com/bebek-arabalari"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "EleleBaby",
+        "marka_onek": "Elele",
+        "url": "https://www.elelebaby.com/bebek-arabasi"
       }
     ],
     "ana": "Çocuk Araç & Gereç"
@@ -1397,6 +1421,18 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "oto-koltugu"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "KraftBaby",
+        "marka_onek": "Kraft",
+        "url": "https://www.kraftbaby.com/oto-koltuklari"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "EleleBaby",
+        "marka_onek": "Elele",
+        "url": "https://www.elelebaby.com/oto-koltugu"
       }
     ],
     "ana": "Çocuk Araç & Gereç"
@@ -1470,6 +1506,18 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "ana-kucagi-salincak"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "KraftBaby",
+        "marka_onek": "Kraft",
+        "url": "https://www.kraftbaby.com/ana-kucaklari"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "EleleBaby",
+        "marka_onek": "Elele",
+        "url": "https://www.elelebaby.com/ana-kucagi"
       }
     ],
     "ana": "Çocuk Araç & Gereç"
@@ -1526,6 +1574,18 @@
         "tip": "welcomebaby",
         "magaza": "WelcomeBaby",
         "koleksiyon": "park-yataklar"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "KraftBaby",
+        "marka_onek": "Kraft",
+        "url": "https://www.kraftbaby.com/oyun-parklari"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "EleleBaby",
+        "marka_onek": "Elele",
+        "url": "https://www.elelebaby.com/park-yatak"
       }
     ],
     "gerekli": [
@@ -1574,6 +1634,12 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "kanguru"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "EleleBaby",
+        "marka_onek": "Elele",
+        "url": "https://www.elelebaby.com/bebek-kanguru"
       }
     ]
   },
@@ -1785,6 +1851,12 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "besik"
+      },
+      {
+        "tip": "ticimax",
+        "magaza": "KraftBaby",
+        "marka_onek": "Kraft",
+        "url": "https://www.kraftbaby.com/besikler"
       }
     ]
   },

@@ -16,11 +16,12 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
+from bs4 import BeautifulSoup
 
-from fiyat_bot import BEKLEME, UA, robots_izin
+from fiyat_bot import BEKLEME, UA, fiyat_cevir, robots_izin
 
 NEXT_RE = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
 _kilit = threading.Lock()
@@ -167,11 +168,64 @@ def joker(koleksiyon, turler, en_fazla=6):
     return shopify("Joker", "https://www.joker.com.tr", koleksiyon, turler, en_fazla)
 
 
+# ---------- Ticimax mağazaları (KraftBaby, EleleBaby) ----------
+
+def ticimax(magaza, url, marka_onek="", en_fazla=3):
+    ilanlar, gorulen = [], set()
+    for sayfa in range(1, en_fazla + 1):
+        sayfa_url = url if sayfa == 1 else f"{url}?sayfa={sayfa}"
+        html = _getir(sayfa_url, aralik=(4, 7))
+        if not html:
+            break
+        soup = BeautifulSoup(html, "html.parser")
+        yeni = 0
+        for kart in soup.select(".productItem"):
+            if kart.select_one(".tukendi, .outOfStock, .soldOut"):
+                continue
+            a = kart.select_one("a.detailLink[href]")
+            if not a:
+                continue
+            link = urljoin(url, a["href"].split("?")[0])
+            if link in gorulen:
+                continue
+            ad = (a.get("title") or a.get_text(" ", strip=True) or "").strip()
+            if not ad or len(ad) < 4:
+                continue
+            if marka_onek and not ad.lower().startswith(marka_onek.lower()):
+                ad = f"{marka_onek} {ad}"
+            f_el = kart.select_one(".discountPriceSpan, .currentPrice, .regularPriceSpan")
+            fiyat = fiyat_cevir(f_el.get_text(" ", strip=True)) if f_el else None
+            if not fiyat or fiyat < 10:
+                continue
+            img = kart.select_one("img")
+            resim = None
+            if img:
+                for attr in ("data-original", "data-src", "src"):
+                    v = (img.get(attr) or "").strip()
+                    if v.startswith("//"):
+                        v = "https:" + v
+                    if v.startswith("https://") and "placeholder" not in v:
+                        resim = v
+                        break
+            gorulen.add(link)
+            il = {"magaza": magaza, "baslik": ad, "fiyat": round(fiyat, 2), "url": link}
+            if resim:
+                il["resim"] = resim
+            ilanlar.append(il)
+            yeni += 1
+        print(f"  {magaza} sayfa {sayfa}: {yeni} ilan")
+        if yeni < 12:
+            break
+    return ilanlar
+
+
 def kaynak_tara(k):
     """kategoriler.json'daki bir 'diger' kaydını okur."""
     tip = (k.get("tip") or k.get("magaza") or "").lower()
     if tip == "gratis":
         return gratis(k["url"])
+    if tip == "ticimax":
+        return ticimax(k.get("magaza") or "Mağaza", k["url"], k.get("marka_onek") or "")
     if tip in SHOPIFY_MAGAZALAR:
         magaza, kok = SHOPIFY_MAGAZALAR[tip]
         return shopify(magaza, kok, k["koleksiyon"], set(k.get("turler") or []))
