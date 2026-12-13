@@ -1,0 +1,61 @@
+name: Android APK olustur ve yayinla
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mobil/**"
+      - ".github/workflows/android.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Imza anahtari hazirla
+        working-directory: mobil/android/app
+        run: |
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_B64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_B64 }}" | base64 -d > release.keystore
+          else
+            keytool -genkey -v -keystore release.keystore -alias trendbaby \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass trendbaby2026 -keypass trendbaby2026 \
+              -dname "CN=TrendBaby, OU=Mobile, O=Basturk E-Ticaret, L=Istanbul, C=TR"
+          fi
+
+      - name: Release APK derle
+        working-directory: mobil/android
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KS_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../../trendbaby.apk
+          ls -lh ../../trendbaby.apk
+
+      - name: GitHub Release olarak yayinla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v1
+          name: "TrendBaby Android Uygulaması"
+          body: "TrendBaby resmi Android uygulaması (`trendbaby.apk`). Doğrudan indirip telefonunuza kurabilirsiniz."
+          files: trendbaby.apk
+          make_latest: true
