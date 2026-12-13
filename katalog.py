@@ -155,7 +155,11 @@ def bez_adet(t):
 
 
 _DOLGU = {"avantaj", "avantajli", "ekonomik", "firsat", "hediyeli", "kampanya", "paket", "paketi",
-          "set", "seti", "ozel", "orijinal", "yeni", "ve", "ile", "icin", "bebek", "cocuk", "anne"}
+          "set", "seti", "ozel", "orijinal", "yeni", "ve", "ile", "icin", "bebek", "cocuk", "anne",
+          "siyah", "beyaz", "gri", "antrasit", "pembe", "mavi", "yesil", "kirmizi", "sari", "mor",
+          "bej", "krem", "lacivert", "kahverengi", "turuncu", "lila", "ekru", "vizon", "pudra",
+          "mint", "haki", "gold", "altin", "gumus", "rose", "black", "white", "grey", "gray",
+          "pink", "blue", "green", "beige"}
 
 
 def _olcu_imza(baslik):
@@ -176,11 +180,12 @@ def _olcu_imza(baslik):
 
 def _tok(baslik, marka):
     mk = set(re.split(r"[^a-z0-9]+", katla(marka)))
-    return {w for w in re.split(r"[^a-z0-9]+", katla(baslik)) if len(w) >= 2 and w not in _DOLGU and w not in mk}
+    t = re.sub(r"\b([a-z]{2,4})\s+(\d{2,5})\b", r"\1\2", katla(baslik))
+    return {w for w in re.split(r"[^a-z0-9]+", t) if len(w) >= 2 and w not in _DOLGU and w not in mk}
 
 
 def _capraz_birlestir(urunler):
-    """Farklı mağazalardaki aynı marka + aynı ölçü + yüksek kelime benzerlikli (Jaccard >= 0.72) ürünleri birleştirir."""
+    """Farklı mağazalardaki aynı marka + aynı ölçü + yüksek kelime benzerlikli (Jaccard >= 0.68) ürünleri birleştirir."""
     gruplar = {}
     for u in urunler:
         mk = katla(u.get("marka") or "")
@@ -203,7 +208,7 @@ def _capraz_birlestir(urunler):
                     continue  # sadece farklı mağazadan gelen ilanları birleştir
                 ortak = len(toklar[i] & toklar[j])
                 birlesim = len(toklar[i] | toklar[j])
-                if ortak >= 2 and (ortak / birlesim) >= 0.72:
+                if ortak >= 2 and (ortak / birlesim) >= 0.68:
                     mevcut_url = {t.get("url") for t in liste[i]["teklifler"] if t.get("url")}
                     for t in liste[j]["teklifler"]:
                         if not t.get("url") or t["url"] not in mevcut_url:

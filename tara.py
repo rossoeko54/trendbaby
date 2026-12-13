@@ -330,7 +330,7 @@ def main():
         ilanlar = kategori_tara(kat)
         urunler, ayrilamayan = katalog.birlestir(ilanlar, kat["grup"], kid)
         eski = eski_kat.get(kid) or []
-        if len(eski) >= 10 and len(urunler) < len(eski) * 0.4:
+        if len(eski) >= 10 and (len(urunler) < 5 or len(urunler) < len(eski) * 0.25):
             print(f"  ⚠ {kid}: yeni tarama çok düşük ({len(urunler)} < {len(eski)}), önceki veri korundu.")
             urunler = eski
             korunan.append({"kategori": kid, "eski": len(eski), "yeni": len(ilanlar)})
