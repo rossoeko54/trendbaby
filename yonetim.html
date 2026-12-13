@@ -69,6 +69,13 @@ tfoot td{font-weight:800;background:#fafbfe}
 .ikili{display:grid;gap:18px}@media(min-width:720px){.ikili{grid-template-columns:1fr 1fr}}
 .urun td:first-child{white-space:normal;min-width:180px}.urun small{display:block;color:var(--mut);font-size:12.5px}
 .yazdir{border:1.5px solid var(--field);background:#fff;color:var(--field);font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 16px;cursor:pointer}
+.csvbtn{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 13px "Nunito Sans",sans-serif;border-radius:999px;padding:5px 12px;cursor:pointer}
+.csvbtn:hover{border-color:var(--field);color:var(--field)}
+.kara{width:100%;max-width:300px;min-height:38px;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);margin:0 0 8px}
+th.sira{cursor:pointer;user-select:none}th.sira:hover{color:var(--field)}
+.dus{color:#0b8a3e;font-weight:800}.fark{color:#1d3a8a;font-weight:800}
+details.ayr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+details.ayr summary{cursor:pointer;font-weight:800}details.ayr ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--mut)}
 .cikis{border:0;background:none;color:#fff;font:700 14px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer}
 @media print{header,.yonet,.yazdir,.secim,.cikis,footer{display:none!important}main{padding:0}.kutu,.kart{break-inside:avoid}}
 footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
@@ -110,11 +117,21 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 <div class="calisma" id="calisma"><p class="mut">Yükleniyor…</p></div>
 </div>
 
-<h2>Kategoriler</h2>
-<div class="kutu tbl"><table id="ktab"><thead><tr><th scope="col">Kategori</th><th scope="col">Ürün</th><th scope="col">İlan</th><th scope="col">Satıcı bilgisi</th><th scope="col">En ucuz</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="ust"><h2>Kategoriler</h2><button type="button" class="csvbtn" data-csv="ktab" data-ad="kategoriler.csv">CSV İndir</button></div>
+<input type="search" id="kara" class="kara" placeholder="Kategori ara…" aria-label="Kategori ara">
+<div class="kutu tbl"><table id="ktab"><thead><tr><th scope="col" class="sira" data-k="ad">Kategori</th><th scope="col" class="sira" data-k="u">Ürün</th><th scope="col" class="sira" data-k="i">İlan</th><th scope="col" class="sira" data-k="s">Satıcı bilgisi</th><th scope="col" class="sira" data-k="min">En ucuz</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
 
-<h2>Mağazalar</h2>
+<div class="ust"><h2>Mağazalar</h2><button type="button" class="csvbtn" data-csv="mtab" data-ad="magazalar.csv">CSV İndir</button></div>
 <div class="kutu tbl"><table id="mtab"><thead><tr><th scope="col">Mağaza</th><th scope="col">İlan</th><th scope="col">Ürün</th><th scope="col">En ucuz olduğu ürün</th></tr></thead><tbody></tbody></table></div>
+
+<div class="ust"><h2>Günün en büyük fiyat düşüşleri</h2><button type="button" class="csvbtn" data-csv="dtab" data-ad="fiyat-dususleri.csv">CSV İndir</button></div>
+<div class="kutu tbl urun"><table id="dtab"><thead><tr><th scope="col">Ürün</th><th scope="col">Eski</th><th scope="col">Yeni</th><th scope="col">Düşüş</th></tr></thead><tbody></tbody></table></div>
+
+<div class="ust"><h2>Mağazalar arası en büyük fiyat farkları (2+ mağaza)</h2><button type="button" class="csvbtn" data-csv="ctab" data-ad="capraz-magaza.csv">CSV İndir</button></div>
+<div class="kutu tbl urun"><table id="ctab"><thead><tr><th scope="col">Ürün</th><th scope="col">En ucuz</th><th scope="col">En pahalı</th><th scope="col">Fark</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Katalog kalite &amp; anormal fiyat denetçisi</h2>
+<div id="kalite"><p class="mut">Yükleniyor…</p></div>
 <footer>Bu sayfa arama motorlarına kapalıdır ve şifreyle korunur. Ziyaret sayımında çerez kullanılmaz, kişisel veri tutulmaz.</footer>
 </div>
 </main>
@@ -159,12 +176,16 @@ const bugunTR=()=>new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
 function gun(d){return new Date(Date.parse(d+'T00:00:00Z')).getTime()}
 function topla(stats){const b=gun(bugunTR()),t={1:0,7:0,30:0};for(const s of stats||[]){const f=Math.round((b-gun(String(s.day).slice(0,10)))/864e5),n=+s.daily||0;for(const k of [1,7,30])if(f>=0&&f<k)t[k]+=n}return t}
 function isle(ham){
-  const bg=bugunTR(),gunler={},saat=Array(24).fill(0),sayfalar=[],urunler={},mag={};
+  const bg=bugunTR(),gunler={},saat=Array(24).fill(0),sayfalar=[],urunler={},mag={},bul={};
   for(const h of ham.hits||[]){
     const t=topla(h.stats),yol=String(h.path||''),ad=String(h.title||'');
     if(!h.event){for(const s of h.stats||[]){const g=String(s.day).slice(0,10);gunler[g]=(gunler[g]||0)+(+s.daily||0);if(g===bg&&Array.isArray(s.hourly))s.hourly.forEach((v,i)=>saat[i]+=+v||0)}
       sayfalar.push({yol,ad,...t});continue}
     const y=yol.replace(/^\/+|\/+$/g,'').split('/');let pid,m,ua;
+    if(y[0]==='bulunamayan'){
+      const q=ad.replace(/^Bulunamayan arama:\s*/i,'').trim()||y.slice(1).join('/');
+      const b=bul[q]||(bul[q]={ad:q,1:0,7:0,30:0});for(const k of [1,7,30])b[k]+=t[k];continue;
+    }
     if(y[0]==='tikla'&&y.length>=3){pid=y[1];m=y[2];ua=ad.split(' → ')[0].trim()||pid}
     else if(y[0]==='magazaya-git'&&y.length>=2){pid='';m=y[1];ua=ad.split(' · ')[0].trim()}
     else continue;
@@ -175,7 +196,7 @@ function isle(ham){
   }
   const seri=[];for(let i=29;i>=0;i--){const g=new Date(gun(bg)-i*864e5).toISOString().slice(0,10);seri.push({g,s:gunler[g]||0})}
   const tp=k=>seri.slice(-k).reduce((a,x)=>a+x.s,0),tk=k=>Object.values(mag).reduce((a,x)=>a+x[k],0);
-  return{seri,saat,sayfalar,urunler:Object.values(urunler),mag:Object.values(mag),toplam:{1:tp(1),7:tp(7),30:tp(30)},tik:{1:tk(1),7:tk(7),30:tk(30)},liste:ham.listeler||{}};
+  return{seri,saat,sayfalar,urunler:Object.values(urunler),mag:Object.values(mag),bul:Object.values(bul),toplam:{1:tp(1),7:tp(7),30:tp(30)},tik:{1:tk(1),7:tk(7),30:tk(30)},liste:ham.listeler||{}};
 }
 let SIF='';
 async function analizYenile(tazele){
@@ -215,30 +236,56 @@ function ciz(a){
   ${cubuk(mag.map(m=>[m.ad,m[k]]),'Bu dönemde henüz yönlendirme yok.')}
   <h2>En çok görüntülenen sayfalar</h2>
   ${cubuk(sayf.map(s=>[s.ad||s.yol,s[k]]))}
+  <h2>Bulunamayan aramalar (talep radarı)</h2>
+  ${cubuk((a.bul||[]).filter(b=>b[k]).sort((x,y)=>y[k]-x[k]).slice(0,20).map(b=>[b.ad,b[k]]),'Bu dönemde bulunamayan arama kaydı yok.')}
   <div class="ikili"><div><h2>Ziyaretçiler nereden geliyor</h2>${cubuk(L('toprefs'))}</div><div><h2>Şehir / ülke</h2>${cubuk(L('locations'))}</div>
   <div><h2>Cihaz</h2>${cubuk(L('systems'))}</div><div><h2>Tarayıcı</h2>${cubuk(L('browsers'))}</div></div>
   <p class="mut" style="margin-top:14px">Kaynak, cihaz ve konum bilgileri son 30 günü gösterir.</p>`;
   $('analiz').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{DONEM=+b.dataset.d;ciz(a)});
 }
 
+function csvIndir(tid,dosya){
+  const t=$(tid);if(!t)return;
+  const satirlar=[...t.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>'"'+String(td.textContent||'').replace(/\s+/g,' ').trim().replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+satirlar],{type:'text/csv;charset=utf-8'}));a.download=dosya;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-csv]');if(b)csvIndir(b.dataset.csv,b.dataset.ad||'rapor.csv')});
 /* ---- Site içeriği ---- */
 function baslat(){
   analizYenile();setInterval(()=>{if(!document.hidden)analizYenile(true)},120000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)analizYenile(true)});
-  Promise.all([al('/fiyatlar.json'),al('/saticilar.json'),al('/sistem_raporu.json')]).then(([f,s,r])=>{
+  Promise.all([al('/fiyatlar.json'),al('/saticilar.json'),al('/sistem_raporu.json'),al('/gecmis.json')]).then(([f,s,r,g])=>{
     if(!f||!Array.isArray(f.urunler)){$('ozet').innerHTML='<span class="hata">Fiyat dosyası okunamadı.</span>';return}
     const U=f.urunler,ilanSay=U.reduce((a,u)=>a+u.teklifler.length,0);
     const SI=(s&&s.ilanlar)||{},satli=new Set(Object.keys(SI));
     const tukenen=Object.values(SI).filter(x=>x&&x.tukendi).length;
     const kat={},mag={};
     for(const k of f.kategoriler||[])kat[k.kategori]={ad:ADLAR[k.kategori]||k.ad,u:0,i:0,s:0,min:Infinity};
+    const capraz=[],dusus=[],anormal=[];
+    const gf=(g&&g.fiyat)||{};
     for(const u of U){
       const k=kat[u.kategori]||(kat[u.kategori]={ad:u.kategori,u:0,i:0,s:0,min:Infinity});
       k.u++;k.i+=u.teklifler.length;k.min=Math.min(k.min,u.en_ucuz);
       if(u.teklifler.some(t=>satli.has((t.url||'').split('?')[0])))k.s++;
       const enUcuz=u.teklifler[0]&&u.teklifler[0].magaza;const gorulen=new Set();
-      for(const t of u.teklifler){const m=t.magaza||'?';const x=mag[m]||(mag[m]={i:0,u:0,e:0});x.i++;if(!gorulen.has(m)){x.u++;gorulen.add(m)}}
+      const magMin={};
+      for(const t of u.teklifler){
+        const m=t.magaza||'?';const x=mag[m]||(mag[m]={i:0,u:0,e:0});x.i++;if(!gorulen.has(m)){x.u++;gorulen.add(m)}
+        if(t.fiyat>=10&&(!(m in magMin)||t.fiyat<magMin[m]))magMin[m]=t.fiyat;
+      }
       if(enUcuz)mag[enUcuz].e++;
+      const mEnt=Object.entries(magMin).sort((a,b)=>a[1]-b[1]);
+      if(mEnt.length>=2){
+        const fark=mEnt[mEnt.length-1][1]-mEnt[0][1];
+        if(fark>0)capraz.push({id:u.id,ad:u.ad,kat:k.ad,ucuz:mEnt[0],pahali:mEnt[mEnt.length-1],fark});
+      }
+      const pid='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
+      const gl=gf[pid];
+      if(Array.isArray(gl)&&gl.length>=2&&u.en_ucuz>=10){
+        const prev=gl[gl.length-1][1]===Math.round(u.en_ucuz)?gl[gl.length-2][1]:gl[gl.length-1][1];
+        if(prev>u.en_ucuz+4&&(prev-u.en_ucuz)/prev>=0.05)dusus.push({id:u.id,ad:u.ad,kat:k.ad,eski:prev,yeni:u.en_ucuz,oran:Math.round((prev-u.en_ucuz)/prev*100)});
+        if(prev>=10&&Math.abs(u.en_ucuz-prev)/prev>=0.70)anormal.push({id:u.id,ad:u.ad,kat:k.ad,eski:prev,yeni:u.en_ucuz});
+      }
     }
     const satToplam=Object.values(kat).reduce((a,k)=>a+k.s,0);
     $('ozet').textContent=`Son fiyat güncellemesi: ${tarih(f.guncelleme)} (${once(f.guncelleme)}). Otomatik güncelleme: her gün 12:00 ve 00:00.`;
@@ -248,10 +295,25 @@ function baslat(){
       ['Satıcı bilgisi',say(satToplam),`ürün · %${U.length?Math.round(satToplam/U.length*100):0}`],
       ['Satıcı taraması',s&&s.guncelleme?once(s.guncelleme):'—',s&&s.guncelleme?tarih(s.guncelleme):'henüz yok']
     ].map(([a,b,c])=>`<div class="kart"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
-    const kl=Object.values(kat).sort((a,b)=>b.u-a.u);
-    $('ktab').tBodies[0].innerHTML=kl.map(k=>`<tr><td>${esc(k.ad)}</td><td>${say(k.u)}</td><td>${say(k.i)}</td><td>${say(k.s)}</td><td>${k.min<Infinity?tl(k.min):'—'}</td></tr>`).join('');
+    let kSira='u',kYon=-1,kAra='';
+    const klTum=Object.values(kat);
+    const kCiz=()=>{
+      const q=kAra.toLocaleLowerCase('tr-TR');
+      const l=klTum.filter(x=>!q||x.ad.toLocaleLowerCase('tr-TR').includes(q)).sort((a,b)=>kSira==='ad'?kYon*a.ad.localeCompare(b.ad,'tr'):kYon*((a[kSira]===Infinity?1e12:a[kSira])-(b[kSira]===Infinity?1e12:b[kSira])));
+      $('ktab').tBodies[0].innerHTML=l.map(k=>`<tr><td>${esc(k.ad)}</td><td>${say(k.u)}</td><td>${say(k.i)}</td><td>${say(k.s)}</td><td>${k.min<Infinity?tl(k.min):'—'}</td></tr>`).join('');
+    };
+    kCiz();
     $('ktab').tFoot.innerHTML=`<tr><td>Toplam</td><td>${say(U.length)}</td><td>${say(ilanSay)}</td><td>${say(satToplam)}</td><td></td></tr>`;
+    $('kara').addEventListener('input',e=>{kAra=e.target.value.trim();kCiz()});
+    $('ktab').querySelectorAll('th.sira').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(kSira===k)kYon=-kYon;else{kSira=k;kYon=k==='ad'?1:-1}kCiz()}));
     $('mtab').tBodies[0].innerHTML=Object.entries(mag).sort((a,b)=>b[1].i-a[1].i).map(([m,x])=>`<tr><td>${esc(m)}</td><td>${say(x.i)}</td><td>${say(x.u)}</td><td>${say(x.e)}</td></tr>`).join('');
+    dusus.sort((a,b)=>b.oran-a.oran);
+    $('dtab').tBodies[0].innerHTML=dusus.length?dusus.slice(0,15).map(x=>`<tr><td><a href="/urun/${esc(x.id)}/" target="_blank" rel="noopener">${esc(x.ad)}</a><small>${esc(x.kat)}</small></td><td>${tl(x.eski)}</td><td><b>${tl(x.yeni)}</b></td><td class="dus">-%${x.oran}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">Henüz %5+ fiyat düşüşü kaydedilmedi.</td></tr>';
+    capraz.sort((a,b)=>b.fark-a.fark);
+    $('ctab').tBodies[0].innerHTML=capraz.length?capraz.slice(0,15).map(x=>`<tr><td><a href="/urun/${esc(x.id)}/" target="_blank" rel="noopener">${esc(x.ad)}</a><small>${esc(x.kat)}</small></td><td>${tl(x.ucuz[1])}<small>${esc(x.ucuz[0])}</small></td><td>${tl(x.pahali[1])}<small>${esc(x.pahali[0])}</small></td><td class="fark">${tl(x.fark)}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">Henüz çoklu mağaza farkı yok.</td></tr>';
+    const ayr=(f.ozet||[]).filter(o=>Array.isArray(o.ayrilamayan)&&o.ayrilamayan.length);
+    $('kalite').innerHTML=`${ayr.length?ayr.map(o=>`<details class="ayr"><summary>${esc(ADLAR[o.kategori]||o.kategori)}: ${o.ayrilamayan.length} ayrılamayan ilan (yeni marka/seri olabilir)</summary><ul>${o.ayrilamayan.slice(0,15).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join(''):'<p class="mut">Ayrılamayan ilan yok.</p>'}
+      ${anormal.length?`<details class="ayr"><summary>⚠ Şüpheli %70+ ani fiyat değişimi (${anormal.length} ürün)</summary><ul>${anormal.slice(0,20).map(x=>`<li><a href="/urun/${esc(x.id)}/" target="_blank" rel="noopener">${esc(x.ad)}</a>: ${tl(x.eski)} → ${tl(x.yeni)}</li>`).join('')}</ul></details>`:'<p class="mut">Şüpheli %70+ ani fiyat sapması yok.</p>'}`;
     if(r){
       const dk=Math.max(1,Math.round((r.sure_sn||0)/60)),hataTop=Object.values(r.hatalar||{}).reduce((a,b)=>a+b,0);
       const kor=(r.korunan_kategoriler||[]).length;
