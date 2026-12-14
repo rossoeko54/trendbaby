@@ -170,6 +170,11 @@ def _kart_bilgileri(html):
             if isinstance(puan, dict) and isinstance(puan.get("averageRating"), (int, float)) and (puan.get("totalCount") or 0) > 0:
                 ek["puan"] = round(float(puan["averageRating"]), 1)
                 ek["yorum"] = int(puan["totalCount"])
+            sat_ad = x.get("merchantName") or (x.get("merchant") or {}).get("name") or (x.get("seller") or {}).get("name")
+            if isinstance(sat_ad, str):
+                sat_ad = re.sub(r"\s+", " ", sat_ad).strip()[:60]
+                if sat_ad and sat_ad.lower() != "trendyol":
+                    ek["satici"] = sat_ad
             bilgi[no[1]] = ek
     return bilgi
 

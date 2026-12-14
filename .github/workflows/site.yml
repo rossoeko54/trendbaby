@@ -41,11 +41,11 @@ jobs:
           python tara.py
 
       - name: Saticilari tara
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 21 * * *')
+        if: github.event_name != 'push'
         continue-on-error: true
         timeout-minutes: 130
         env:
-          SATICI_SURE: "7200"
+          SATICI_SURE: ${{ github.event.schedule == '0 9 * * *' && '5400' || '7200' }}
         run: python saticilar.py
 
       - name: Fiyatlari kaydet

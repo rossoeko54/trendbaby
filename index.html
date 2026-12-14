@@ -487,8 +487,8 @@ function saticiBul(offers){
         ekle('t:'+x.ad.toLocaleLowerCase('tr-TR'),{ad:x.ad.slice(0,60),m:'Trendyol',p:+x.fiyat,pu:x.puan>0&&x.puan<=10?+x.puan:0,kb:x.kargo_bedava===true,url:/^https:\/\/www\.trendyol\.com\/[^\s"<>]+$/.test(x.url||'')?x.url:(o.url||''),z:e.zaman});
       }
     }else{
-      // satıcı bilgisi olmayan Trendyol ilanı ya da başka mağaza (Gratis, Joker): ilanın kendisi
-      ekle((o.s==='Trendyol'?'u:'+o.url:'m:'+o.s.toLocaleLowerCase('tr-TR')),{ad:o.s,m:o.s,p:o.p,pu:0,yi:o.pu||0,yo:o.yo||0,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
+      const satAd=o.satAd||'';
+      ekle('u:'+o.url,{ad:satAd,m:'Trendyol',p:o.p,pu:0,yi:o.pu||0,yo:o.yo||0,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
     }
   }
   const l=Object.values(m).sort((a,b)=>a.p-b.p);return l.length?l:null;
@@ -847,7 +847,7 @@ function aile(f){
     <div class="list" id="flist">${parca.map((v,i)=>`<div class="row vrow">
       <div class="who">${thumb(v)}<div class="txt"><span class="etk">${i===0&&pg===1?'<span class="best">En uygun</span>':''}${v.num&&secili==='hepsi'?`<span class="best alt">${esc(v.num)} Numara</span>`:''}</span><h3><a href="#${v.id}">${esc(etiket(v))}</a></h3><span class="meta">${(v.sat||v.offers).length} satıcı</span></div></div>
       <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(v.min)} <small>₺</small></span>${v.bp?`<span class="bp">${esc(v.bp.t)}</span>`:''}</div>
-      <div class="sat"><ul>${(v.sat||v.offers.map(o=>({ad:o.s,yi:o.pu,kb:o.kb}))).slice(0,3).map(x=>`<li>${sAv(x.ad)}<span class="sad">${esc(x.ad)}</span>${x.pu?`<span class="spu" title="Satıcı puanı">${pf(x.pu)}</span>`:x.yi?`<span class="spu" title="Ürün puanı">★${pf(x.yi)}</span>`:''}</li>`).join('')}${(v.sat||v.offers).length>3?`<li class="sd">+${(v.sat||v.offers).length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">${ETIKET}Satıcıları gör</a></div></div>`).join('')}${sayfalar(liste.length,pg)}</div>${note(c)}
+      <div class="sat"><ul>${(v.sat||v.offers.map(o=>({ad:o.satAd||'',yi:o.pu,kb:o.kb}))).slice(0,3).map(x=>x.ad&&x.ad!=='Trendyol'?`<li>${sAv(x.ad)}<span class="sad">${esc(x.ad)}</span>${x.pu?`<span class="spu" title="Satıcı puanı">${pf(x.pu)}</span>`:x.yi?`<span class="spu" title="Ürün puanı">★${pf(x.yi)}</span>`:''}</li>`:`<li><span class="sad" style="color:var(--mut)">Satıcı bilgisi hazırlanıyor</span></li>`).join('')}${(v.sat||v.offers).length>3?`<li class="sd">+${(v.sat||v.offers).length-3} satıcı daha</li>`:''}</ul><a class="btn" href="#${v.id}">${ETIKET}Satıcıları gör</a></div></div>`).join('')}${sayfalar(liste.length,pg)}</div>${note(c)}
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
   if($('nbtn')){$('nbtn').addEventListener('click',()=>{const o=$('npanel').hidden;$('npanel').hidden=!o;$('nbtn').setAttribute('aria-expanded',o)})}
   const ns=$('npanel');
@@ -857,11 +857,11 @@ function aile(f){
     const row=e.target.closest('.vrow');const a=row&&row.querySelector('h3 a');if(a)a.click()});
 }
 function satSatiri(x,i,mn,p){
-  const ad=x.t||(p&&(p.baslik||p.name))||x.ad,img=x.img||(p&&p.img)||'';
+  const ad=x.t||(p&&(p.baslik||p.name))||x.ad||'Ürün',img=x.img||(p&&p.img)||'',satVar=x.ad&&x.ad!=='Trendyol';
   return`<div class="row">
-      <div class="who">${img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.ad.charAt(0))}">`:`<span class="th ph" aria-hidden="true">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}<div class="txt">${i===0?'<span class="best">En ucuz</span>':`<span class="best alt">${i}. Alternatif</span>`}<h3>${esc(ad)}</h3><span class="meta smeta">${sAv(x.ad)}<span>Satıcı: <b>${esc(x.ad)}</b></span></span><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
+      <div class="who">${img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc((x.ad||ad).charAt(0))}">`:`<span class="th ph" aria-hidden="true">${esc((x.ad||ad).charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}<div class="txt">${i===0?'<span class="best">En ucuz</span>':`<span class="best alt">${i}. Alternatif</span>`}<h3>${esc(ad)}</h3><span class="meta smeta">${satVar?`${sAv(x.ad)}<span>Satıcı: <b>${esc(x.ad)}</b></span>`:'<span>Satıcı adı sıradaki taramada güncellenecek</span>'}</span><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
-      <div class="go"><span>Trendyol satıcısı</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.m||x.ad))}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
+      <div class="go"><span>${satVar?esc(x.ad):'Trendyol satıcısı'}</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.m||x.ad||'Trendyol'))}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
 }
 function saticiSayfasi(p){
   const S=p.sat.slice(0,4),mn=S[0].p,mx=S[S.length-1].p;
@@ -1092,7 +1092,7 @@ function yukle(d){
     const bez=kid==='bebek-bezi';
     for(const u of list){
       const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
-      const gor=new Set(),offers=u.teklifler.filter(t=>(t.magaza||'Trendyol')==='Trendyol').map(t=>({s:String(t.magaza||'Trendyol'),p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&!(t.url&&SAT[t.url.split('?')[0]]&&SAT[t.url.split('?')[0]].tukendi)&&uygunMu(t.t||u.ad||'',t.p,kid)&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
+      const gor=new Set(),offers=u.teklifler.filter(t=>(t.magaza||'Trendyol')==='Trendyol').map(t=>({s:String(t.magaza||'Trendyol'),satAd:typeof t.satici==='string'?t.satici.trim():'',p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&!(t.url&&SAT[t.url.split('?')[0]]&&SAT[t.url.split('?')[0]].tukendi)&&uygunMu(t.t||u.ad||'',t.p,kid)&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
       const img=[u.resim,...offers.map(o=>o.img)].find(x=>/^https:\/\/[^\s"<>]+$/.test(x||''))||'';
       if(!offers.length||!img)continue;   // resmi olmayan ürün listelenmez
       u.ad=String(u.ad||'').replace(/\\(['"])/g,'$1');

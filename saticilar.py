@@ -27,7 +27,8 @@ FIYATLAR = KOK / "fiyatlar.json"
 SATICILAR = KOK / "saticilar.json"
 ANAHTAR = 'window["__envoy__SHARED_PROPS"]='
 EN_FAZLA_SATICI = 8
-ESKIME_GUN = 10
+ESKIME_GUN = 21
+SATICI_BEKLEME = (4, 7)
 ONCELIKLI = ["bebek-bezi", "bebek-sutu", "islak-mendil", "puset", "oto-koltugu",
              "ana-kucagi", "biberon", "emzik", "sampuan-banyo", "gogus-pompasi"]
 
@@ -110,20 +111,58 @@ def main():
 
     urunler = json.loads(FIYATLAR.read_text(encoding="utf-8"))["urunler"]
     eski = json.loads(SATICILAR.read_text(encoding="utf-8")).get("ilanlar", {}) if SATICILAR.exists() else {}
-    hedef, oncelik = [], {}
+    hedef_set, kat_url = set(), {}
     for u in urunler:
+        if not u.get("teklifler"):
+            continue
         t = min(u["teklifler"], key=lambda x: x["fiyat"])
         url = (t.get("url") or "").split("?")[0]
         if re.match(r"^https://www\.trendyol\.com/.+-p-\d+$", url):
-            hedef.append(url)
-            kat = u.get("kategori") or ""
-            p = ONCELIKLI.index(kat) if kat in ONCELIKLI else 99
-            if p < oncelik.get(url, 99):
-                oncelik[url] = p
-    hedef = list(dict.fromkeys(hedef))
+            kat = u.get("kategori") or "diger"
+            hedef_set.add(url)
+            kat_url.setdefault(kat, []).append((t["fiyat"], url))
     sinir = datetime.now(timezone.utc) - timedelta(days=ESKIME_GUN)
-    ilanlar = {u: e for u, e in eski.items() if u in hedef and datetime.fromisoformat(e["zaman"]) > sinir}
-    sira = sorted(hedef, key=lambda u: (oncelik.get(u, 99), ilanlar.get(u, {}).get("zaman", "")))
+    ilanlar = {u: e for u, e in eski.items() if u in hedef_set and datetime.fromisoformat(e["zaman"]) > sinir}
+
+    # Tüm kategorilere adil dağılım (round-robin): önce hiç taranmamış ürünler, kategori başına ucuzdan pahalıya
+    kat_sirali = sorted(kat_url.keys(), key=lambda k: (ONCELIKLI.index(k) if k in ONCELIKLI else 99, k))
+    taranmamis_kuyruk, eski_kuyruk = [], []
+    for k in kat_sirali:
+        gor = set()
+        t_yok, t_var = [], []
+        for fiyat, url in sorted(kat_url[k], key=lambda x: x[0]):
+            if url in gor:
+                continue
+            gor.add(url)
+            if url not in ilanlar:
+                t_yok.append(url)
+            else:
+                t_var.append((ilanlar[url].get("zaman", ""), url))
+        if t_yok:
+            taranmamis_kuyruk.append(t_yok)
+        if t_var:
+            t_var.sort(key=lambda x: x[0])
+            eski_kuyruk.append([u for _, u in t_var])
+
+    def _round_robin(kuyruklar):
+        sonuc, gor = [], set()
+        idx = 0
+        while True:
+            eklendi = False
+            for q in kuyruklar:
+                if idx < len(q):
+                    eklendi = True
+                    u = q[idx]
+                    if u not in gor:
+                        gor.add(u)
+                        sonuc.append(u)
+            if not eklendi:
+                break
+            idx += 1
+        return sonuc
+
+    sira = _round_robin(taranmamis_kuyruk) + _round_robin(eski_kuyruk)
+    hedef = list(hedef_set)
 
     dur = {"evet": False}
 
@@ -146,7 +185,7 @@ def main():
         if not robots_izin(url):
             continue
         if not ilk:
-            time.sleep(random.uniform(*BEKLEME))
+            time.sleep(random.uniform(*SATICI_BEKLEME))
         ilk = False
         try:
             r = oturum.get(url, timeout=25)
