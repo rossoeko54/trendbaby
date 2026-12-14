@@ -10,6 +10,7 @@ import html
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -69,9 +70,17 @@ def en_iyi_firsatlar(adet=5):
     return sec
 
 
+def chat_id_duzelt(raw):
+    c = str(raw or "").strip()
+    c = re.sub(r"^https?://(?:t\.me|telegram\.me)/", "", c, flags=re.I).strip("/")
+    if c and not c.startswith("@") and not re.fullmatch(r"-?\d+", c):
+        c = "@" + c
+    return c
+
+
 def main():
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID")
+    token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+    chat_id = chat_id_duzelt(os.environ.get("TELEGRAM_CHAT_ID"))
     if not token or not chat_id:
         print("Telegram fırsat botu kapalı (TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlı değil).")
         return
@@ -100,8 +109,13 @@ def main():
         headers={"Content-Type": "application/json; charset=utf-8"},
         method="POST",
     )
-    with urllib.request.urlopen(istek, timeout=20) as r:
-        print(f"Telegram'a {len(liste)} fırsat gönderildi (HTTP {r.status}).")
+    try:
+        with urllib.request.urlopen(istek, timeout=20) as r:
+            print(f"Telegram'a {len(liste)} fırsat gönderildi ({chat_id}, HTTP {r.status}).")
+    except urllib.error.HTTPError as e:
+        detay = e.read().decode("utf-8", errors="replace")
+        print(f"Telegram API hatası (HTTP {e.code}, chat_id={chat_id}): {detay}")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
