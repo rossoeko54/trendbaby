@@ -253,6 +253,8 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .gcard .gmeta{font:700 12px "Nunito Sans",sans-serif;color:#5c4400;background:#fff6d6;border-radius:999px;padding:2px 8px;width:max-content;max-width:100%;white-space:nowrap}
 .gcard .gfiy{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:4px;background:var(--tag);color:#1b1b1b;border-radius:10px;padding:6px 10px;font:900 17px/1 Nunito,sans-serif}
 .gcard .gfiy small{font:700 11px "Nunito Sans",sans-serif;opacity:.85}
+.tgban{display:flex;align-items:center;justify-content:center;gap:10px;max-width:760px;margin:14px auto 0;padding:12px 18px;border-radius:14px;background:#eef8fd;border:1.5px solid #bfe3f7;color:#0c4a6e;text-decoration:none;font:800 15px Nunito,sans-serif;transition:transform .15s,background .15s}
+.tgban:hover{background:#dff2fc;transform:translateY(-1px)}.tgban svg{width:22px;height:22px;flex-shrink:0;color:#229ed9}
 .sum div{background:var(--card);border-radius:12px;padding:10px 12px;display:grid}
 .sum span{font-size:13px;color:var(--mut)}.sum b{font:900 clamp(18px,3.5vw,24px) Nunito,sans-serif;white-space:nowrap}
 .go a{color:var(--ink);font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center}
@@ -275,7 +277,7 @@ footer p{max-width:75ch;margin:0 auto 8px;text-align:center}
 .doc{max-width:72ch}.doc h2{font-size:21px;margin:26px 0 8px}.doc p,.doc li{color:var(--ink);line-height:1.65}.doc ul{padding-left:20px}.doc .upd{color:var(--mut);font-size:14px}.doc .bos{background:#fff3bf;border-radius:4px;padding:0 4px}
 </style>
 <footer>
-  <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a></nav>
+  <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a><a href="https://t.me/trendbabycomtr" target="_blank" rel="noopener">Telegram Fırsat Kanalı</a></nav>
   <p>Fiyatlar mağazalarda anlık değişebilir. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>
   <p>© 2026 TrendBaby · Baştürk E-Ticaret</p>
 </footer>
@@ -589,6 +591,7 @@ function home(){
     <div id="groups">
     <span id="anne-bebek"></span>${gruplar().map(g=>`<details class="acc" id="${gSlug(g)}" style="--gr:${GRENK[g]||'#1d3a8a'}"${ACIK.has(g)?' open':''} data-ac="${esc(g)}"><summary class="grp"><span class="gad">${esc(g)}</span><small class="kban">${ETIKET}${C.filter(c=>vis(c)&&anaOf(c)===g).length} kategori</small><span class="ok" aria-hidden="true"></span></summary><div class="tiles" data-g="${esc(g)}"></div></details>`).join('')}
     </div>
+    <a class="tgban" href="https://t.me/trendbabycomtr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2c.4-.2.8.1.7.6l-3.1 14.7c-.1.5-.6.8-1.1.5l-4.6-3.4-2.3 2.2c-.3.3-.8.1-.8-.3v-3.2l8.5-7.7c.3-.3-.1-.6-.4-.4L8.1 13.8l-4.5-1.4c-.5-.2-.5-.8 0-1l18.2-7.2z"/></svg><span>Gerçek fiyat düşüşlerini kaçırma · Telegram Fırsat Kanalına Katıl (@trendbabycomtr)</span></a>
     ${C.some(c=>c.real)?'':SAMPLE}</div></section>`;
   $('q').value=q;tiles();
   const araYap=()=>{q=$('q').value.trim();sPg=1;if(!TAM&&q){$('groups').hidden=true;$('res').hidden=false;$('rc').textContent='Aranıyor…';$('rl').innerHTML='';tumVeriYukle().then(()=>tiles());return}tiles()};
