@@ -861,7 +861,7 @@ function satSatiri(x,i,mn,p){
   return`<div class="row">
       <div class="who">${img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.ad.charAt(0))}">`:`<span class="th ph" aria-hidden="true">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}<div class="txt">${i===0?'<span class="best">En ucuz</span>':`<span class="best alt">${i}. Alternatif</span>`}<h3>${esc(ad)}</h3><span class="meta smeta">${sAv(x.ad)}<span>Satıcı: <b>${esc(x.ad)}</b></span></span><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
-      <div class="go"><span>Trendyol satıcısı</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.m||x.ad))}" target="_blank" rel="sponsored noopener">${ETIKET}Trendyol'a git</a>`:''}</div></div>`;
+      <div class="go"><span>Trendyol satıcısı</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.m||x.ad))}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
 }
 function saticiSayfasi(p){
   const S=p.sat.slice(0,4),mn=S[0].p,mx=S[S.length-1].p;
@@ -882,7 +882,7 @@ function product(p){
     <div class="list">${o.map((x,i)=>`<div class="row">
       <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0?'<span class="best">En ucuz</span>':`<span class="best alt">${i}. Alternatif</span>`}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}${x.kb||x.pu?`<span class="rozet">${x.kb?'<span class="kb">Kargo bedava</span>':''}${x.pu?`<span class="pu" aria-label="${String(x.pu).replace('.',',')} puan, ${x.yo} değerlendirme"><b aria-hidden="true">★</b> ${String(x.pu).replace('.',',')} <small aria-hidden="true">(${x.yo.toLocaleString('tr-TR')})</small></span>`:''}</span>`:''}</div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
-      <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.s))}" target="_blank" rel="sponsored noopener">${ETIKET}Trendyol'a git</a>`:`<a class="btn" href="#${p.id}">${ETIKET}Trendyol'a git</a>`}</div></div>`).join('')}</div>`}${note(c)}</div></section>
+      <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.s))}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:`<a class="btn" href="#${p.id}">${ETIKET}Mağazaya git</a>`}</div></div>`).join('')}</div>`}${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki en ucuz 3 alternatif</h2>
     <div class="list" style="margin-top:14px;max-width:760px">${others.map(x=>`<a class="tile" href="#${x.id}"><span class="tl">${thumb(x)}<span><h3>${esc(x.baslik||x.name)}</h3><span class="min">${(x.sat||x.offers).length} satıcı · en ucuz ${tl0(x.min)} ₺</span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
