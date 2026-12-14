@@ -104,9 +104,11 @@ def main():
         dusenler, guncelle = [], {}
         for pid, f in (v.get("favoriler") or {}).items():
             yeni, eski = fiyat.get(pid), f.get("fiyat")
+            hedef = f.get("hedef")
             if not yeni or not isinstance(eski, (int, float)):
                 continue
-            if yeni <= eski - max(ESIK_TL, eski * ESIK_ORAN):
+            hedef_tuttu = isinstance(hedef, (int, float)) and hedef >= 10 and yeni <= hedef and yeni < eski
+            if hedef_tuttu or yeni <= eski - max(ESIK_TL, eski * ESIK_ORAN):
                 dusenler.append((pid, str(f.get("ad") or "Ürün"), float(eski), yeni))
                 guncelle[f"favoriler.`{pid}`.fiyat"] = yeni
                 guncelle[f"favoriler.`{pid}`.bildirim"] = int(time.time() * 1000)

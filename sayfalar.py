@@ -15,7 +15,8 @@ import json
 import re
 import shutil
 import threading
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
 
 KOK = "https://trendbaby.com.tr"
@@ -190,6 +191,54 @@ def main():
     (CIKTI / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nDisallow: /yonetim.html\nDisallow: /favoriler/\nDisallow: /medya/\n\n"
         f"Sitemap: {KOK}/sitemap.xml\n", encoding="utf-8")
+    # Otomatik RSS Fırsat Akışı (firsatlar.xml)
+    if Path("fiyatlar.json").exists() and Path("gecmis.json").exists():
+        fveri2 = json.loads(Path("fiyatlar.json").read_text(encoding="utf-8"))
+        gveri = (json.loads(Path("gecmis.json").read_text(encoding="utf-8")).get("fiyat")) or {}
+        kat_ad = {k["kategori"]: k.get("ad") or k["kategori"] for k in fveri2.get("kategoriler") or [] if k.get("kategori")}
+        rss_aday = []
+        for u in fveri2.get("urunler") or []:
+            yeni = float(u.get("en_ucuz") or 0)
+            if yeni < 10:
+                continue
+            pid = "p-" + re.sub(r"[^a-z0-9-]+", "-", str(u.get("id") or "").lower())
+            l = gveri.get(pid)
+            if not isinstance(l, list) or len(l) < 2:
+                continue
+            eski = l[-2][1] if l[-1][1] == round(yeni) else l[-1][1]
+            if eski <= yeni + 4:
+                continue
+            oran = round((eski - yeni) / eski * 100)
+            if 5 <= oran <= 65:
+                rss_aday.append((oran, eski, yeni, u))
+        rss_aday.sort(key=lambda x: x[0], reverse=True)
+        simdi_rfc = format_datetime(datetime.now(timezone.utc))
+        rss_items = []
+        for oran, eski, yeni, u in rss_aday[:30]:
+            link = f"{KOK}/urun/{u['id']}/"
+            kat = kat_ad.get(u.get("kategori"), "")
+            acik = f"{kat}: {round(eski):,} TL yerine {round(yeni):,} TL (-%{oran})".replace(",", ".")
+            enc = f'\n      <enclosure url="{html.escape(u["resim"])}" type="image/jpeg"/>' if str(u.get("resim") or "").startswith("https://") else ""
+            rss_items.append(
+                f"    <item>\n"
+                f"      <title>{html.escape(u['ad'])} (-%{oran})</title>\n"
+                f"      <link>{html.escape(link)}</link>\n"
+                f"      <guid>{html.escape(link)}#{round(yeni)}</guid>\n"
+                f"      <description>{html.escape(acik)}</description>\n"
+                f"      <pubDate>{simdi_rfc}</pubDate>{enc}\n"
+                f"    </item>"
+            )
+        (CIKTI / "firsatlar.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0">\n  <channel>\n'
+            f'    <title>TrendBaby – Günün Bebek Ürünleri Fırsatları</title>\n'
+            f'    <link>{KOK}/firsatlar/</link>\n'
+            f'    <description>Anne ve bebek ürünlerinde gerçek fiyat düşüşleri.</description>\n'
+            f'    <language>tr</language>\n'
+            f'    <lastBuildDate>{simdi_rfc}</lastBuildDate>\n'
+            + "\n".join(rss_items) + "\n  </channel>\n</rss>\n",
+            encoding="utf-8",
+        )
     boyut = sum(f.stat().st_size for f in CIKTI.rglob("*") if f.is_file())
     print(f"{len(gor)} sayfa yazıldı, site haritasında {len(harita)} adres, toplam {boyut / 1e6:.1f} MB")
 

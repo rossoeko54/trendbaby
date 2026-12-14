@@ -13,6 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%231d3a8a%22/%3E%3Cg%20transform=%22translate(6%206)%20scale(.52)%22%3E%3Cpath%20d=%22M30%2012h52a8%208%200%200%201%208%208v60a8%208%200%200%201-8%208H30L8%2056a9%209%200%200%201%200-12z%22%20fill=%22%23ffc928%22/%3E%3Ccircle%20cx=%2226%22%20cy=%2250%22%20r=%226%22%20fill=%22%231d3a8a%22/%3E%3Cpath%20d=%22M60%2074S40%2062%2040%2048a10%2010%200%200%201%2020-4%2010%2010%200%200%201%2020%204c0%2014-20%2026-20%2026z%22%20fill=%22%231d3a8a%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="medya/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="TrendBaby Fırsatlar" href="/firsatlar.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TrendBaby">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -81,6 +82,9 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .fvl{display:grid;gap:10px;max-width:760px;margin-top:14px}.fvr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px}
 .fvr img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px}.fvr h3{font-size:16px;margin:0 0 4px}.fvr h3 a{color:inherit;text-decoration:none}
 .fvr .fp{font-size:14px;color:var(--mut)}.fvr .fp b{color:var(--ink);font-size:17px}.fvr .dus{color:#0b8a3e;font-weight:800}
+.hedef{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--mut);font-weight:700}
+.hedef input{width:92px;min-height:32px;padding:3px 8px;border-radius:8px;border:1.5px solid var(--line);font-size:14px}
+.hedefok{display:inline-block;margin-left:6px;background:#e3f5ea;color:#11643a;font:800 12px Nunito,sans-serif;border-radius:999px;padding:2px 8px}
 .fvr .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--mut)}
 .izkut{max-width:760px;background:#fff8db;border-radius:14px;padding:4px 14px;margin-top:14px}
 .msg{margin:0;font-size:14px;min-height:1em}
@@ -105,6 +109,7 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Kategoriler menüsü" aria-hidden="true">
   <div class="dh"><strong>Kategoriler</strong><button class="x" id="close" type="button" aria-label="Menüyü kapat">×</button></div>
+  <a href="#firsatlar">Günün Fırsatları</a>
   <a href="#anne-bebek">Anne &amp; Bebek</a>
   <div id="dlinks"></div>
 </aside>
@@ -390,17 +395,19 @@ function gecmisBilgi(pid,nowP){
   const low=nowP<=mn&&mx>mn;
   return{mn,mx,prev,low,svg:`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="#1d3a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${xs[xs.length-1].toFixed(1)}" cy="${ys[ys.length-1].toFixed(1)}" r="4" fill="${low?'#0b8a3e':'#1d3a8a'}"/></svg>`};
 }
-function firsatlar(){
+function firsatlar(sinir=6){
   if(!GEC.fiyat||!Object.keys(GEC.fiyat).length)return[];
   const out=[];
   for(const p of Object.values(P)){
-    if(!p.real)continue;
+    if(!p.real||!(p.min>=10))continue;
     const l=GEC.fiyat[p.id];
     if(!Array.isArray(l)||l.length<2)continue;
     const prev=l[l.length-1][1]===Math.round(p.min)?l[l.length-2][1]:l[l.length-1][1];
-    if(prev>p.min+4&&(prev-p.min)/prev>=0.05)out.push({p,prev,oran:Math.round(((prev-p.min)/prev)*100)});
+    const oran=Math.round(((prev-p.min)/prev)*100);
+    if(prev>p.min+4&&oran>=5&&oran<=65)out.push({p,prev,oran});
   }
-  return out.sort((a,b)=>b.oran-a.oran).slice(0,6);
+  out.sort((a,b)=>b.oran-a.oran);
+  return sinir?out.slice(0,sinir):out;
 }
 /* Aksesuarları ayıklar (kategoriler.json'daki kurallarla, gece taramasıyla aynı mantık) */
 function uygunMu(baslik,fiyat,kid){
@@ -587,7 +594,7 @@ function home(){
     <form class="search" id="sform" role="search" autocomplete="off"><button type="button" class="sban" id="sban">${ETIKET}Ürün ara</button><div class="srow"><input id="q" name="tb_ara" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" aria-label="Ürün ara" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""><button type="button" class="sbtn" id="sbtn" aria-label="Ara"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Ara</span></button></div></form>
     <div id="res" hidden><div class="sbar"><p class="count" id="rc" aria-live="polite"></p><button type="button" class="clear sclr" id="sclr">Aramayı temizle</button></div><div class="tiles" id="rl"></div></div>
     ${(()=>{const gu=gununUrunleri();return gu.length?`<div class="gun" id="gunun"><div class="ghd"><h2>Günün Fırsatları</h2><small>En çok değerlendirilenler</small></div><div class="ggrid">${gu.map(({p,yo,pu})=>`<a class="gcard" href="#${p.id}"><img src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="gkat">${esc(p.c.n)}</span><h3>${esc(p.baslik||p.name)}</h3><span class="gmeta">★ ${pf(pu)} (${yo>=1000?(yo/1000).toFixed(1).replace('.',',')+'B':yo})</span><span class="gfiy"><span>${tl0(p.min)} ₺</span>${p.bp?`<small>${esc(p.bp.t.replace(' ₺ ',''))}</small>`:''}</span></a>`).join('')}</div></div>`:''})()}
-    ${(()=>{const fs=firsatlar();return fs.length?`<div class="deals" id="deals"><h2>Bugün en çok ucuzlayanlar</h2><div class="tiles">${fs.map(({p,prev,oran})=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.baslik||p.name)}</h3><span class="min">${esc(p.c.n)} · <s>${tl0(prev)} ₺</s> → <b>${tl0(p.min)} ₺</b><span class="dtag">-%${oran}</span></span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div></div>`:''})()}
+    ${(()=>{const fs=firsatlar(6);return fs.length?`<div class="deals" id="deals"><div class="ghd"><h2>Bugün en çok ucuzlayanlar</h2><a href="#firsatlar" style="font:800 14px Nunito,sans-serif;color:#7a5200">Tüm fırsatları gör →</a></div><div class="tiles">${fs.map(({p,prev,oran})=>`<a class="tile" href="#${p.id}"><span class="tl">${thumb(p)}<span><h3>${esc(p.baslik||p.name)}</h3><span class="min">${esc(p.c.n)} · <s>${tl0(prev)} ₺</s> → <b>${tl0(p.min)} ₺</b><span class="dtag">-%${oran}</span></span></span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div></div>`:''})()}
     <div id="groups">
     <span id="anne-bebek"></span>${gruplar().map(g=>`<details class="acc" id="${gSlug(g)}" style="--gr:${GRENK[g]||'#1d3a8a'}"${ACIK.has(g)?' open':''} data-ac="${esc(g)}"><summary class="grp"><span class="gad">${esc(g)}</span><small class="kban">${ETIKET}${C.filter(c=>vis(c)&&anaOf(c)===g).length} kategori</small><span class="ok" aria-hidden="true"></span></summary><div class="tiles" data-g="${esc(g)}"></div></details>`).join('')}
     </div>
@@ -846,6 +853,28 @@ function iletisimForm(){
 }
 const YOL=!!document.querySelector('meta[name="tb-yol"]'),KOK='https://trendbaby.com.tr';
 const CAPA=id=>/^g-/.test(id)||id==='anne-bebek'||id==='kategoriler';
+let frKat='hepsi',frPg=1;
+function firsatlarSayfa(){
+  const tum=firsatlar(0);
+  const katSay={};for(const x of tum)katSay[x.p.c.id]=(katSay[x.p.c.id]||0)+1;
+  const kats=Object.entries(katSay).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([id])=>C.find(c=>c.id===id)).filter(Boolean);
+  const liste=tum.filter(x=>frKat==='hepsi'||x.p.c.id===frKat);
+  const [pg,parca]=sayfaKes(liste,frPg);frPg=pg;
+  app.innerHTML=`<section class="band hero kat" style="--c:#0b8a3e"><div class="in">
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><span>Günün Fırsatları</span></div>
+    <h1>Günün Fırsatları</h1>
+    <p class="lead">Gerçek fiyat düşüşü yakalanan anne &amp; bebek ürünleri, en yüksek indirim oranından başlayarak sıralı.</p>
+    ${kats.length>1?`<div class="qfl" id="frkats" style="margin-bottom:14px"><button type="button" class="qchip" data-fk="hepsi" aria-pressed="${frKat==='hepsi'}">Tümü (${tum.length})</button>${kats.map(c=>`<button type="button" class="qchip" data-fk="${esc(c.id)}" aria-pressed="${frKat===c.id}">${esc(c.n)} (${katSay[c.id]})</button>`).join('')}</div>`:''}
+    <p class="count" id="frcount">${liste.length?`${liste.length} fırsat ürün`+(liste.length>SAYFA?` · sayfa ${pg}/${Math.ceil(liste.length/SAYFA)}`:''):'Şu an %5 üzeri fiyat düşüşü yok.'}</p>
+    <div class="list" id="frlist">${parca.map(({p,prev,oran})=>`<a class="row" href="#${p.id}">
+      <div class="who">${thumb(p)}<div class="txt"><span class="etk"><span class="best" style="background:#0b8a3e">-%${oran}</span><span class="best alt">${esc(p.c.n)}</span></span><h3>${esc(p.baslik||p.name)}</h3><span class="meta"><s>${tl0(prev)} ₺</s> → <b>${tl0(p.min)} ₺</b> · ${esc(p.offers[0]&&p.offers[0].s||'')}</span></div></div>
+      <div class="price"><span class="eu">${ETIKET}En ucuz</span><span class="u">${tl0(p.min)} <small>₺</small></span>${p.bp?`<span class="bp">${esc(p.bp.t)}</span>`:''}</div>
+      <div class="go">${altBilgi(p,p.c)}<span class="btn">${ETIKET}Fırsatı gör</span></div></a>`).join('')}${sayfalar(liste.length,pg)}</div>
+    <a class="tgban" href="https://t.me/trendbabycomtr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2c.4-.2.8.1.7.6l-3.1 14.7c-.1.5-.6.8-1.1.5l-4.6-3.4-2.3 2.2c-.3.3-.8.1-.8-.3v-3.2l8.5-7.7c.3-.3-.1-.6-.4-.4L8.1 13.8l-4.5-1.4c-.5-.2-.5-.8 0-1l18.2-7.2z"/></svg><span>Anlık indirim bildirimleri için Telegram Fırsat Kanalına Katıl (@trendbabycomtr)</span></a>
+  </div></section>`;
+  if($('frkats'))$('frkats').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;frKat=b.dataset.fk;frPg=1;firsatlarSayfa()});
+  $('frlist').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;frPg=+b.dataset.pg;firsatlarSayfa();$('frcount').scrollIntoView({block:'start'})});
+}
 let mKat={},mPg={};
 function markaSayfa(m){
   const kats=[...new Set(m.items.map(f=>f.c.id))].map(id=>C.find(x=>x.id===id)).filter(Boolean);
@@ -886,6 +915,7 @@ function ciz(h,anc){
   if(f){aile(f);document.querySelectorAll('#drawer a').forEach(isa(f.c.id));yukari();return}
   if(m){markaSayfa(m);document.querySelectorAll('#drawer a').forEach(isa(''));yukari();return}
   if(h==='favoriler'){favSayfa();yukari();return}
+  if(h==='firsatlar'){if(!TAM){app.innerHTML='<section class="band hero"><div class="in"><h1>Yükleniyor…</h1></div></section>';tumVeriYukle().then(()=>route());yukari();return}firsatlarSayfa();document.querySelectorAll('#drawer a').forEach(isa('firsatlar'));yukari();return}
   if(!TAM&&h&&!CAPA(h)&&(!p&&(!c||!prods(c).length))){app.innerHTML='<section class="band hero"><div class="in"><h1>Yükleniyor…</h1></div></section>';tumVeriYukle().then(()=>route());yukari();return}
   p?(product(p),document.querySelectorAll('[data-fav]').forEach(favBtn)):c?(prods(c).length?cat(c):bosKat(c)):home();
   const on=p?p.c.id:c?c.id:h||'kategoriler';
@@ -903,6 +933,8 @@ function seo(h){
   const f=A[h],m=f?null:M[h],p=f||m?null:P[h],c=p||f||m?null:C.find(x=>x.id===h),S='TrendBaby',ab=['Anne & Bebek','/'],OG=KOK+'/medya/og.png';
   if(YASAL[h])return{t:YASAL[h][0]+' | '+S,d:YASAL[h][0]+' – TrendBaby anne ve bebek ürünleri fiyat karşılaştırma sitesi.',u:idYol(h),img:OG};
   if(h==='favoriler')return{t:'Favorilerim | '+S,d:'Favori ürünlerin ve fiyatları.',u:'/favoriler/',ni:1,img:OG};
+  if(h==='firsatlar'){const fs=firsatlar(20);return{t:`Günün Bebek Ürünleri Fırsatları ${YIL} | ${S}`,d:`Gerçek fiyat düşüşü yakalanan bebek bezi, mama, bebek arabası ve anne-bebek ürünleri fırsatları.`,u:'/firsatlar/',img:OG,
+    ld:[{'@context':'https://schema.org','@type':'ItemList',name:'Günün Fırsatları',itemListElement:fs.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.p.id)}))},iz([ab,['Günün Fırsatları','/firsatlar/']])]}}
   if(m){const u=idYol(m.id),mn=m.items[0].min,ilk=m.items.slice(0,20);
     return{t:kis(`${m.name} Fiyatları ${YIL} – En Ucuz ${m.name}`,62)+' | '+S,
       d:kis(`${m.name} anne ve bebek ürünlerini karşılaştır: ${m.items.length} ürün, en ucuz ${tl0(mn)} TL. Fiyatlar her gece güncellenir.`,158),u,img:m.items[0].img||OG,
@@ -1090,12 +1122,23 @@ function favSayfa(){
   const l=Object.entries(favHarita()).sort((a,b)=>(b[1].eklendi||0)-(a[1].eklendi||0));
   app.innerHTML=ust+`<p class="lead">${l.length?`${l.length} ürün. Şimdiki fiyat, eklediğin günkü fiyatla karşılaştırılır.`:'Henüz favori ürünün yok. Bir ürünün sayfasındaki <b>Favorilere ekle</b> düğmesine dokun.'}</p>
     ${bulut?`<div class="izkut"><label class="izin"><input type="checkbox" data-izin ${HES.izin?'checked':''}> <span>Favorilerimin fiyatı düşünce bana e-posta gönder (${esc(KUL.email||'')})</span></label></div>`:`<p class="note" style="margin-bottom:12px">Favorilerin bu tarayıcıda saklanır. Fiyatı düşen ürünler burada yeşil rozetle gösterilir.</p>`}
-    <div class="fvl">${l.map(([id,f])=>{const p=P[id],now=p?p.min:null,d=now!=null&&f.fiyat>now?f.fiyat-now:0;
+    <div class="fvl">${l.map(([id,f])=>{const p=P[id],now=p?p.min:null,d=now!=null&&f.fiyat>now?f.fiyat-now:0,hOk=now!=null&&f.hedef>=10&&now<=f.hedef;
       return`<div class="fvr">${(p&&p.img)||f.img?`<img src="${esc((p&&p.img)||f.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span></span>'}
-        <div><h3>${p?`<a href="#${p.id}">${esc(p.baslik||p.name)}</a>`:esc(f.ad)}</h3><span class="fp">${now!=null?`Şimdi <b>${tl0(now)} ₺</b>${d?` · <span class="dus">↓ ${tl0(d)} ₺ düştü</span>`:''}`:'Güncel fiyat yükleniyor…'}</span></div>
+        <div><h3>${p?`<a href="#${p.id}">${esc(p.baslik||p.name)}</a>`:esc(f.ad)}</h3><span class="fp">${now!=null?`Şimdi <b>${tl0(now)} ₺</b>${d?` · <span class="dus">↓ ${tl0(d)} ₺ düştü</span>`:''}${hOk?'<span class="hedefok">Hedef fiyata ulaştı!</span>':''}`:'Güncel fiyat yükleniyor…'}</span>
+        <div><label class="hedef">Hedef fiyat: <input type="number" min="10" inputmode="numeric" placeholder="₺" value="${f.hedef||''}" data-hedef="${esc(id)}" aria-label="Hedef fiyat"> ₺</label></div></div>
         <button type="button" class="x" data-fsil="${esc(id)}" aria-label="Favorilerden çıkar">×</button></div>`}).join('')}</div></div></section>`;
   if(!TAM&&l.length)tumVeriYukle().then(()=>{if((YOL?yolId(location.pathname):location.hash.slice(1))==='favoriler')favSayfa()});
 }
+app.addEventListener('change',async e=>{
+  const inp=e.target.closest('[data-hedef]');if(!inp)return;
+  const id=inp.dataset.hedef,v=Math.round(parseFloat(inp.value)||0),hedef=v>=10?v:0;
+  if(KUL&&HES&&HES.favoriler&&HES.favoriler[id]){
+    try{const yol='favoriler.'+id+'.hedef';await hDoc().update({[yol]:hedef||firebase.firestore.FieldValue.delete()});if(hedef)HES.favoriler[id].hedef=hedef;else delete HES.favoriler[id]}catch(err){}
+  }else if(YFAV[id]){
+    if(hedef)YFAV[id].hedef=hedef;else delete YFAV[id].hedef;yFavKaydet();
+  }
+  favSayfa();
+});
 try{if(FB.apiKey&&localStorage.getItem('tb-oturum')==='1')fbYukle().catch(()=>{})}catch(e){}
 document.addEventListener('click',e=>{if(!lg.hidden&&!lg.contains(e.target)&&!us.contains(e.target))login(false)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lg.hidden)login(false);else if(document.body.classList.contains('open'))menu(false)});
@@ -1163,7 +1206,7 @@ const VERI=(async()=>{
 })();
 /* Sayfa üretimi (yalnızca derleme sırasında, ?yap=1) */
 if(/[?&]yap=1/.test(location.search))window.__TB={hazir:VERI,
-  rotalar:()=>{const l=[''];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const m of Object.values(M))if(m.items.length>=5)l.push(m.id);for(const f of Object.values(A))if(f.real&&f.vars.length>1)l.push(f.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
+  rotalar:()=>{const l=['','firsatlar'];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const m of Object.values(M))if(m.items.length>=5)l.push(m.id);for(const f of Object.values(A))if(f.real&&f.vars.length>1)l.push(f.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
   ciz:id=>{history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));ciz(id,id);document.querySelectorAll('details.acc').forEach(d=>d.open=false);
     const s=seo(id),k=app.cloneNode(true),dr=$('dlinks').cloneNode(true);linkler(k,1);linkler(dr,1);return{id,yol:idYol(id),html:k.innerHTML,drawer:dr.innerHTML,seo:s}}};
 }
