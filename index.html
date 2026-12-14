@@ -62,8 +62,12 @@ body.open .drawer{transform:none;visibility:visible;transition:transform .25s ea
 .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:12px;padding:4px}
 .tabs button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-weight:800;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-#lform{display:grid;gap:10px}
-.forgot{font-size:14px;color:var(--mut);justify-self:start}
+.lor{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:700;margin:6px 0 10px}
+.lor::before,.lor::after{content:"";flex:1;height:1px;background:var(--line)}
+#lform{display:grid;gap:10px;margin-top:10px}
+.lnk.forgot{font-size:14px;color:var(--mut);justify-self:start;margin:0;padding:2px 0}
+.msg{margin:8px 0 0;font-size:14px;min-height:1em;color:#b42318;font-weight:700}
+.msg.ok{color:#0b8a3e}
 .primary{min-height:48px;border:0;border-radius:12px;background:#1d3a8a;color:#fff;font-weight:800;cursor:pointer}
 :root[data-theme=dark] .primary{background:var(--tag);color:#1b1b1b}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .primary{background:var(--tag);color:#1b1b1b}}
@@ -102,7 +106,6 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .hedefok{display:inline-block;margin-left:6px;background:#e3f5ea;color:#11643a;font:800 12px Nunito,sans-serif;border-radius:999px;padding:2px 8px}
 .fvr .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--mut)}
 .izkut{max-width:760px;background:#fff8db;border-radius:14px;padding:4px 14px;margin-top:14px}
-.msg{margin:0;font-size:14px;min-height:1em}
 .seo{background:var(--card)}.seo h2{font-size:22px;margin-bottom:8px}.seo p{max-width:75ch;color:var(--mut);margin:0 0 10px}.seol{display:flex;flex-wrap:wrap;gap:8px}.seol a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--ink);text-decoration:none}
 .perks{margin:0;padding:12px 0 0 18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .drawer h4{margin:16px 14px 6px;font:900 15px Nunito,sans-serif;color:#fff;background:var(--gr,#1d3a8a);border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:8px}.drawer h4 svg{width:22px;height:22px}
@@ -1113,7 +1116,18 @@ function hesapDegisti(){
   if(location.hash==='#favoriler')favSayfa();
 }
 us.dataset.ikon=us.innerHTML;
-function lmsg(t){const m=$('lmsg');if(m)m.textContent=t}
+let LMOD='giris';
+function lmsg(t,ok){const m=$('lmsg');if(m){m.textContent=t;m.classList.toggle('ok',!!ok)}}
+function fbHata(e){
+  const c=e&&e.code||'';
+  if(c==='auth/invalid-email')return'Geçerli bir e-posta adresi gir.';
+  if(c==='auth/email-already-in-use')return'Bu e-posta zaten kayıtlı. Giriş yap sekmesini kullan.';
+  if(c==='auth/weak-password')return'Şifre en az 6 karakter olmalı.';
+  if(c==='auth/user-not-found'||c==='auth/wrong-password'||c==='auth/invalid-credential')return'E-posta veya şifre hatalı.';
+  if(c==='auth/too-many-requests')return'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.';
+  if(c==='auth/operation-not-allowed')return'E-posta ile giriş henüz aktif edilmedi. Google ile devam edebilirsin.';
+  return'İşlem tamamlanamadı. Bilgileri kontrol edip tekrar dene.';
+}
 function hesapCiz(){
   const b=$('lbody');
   if(KUL&&HES){const n=Object.keys(HES.favoriler||{}).length;$('lt').textContent='Hesabım';
@@ -1123,14 +1137,51 @@ function hesapCiz(){
       <p class="msg" id="lmsg" aria-live="polite"></p>
       <button type="button" class="lnk" id="cikis">Çıkış yap</button><button type="button" class="lnk" id="hsil">Hesabımı sil</button>`;
     return}
-  const yn=Object.keys(favHarita()).length;
+  const yn=Object.keys(favHarita()).length,kayit=LMOD==='kayit';
   $('lt').textContent='Favoriler & Hesap';
-  b.innerHTML=`<a class="primary" href="#favoriler" style="margin-bottom:12px">${HSVG.replace('<svg','<svg width="20" height="20"')}Favorilerim (${yn})</a>
-    <p class="lsub">${FB.apiKey?'Google hesabınla giriş yap, favorilerin her cihazda saklansın ve fiyatı düşünce haber al:':'Favorilerin bu cihazda anında saklanır. Google ile giriş yakında aktif olacak:'}</p>
+  b.innerHTML=`<a class="primary" href="#favoriler" style="margin-bottom:10px">${HSVG.replace('<svg','<svg width="20" height="20"')}Favorilerim (${yn})</a>
     <button type="button" class="sso" id="gGiris" ${FB.apiKey?'':'disabled'}>${GSVG}Google ile devam et${FB.apiKey?'':' <small>· yakında</small>'}</button>
+    <div class="lor"><span>veya e-posta ile</span></div>
+    <div class="tabs" role="tablist" aria-label="Giriş veya kayıt">
+      <button type="button" role="tab" data-ltab="giris" aria-selected="${!kayit}">Giriş yap</button>
+      <button type="button" role="tab" data-ltab="kayit" aria-selected="${kayit}">Kayıt ol</button>
+    </div>
+    <form id="lform" novalidate>
+      ${kayit?'<label>Ad Soyad <small style="font-weight:400;color:var(--mut)">(isteğe bağlı)</small><input type="text" id="lad" autocomplete="name" placeholder="Adın" maxlength="60"></label>':''}
+      <label>E-posta<input type="email" id="lemail" required autocomplete="email" placeholder="ornek@eposta.com"></label>
+      <label>Şifre<input type="password" id="lsifre" required minlength="6" autocomplete="${kayit?'new-password':'current-password'}" placeholder="${kayit?'En az 6 karakter':'Şifren'}"></label>
+      ${kayit?'':'<button type="button" class="lnk forgot" id="sifreSifirla">Şifremi unuttum</button>'}
+      <button type="submit" class="primary" id="lsub" ${FB.apiKey?'':'disabled'}>${kayit?'Kayıt ol':'Giriş yap'}</button>
+    </form>
     <p class="msg" id="lmsg" aria-live="polite">${KUL&&!HES?'Hesap bilgilerin yükleniyor…':''}</p>
-    <ul class="perks"><li>Favori ürünlerini tek dokunuşla kaydet</li><li>Fiyatı düşen ürünleri Favorilerim'de gör</li></ul>
+    <ul class="perks"><li>Favori ürünlerini her cihazda sakla</li><li>Fiyatı düşen ürünlerden haberdar ol</li></ul>
     <p class="note">Devam ederek <a href="#kosullar">Kullanım Koşulları</a>'nı kabul etmiş ve <a href="#kvkk">KVKK Aydınlatma Metni</a>'ni okumuş olursun.</p>`;
+}
+async function epostaIslem(e){
+  e.preventDefault();
+  const ep=($('lemail')&&$('lemail').value||'').trim();
+  const sf=($('lsifre')&&$('lsifre').value||'');
+  const ad=($('lad')&&$('lad').value||'').trim();
+  if(!ep||!ep.includes('@')){lmsg('Geçerli bir e-posta adresi gir.');return}
+  if(sf.length<6){lmsg('Şifre en az 6 karakter olmalı.');return}
+  const btn=$('lsub');if(btn)btn.disabled=true;
+  lmsg(LMOD==='kayit'?'Hesap oluşturuluyor…':'Giriş yapılıyor…',true);
+  try{await fbYukle()}catch(err){lmsg('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.');if(btn)btn.disabled=false;return}
+  try{
+    if(LMOD==='kayit'){
+      const cr=await firebase.auth().createUserWithEmailAndPassword(ep,sf);
+      if(ad&&cr.user){try{await cr.user.updateProfile({displayName:ad})}catch(x){}}
+    }else{
+      await firebase.auth().signInWithEmailAndPassword(ep,sf);
+    }
+  }catch(err){lmsg(fbHata(err));if(btn)btn.disabled=false}
+}
+async function sifreSifirla(){
+  const ep=($('lemail')&&$('lemail').value||'').trim();
+  if(!ep||!ep.includes('@')){lmsg('Şifre sıfırlama bağlantısı için önce e-posta adresini yaz.');return}
+  lmsg('Gönderiliyor…',true);
+  try{await fbYukle();await firebase.auth().sendPasswordResetEmail(ep);lmsg('Şifre sıfırlama bağlantısı e-posta adresine gönderildi.',true)}
+  catch(err){lmsg(fbHata(err))}
 }
 async function googleGiris(){
   lmsg('');
@@ -1141,18 +1192,22 @@ async function googleGiris(){
     if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await firebase.auth().signInWithRedirect(pr)}catch(x){lmsg('Giriş yapılamadı. Tekrar dene.')}}
     else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')lmsg('Giriş yapılamadı. Tekrar dene.')}
 }
-async function izinDegis(v){if(!KUL||!HES)return;try{await hDoc().update({izin:v});HES.izin=v;lmsg(v?'Fiyat düşünce e-posta göndereceğiz.':'Fiyat e-postaları kapatıldı.')}catch(e){lmsg('Kaydedilemedi, tekrar dene.')}
+async function izinDegis(v){if(!KUL||!HES)return;try{await hDoc().update({izin:v});HES.izin=v;lmsg(v?'Fiyat düşünce e-posta göndereceğiz.':'Fiyat e-postaları kapatıldı.',true)}catch(e){lmsg('Kaydedilemedi, tekrar dene.')}
   document.querySelectorAll('[data-izin]').forEach(x=>x.checked=!!HES.izin)}
 async function hesapSil(){
   if(!confirm('Hesabın ve favorilerin kalıcı olarak silinecek. Emin misin?'))return;
-  try{await hDoc().delete();try{await KUL.delete()}catch(e){if(e.code==='auth/requires-recent-login'){await KUL.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());await KUL.delete()}else throw e}
+  try{await hDoc().delete();try{await KUL.delete()}catch(e){if(e.code==='auth/requires-recent-login'&&KUL.providerData&&KUL.providerData.some(p=>p.providerId==='google.com')){await KUL.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());await KUL.delete()}else throw e}
     lmsg('');login(false);alert('Hesabın silindi.')}catch(e){lmsg('Hesap silinemedi. Çıkış yapıp tekrar giriş yaptıktan sonra yeniden dene.')}
 }
 lg.addEventListener('click',e=>{const t=e.target;
+  const tab=t.closest('[data-ltab]');
+  if(tab){e.stopPropagation();LMOD=tab.dataset.ltab;hesapCiz();return}
   if(t.closest('#gGiris'))googleGiris();
+  else if(t.closest('#sifreSifirla'))sifreSifirla();
   else if(t.closest('#cikis'))firebase.auth().signOut();
   else if(t.closest('#hsil'))hesapSil();
   else if(t.closest('a[href^="#"],a[href^="/"]'))login(false)});
+lg.addEventListener('submit',e=>{if(e.target&&e.target.id==='lform')epostaIslem(e)});
 document.addEventListener('change',e=>{if(e.target.matches('[data-izin]'))izinDegis(e.target.checked)});
 /* Favoriler (yerel localStorage anında çalışır; Firebase açıksa buluta kaydeder) */
 let YFAV={};try{YFAV=JSON.parse(localStorage.getItem('tb-fav')||'{}')||{}}catch(e){YFAV={}}
