@@ -210,7 +210,7 @@ def uygun(il, kat):
 
 def kategori_tara(kat, sinir=None):
     ilanlar, ilk = [], True
-    diger_kaynak = [] if sinir else list(kat.get("diger") or [])
+    diger_kaynak = []  # Sadece Trendyol taranır
     havuz = ThreadPoolExecutor(max_workers=1) if diger_kaynak else None
     diger_fut = havuz.submit(magazalar.kaynaklari_tara, diger_kaynak) if havuz else None
     try:
