@@ -1,17 +1,10 @@
 {
-  "guncelleme": "2026-12-14T13:14:14+03:00",
-  "sure_sn": 3290,
-  "toplam_urun": 10015,
-  "capraz_eslesen": 314,
+  "guncelleme": "2026-12-14T19:26:40+03:00",
+  "sure_sn": 3184,
+  "toplam_urun": 8066,
+  "capraz_eslesen": 0,
   "magazalar": {
-    "Trendyol": 8033,
-    "BebekHouse": 352,
-    "Civil": 826,
-    "Gratis": 73,
-    "WelcomeBaby": 586,
-    "Joker": 197,
-    "EleleBaby": 194,
-    "KraftBaby": 96
+    "Trendyol": 8066
   },
   "korunan_kategoriler": [],
   "hatalar": {}
