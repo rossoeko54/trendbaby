@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """
-Trendyol dışındaki mağazalar: Gratis ve Joker.
+Trendyol dışındaki mağazalar: Gratis, Joker, Civil, WelcomeBaby, BebekHouse, KraftBaby, EleleBaby ve Happy.
 
-Her ikisi de robots.txt'de bu sayfalara izin veriyor ve kullanım koşullarında
-otomatik okumayı yasaklayan bir madde yok (11 Aralık 2026'da kontrol edildi).
+Hepsi robots.txt'de bu sayfalara izin veriyor ve kullanım koşullarında
+otomatik okumayı yasaklayan bir madde yok.
 İstekler arasında BEKLEME kadar beklenir. Üye kartı fiyatları (Gratis Kart) alınmaz;
 herkesin ödediği fiyat alınır. Stokta olmayan ürünler atlanır.
 
   python magazalar.py gratis https://www.gratis.com/anne-bebek/bebek-bezi-c-50706   # dener
+  python magazalar.py happy https://www.happy.com.tr/anne-bebek/bebek-bezi         # dener
 """
+import html as html_mod
 import json
 import random
 import re
@@ -219,11 +221,85 @@ def ticimax(magaza, url, marka_onek="", en_fazla=3):
     return ilanlar
 
 
+# ---------- Happy (happy.com.tr — sayfa içi JSON-LD ürün kartları) ----------
+
+_happy_onbellek = {}
+_happy_kilit = threading.Lock()
+LD_JSON_RE = re.compile(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
+
+
+def happy_sayfa(html):
+    ilanlar = []
+    dec = json.JSONDecoder()
+    for m in LD_JSON_RE.finditer(html):
+        metin = m.group(1).lstrip()
+        if not metin or '"Product"' not in metin:
+            continue
+        try:
+            veri, _ = dec.raw_decode(metin)
+        except ValueError:
+            continue
+        if not isinstance(veri, dict) or veri.get("@type") != "Product":
+            continue
+        teklif = veri.get("offers")
+        if isinstance(teklif, list):
+            teklif = teklif[0] if teklif else {}
+        if not isinstance(teklif, dict):
+            continue
+        stok = str(teklif.get("availability") or "").lower()
+        if stok and "outofstock" in stok:
+            continue
+        fiyat = fiyat_cevir(teklif.get("price"))
+        ad = html_mod.unescape(str(veri.get("name") or "")).strip()
+        url = str(veri.get("url") or "").strip()
+        if not (fiyat and fiyat >= 10 and ad and url.startswith("https://www.happy.com.tr/")):
+            continue
+        il = {"magaza": "Happy", "baslik": ad, "fiyat": round(fiyat, 2), "url": url}
+        resim = str(veri.get("image") or "").strip()
+        if resim.startswith("https://"):
+            il["resim"] = resim
+        ilanlar.append(il)
+    return ilanlar
+
+
+def happy(url, en_fazla=6, gerekli=None):
+    anahtar = (url, en_fazla)
+    with _happy_kilit:
+        if anahtar in _happy_onbellek:
+            ham = _happy_onbellek[anahtar]
+        else:
+            ham = None
+    if ham is None:
+        ham, gorulen = [], set()
+        for sayfa in range(1, en_fazla + 1):
+            sayfa_url = url if sayfa == 1 else f"{url}?page={sayfa}"
+            html = _getir(sayfa_url, aralik=(3, 6))
+            if not html:
+                break
+            sayfa_ilan = happy_sayfa(html)
+            yeni = [il for il in sayfa_ilan if il["url"] not in gorulen]
+            print(f"  Happy sayfa {sayfa}: {len(yeni)} ilan")
+            if not yeni:
+                break
+            gorulen.update(il["url"] for il in yeni)
+            ham += yeni
+            if len(sayfa_ilan) < 24:
+                break
+        with _happy_kilit:
+            _happy_onbellek[anahtar] = ham
+    if not gerekli:
+        return list(ham)
+    terimler = [t.lower() for t in gerekli]
+    return [il for il in ham if any(t in il["baslik"].lower() for t in terimler)]
+
+
 def kaynak_tara(k):
     """kategoriler.json'daki bir 'diger' kaydını okur."""
     tip = (k.get("tip") or k.get("magaza") or "").lower()
     if tip == "gratis":
         return gratis(k["url"])
+    if tip == "happy":
+        return happy(k["url"], k.get("en_fazla", 6), k.get("gerekli"))
     if tip == "ticimax":
         return ticimax(k.get("magaza") or "Mağaza", k["url"], k.get("marka_onek") or "")
     if tip in SHOPIFY_MAGAZALAR:
@@ -256,4 +332,7 @@ def kaynaklari_tara(kaynaklar):
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "gratis":
         for il in gratis(sys.argv[2], 1)[:10]:
+            print(il)
+    elif len(sys.argv) > 2 and sys.argv[1] == "happy":
+        for il in happy(sys.argv[2], 1)[:10]:
             print(il)

@@ -30,6 +30,12 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "bebek-bezi"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/bebek-bezi",
+        "en_fazla": 8
       }
     ],
     "ana": "Bebek Bakım"
@@ -88,6 +94,12 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "islak-mendil"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/islak-havlu",
+        "en_fazla": 5
       }
     ],
     "ana": "Bebek Bakım"
@@ -119,6 +131,17 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "sabun-sampuan"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/bebek-kozmetigi",
+        "en_fazla": 4,
+        "gerekli": [
+          "şampuan",
+          "sampuan",
+          "shampoo"
+        ]
       }
     ],
     "ana": "Bebek Bakım"
@@ -172,6 +195,21 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "krem-pisik-kremi"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/bebek-kozmetigi",
+        "en_fazla": 4,
+        "gerekli": [
+          "krem",
+          "yağ",
+          "yag",
+          "losyon",
+          "pişik",
+          "pisik",
+          "balsam"
+        ]
       }
     ]
   },
@@ -424,6 +462,12 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "alt-acma"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/alt-acma-ortuleri",
+        "en_fazla": 2
       }
     ]
   },
@@ -501,7 +545,20 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-gunes-kremi-x-c103772",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "diger": [
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/bebek-kozmetigi",
+        "en_fazla": 4,
+        "gerekli": [
+          "güneş",
+          "gunes",
+          "spf"
+        ]
+      }
+    ]
   },
   {
     "kategori": "camasir-yumusatici",
@@ -566,6 +623,12 @@
         "tip": "civil",
         "magaza": "Civil",
         "koleksiyon": "bebek-mamasi"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/bebek-mamalari",
+        "en_fazla": 6
       }
     ]
   },
@@ -586,6 +649,17 @@
       "dozaj",
       "olcek",
       "biberon"
+    ],
+    "diger": [
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/bebek-mamalari",
+        "en_fazla": 6,
+        "gerekli": [
+          "devam"
+        ]
+      }
     ]
   },
   {
@@ -1154,6 +1228,15 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "gogus-pedi"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/emzirme-urunleri",
+        "en_fazla": 3,
+        "gerekli": [
+          "ped"
+        ]
       }
     ]
   },
@@ -1236,6 +1319,15 @@
         "tip": "bebekhouse",
         "magaza": "BebekHouse",
         "koleksiyon": "gogus-pompasi"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/emzirme-urunleri",
+        "en_fazla": 3,
+        "gerekli": [
+          "pomp"
+        ]
       }
     ]
   },
@@ -1347,6 +1439,12 @@
         "magaza": "EleleBaby",
         "marka_onek": "Elele",
         "url": "https://www.elelebaby.com/bebek-arabasi"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/bebek-arabasi-puset",
+        "en_fazla": 3
       }
     ],
     "ana": "Çocuk Araç & Gereç"
@@ -1748,6 +1846,12 @@
         "tip": "civil",
         "magaza": "Civil",
         "koleksiyon": "bebek-telsizi-ve-kameralar"
+      },
+      {
+        "magaza": "Happy",
+        "tip": "happy",
+        "url": "https://www.happy.com.tr/anne-bebek/bebek-telsizi",
+        "en_fazla": 2
       }
     ],
     "gerekli": [
