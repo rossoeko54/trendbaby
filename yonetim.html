@@ -176,7 +176,7 @@ const bugunTR=()=>new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
 function gun(d){return new Date(Date.parse(d+'T00:00:00Z')).getTime()}
 function topla(stats){const b=gun(bugunTR()),t={1:0,7:0,30:0};for(const s of stats||[]){const f=Math.round((b-gun(String(s.day).slice(0,10)))/864e5),n=+s.daily||0;for(const k of [1,7,30])if(f>=0&&f<k)t[k]+=n}return t}
 function isle(ham){
-  const bg=bugunTR(),gunler={},saat=Array(24).fill(0),sayfalar=[],urunler={},mag={},bul={};
+  const bg=bugunTR(),gunler={},saat=Array(24).fill(0),sayfalar=[],urunler={},mag={},bul={},hat={};
   for(const h of ham.hits||[]){
     const t=topla(h.stats),yol=String(h.path||''),ad=String(h.title||'');
     if(!h.event){for(const s of h.stats||[]){const g=String(s.day).slice(0,10);gunler[g]=(gunler[g]||0)+(+s.daily||0);if(g===bg&&Array.isArray(s.hourly))s.hourly.forEach((v,i)=>saat[i]+=+v||0)}
@@ -185,6 +185,10 @@ function isle(ham){
     if(y[0]==='bulunamayan'){
       const q=ad.replace(/^Bulunamayan arama:\s*/i,'').trim()||y.slice(1).join('/');
       const b=bul[q]||(bul[q]={ad:q,1:0,7:0,30:0});for(const k of [1,7,30])b[k]+=t[k];continue;
+    }
+    if(y[0]==='hatali'){
+      const q=ad.replace(/^Hatalı fiyat:\s*/i,'').trim()||y.slice(1).join('/');
+      const xh=hat[q]||(hat[q]={ad:q,1:0,7:0,30:0});for(const k of [1,7,30])xh[k]+=t[k];continue;
     }
     if(y[0]==='tikla'&&y.length>=3){pid=y[1];m=y[2];ua=ad.split(' → ')[0].trim()||pid}
     else if(y[0]==='magazaya-git'&&y.length>=2){pid='';m=y[1];ua=ad.split(' · ')[0].trim()}
@@ -196,7 +200,7 @@ function isle(ham){
   }
   const seri=[];for(let i=29;i>=0;i--){const g=new Date(gun(bg)-i*864e5).toISOString().slice(0,10);seri.push({g,s:gunler[g]||0})}
   const tp=k=>seri.slice(-k).reduce((a,x)=>a+x.s,0),tk=k=>Object.values(mag).reduce((a,x)=>a+x[k],0);
-  return{seri,saat,sayfalar,urunler:Object.values(urunler),mag:Object.values(mag),bul:Object.values(bul),toplam:{1:tp(1),7:tp(7),30:tp(30)},tik:{1:tk(1),7:tk(7),30:tk(30)},liste:ham.listeler||{}};
+  return{seri,saat,sayfalar,urunler:Object.values(urunler),mag:Object.values(mag),bul:Object.values(bul),hat:Object.values(hat),toplam:{1:tp(1),7:tp(7),30:tp(30)},tik:{1:tk(1),7:tk(7),30:tk(30)},liste:ham.listeler||{}};
 }
 let SIF='';
 async function analizYenile(tazele){
@@ -238,6 +242,8 @@ function ciz(a){
   ${cubuk(sayf.map(s=>[s.ad||s.yol,s[k]]))}
   <h2>Bulunamayan aramalar (talep radarı)</h2>
   ${cubuk((a.bul||[]).filter(b=>b[k]).sort((x,y)=>y[k]-x[k]).slice(0,20).map(b=>[b.ad,b[k]]),'Bu dönemde bulunamayan arama kaydı yok.')}
+  <h2>Hatalı fiyat bildirimleri</h2>
+  ${cubuk((a.hat||[]).filter(b=>b[k]).sort((x,y)=>y[k]-x[k]).slice(0,20).map(b=>[b.ad,b[k]]),'Bu dönemde hatalı fiyat bildirimi yok.')}
   <div class="ikili"><div><h2>Ziyaretçiler nereden geliyor</h2>${cubuk(L('toprefs'))}</div><div><h2>Şehir / ülke</h2>${cubuk(L('locations'))}</div>
   <div><h2>Cihaz</h2>${cubuk(L('systems'))}</div><div><h2>Tarayıcı</h2>${cubuk(L('browsers'))}</div></div>
   <p class="mut" style="margin-top:14px">Kaynak, cihaz ve konum bilgileri son 30 günü gösterir.</p>`;
