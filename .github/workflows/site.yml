@@ -2,8 +2,10 @@ name: Fiyatlari guncelle ve siteyi yayinla
 
 on:
   schedule:
-    - cron: "17 21 * * *" # Türkiye saatiyle gece 00:17 (fiyat + satıcı taraması; :00 yoğunluğundan kaçınır)
-    - cron: "17 9 * * *"  # Türkiye saatiyle öğlen 12:17 (fiyat + satıcı taraması)
+    - cron: "17 21 * * *" # Türkiye saatiyle 00:17 (6 saatte bir)
+    - cron: "17 3 * * *"  # Türkiye saatiyle 06:17
+    - cron: "17 9 * * *"  # Türkiye saatiyle 12:17
+    - cron: "17 15 * * *" # Türkiye saatiyle 18:17
   workflow_dispatch:         # Actions sekmesinden elle çalıştırmak için
   push:
     branches: [main]         # siteyi değiştirince hemen yayınla (fiyat taraması yapmadan)
@@ -43,9 +45,9 @@ jobs:
       - name: Saticilari tara
         if: github.event_name != 'push'
         continue-on-error: true
-        timeout-minutes: 130
+        timeout-minutes: 100
         env:
-          SATICI_SURE: ${{ github.event.schedule == '17 9 * * *' && '5400' || '7200' }}
+          SATICI_SURE: ${{ github.event.schedule == '17 21 * * *' && '5400' || '3600' }}
         run: python saticilar.py
 
       - name: Fiyatlari kaydet
