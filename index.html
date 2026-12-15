@@ -1182,6 +1182,7 @@ function hesapCiz(){
       ${kayit?'<label>Ad Soyad <small style="font-weight:400;color:var(--mut)">(isteğe bağlı)</small><input type="text" id="lad" autocomplete="name" placeholder="Adın" maxlength="60"></label>':''}
       <label>E-posta<input type="email" id="lemail" required autocomplete="email" placeholder="ornek@eposta.com"></label>
       <label>Şifre<input type="password" id="lsifre" required minlength="6" autocomplete="${kayit?'new-password':'current-password'}" placeholder="${kayit?'En az 6 karakter':'Şifren'}"></label>
+      ${kayit?'<label>Şifre tekrar<input type="password" id="lsifre2" required minlength="6" autocomplete="new-password" placeholder="Şifreni tekrar yaz"></label>':''}
       ${kayit?'':'<button type="button" class="lnk forgot" id="sifreSifirla">Şifremi unuttum</button>'}
       <button type="submit" class="primary" id="lsub" ${FB.apiKey?'':'disabled'}>${kayit?'Kayıt ol':'Giriş yap'}</button>
     </form>
@@ -1193,9 +1194,11 @@ async function epostaIslem(e){
   e.preventDefault();
   const ep=($('lemail')&&$('lemail').value||'').trim();
   const sf=($('lsifre')&&$('lsifre').value||'');
+  const sf2=($('lsifre2')&&$('lsifre2').value||'');
   const ad=($('lad')&&$('lad').value||'').trim();
   if(!ep||!ep.includes('@')){lmsg('Geçerli bir e-posta adresi gir.');return}
   if(sf.length<6){lmsg('Şifre en az 6 karakter olmalı.');return}
+  if(LMOD==='kayit'&&sf!==sf2){lmsg('Şifreler birbiriyle eşleşmiyor.');return}
   const btn=$('lsub');if(btn)btn.disabled=true;
   lmsg(LMOD==='kayit'?'Hesap oluşturuluyor…':'Giriş yapılıyor…',true);
   try{await fbYukle()}catch(err){lmsg('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.');if(btn)btn.disabled=false;return}
