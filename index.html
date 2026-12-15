@@ -705,21 +705,24 @@ function gununUrunleri(){
     if(!p.real||!p.img||!(p.min>=10))continue;
     let yo=0,pu=0;
     for(const o of p.offers){if((o.yo||0)>yo){yo=o.yo;pu=o.pu||0}}
-    if(yo>=200&&pu>=4.4)aday.push({p,yo,pu});
+    if(yo>=150&&pu>=4.4)aday.push({p,yo,pu});
   }
   aday.sort((a,b)=>b.yo-a.yo);
   const katlar=new Map();
   for(const x of aday){
     const l=katlar.get(x.p.c.id)||[];
-    if(l.length<3){l.push(x);katlar.set(x.p.c.id,l)}
+    if(l.length<8){l.push(x);katlar.set(x.p.c.id,l)}
   }
-  const gun=new Date().getDate();
+  const katList=[...katlar.values()];
+  if(!katList.length)return[];
+  // Turkiye saatine gore (UTC+3) her gun 00:00'da hem kategoriler hem urunler degisir
+  const gunNo=Math.floor((Date.now()+10800000)/86400000);
   const sec=[],gor=new Set();
-  for(const l of katlar.values()){
-    const x=l[gun%l.length]||l[0];
-    if(gor.has(x.p.name))continue;
-    gor.add(x.p.name);sec.push(x);
-    if(sec.length===4)break;
+  for(let i=0;i<katList.length&&sec.length<4;i++){
+    const l=katList[(gunNo*4+i)%katList.length];
+    const x=l[(gunNo+i)%l.length]||l[0];
+    if(gor.has(x.p.id)||gor.has(x.p.name))continue;
+    gor.add(x.p.id);gor.add(x.p.name);sec.push(x);
   }
   return sec;
 }
