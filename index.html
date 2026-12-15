@@ -569,7 +569,9 @@ function saticiBul(offers){
       ekle('u:'+o.url,{ad:satAd,m:'Trendyol',p:o.p,pu:0,yi,yo,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
     }
   }
-  const l=Object.values(m).sort((a,b)=>a.p-b.p);return l.length?l:null;
+  let l=Object.values(m).sort((a,b)=>a.p-b.p);
+  if(l.some(x=>x.ad))l=l.filter(x=>x.ad);
+  return l.length?l:null;
 }
 function boyAyir(ad){
   const parca=[];
