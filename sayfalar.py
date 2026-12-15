@@ -184,9 +184,25 @@ def main():
                    kabuk, count=1, flags=re.S)
     (CIKTI / "404.html").write_text(sabit_linkler(kabuk), encoding="utf-8")
 
+    def _oncelik(y):
+        if y == "/":
+            return ("1.0", "daily")
+        if y in ("/firsatlar/",) or y.startswith("/rehber/"):
+            return ("0.9", "daily" if y == "/firsatlar/" else "weekly")
+        if y.startswith("/marka/"):
+            return ("0.8", "daily")
+        if y.startswith("/urun/"):
+            return ("0.6", "daily")
+        if y in ("/kosullar/", "/kvkk/", "/cerez/", "/iletisim/"):
+            return ("0.3", "monthly")
+        return ("0.9", "daily")
+
     (CIKTI / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{KOK}{html.escape(y)}</loc><lastmod>{bugun}</lastmod></url>\n" for y in harita)
+        + "".join(
+            f"  <url><loc>{KOK}{html.escape(y)}</loc><lastmod>{bugun}</lastmod><changefreq>{_oncelik(y)[1]}</changefreq><priority>{_oncelik(y)[0]}</priority></url>\n"
+            for y in harita
+        )
         + "</urlset>\n", encoding="utf-8")
     (CIKTI / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nDisallow: /yonetim.html\nDisallow: /favoriler/\nDisallow: /medya/\n\n"

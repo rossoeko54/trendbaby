@@ -182,6 +182,17 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .fvr .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--mut)}
 .izkut{max-width:760px;background:#fff8db;border-radius:14px;padding:4px 14px;margin-top:14px}
 .seo{background:var(--card)}.seo h2{font-size:22px;margin-bottom:8px}.seo p{max-width:75ch;color:var(--mut);margin:0 0 10px}.seol{display:flex;flex-wrap:wrap;gap:8px}.seol a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--ink);text-decoration:none}
+.faqs{display:grid;gap:8px;margin:14px 0;max-width:75ch}
+.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.faq summary{font:800 15px/1.35 Nunito,sans-serif;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:18px;color:var(--field);font-weight:900}
+.faq[open] summary::after{content:"−"}
+.faq p{margin:8px 0 2px;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.rtbl{width:100%;max-width:760px;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;font-size:14.5px}
+.rtbl th,.rtbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.rtbl th{background:var(--card);color:var(--ink);font-weight:800}
+.rtbl tr:last-child td{border-bottom:0}
 .perks{margin:0;padding:12px 0 0 18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .drawer h4{margin:16px 14px 6px;font:900 15px Nunito,sans-serif;color:#fff;background:var(--gr,#1d3a8a);border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:8px}.drawer h4 svg{width:22px;height:22px}
 .drawer a{display:flex;align-items:center;min-height:46px;padding:0 20px;color:var(--ink);text-decoration:none;font-weight:700;border-left:4px solid transparent}
@@ -376,6 +387,7 @@ footer p{max-width:75ch;margin:0 auto 8px;text-align:center}
 .doc{max-width:72ch}.doc h2{font-size:21px;margin:26px 0 8px}.doc p,.doc li{color:var(--ink);line-height:1.65}.doc ul{padding-left:20px}.doc .upd{color:var(--mut);font-size:14px}.doc .bos{background:#fff3bf;border-radius:4px;padding:0 4px}
 </style>
 <footer>
+  <nav class="flinks" aria-label="Rehberler"><a href="#r-bebek-bezi-kilo-tablosu">Bez Kilo Tablosu</a><a href="#r-devam-sutu-ay-rehberi">Devam Sütü Rehberi</a><a href="#r-oto-koltugu-secim-rehberi">Oto Koltuğu Rehberi</a><a href="#r-yenidogan-ihtiyac-listesi">Yenidoğan İhtiyaç Listesi</a></nav>
   <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a><a href="https://t.me/trendbabycomtr" target="_blank" rel="noopener">Telegram Fırsat Kanalı</a></nav>
   <p>Fiyatlar mağazalarda anlık değişebilir. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>
   <p>© 2026 TrendBaby · Baştürk E-Ticaret</p>
@@ -941,15 +953,28 @@ function bosEkle(){
   }
   drawer();
 }
+function katSss(c){
+  const ps=prods(c);if(!ps.length)return[];
+  const m=cheap(c),mx=ps.reduce((a,p)=>p.min>a?p.min:a,0),mr={};
+  for(const p of ps)if(p.b&&p.b!=='Diğer')mr[p.b]=(mr[p.b]||0)+1;
+  const ust=Object.entries(mr).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
+  const adK=c.n.toLocaleLowerCase('tr-TR');
+  const q1=[`En ucuz ${adK} fiyatı ne kadar?`,`TrendBaby'de listelenen ${ps.length} ${adK} arasında en ucuz seçenek ${m.b&&m.b!=='Diğer'?m.b+' markasında ':''}${tl0(m.min)} TL'den başlıyor. Kategori genelinde fiyatlar ${tl0(m.min)} TL ile ${tl0(mx)} TL arasında değişiyor.`];
+  const q2=ust.length?[`En çok tercih edilen ${adK} markaları hangileri?`,`Bu kategoride en geniş ürün çeşitliliğine sahip markalar ${ust.join(', ')} olarak öne çıkıyor. Marka filtresini kullanarak dilediğin markanın ürünlerini en ucuzdan pahalıya sıralayabilirsin.`]:null;
+  const q3=[`${c.n} fiyatları ne sıklıkla güncelleniyor?`,`TrendBaby'de ${adK} fiyatları günde 4 kez (6 saatte bir) otomatik olarak güncellenir. Her ürünün altında en ucuz satıcıyı ve Fiyatları gör seçeneğiyle diğer satıcıları karşılaştırabilirsin.`];
+  return [q1,q2,q3].filter(Boolean);
+}
 function katYazi(c){
   const ps=prods(c);if(!ps.length)return'';
   const m=cheap(c),mx=ps.reduce((a,p)=>p.min>a?p.min:a,0),mr={};for(const p of ps)if(p.b&&p.b!=='Diğer')mr[p.b]=(mr[p.b]||0)+1;
   const ust=Object.entries(mr).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
-  const af=ust.map(b=>aileler(c).filter(f=>f.b===b).sort((x,y)=>x.min-y.min)[0]).filter(Boolean);
-  return`<section class="band seo"><div class="in"><h2>${esc(c.n)} fiyatları</h2>
+  const af=ust.map(b=>ps.filter(p=>p.b===b).sort((x,y)=>x.min-y.min)[0]).filter(Boolean);
+  const sss=katSss(c);
+  return`<section class="band seo"><div class="in"><h2>${esc(c.n)} fiyatları ${YIL}</h2>
     <p>TrendBaby'de şu an <b>${ps.length} ${esc(c.n.toLocaleLowerCase('tr-TR'))}</b> ürününün fiyatı karşılaştırılıyor. En ucuz ${esc(c.n.toLocaleLowerCase('tr-TR'))} <b>${tl0(m.min)} TL</b>${m.b&&m.b!=='Diğer'?` ile ${esc(m.b)}`:''}, en pahalısı ${tl0(mx)} TL. Ürünler en ucuzdan pahalıya sıralanır ve her ürün için en uygun satıcılar gösterilir.</p>
-    ${ust.length?`<p>En çok ürünü olan markalar: ${ust.map(b=>{const mid=mSlug(b);return M[mid]&&M[mid].items.length>=5?`<a href="#${mid}">${esc(b)}</a>`:esc(b)}).join(', ')}.</p>`:''}
-    ${af.length?`<div class="seol">${af.map(f=>`<a href="#${f.vars.length>1?f.id:f.vars[0].id}">${esc(f.name)}</a>`).join('')}</div>`:''}</div></section>`;
+    ${ust.length?`<p>Öne çıkan markalar: ${ust.map(b=>{const mid=mSlug(b);return M[mid]&&M[mid].items.length>=5?`<a href="#${mid}">${esc(b)}</a>`:esc(b)}).join(', ')}.</p>`:''}
+    ${sss.length?`<div class="faqs">${sss.map(([s,cv],i)=>`<details class="faq"${i===0?' open':''}><summary>${esc(s)}</summary><p>${esc(cv)}</p></details>`).join('')}</div>`:''}
+    ${af.length?`<div class="seol">${af.map(p=>`<a href="#${p.id}">${esc(p.baslik||p.name)}</a>`).join('')}</div>`:''}</div></section>`;
 }
 const BEZ_KILO=[['1','1 (2-5 kg)'],['2','2 (3-6 kg)'],['3','3 (4-9 kg)'],['4','4 (7-14 kg)'],['4+','4+ (9-15 kg)'],['5','5 (11-18 kg)'],['6','6 (13+ kg)']];
 const MAMA_AY=[['1','1 (0-6 ay)'],['2','2 (6-12 ay)'],['3','3 (1+ yaş)'],['4','4 (2+ yaş)']];
@@ -1202,8 +1227,65 @@ function markaSayfa(m){
   if($('mkats'))$('mkats').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mKat[m.id]=b.dataset.mk;mPg[m.id]=1;markaSayfa(m)});
   $('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;mPg[m.id]=+b.dataset.pg;markaSayfa(m);$('mcount').scrollIntoView({block:'start'})});
 }
-function idYol(id){if(!id)return'/';if(id.startsWith('p-'))return'/urun/'+id.slice(2)+'/';if(id.startsWith('a-'))return'/seri/'+id.slice(2)+'/';if(id.startsWith('m-'))return'/marka/'+id.slice(2)+'/';if(CAPA(id))return'/#'+id;return'/'+id+'/'}
-function yolId(y){const m=String(y).match(/^\/(?:(urun|seri|marka)\/)?([a-z0-9-]+)\/?$/);return m?(m[1]==='urun'?'p-':m[1]==='seri'?'a-':m[1]==='marka'?'m-':'')+m[2]:''}
+const REHBER={
+'r-bebek-bezi-kilo-tablosu':['Bebek Bezi Numara ve Kilo Tablosu','Bebek bezi numara seçimi: 1–7 numara arası kilo aralıkları, günlük tüketim ve adet fiyatı hesaplama rehberi.',()=>{
+  const katLink=(id,ad)=>{const c=C.find(x=>x.id===id);const m=c&&prods(c).length?cheap(c):null;return`<a href="#${id}">${ad}${m?` (en ucuz ${tl0(m.min)} TL)`:''}</a>`};
+  return`<p>Doğru bebek bezi numarası bebeğin kilosuna göre seçilir; yaş tek başına belirleyici değildir. Sızdırma veya belde iz oluşuyorsa bir üst numaraya geçme zamanı gelmiştir.</p>
+  <table class="rtbl"><thead><tr><th>Numara</th><th>Kilo Aralığı</th><th>Ortalama Günlük Kullanım</th></tr></thead><tbody>
+  <tr><td><b>1 Numara (Yenidoğan)</b></td><td>2 – 5 kg</td><td>8 – 10 adet</td></tr>
+  <tr><td><b>2 Numara (Mini)</b></td><td>3 – 6 kg</td><td>7 – 8 adet</td></tr>
+  <tr><td><b>3 Numara (Midi)</b></td><td>4 – 9 kg</td><td>6 – 7 adet</td></tr>
+  <tr><td><b>4 Numara (Maxi)</b></td><td>7 – 14 kg</td><td>5 – 6 adet</td></tr>
+  <tr><td><b>4+ Numara (Maxi Plus)</b></td><td>9 – 15 kg</td><td>5 – 6 adet</td></tr>
+  <tr><td><b>5 Numara (Junior)</b></td><td>11 – 18 kg</td><td>4 – 5 adet</td></tr>
+  <tr><td><b>6 Numara (Extra Large)</b></td><td>13+ kg</td><td>4 – 5 adet</td></tr>
+  </tbody></table>
+  <h2>Bebek bezi alırken adet fiyatına neden bakmalı?</h2>
+  <p>Aynı markanın 60'lı, 100'lü ve 160'lı paketleri arasında ciddi fiyat farkı olabilir. TrendBaby'de <b>Birim fiyat</b> sıralamasını seçerek tek bir bezin kaç TL'ye geldiğini anında karşılaştırabilirsin.</p>
+  <div class="rel">${katLink('bebek-bezi','Tüm Bebek Bezi Fiyatları →')}${katLink('islak-mendil','Islak Mendil Fiyatları →')}${katLink('bakim-ortusu','Bakım Örtüsü Fiyatları →')}</div>`;
+}],
+'r-devam-sutu-ay-rehberi':['Bebek Sütü ve Devam Sütü Ay Rehberi','1, 2, 3 ve 4 numara bebek sütü ve devam sütü hangi ayda kullanılır? Gramaj ve fiyat karşılaştırma rehberi.',()=>{
+  const katLink=(id,ad)=>{const c=C.find(x=>x.id===id);const m=c&&prods(c).length?cheap(c):null;return`<a href="#${id}">${ad}${m?` (en ucuz ${tl0(m.min)} TL)`:''}</a>`};
+  return`<p>Anne sütü ilk 6 ay temel besindir. Doktor önerisiyle bebek sütü veya devam sütü kullanılıyorsa numaralar bebeğin ayına göre seçilir:</p>
+  <table class="rtbl"><thead><tr><th>Numara</th><th>Yaş / Ay Aralığı</th><th>Kullanım Amacı</th></tr></thead><tbody>
+  <tr><td><b>1 Numara</b></td><td>0 – 6 Ay</td><td>Başlangıç bebek sütü</td></tr>
+  <tr><td><b>2 Numara</b></td><td>6 – 12 Ay</td><td>Ek gıda dönemi devam sütü</td></tr>
+  <tr><td><b>3 Numara</b></td><td>1 Yaş ve üzeri</td><td>1 yaş sonrası çocuk devam sütü</td></tr>
+  <tr><td><b>4 Numara</b></td><td>2 Yaş ve üzeri</td><td>2+ yaş büyüme devam sütü</td></tr>
+  </tbody></table>
+  <h2>100 gram fiyatına göre karşılaştır</h2>
+  <p>Devam sütleri 350 g, 400 g, 800 g ve 1200 g gibi farklı kutularda ve çoklu paketlerde satılır. TrendBaby'de <b>Birim fiyat</b> sıralaması ile 100 g başına en ekonomik paketi kolayca bulabilirsin.</p>
+  <div class="rel">${katLink('bebek-sutu','Bebek Sütü Fiyatları →')}${katLink('devam-sutu','Devam Sütü Fiyatları →')}${katLink('biberon','Biberon Fiyatları →')}</div>`;
+}],
+'r-oto-koltugu-secim-rehberi':['Oto Koltuğu Seçim ve Kilo Grupları Rehberi','Bebek oto koltuğu nasıl seçilir? i-Size, ISOFIX, 0-36 kg grupları ve oto koltuğu yükseltici farkları.',()=>{
+  const katLink=(id,ad)=>{const c=C.find(x=>x.id===id);const m=c&&prods(c).length?cheap(c):null;return`<a href="#${id}">${ad}${m?` (en ucuz ${tl0(m.min)} TL)`:''}</a>`};
+  return`<p>Oto koltuğu seçiminde en önemli üç kriter güvenlik standardı (<b>ECE R129 / i-Size</b> veya <b>ECE R44/04</b>), aracınla uyumlu <b>ISOFIX</b> bağlantısı ve bebeğin boy/kilo aralığıdır.</p>
+  <table class="rtbl"><thead><tr><th>Grup</th><th>Kilo / Boy</th><th>Önerilen Tür</th></tr></thead><tbody>
+  <tr><td><b>Grup 0 / 0+</b></td><td>0 – 13 kg (40–85 cm)</td><td>Ana kucağı / arkaya dönük bebek oto koltuğu</td></tr>
+  <tr><td><b>Grup 0-1-2-3</b></td><td>0 – 36 kg (40–150 cm)</td><td>360° dönebilen çok aşamalı oto koltuğu</td></tr>
+  <tr><td><b>Grup 2-3</b></td><td>15 – 36 kg (100–150 cm)</td><td>Sırtlı yükseltici veya oto koltuğu yükseltici</td></tr>
+  </tbody></table>
+  <h2>Oto koltuğu ile yükseltici farkı</h2>
+  <p>Tam korumalı oto koltukları yan darbe koruması ve 5 nokta emniyet kemeri sunar; yükselticiler ise daha büyük çocukların araç kemerini doğru hizada takması için kullanılır. TrendBaby'de ikisi ayrı kategorilerde listelenir.</p>
+  <div class="rel">${katLink('oto-koltugu','Oto Koltuğu Fiyatları →')}${katLink('oto-koltugu-yukseltici','Oto Koltuğu Yükseltici Fiyatları →')}${katLink('puset','Bebek Arabası Fiyatları →')}</div>`;
+}],
+'r-yenidogan-ihtiyac-listesi':['Yenidoğan Bebek Temel İhtiyaç Listesi','Yenidoğan bebek için gerçekten gerekli temel bakım, beslenme, uyku ve ulaşım ürünleri kontrol listesi.',()=>{
+  const katLink=(id,ad)=>{const c=C.find(x=>x.id===id);const m=c&&prods(c).length?cheap(c):null;return`<li><a href="#${id}"><b>${ad}</b></a>${m?` — en ucuz ${tl0(m.min)} TL`:''}</li>`};
+  return`<p>Doğum öncesi gereksiz ürünlere bütçe ayırmamak için sadece temel ve günlük kullanılan ürünlerden oluşan pratik kontrol listesi:</p>
+  <h2>Bebek Bakım &amp; Hijyen</h2><ul>${katLink('bebek-bezi','1 Numara Yenidoğan Bebek Bezi')}${katLink('islak-mendil','Saf Su Bazlı Islak Mendil')}${katLink('sampuan-banyo','Göz Yakmayan Bebek Şampuanı')}${katLink('bebek-krem-yag','Pişik Kremi & Bakım Yağı')}${katLink('ates-olcer','Temassız Ateş Ölçer')}${katLink('burun-aspiratoru','Burun Aspiratörü')}</ul>
+  <h2>Beslenme &amp; Emzirme</h2><ul>${katLink('gogus-pompasi','Göğüs Pompası')}${katLink('gogus-pedi','Göğüs Pedi')}${katLink('biberon','Antikolik Biberon')}${katLink('emzik','0-6 Ay Emzik')}</ul>
+  <h2>Ulaşım &amp; Uyku</h2><ul>${katLink('puset','Bebek Arabası')}${katLink('oto-koltugu','0-13 kg / 0-36 kg Oto Koltuğu')}${katLink('besik','Anne Yanı Beşik')}${katLink('telsiz-kamera','Bebek Kamerası / Telsiz')}</ul>`;
+}]
+};
+function rehberSayfa(id){
+  const [ad,ozet,fn]=REHBER[id];
+  app.innerHTML=`<section class="band hero"><div class="in doc">
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><span>Alışveriş Rehberi</span></div>
+    <h1>${esc(ad)}</h1><p class="lead">${esc(ozet)}</p>${fn()}
+    <div class="rel" style="margin-top:24px"><a href="#kategoriler">← Tüm kategorilere dön</a></div></div></section>`;
+}
+function idYol(id){if(!id)return'/';if(id.startsWith('p-'))return'/urun/'+id.slice(2)+'/';if(id.startsWith('a-'))return'/seri/'+id.slice(2)+'/';if(id.startsWith('m-'))return'/marka/'+id.slice(2)+'/';if(id.startsWith('r-'))return'/rehber/'+id.slice(2)+'/';if(CAPA(id))return'/#'+id;return'/'+id+'/'}
+function yolId(y){const m=String(y).match(/^\/(?:(urun|seri|marka|rehber)\/)?([a-z0-9-]+)\/?$/);return m?(m[1]==='urun'?'p-':m[1]==='seri'?'a-':m[1]==='marka'?'m-':m[1]==='rehber'?'r-':'')+m[2]:''}
 function linkler(k,zorla){if(!YOL&&!zorla)return;(k||document).querySelectorAll('a[href^="#"]').forEach(a=>{a.setAttribute('href',idYol(a.getAttribute('href').slice(1)))})}
 let kaydir=true;
 function route(){
@@ -1219,6 +1301,7 @@ function ciz(h,anc){
   const f=A[h],m=f?null:M[h],p=f||m?null:P[h],c=p||f||m?null:C.find(x=>x.id===h);
   const isa=id=>a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id||a.getAttribute('href')===idYol(id));
   cur=null;if(YASAL[h]){yasal(h);yukari();return}
+  if(REHBER[h]){rehberSayfa(h);document.querySelectorAll('#drawer a').forEach(isa(''));yukari();return}
   if(f){aile(f);document.querySelectorAll('#drawer a').forEach(isa(f.c.id));yukari();return}
   if(m){markaSayfa(m);document.querySelectorAll('#drawer a').forEach(isa(''));yukari();return}
   if(h==='favoriler'){favSayfa();yukari();return}
@@ -1239,33 +1322,38 @@ function iz(l){return{'@context':'https://schema.org','@type':'BreadcrumbList',i
 function seo(h){
   const f=A[h],m=f?null:M[h],p=f||m?null:P[h],c=p||f||m?null:C.find(x=>x.id===h),S='TrendBaby',ab=['Anne & Bebek','/'],OG=KOK+'/medya/og.png';
   if(YASAL[h])return{t:YASAL[h][0]+' | '+S,d:YASAL[h][0]+' – TrendBaby anne ve bebek ürünleri fiyat karşılaştırma sitesi.',u:idYol(h),img:OG};
+  if(REHBER[h]){const [ad,oz]=REHBER[h],u=idYol(h);return{t:`${ad} ${YIL} | ${S}`,d:kis(oz,158),u,img:OG,
+    ld:[{'@context':'https://schema.org','@type':'Article',headline:`${ad} ${YIL}`,description:oz,inLanguage:'tr-TR',mainEntityOfPage:KOK+u,author:{'@type':'Organization',name:'TrendBaby'},publisher:{'@type':'Organization',name:'TrendBaby',logo:{'@type':'ImageObject',url:KOK+'/medya/icon-512.png'}}},
+      iz([ab,['Rehber',u]])]}}
   if(h==='favoriler')return{t:'Favorilerim | '+S,d:'Favori ürünlerin ve fiyatları.',u:'/favoriler/',ni:1,img:OG};
   if(h==='firsatlar'){const fs=firsatlar(20);return{t:`Günün Bebek Ürünleri Fırsatları ${YIL} | ${S}`,d:`Gerçek fiyat düşüşü yakalanan bebek bezi, mama, bebek arabası ve anne-bebek ürünleri fırsatları.`,u:'/firsatlar/',img:OG,
     ld:[{'@context':'https://schema.org','@type':'ItemList',name:'Günün Fırsatları',itemListElement:fs.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.p.id)}))},iz([ab,['Günün Fırsatları','/firsatlar/']])]}}
-  if(m){const u=idYol(m.id),mn=m.items[0].min,ilk=m.items.slice(0,20);
-    return{t:kis(`${m.name} Fiyatları ${YIL} – En Ucuz ${m.name}`,62)+' | '+S,
-      d:kis(`${m.name} anne ve bebek ürünlerini karşılaştır: ${m.items.length} ürün, en ucuz ${tl0(mn)} TL. Fiyatlar her gece güncellenir.`,158),u,img:m.items[0].img||OG,
-      ld:[{'@context':'https://schema.org','@type':'ItemList',name:m.name+' fiyatları',numberOfItems:m.items.length,itemListElement:ilk.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.link)}))},
+  if(m){const u=idYol(m.id),tumP=m.items.flatMap(f=>f.vars).sort((a,b)=>a.min-b.min),mn=tumP[0]?tumP[0].min:m.items[0].min,ilk=tumP.slice(0,20);
+    return{t:kis(`${m.name} Fiyatları ${YIL} – En Ucuz ${tl0(mn)} TL`,62)+' | '+S,
+      d:kis(`${m.name} anne ve bebek ürünlerini karşılaştır: ${tumP.length} ürün, en ucuz ${tl0(mn)} TL. Fiyatlar günde 4 kez güncellenir.`,158),u,img:(tumP[0]&&tumP[0].img)||OG,
+      ld:[{'@context':'https://schema.org','@type':'ItemList',name:m.name+' fiyatları',numberOfItems:tumP.length,itemListElement:ilk.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.id)}))},
         iz([ab,[m.name,u]])]}}
-  if(p){const ad=p.baslik||p.name,n=(p.sat&&p.sat.length)||p.offers.length,u=idYol(p.id);
-    return{t:kis(`${ad} Fiyatı – En Ucuz ${tl0(p.min)} TL`,62)+' | '+S,d:kis(`${ad} en ucuz ${tl0(p.min)} TL. ${n>1?n+' satıcı ve mağaza fiyatını':'Fiyatını'} karşılaştır, en uygun teklife git. Fiyatlar her gece güncellenir.`,158),u,img:p.img||OG,kat:p.c.id,
-      ld:[{'@context':'https://schema.org','@type':'Product',name:ad,image:p.img?[p.img]:undefined,brand:p.b&&p.b!=='Diğer'?{'@type':'Brand',name:p.b}:undefined,category:p.c.n,url:KOK+u,
-        offers:{'@type':'AggregateOffer',priceCurrency:'TRY',lowPrice:+p.min.toFixed(2),highPrice:+Math.max(p.max||p.min,p.min).toFixed(2),offerCount:Math.max(1,n)}},
-        iz([ab,[anaOf(p.c),'/#'+gSlug(anaOf(p.c))],[p.c.n,idYol(p.c.id)],[ad,u]])]}}
+  if(p){const ad=p.baslik||p.name,n=(p.sat&&p.sat.length)||p.offers.length,u=idYol(p.id),po=p.offers.find(x=>x.pu>0);
+    const prodLd={'@context':'https://schema.org','@type':'Product',name:ad,image:p.img?[p.img]:undefined,brand:p.b&&p.b!=='Diğer'?{'@type':'Brand',name:p.b}:undefined,category:p.c.n,url:KOK+u,
+      offers:{'@type':'AggregateOffer',priceCurrency:'TRY',lowPrice:+p.min.toFixed(2),highPrice:+Math.max(p.max||p.min,p.min).toFixed(2),offerCount:Math.max(1,n),availability:'https://schema.org/InStock',url:KOK+u}};
+    if(po)prodLd.aggregateRating={'@type':'AggregateRating',ratingValue:+po.pu.toFixed(1),reviewCount:Math.max(1,po.yo||1),bestRating:5,worstRating:1};
+    return{t:kis(`${ad} Fiyatı – En Ucuz ${tl0(p.min)} TL`,62)+' | '+S,d:kis(`${ad} en ucuz ${tl0(p.min)} TL. ${n>1?n+' satıcı fiyatını':'Fiyatını'} karşılaştır, en uygun teklife git. Fiyatlar günde 4 kez güncellenir.`,158),u,img:p.img||OG,kat:p.c.id,
+      ld:[prodLd,iz([ab,[anaOf(p.c),'/#'+gSlug(anaOf(p.c))],[p.c.n,idYol(p.c.id)],[ad,u]])]}}
   if(f){const u=idYol(f.id),mn=Math.min(...f.vars.map(v=>v.min));
     return{t:kis(`${f.name} Fiyatları – En Ucuz ${tl0(mn)} TL`,62)+' | '+S,d:kis(`${f.name}: ${f.vars.length} seçenek, en ucuz ${tl0(mn)} TL. Tüm boyut ve numaraların en uygun satıcılarını karşılaştır.`,158),u,img:f.img||OG,kat:f.c.id,
       ld:[{'@context':'https://schema.org','@type':'ItemList',name:f.name,itemListElement:f.vars.slice(0,30).map((v,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(v.id)}))},
         iz([ab,[anaOf(f.c),'/#'+gSlug(anaOf(f.c))],[f.c.n,idYol(f.c.id)],[f.name,u]])]}}
   if(c){const u=idYol(c.id),ps=prods(c);
     if(!ps.length)return{t:`${bas(c.n)} Fiyatları | ${S}`,d:`${c.n} fiyatları yakında TrendBaby'de.`,u,ni:1,img:OG,kat:c.id};
-    const m=cheap(c),mr=[...new Set(ps.map(x=>x.b).filter(b=>b&&b!=='Diğer'))].slice(0,4),ilk=aileler(c).sort((x,y)=>x.min-y.min).slice(0,20);
-    const B=bas(c.n),t1=`${B} Fiyatları ${YIL} – En Ucuz ${B}`;
-    return{t:(t1.length<=50?t1:`${B} Fiyatları ${YIL}`)+' | '+S,
-      d:kis(`${c.n} fiyatlarını karşılaştır: ${aileler(c).length} ürün, en ucuz ${tl0(m.min)} TL${m.b&&m.b!=='Diğer'?' ('+m.b+')':''}. ${mr.length?mr.join(', ')+' ve diğer markalar':'Tüm markalar'} en ucuzdan pahalıya. Fiyatlar her gece güncellenir.`,158),u,img:m.img||OG,kat:c.id,
-      ld:[{'@context':'https://schema.org','@type':'ItemList',name:c.n+' fiyatları',numberOfItems:aileler(c).length,itemListElement:ilk.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.vars.length>1?x.id:x.vars[0].id)}))},
-        iz([ab,[anaOf(c),'/#'+gSlug(anaOf(c))],[c.n,u]])]}}
+    const m=cheap(c),mr=[...new Set(ps.map(x=>x.b).filter(b=>b&&b!=='Diğer'))].slice(0,4),ilk=[...ps].sort((x,y)=>x.min-y.min).slice(0,20),sss=katSss(c);
+    const B=bas(c.n),t1=`${B} Fiyatları ${YIL} – En Ucuz ${tl0(m.min)} TL`;
+    const ld=[{'@context':'https://schema.org','@type':'ItemList',name:c.n+' fiyatları',numberOfItems:ps.length,itemListElement:ilk.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.id)}))},
+      iz([ab,[anaOf(c),'/#'+gSlug(anaOf(c))],[c.n,u]])];
+    if(sss.length)ld.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:sss.map(([s,cv])=>({'@type':'Question',name:s,acceptedAnswer:{'@type':'Answer',text:cv}}))});
+    return{t:kis(t1,62)+' | '+S,
+      d:kis(`${c.n} fiyatlarını karşılaştır: ${ps.length} ürün, en ucuz ${tl0(m.min)} TL${m.b&&m.b!=='Diğer'?' ('+m.b+')':''}. ${mr.length?mr.join(', ')+' ve diğer markalar':'Tüm markalar'} en ucuzdan pahalıya. Fiyatlar günde 4 kez güncellenir.`,158),u,img:m.img||OG,kat:c.id,ld}}
   const top=Object.values(P).filter(x=>x.real).length;
-  return{t:'TrendBaby – Bebek Bezi, Mama ve Bebek Ürünlerinde En Ucuz Fiyat',d:`${top?top.toLocaleString('tr-TR')+' anne ve bebek ürününün':'Anne ve bebek ürünlerinin'} fiyatını karşılaştır: bebek bezi, bebek maması, ıslak mendil, bebek arabası, oto koltuğu ve daha fazlası. Fiyatlar her gece güncellenir.`,u:'/',img:OG,
+  return{t:`TrendBaby – Bebek Bezi, Mama ve Bebek Ürünlerinde En Ucuz Fiyat ${YIL}`,d:`${top?top.toLocaleString('tr-TR')+' anne ve bebek ürününün':'Anne ve bebek ürünlerinin'} fiyatını karşılaştır: bebek bezi, bebek maması, ıslak mendil, bebek arabası, oto koltuğu ve daha fazlası. Fiyatlar günde 4 kez güncellenir.`,u:'/',img:OG,
     ld:[{'@context':'https://schema.org','@type':'WebSite',name:'TrendBaby',url:KOK+'/',inLanguage:'tr-TR'},{'@context':'https://schema.org','@type':'Organization',name:'TrendBaby',legalName:'Baştürk E-Ticaret',url:KOK+'/',email:SAHIP.eposta}]};
 }
 function metaYaz(sec,ad,v,ozellik){let m=document.head.querySelector(sec);if(!v){if(m)m.remove();return}if(!m){m=document.createElement('meta');m.setAttribute(ozellik?'property':'name',ad);document.head.appendChild(m)}m.setAttribute('content',v)}
@@ -1579,7 +1667,7 @@ const VERI=(async()=>{
 })();
 /* Sayfa üretimi (yalnızca derleme sırasında, ?yap=1) */
 if(/[?&]yap=1/.test(location.search))window.__TB={hazir:VERI,
-  rotalar:()=>{const l=['','firsatlar'];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const m of Object.values(M))if(m.items.length>=5)l.push(m.id);for(const f of Object.values(A))if(f.real&&f.vars.length>1)l.push(f.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
+  rotalar:()=>{const l=['','firsatlar',...Object.keys(REHBER)];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const m of Object.values(M))if(m.items.length>=5)l.push(m.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
   ciz:id=>{history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));ciz(id,id);document.querySelectorAll('details.acc').forEach(d=>d.open=false);
     const s=seo(id),k=app.cloneNode(true),dr=$('dlinks').cloneNode(true);linkler(k,1);linkler(dr,1);return{id,yol:idYol(id),html:k.innerHTML,drawer:dr.innerHTML,seo:s}}};
 }
