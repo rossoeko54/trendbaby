@@ -130,6 +130,27 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .pcta:hover{background:#dbeafe}
 .pcta b{font-size:18px;font-weight:900;line-height:1.1}
 .pcta span{font-size:13.5px;font-weight:800;line-height:1.25}
+/* Satici listesi karti (urun detay sayfasi) */
+.scard{background:#fff;border:1px solid #e4e9f2;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto 144px;gap:12px 18px;align-items:center;transition:box-shadow .15s,border-color .15s}
+.scard:hover{border-color:#cbd5e1;box-shadow:0 4px 14px rgba(20,33,61,.07)}
+.scard.enucuz{border-color:#86efac;background:#fafffc}
+.sc-who{display:grid;gap:5px;min-width:0}
+.sc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc-ad{display:inline-flex;align-items:center;gap:8px;font:800 17px/1.25 Nunito,sans-serif;color:#111827;min-width:0}
+.sc-ad .sav{width:28px;height:28px;font-size:13px}
+.sc-sira{font:800 12px/1 Nunito,sans-serif;color:#64748b;background:#f1f5f9;border-radius:6px;padding:4px 8px}
+.sc-ilan{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-prc{text-align:right;display:grid;gap:2px;justify-items:end}
+.sc-fark{font-size:12px;color:#64748b;font-weight:700}
+.sc-cta{background:#eaf3ff;color:#1a6ce7;border-radius:10px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:10px 14px;font:800 14.5px/1 Nunito,sans-serif;white-space:nowrap;transition:background .15s}
+.sc-cta:hover{background:#dbeafe}
+.scard.enucuz .sc-cta{background:#1a6ce7;color:#fff}
+.scard.enucuz .sc-cta:hover{background:#1558c0}
+@media(max-width:680px){
+  .scard{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:12px}
+  .sc-cta{grid-column:1/-1;min-height:42px}
+  .sc-ad{font-size:15.5px}
+}
 @media(max-width:680px){
   .pcard{grid-template-columns:78px minmax(0,1fr);gap:10px 12px;padding:12px}
   .pimg{width:78px;height:78px}
@@ -989,11 +1010,23 @@ function aile(f){
     const row=e.target.closest('.vrow');const a=row&&row.querySelector('h3 a');if(a)a.click()});
 }
 function satSatiri(x,i,mn,p){
-  const ad=x.t||(p&&(p.baslik||p.name))||x.ad||'Ürün',img=x.img||(p&&p.img)||'',satVar=!!x.ad;
-  return`<div class="row">
-      <div class="who">${img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc((x.ad||ad).charAt(0))}">`:`<span class="th ph" aria-hidden="true">${esc((x.ad||ad).charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}<div class="txt">${i===0?'<span class="best">En ucuz</span>':`<span class="best alt">${i+1}. Satıcı</span>`}<h3>${esc(ad)}</h3><span class="meta smeta">${satVar?`${sAv(x.ad)}<span>Satıcı: <b>${esc(x.ad)}</b></span>`:'<span>Satıcı adı sıradaki taramada güncellenecek</span>'}</span><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
-      <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
-      <div class="go"><span>${satVar?esc(x.ad):'Trendyol satıcısı'}</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.m||x.ad||'Trendyol'))}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
+  const satVar=!!x.ad,bpMet=p?birimMetin(p.bp,x.p,p):'',fark=i>0&&mn&&x.p>mn?x.p-mn:0;
+  const href=x.url?esc(magazaUrl(x.url,x.m||x.ad||'Trendyol')):`#${p?p.id:''}`;
+  const dis=x.url?' target="_blank" rel="sponsored noopener"':'';
+  return`<article class="scard${i===0?' enucuz':''}">
+    <div class="sc-who">
+      <div class="sc-top">${i===0?`<span class="pbag" style="margin:0">${BAG_SVG}En Ucuz</span>`:`<span class="sc-sira">${i+1}. Satıcı</span>`}</div>
+      <div class="sc-ad">${satVar?`${sAv(x.ad)}<span>${esc(x.ad)}</span>`:'<span style="color:var(--mut);font-weight:700">Satıcı adı sıradaki taramada güncellenecek</span>'}</div>
+      ${x.t&&p&&x.t!==(p.baslik||p.name)?`<div class="sc-ilan">${esc(x.t)}</div>`:''}
+      ${x.pu||x.yi||x.kb?`<div class="pmeta">${x.pu?`<span class="pscore">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pscore" style="background:#fefce8;border-color:#fde68a;color:#a16207">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="pkb">Kargo Bedava</span>':''}</div>`:''}
+    </div>
+    <div class="sc-prc">
+      <div class="pprc">${tlParca(x.p)}</div>
+      ${bpMet?`<div class="punit">${esc(bpMet)}</div>`:''}
+      ${fark>=1?`<div class="sc-fark">+${tl0(fark)} TL</div>`:''}
+    </div>
+    <a class="sc-cta" href="${href}"${dis}>Mağazaya git ›</a>
+  </article>`;
 }
 function saticiSayfasi(p){
   const S=p.sat,mn=S[0].p,mx=S[S.length-1].p;
@@ -1007,14 +1040,12 @@ function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,3);
   const gh=gecmisBilgi(p.id,p.min);
   const ghHtml=gh?`<div class="ghist"><div class="gh"><span>Son ${GEC.gunler.length} gün · En düşük ${tl0(gh.mn)} ₺ · En yüksek ${tl0(gh.mx)} ₺</span>${gh.low?'<span class="low">Son dönemin en düşüğü</span>':''}</div>${gh.svg}</div>`:'';
+  const yedek=o.map(x=>({ad:x.satAd||'',m:x.s,p:x.p,pu:0,yi:x.pu||0,yo:x.yo||0,kb:x.kb,url:x.url,t:x.t}));
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><div class="in">${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" referrerpolicy="no-referrer">`:''}
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><a href="#${c.id}">${c.n}</a>${p.a&&p.a.vars.length>1?`<span>/</span><a href="#${p.a.id}">${esc(p.a.name)}</a>`:''}</div>
-    <h1>${esc(p.baslik||p.name)}</h1><div class="paks"><button type="button" class="fav" data-fav="${esc(p.id)}" aria-pressed="false"></button><button type="button" class="kbtn" data-kars="${esc(p.id)}" aria-pressed="${KARS.includes(p.id)}">${KARS.includes(p.id)?'✓ Karşılaştırmada':'Karşılaştır'}</button><button type="button" class="bildir" data-bildir="${esc(p.id)}">Fiyat farklı mı? Bildir</button>${p.bp?`<span class="bp" style="background:var(--tag)">${esc(p.bp.t)}</span>`:''}</div>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">${esc(p.a.name)}: tüm seçenekler (${p.a.vars.length}) →</a></p>`:''}${ghHtml}${p.sat?saticiSayfasi(p):`<p class="lead">${o.length>1?`En ucuz teklif ve ${o.length-1} ucuz alternatif, fiyata göre sıralı.`:'En ucuz Trendyol teklifi.'}</p>
-    <div class="sum${o[o.length-1].p>o[0].p?'':' iki'}"><div><span>En ucuz</span><b>${tl0(o[0].p)} ₺</b></div>${o[o.length-1].p>o[0].p?`<div><span>${o.length}. sıradaki</span><b>${tl0(o[o.length-1].p)} ₺</b></div><div><span>Fark</span><b>${tl0(o[o.length-1].p-o[0].p)} ₺</b></div>`:`<div><span>İlan</span><b>${o.length}</b></div>`}</div>
-    <div class="list">${o.map((x,i)=>`<div class="row">
-      <div class="who">${x.img?`<img class="th" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(x.s.charAt(0))}">`:''}<div class="txt">${i===0?'<span class="best">En ucuz</span>':`<span class="best alt">${i}. Alternatif</span>`}<h3>${esc(x.s)}</h3>${x.t?`<span class="ilan">${esc(x.t)}</span>`:''}${x.kb||x.pu?`<span class="rozet">${x.kb?'<span class="kb">Kargo bedava</span>':''}${x.pu?`<span class="pu" aria-label="${String(x.pu).replace('.',',')} puan, ${x.yo} değerlendirme"><b aria-hidden="true">★</b> ${String(x.pu).replace('.',',')} <small aria-hidden="true">(${x.yo.toLocaleString('tr-TR')})</small></span>`:''}</span>`:''}</div></div>
-      <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
-      <div class="go"><span>${x.url?(GUN?`Kontrol: ${esc(GUN)}`:'Güncel fiyat'):'Örnek fiyat'}</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.s))}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:`<a class="btn" href="#${p.id}">${ETIKET}Mağazaya git</a>`}</div></div>`).join('')}</div>`}${note(c)}</div></section>
+    <h1>${esc(p.baslik||p.name)}</h1><div class="paks"><button type="button" class="fav" data-fav="${esc(p.id)}" aria-pressed="false"></button><button type="button" class="kbtn" data-kars="${esc(p.id)}" aria-pressed="${KARS.includes(p.id)}">${KARS.includes(p.id)?'✓ Karşılaştırmada':'Karşılaştır'}</button><button type="button" class="bildir" data-bildir="${esc(p.id)}">Fiyat farklı mı? Bildir</button>${p.bp?`<span class="bp" style="background:var(--tag)">${esc(p.bp.t)}</span>`:''}</div>${p.a&&p.a.vars.length>1?`<p class="tumb"><a href="#${p.a.id}">${esc(p.a.name)}: tüm seçenekler (${p.a.vars.length}) →</a></p>`:''}${ghHtml}${p.sat?saticiSayfasi(p):`<p class="lead">${yedek.length>1?`${yedek.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'En ucuz Trendyol teklifi.'}</p>
+    <div class="sum${yedek[yedek.length-1].p>yedek[0].p?'':' iki'}"><div><span>En ucuz</span><b>${tl0(yedek[0].p)} ₺</b></div>${yedek[yedek.length-1].p>yedek[0].p?`<div><span>En pahalı</span><b>${tl0(yedek[yedek.length-1].p)} ₺</b></div><div><span>Fark</span><b>${tl0(yedek[yedek.length-1].p-yedek[0].p)} ₺</b></div>`:`<div><span>Satıcı</span><b>${yedek.length}</b></div>`}</div>
+    <div class="list">${yedek.map((x,i)=>satSatiri(x,i,yedek[0].p,p)).join('')}</div>`}${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki en ucuz 3 alternatif</h2>
     <div class="list" style="margin-top:14px">${others.map(x=>kartCiz(x,{link:x.id,baslik:x.baslik||x.name,favId:x.id,kars:false})).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
