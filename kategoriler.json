@@ -98,7 +98,13 @@
     "ana": "Bebek Bakım",
     "dislanan": [
       "kapak",
-      "olcek"
+      "olcek",
+      "yumusatici",
+      "yumuşatıcı",
+      "leke cikar",
+      "leke çıkar",
+      "bulasik",
+      "bulaşık"
     ]
   },
   {
@@ -278,7 +284,17 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-camasir-yumusaticisi-x-c109105",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "yumusatici",
+      "yumuşatıcı"
+    ],
+    "dislanan": [
+      "leke cikar",
+      "leke çıkar",
+      "bulasik",
+      "bulaşık"
+    ]
   },
   {
     "kategori": "leke-cikarici",
@@ -288,7 +304,10 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-leke-cikarici-x-c109103",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "leke"
+    ]
   },
   {
     "kategori": "damla-serum-sprey",
@@ -520,7 +539,11 @@
       "tutucu",
       "aparat",
       "deterjan",
-      "aksesuar"
+      "aksesuar",
+      "yetiskin",
+      "yetişkin",
+      "stres emzigi",
+      "stres emziği"
     ]
   },
   {
@@ -606,8 +629,44 @@
       "banyo",
       "oyuncak",
       "çanta",
-      "canta"
+      "canta",
+      "yukseltici",
+      "yükseltici",
+      "mama oturagi",
+      "mama oturağı",
+      "sandalye ustu",
+      "sandalye üstü"
     ]
+  },
+  {
+    "kategori": "mama-sandalyesi-yukseltici",
+    "ad": "Mama oturağı & yükseltici",
+    "site_ad": "Mama oturağı & yükseltici",
+    "site_grup": "b",
+    "grup": "genel",
+    "trendyol": "https://www.trendyol.com/mama-sandalyesi-x-c1111",
+    "en_fazla_sayfa": 5,
+    "min_fiyat": 300,
+    "gerekli": [
+      "yukseltici",
+      "yükseltici",
+      "oturagi",
+      "oturağı",
+      "sandalye ustu",
+      "sandalye üstü"
+    ],
+    "dislanan": [
+      "minder",
+      "kilif",
+      "kılıf",
+      "kemer",
+      "onluk",
+      "önlük",
+      "oyuncak",
+      "yedek",
+      "aparat"
+    ],
+    "ana": "Beslenme ve Emzirme"
   },
   {
     "kategori": "mama-onlugu",
@@ -668,7 +727,9 @@
       "maske",
       "temizleyici",
       "aparat",
-      "aksesuar"
+      "aksesuar",
+      "poset",
+      "poşet"
     ],
     "gerekli": [
       "sterilizatör",
@@ -793,7 +854,13 @@
       "ped",
       "krem",
       "adaptör",
-      "aksesuar"
+      "aksesuar",
+      "cikarici",
+      "çıkarıcı",
+      "guzellestirici",
+      "güzelleştirici",
+      "gogus ucu",
+      "göğüs ucu"
     ],
     "ana": "Beslenme ve Emzirme"
   },
@@ -1083,7 +1150,12 @@
       "yagmurlu",
       "kilif",
       "onluk",
-      "pedi"
+      "pedi",
+      "ortu",
+      "örtü",
+      "yagmurluk",
+      "yağmurluk",
+      "kılıf"
     ]
   },
   {
@@ -1109,7 +1181,11 @@
       "kayis",
       "aksesuar",
       "kumaş",
-      "kumas"
+      "kumas",
+      "ilk adim araba",
+      "ilk adım araba",
+      "ilk arabam",
+      "oyuncak araba"
     ]
   },
   {
@@ -1136,7 +1212,14 @@
       "aksesuar",
       "örtü",
       "ortu",
-      "tente"
+      "tente",
+      "hamak",
+      "hamagi",
+      "hamağı",
+      "besik",
+      "beşik",
+      "besigi",
+      "beşiği"
     ]
   },
   {
@@ -1264,7 +1347,12 @@
       "alez",
       "kilif",
       "nevresim",
-      "ortu"
+      "ortu",
+      "reflu",
+      "reflü",
+      "yastik",
+      "yastık",
+      "çarşaf"
     ]
   },
   {

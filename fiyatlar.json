@@ -187,6 +187,11 @@
       "grup": "b"
     },
     {
+      "kategori": "mama-sandalyesi-yukseltici",
+      "ad": "Mama oturağı & yükseltici",
+      "grup": "b"
+    },
+    {
       "kategori": "mama-onlugu",
       "ad": "Mama önlüğü",
       "grup": "b"
@@ -44210,7 +44215,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "leke-cikarici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -44337,7 +44342,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "leke-cikarici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -44514,7 +44519,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -44667,7 +44672,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -44923,7 +44928,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -44965,32 +44970,6 @@
       "id": "genel-duru-dogal-kaynakli-granul-sabun-klasik-1-kg"
     },
     {
-      "anahtar": "genel|fairy-marka-500-ml-bebekler-icin-sivi-bulasik-deterjani-kategori-bulasik-ma",
-      "ad": "Fairy Marka: 500 Ml Bebekler Için Sıvı Bulaşık Deterjanı Kategori: Bulaşık Ma...",
-      "marka": "Fairy",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 349,
-          "url": "https://www.trendyol.com/fairy/marka-500-ml-bebekler-icin-sivi-bulasik-deterjani-kategori-bulasik-makinesi-deterjani-p-236728287",
-          "baslik": "Fairy Marka: 500 Ml Bebekler Için Sıvı Bulaşık Deterjanı Kategori: Bulaşık Ma...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty322/product/media/images/20220204/19/44197378/380525020/3/3_org_zoom.jpg",
-          "hizli": true,
-          "puan": 4.5,
-          "yorum": 21
-        }
-      ],
-      "en_ucuz": 349,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty322/product/media/images/20220204/19/44197378/380525020/3/3_org_zoom.jpg",
-      "id": "genel-fairy-marka-500-ml-bebekler-icin-sivi-bulasik-deterjani-kategori-bulasik-ma"
-    },
-    {
       "anahtar": "genel|uni-baby-uni-baby-camasir-yumusaticisi-1000-ml",
       "ad": "Uni Baby Unı Baby Çamaşır Yumuşatıcısı 1000 Ml",
       "marka": "Uni Baby",
@@ -44999,7 +44978,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -45158,7 +45137,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -45177,31 +45156,6 @@
       "id": "genel-baby-me-baby-me-bebek-camasir-yumusatici-5000-ml"
     },
     {
-      "anahtar": "genel|wagg-cosmetics-bebek-camasir-deterjani-ve-yumusaticisi-organik-bitkisel-2-li",
-      "ad": "WAGG Cosmetics Bebek Çamaşır Deterjanı Ve Yumuşatıcısı Organik Bitkisel 2 li Set",
-      "marka": "WAGG",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 399,
-          "url": "https://www.trendyol.com/wagg-cosmetics/bebek-camasir-deterjani-ve-yumusaticisi-organik-bitkisel-2-li-set-p-1259451375",
-          "baslik": "WAGG Cosmetics Bebek Çamaşır Deterjanı Ve Yumuşatıcısı Organik Bitkisel 2 li Set",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2040/prod/QC_PREP/20261201/11/fb654ca3-4146-341c-831b-f23889f75fd8/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 399,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2040/prod/QC_PREP/20261201/11/fb654ca3-4146-341c-831b-f23889f75fd8/1_org_zoom.jpg",
-      "id": "genel-wagg-cosmetics-bebek-camasir-deterjani-ve-yumusaticisi-organik-bitkisel-2-li"
-    },
-    {
       "anahtar": "genel|uni-baby-camasir-yumusatici-1500-ml-x-2-adet",
       "ad": "Uni Baby Çamaşır Yumuşatıcı 1500 ml X 2 Adet",
       "marka": "Uni Baby",
@@ -45210,7 +45164,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -45310,33 +45264,6 @@
       "id": "genel-chicco-bebek-camasir-deterjani-1-5-lt"
     },
     {
-      "anahtar": "genel|incia-dogal-bebek-deterjani-lavanta-kokulu-yumusaticili-camasir-sabunu-750-ml",
-      "ad": "INCIA Doğal Bebek Deterjanı Lavanta Kokulu Yumuşatıcılı Çamaşır Sabunu 750 ml",
-      "marka": "INCIA",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 419.9,
-          "url": "https://www.trendyol.com/incia/dogal-bebek-deterjani-lavanta-kokulu-yumusaticili-camasir-sabunu-750-ml-p-2364279",
-          "baslik": "INCIA Doğal Bebek Deterjanı Lavanta Kokulu Yumuşatıcılı Çamaşır Sabunu 750 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000507/product/media/images/prod/PIM/20261123/16/fcde98a0-bb27-4024-94df-360daaeae32a/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.6,
-          "yorum": 758
-        }
-      ],
-      "en_ucuz": 419.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000507/product/media/images/prod/PIM/20261123/16/fcde98a0-bb27-4024-94df-360daaeae32a/1_org_zoom.jpg",
-      "id": "genel-incia-dogal-bebek-deterjani-lavanta-kokulu-yumusaticili-camasir-sabunu-750-ml"
-    },
-    {
       "anahtar": "genel|just-green-organic-bebek-camasir-deterjani-baby-camasir-temizleyici-bebekler",
       "ad": "Just Green Organic Bebek Çamaşır Deterjanı,baby Çamaşır Temizleyici,bebekler ...",
       "marka": "Just",
@@ -45426,7 +45353,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -45534,7 +45461,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -45613,7 +45540,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -45667,7 +45594,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -45747,33 +45674,6 @@
       "en_ucuz": 462,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1950/prod/QC_ENRICHMENT/20260904/10/1c29c861-7ddb-30df-9fa4-06a4746fc9f0/1_org_zoom.jpg",
       "id": "genel-eyup-sabri-tuncer-bebek-camasir-yikama-sivisi-1500-ml"
-    },
-    {
-      "anahtar": "genel|uni-baby-camasir-deterjani-sensitive-1500ml-yumusatici-1500ml",
-      "ad": "Uni Baby Çamaşır Deterjanı Sensitive 1500ml + Yumuşatıcı 1500ml",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 462.9,
-          "url": "https://www.trendyol.com/uni-baby/camasir-deterjani-sensitive-1500ml-yumusatici-1500ml-p-252211764",
-          "baslik": "Uni Baby Çamaşır Deterjanı Sensitive 1500ml + Yumuşatıcı 1500ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1980/prod/QC_ENRICHMENT/20261017/16/2d2ecd01-d9d1-36b6-adf5-5469fb803aed/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.6,
-          "yorum": 1673
-        }
-      ],
-      "en_ucuz": 462.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1980/prod/QC_ENRICHMENT/20261017/16/2d2ecd01-d9d1-36b6-adf5-5469fb803aed/1_org_zoom.jpg",
-      "id": "genel-uni-baby-camasir-deterjani-sensitive-1500ml-yumusatici-1500ml"
     },
     {
       "anahtar": "genel|uni-baby-hassas-ciltler-bebek-camasir-deterjani-1500-ml-8692190007642",
@@ -45907,33 +45807,6 @@
       "en_ucuz": 476.99,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2016/prod/QC_ENRICHMENT/20261109/20/eb5320ce-9db0-3896-a664-f95b7811a509/1_org_zoom.jpg",
       "id": "genel-minoris-baby-organik-antialerjik-bebek-camasir-deterjani-50-yikama"
-    },
-    {
-      "anahtar": "genel|siveno-dogal-bebek-camasir-sabunu-kendinden-yumusaticili-bitkisel-deterjan-ve",
-      "ad": "Siveno Doğal Bebek Çamaşır Sabunu Kendinden Yumuşatıcılı Bitkisel Deterjan Ve...",
-      "marka": "Siveno",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 479.9,
-          "url": "https://www.trendyol.com/siveno/dogal-bebek-camasir-sabunu-kendinden-yumusaticili-bitkisel-deterjan-vegan-1000-ml-x2-adet-p-861549746",
-          "baslik": "Siveno Doğal Bebek Çamaşır Sabunu Kendinden Yumuşatıcılı Bitkisel Deterjan Ve...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000508/product/media/images/prod/PIM/20261130/06/028a97c1-7896-4d4d-aef5-1e3e6927ab16/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.6,
-          "yorum": 16966
-        }
-      ],
-      "en_ucuz": 479.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000508/product/media/images/prod/PIM/20261130/06/028a97c1-7896-4d4d-aef5-1e3e6927ab16/1_org_zoom.jpg",
-      "id": "genel-siveno-dogal-bebek-camasir-sabunu-kendinden-yumusaticili-bitkisel-deterjan-ve"
     },
     {
       "anahtar": "genel|dalin-bici-sivi-camasir-deterjani-1500-ml",
@@ -46156,7 +46029,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "leke-cikarici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -46171,33 +46044,6 @@
       "en_ucuz": 527.51,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1967/prod/QC_PREP/20260928/10/103e344e-7859-3889-8ffe-9539389087cd/1_org_zoom.jpg",
       "id": "genel-cokhosh-antialerjik-bebek-camasir-deterjani-700-ml-x-2-leke-cikarici-kotu"
-    },
-    {
-      "anahtar": "genel|baby-me-dogal-sivi-bebek-camasir-deterjani-1500-ml-dogal-camasir-yumusatici",
-      "ad": "Baby Me Doğal Sıvı Bebek Çamaşır Deterjanı 1500 ml, Doğal Çamaşır Yumuşatıcı ...",
-      "marka": "Baby Me",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 529,
-          "url": "https://www.trendyol.com/baby-me/dogal-sivi-bebek-camasir-deterjani-1500-ml-dogal-camasir-yumusatici-1500-ml-set-p-828850399",
-          "baslik": "Baby Me Doğal Sıvı Bebek Çamaşır Deterjanı 1500 ml, Doğal Çamaşır Yumuşatıcı ...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1334/product/media/images/prod/QC/20240514/01/12bc15c8-129b-3f94-abb1-1e4f4f778b95/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3.8,
-          "yorum": 12
-        }
-      ],
-      "en_ucuz": 529,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1334/product/media/images/prod/QC/20240514/01/12bc15c8-129b-3f94-abb1-1e4f4f778b95/1_org_zoom.jpg",
-      "id": "genel-baby-me-dogal-sivi-bebek-camasir-deterjani-1500-ml-dogal-camasir-yumusatici"
     },
     {
       "anahtar": "genel|aquatural-organik-bebek-camasir-deterjani-1050-ml",
@@ -46223,33 +46069,6 @@
       "en_ucuz": 529,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1954/prod/QC_ENRICHMENT/20260906/16/95664748-b596-3a6f-b36c-dd942406d962/1_org_zoom.jpg",
       "id": "genel-aquatural-organik-bebek-camasir-deterjani-1050-ml"
-    },
-    {
-      "anahtar": "genel|uni-baby-sivi-camasir-deterjani-aktif-yumusatici-hassas-hipoalerjenik-karma-2",
-      "ad": "Uni Baby Sıvı Çamaşır Deterjanı Aktif Yumuşatıcı Hassas/hipoalerjenik Karma 2...",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 535.9,
-          "url": "https://www.trendyol.com/uni-baby/sivi-camasir-deterjani-aktif-yumusatici-hassas-hipoalerjenik-karma-2x1500ml-p-204057341",
-          "baslik": "Uni Baby Sıvı Çamaşır Deterjanı Aktif Yumuşatıcı Hassas/hipoalerjenik Karma 2...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1651/prod/QC/20250319/16/e0e4ce83-d63c-37ed-a7b4-216049716610/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.6,
-          "yorum": 603
-        }
-      ],
-      "en_ucuz": 535.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1651/prod/QC/20250319/16/e0e4ce83-d63c-37ed-a7b4-216049716610/1_org_zoom.jpg",
-      "id": "genel-uni-baby-sivi-camasir-deterjani-aktif-yumusatici-hassas-hipoalerjenik-karma-2"
     },
     {
       "anahtar": "genel|green-clean-baby-bitkisel-camasir-deterjaniorganik-lavanta-yagli1000-ml",
@@ -46626,33 +46445,6 @@
       "id": "genel-mom-s-green-kids-organik-cocuk-camasir-deterjani-ve-bebek-dus-jeli-500-ml-2-l"
     },
     {
-      "anahtar": "genel|mom-s-green-1500-ml-kids-organik-camasir-deterjani-ve-bebek-yumusatici-organi",
-      "ad": "Mom's Green 1500 ml Kids Organik Çamaşır Deterjanı VE Bebek Yumuşatıcı Organi...",
-      "marka": "Mom's",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 575,
-          "url": "https://www.trendyol.com/mom-s-green/1500-ml-kids-organik-camasir-deterjani-ve-bebek-yumusatici-organik-750-ml-2-li-set-p-882090389",
-          "baslik": "Mom's Green 1500 ml Kids Organik Çamaşır Deterjanı VE Bebek Yumuşatıcı Organi...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1961/prod/QC_ENRICHMENT/20260922/11/33c746c8-daed-31e7-91a6-263225de2d0d/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 5,
-          "yorum": 4
-        }
-      ],
-      "en_ucuz": 575,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1961/prod/QC_ENRICHMENT/20260922/11/33c746c8-daed-31e7-91a6-263225de2d0d/1_org_zoom.jpg",
-      "id": "genel-mom-s-green-1500-ml-kids-organik-camasir-deterjani-ve-bebek-yumusatici-organi"
-    },
-    {
       "anahtar": "genel|baproy-baby-2-lt-bebekler-icin-bitkisel-camasir-deterjani",
       "ad": "Baproy Baby 2 Lt Bebekler Için Bitkisel Çamaşır Deterjanı",
       "marka": "Baproy",
@@ -46838,87 +46630,6 @@
       "en_ucuz": 593,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1740/prod/QC_ENRICHMENT/20250901/12/713fe01b-1466-3a05-9da9-21b59fc3571e/1_org_zoom.jpg",
       "id": "genel-uni-baby-yenidogan-camasir-sabunu-1500-ml-2-li"
-    },
-    {
-      "anahtar": "genel|uni-baby-uni-camasir-deterjani-ve-camasir-yumusatici-1500-ml",
-      "ad": "Uni Baby Uni Çamaşır Deterjanı ve Çamaşır Yumuşatıcı 1500 ml",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 597.9,
-          "url": "https://www.trendyol.com/uni-baby/uni-camasir-deterjani-ve-camasir-yumusatici-1500-ml-p-4489457",
-          "baslik": "Uni Baby Uni Çamaşır Deterjanı ve Çamaşır Yumuşatıcı 1500 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1853/prod/QC_ENRICHMENT/20260407/20/923907f8-93a0-36d8-8134-ed9e3a27dc5d/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 5,
-          "yorum": 6
-        }
-      ],
-      "en_ucuz": 597.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1853/prod/QC_ENRICHMENT/20260407/20/923907f8-93a0-36d8-8134-ed9e3a27dc5d/1_org_zoom.jpg",
-      "id": "genel-uni-baby-uni-camasir-deterjani-ve-camasir-yumusatici-1500-ml"
-    },
-    {
-      "anahtar": "genel|dalin-sivi-camasir-deterjani-1500-ml-bahar-ninnisi-yumusatici-1500-ml",
-      "ad": "Dalin Sıvı Çamaşır Deterjanı 1500 ml + Bahar Ninnisi Yumuşatıcı 1500 ml",
-      "marka": "Dalin",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 610,
-          "url": "https://www.trendyol.com/dalin/sivi-camasir-deterjani-1500-ml-bahar-ninnisi-yumusatici-1500-ml-p-2470278",
-          "baslik": "Dalin Sıvı Çamaşır Deterjanı 1500 ml + Bahar Ninnisi Yumuşatıcı 1500 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2033/prod/QC_ENRICHMENT/20261124/10/1619e4bf-4c14-3c21-83f6-5512cf15eebc/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.1,
-          "yorum": 1291
-        }
-      ],
-      "en_ucuz": 610,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2033/prod/QC_ENRICHMENT/20261124/10/1619e4bf-4c14-3c21-83f6-5512cf15eebc/1_org_zoom.jpg",
-      "id": "genel-dalin-sivi-camasir-deterjani-1500-ml-bahar-ninnisi-yumusatici-1500-ml"
-    },
-    {
-      "anahtar": "genel|l-atuva-100-dogal-bebek-camasir-deterjani-kendinden-yumusaticili-1000-ml",
-      "ad": "L'atuva %100 Doğal Bebek Çamaşır Deterjanı Kendinden Yumuşatıcılı 1000 ml",
-      "marka": "L'atuva",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 629.9,
-          "url": "https://www.trendyol.com/l-atuva/100-dogal-bebek-camasir-deterjani-kendinden-yumusaticili-1000-ml-p-904009138",
-          "baslik": "L'atuva %100 Doğal Bebek Çamaşır Deterjanı Kendinden Yumuşatıcılı 1000 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1843/prod/QC_ENRICHMENT/20260323/10/e0f1a710-0deb-316d-96ea-505f7166fdcf/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.2,
-          "yorum": 197
-        }
-      ],
-      "en_ucuz": 629.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1843/prod/QC_ENRICHMENT/20260323/10/e0f1a710-0deb-316d-96ea-505f7166fdcf/1_org_zoom.jpg",
-      "id": "genel-l-atuva-100-dogal-bebek-camasir-deterjani-kendinden-yumusaticili-1000-ml"
     },
     {
       "anahtar": "genel|baby-me-baby-me-sivi-bebek-camasir-deterjani-5000-ml",
@@ -47110,33 +46821,6 @@
       "id": "genel-uni-baby-sivi-camasir-deterjani-1500-ml-x-2-adet"
     },
     {
-      "anahtar": "genel|dalin-sivi-camasir-deterjani-1500-ml-dus-bahcesi-yumusatici-1500-ml",
-      "ad": "Dalin Sıvı Çamaşır Deterjanı 1500 ml Düş Bahçesi Yumuşatıcı 1500 ml",
-      "marka": "Dalin",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 687,
-          "url": "https://www.trendyol.com/dalin/sivi-camasir-deterjani-1500-ml-dus-bahcesi-yumusatici-1500-ml-p-35140288",
-          "baslik": "Dalin Sıvı Çamaşır Deterjanı 1500 ml Düş Bahçesi Yumuşatıcı 1500 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1633/prod/QC/20250207/18/ae9df468-df86-3eb3-b353-af1c41b42c4d/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.1,
-          "yorum": 213
-        }
-      ],
-      "en_ucuz": 687,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1633/prod/QC/20250207/18/ae9df468-df86-3eb3-b353-af1c41b42c4d/1_org_zoom.jpg",
-      "id": "genel-dalin-sivi-camasir-deterjani-1500-ml-dus-bahcesi-yumusatici-1500-ml"
-    },
-    {
       "anahtar": "genel|life-by-fakir-bitkisel-vegan-bebek-camasir-deterjani-1500-ml-x-2-adet-hipoal",
       "ad": "Life By Fakir Bitkisel Vegan Bebek Çamaşır Deterjanı 1500 ml X 2 Adet, Hipoal...",
       "marka": "Life",
@@ -47162,33 +46846,6 @@
       "en_ucuz": 689.9,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1687/prod/QC_ENRICHMENT/20250603/16/f4e4defe-dc13-3fa2-bbf8-812cf57df438/1_org_zoom.jpg",
       "id": "genel-life-by-fakir-bitkisel-vegan-bebek-camasir-deterjani-1500-ml-x-2-adet-hipoal"
-    },
-    {
-      "anahtar": "genel|u-baby-camasir-deterjani-ve-yumusatici-1-l",
-      "ad": "U Baby Çamaşır Deterjanı Ve Yumuşatıcı 1 L",
-      "marka": "Diğer",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 691,
-          "url": "https://www.trendyol.com/genel-markalar/u-baby-camasir-deterjani-ve-yumusatici-1-l-p-458238621",
-          "baslik": "Genel Markalar U Baby Çamaşır Deterjanı Ve Yumuşatıcı 1 L",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1645/prod/QC/20250305/22/87166552-e20c-3d94-8b7a-9e4215016404/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.5,
-          "yorum": 89
-        }
-      ],
-      "en_ucuz": 691,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1645/prod/QC/20250305/22/87166552-e20c-3d94-8b7a-9e4215016404/1_org_zoom.jpg",
-      "id": "genel-u-baby-camasir-deterjani-ve-yumusatici-1-l"
     },
     {
       "anahtar": "genel|nilem-sivi-bebek-camasir-deterjani-5-l",
@@ -47226,7 +46883,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -47353,33 +47010,6 @@
       "id": "genel-dalan-dogal-granul-sabun-tozu-1kg-dogal-bebekler-icin-lavanta-esintisi-3-lu"
     },
     {
-      "anahtar": "genel|incia-dogal-bebek-camasir-sabunu-bitkisel-deterjan-yumusaticili-lavanta-750",
-      "ad": "INCIA Doğal Bebek Çamaşır Sabunu (Bitkisel Deterjan) Yumuşatıcılı Lavanta 750...",
-      "marka": "INCIA",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 755.9,
-          "url": "https://www.trendyol.com/incia/dogal-bebek-camasir-sabunu-bitkisel-deterjan-yumusaticili-lavanta-750-ml-x2-adet-p-116123348",
-          "baslik": "INCIA Doğal Bebek Çamaşır Sabunu (Bitkisel Deterjan) Yumuşatıcılı Lavanta 750...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000507/product/media/images/prod/PIM/20261123/15/0d87a010-9a55-402e-a015-c7dce4e7a92b/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.5,
-          "yorum": 422
-        }
-      ],
-      "en_ucuz": 755.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000507/product/media/images/prod/PIM/20261123/15/0d87a010-9a55-402e-a015-c7dce4e7a92b/1_org_zoom.jpg",
-      "id": "genel-incia-dogal-bebek-camasir-sabunu-bitkisel-deterjan-yumusaticili-lavanta-750"
-    },
-    {
       "anahtar": "genel|mom-s-green-2-li-kids-organik-aloe-verali-cocuk-camasir-deterjani-80-yika",
       "ad": "Mom's Green 2'li Set Kids Organik Aloe Veralı Çocuk Çamaşır Deterjanı 80 Yıka...",
       "marka": "Mom's",
@@ -47494,7 +47124,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "camasir-yumusatici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -47538,33 +47168,6 @@
       "en_ucuz": 825.1,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1741/prod/QC_ENRICHMENT/20250901/12/c43d556b-2f83-3b97-ac15-9e41c32bb1c2/1_org_zoom.jpg",
       "id": "genel-uni-baby-yenidogan-camasir-sabunu-1500-ml-x-3-adet"
-    },
-    {
-      "anahtar": "genel|green-mood-2-li-bebek-camasir-deterjani-yumusatici",
-      "ad": "Green Mood 2'li Bebek Çamaşır Seti (Çamaşır Deterjanı & Yumuşatıcı)",
-      "marka": "Green",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 828,
-          "url": "https://www.trendyol.com/green-mood/2-li-bebek-camasir-seti-camasir-deterjani-yumusatici-p-871363797",
-          "baslik": "Green Mood 2'li Bebek Çamaşır Seti (Çamaşır Deterjanı & Yumuşatıcı)",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1598/prod/QC/20241104/11/86e7b480-8205-397b-a7f5-e51ae93590ab/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 5,
-          "yorum": 9
-        }
-      ],
-      "en_ucuz": 828,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1598/prod/QC/20241104/11/86e7b480-8205-397b-a7f5-e51ae93590ab/1_org_zoom.jpg",
-      "id": "genel-green-mood-2-li-bebek-camasir-deterjani-yumusatici"
     },
     {
       "anahtar": "genel|duru-granul-matik-sabun-lavanta-1-kg-x-3-adet",
@@ -47619,60 +47222,6 @@
       "en_ucuz": 840,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1830/prod/QC_ENRICHMENT/20260301/12/92465ea2-ace9-3803-b4c7-b28eb19b0c04/1_org_zoom.jpg",
       "id": "genel-baproy-bebekler-icin-bitkisel-camasir-deterjani-toplam-4-litre-30-guclendiri"
-    },
-    {
-      "anahtar": "genel|uni-baby-sivi-camasir-deterjani-1500ml-aktif-yumusatici-1500ml-hassas-hipoale",
-      "ad": "Uni Baby Sıvı Çamaşır Deterjanı 1500ml Aktif+yumuşatıcı 1500ml Hassas/hipoale...",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 912,
-          "url": "https://www.trendyol.com/uni-baby/sivi-camasir-deterjani-1500ml-aktif-yumusatici-1500ml-hassas-hipoalerjenik-karma-4-lu-set-p-203943509",
-          "baslik": "Uni Baby Sıvı Çamaşır Deterjanı 1500ml Aktif+yumuşatıcı 1500ml Hassas/hipoale...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1648/prod/QC/20250313/13/27a00534-f4a1-3950-a5e1-24345f897bc9/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.7,
-          "yorum": 270
-        }
-      ],
-      "en_ucuz": 912,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1648/prod/QC/20250313/13/27a00534-f4a1-3950-a5e1-24345f897bc9/1_org_zoom.jpg",
-      "id": "genel-uni-baby-sivi-camasir-deterjani-1500ml-aktif-yumusatici-1500ml-hassas-hipoale"
-    },
-    {
-      "anahtar": "genel|dalin-deterjan-1500-ml-yumusatici-1500-ml-ambalaj",
-      "ad": "Dalin DETERJAN 1500 ML YUMUŞATICI 1500 ML (YENİ AMBALAJ)",
-      "marka": "Dalin",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 921.69,
-          "url": "https://www.trendyol.com/dalin/deterjan-1500-ml-yumusatici-1500-ml-yeni-ambalaj-p-960200877",
-          "baslik": "Dalin DETERJAN 1500 ML YUMUŞATICI 1500 ML (YENİ AMBALAJ)",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2015/prod/QC_ENRICHMENT/20261110/20/451bec81-508e-36d7-80db-b4d67670044d/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.3,
-          "yorum": 11
-        }
-      ],
-      "en_ucuz": 921.69,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2015/prod/QC_ENRICHMENT/20261110/20/451bec81-508e-36d7-80db-b4d67670044d/1_org_zoom.jpg",
-      "id": "genel-dalin-deterjan-1500-ml-yumusatici-1500-ml-ambalaj"
     },
     {
       "anahtar": "genel|life-by-fakir-life-fakir-bebek-camasir-deterjani-1500-ml-x3-adet",
@@ -48005,7 +47554,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "bebek-deterjani",
+      "kategori": "leke-cikarici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -48186,33 +47735,6 @@
       "id": "genel-baby-s-green-5-li-organik-aloeverali-kokusuz-bebek-camasir-deterjani-750"
     },
     {
-      "anahtar": "genel|uni-baby-camasir-deterjani-sensitive-2-adet-yumusatici-hassas-hipoalerjenik",
-      "ad": "Uni Baby Çamaşır Deterjanı Sensitive 2 Adet +Yumuşatıcı Hassas/hipoalerjenik ...",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1120.9,
-          "url": "https://www.trendyol.com/uni-baby/camasir-deterjani-sensitive-2-adet-yumusatici-hassas-hipoalerjenik-2-adet-1500-ml-p-252455417",
-          "baslik": "Uni Baby Çamaşır Deterjanı Sensitive 2 Adet +Yumuşatıcı Hassas/hipoalerjenik ...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1616/prod/QC/20241217/01/ba203f32-adbb-3c58-ae01-46a98ea87268/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.9,
-          "yorum": 36
-        }
-      ],
-      "en_ucuz": 1120.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1616/prod/QC/20241217/01/ba203f32-adbb-3c58-ae01-46a98ea87268/1_org_zoom.jpg",
-      "id": "genel-uni-baby-camasir-deterjani-sensitive-2-adet-yumusatici-hassas-hipoalerjenik"
-    },
-    {
       "anahtar": "genel|dalin-sivi-camasir-deterjani-1500-ml-hassas-koruma-hipoalerjenik-2-li",
       "ad": "Dalin Sıvı Çamaşır Deterjanı 1500 ML Hassas Koruma (Hipoalerjenik) (2 Li Set)",
       "marka": "Dalin",
@@ -48292,33 +47814,6 @@
       "id": "genel-agnotis-baby-bebekler-icin-dogal-icerikli-camasir-deterjani-1800-ml"
     },
     {
-      "anahtar": "genel|uni-baby-camasir-deterjani-sensitive-1500ml-yumusatici-1500ml-hassas-hipoaler",
-      "ad": "Uni Baby Çamaşır Deterjanı Sensitive 1500ML+YUMUŞATICI 1500ML Hassas/hipoaler...",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1294.15,
-          "url": "https://www.trendyol.com/uni-baby/camasir-deterjani-sensitive-1500ml-yumusatici-1500ml-hassas-hipoalerjenik-p-252064532",
-          "baslik": "Uni Baby Çamaşır Deterjanı Sensitive 1500ML+YUMUŞATICI 1500ML Hassas/hipoaler...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1614/prod/QC/20241217/01/7f409527-0b47-3c29-a143-2b5ef3c16f9e/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.5,
-          "yorum": 252
-        }
-      ],
-      "en_ucuz": 1294.15,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1614/prod/QC/20241217/01/7f409527-0b47-3c29-a143-2b5ef3c16f9e/1_org_zoom.jpg",
-      "id": "genel-uni-baby-camasir-deterjani-sensitive-1500ml-yumusatici-1500ml-hassas-hipoaler"
-    },
-    {
       "anahtar": "genel|green-mood-4-lu-bitkisel-bebek-temizlik-dogal-alerji-sertifikali-v",
       "ad": "Green Mood 4'lü Bitkisel Bebek Temizlik Seti - Doğal & Alerji Sertifikalı & V...",
       "marka": "Green",
@@ -48371,33 +47866,6 @@
       "en_ucuz": 1350,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty675/product/media/images/20230105/13/252321882/667059200/1/1_org_zoom.jpg",
       "id": "genel-uni-baby-dogan-deterjan-6-li"
-    },
-    {
-      "anahtar": "genel|uni-baby-sivi-camasir-deterjani-1500-ml-aktif-yumusatici-1500-ml-hassas-hip",
-      "ad": "Uni Baby Sıvı Çamaşır Deterjanı 1500 ml Aktif + Yumuşatıcı 1500 ml Hassas Hip...",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1360,
-          "url": "https://www.trendyol.com/uni-baby/sivi-camasir-deterjani-1500-ml-aktif-yumusatici-1500-ml-hassas-hipoalerjenik-karma-6-li-set-p-199817628",
-          "baslik": "Uni Baby Sıvı Çamaşır Deterjanı 1500 ml Aktif + Yumuşatıcı 1500 ml Hassas Hip...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1623/prod/QC/20250112/12/48c3f138-6dc2-34c4-a01f-0988758b1844/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.7,
-          "yorum": 988
-        }
-      ],
-      "en_ucuz": 1360,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1623/prod/QC/20250112/12/48c3f138-6dc2-34c4-a01f-0988758b1844/1_org_zoom.jpg",
-      "id": "genel-uni-baby-sivi-camasir-deterjani-1500-ml-aktif-yumusatici-1500-ml-hassas-hip"
     },
     {
       "anahtar": "genel|uni-baby-camasir-deterjani-sensitive-1500ml-hassas-dokunus-yesil-4-lu",
@@ -48560,87 +48028,6 @@
       "id": "genel-baby-bitkisel-camasir-deterjani-lavanta-yagli-5-lt"
     },
     {
-      "anahtar": "genel|dalin-sivi-camasir-deterjani-1500-ml-x2-adet-bahar-ninnisi-yumusatici-1500-ml",
-      "ad": "Dalin Sıvı Çamaşır Deterjanı 1500 ml x2 Adet Bahar Ninnisi Yumuşatıcı 1500 ml...",
-      "marka": "Dalin",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1599,
-          "url": "https://www.trendyol.com/dalin/sivi-camasir-deterjani-1500-ml-x2-adet-bahar-ninnisi-yumusatici-1500-ml-x2-adet-p-42491921",
-          "baslik": "Dalin Sıvı Çamaşır Deterjanı 1500 ml x2 Adet Bahar Ninnisi Yumuşatıcı 1500 ml...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1651/prod/QC/20250318/18/20d67910-e3b2-3fa5-a7b4-042c3647e281/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.2,
-          "yorum": 179
-        }
-      ],
-      "en_ucuz": 1599,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1651/prod/QC/20250318/18/20d67910-e3b2-3fa5-a7b4-042c3647e281/1_org_zoom.jpg",
-      "id": "genel-dalin-sivi-camasir-deterjani-1500-ml-x2-adet-bahar-ninnisi-yumusatici-1500-ml"
-    },
-    {
-      "anahtar": "genel|baby-me-dogal-sivi-bebek-camasir-deterjani-5000-ml-dogal-camasir-yumusatici",
-      "ad": "Baby Me Doğal Sıvı Bebek Çamaşır Deterjanı 5000 ml, Doğal Çamaşır Yumuşatıcı ...",
-      "marka": "Baby Me",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1599,
-          "url": "https://www.trendyol.com/baby-me/dogal-sivi-bebek-camasir-deterjani-5000-ml-dogal-camasir-yumusatici-5000-ml-set-p-1073599533",
-          "baslik": "Baby Me Doğal Sıvı Bebek Çamaşır Deterjanı 5000 ml, Doğal Çamaşır Yumuşatıcı ...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1801/prod/QC_PREP/20251220/04/966f8c9d-076a-310f-83e6-208a1f1961be/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 5,
-          "yorum": 3
-        }
-      ],
-      "en_ucuz": 1599,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1801/prod/QC_PREP/20251220/04/966f8c9d-076a-310f-83e6-208a1f1961be/1_org_zoom.jpg",
-      "id": "genel-baby-me-dogal-sivi-bebek-camasir-deterjani-5000-ml-dogal-camasir-yumusatici"
-    },
-    {
-      "anahtar": "genel|green-clean-baby-camasir-deterjani-yumusatici-2-75-lt-2-li",
-      "ad": "Green Clean Baby Çamaşır Deterjanı Yumuşatıcı 2,75 lt. 2 li Set",
-      "marka": "Green",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1661,
-          "url": "https://www.trendyol.com/green-clean/baby-camasir-deterjani-yumusatici-2-75-lt-2-li-set-p-43383320",
-          "baslik": "Green Clean Baby Çamaşır Deterjanı Yumuşatıcı 2,75 lt. 2 li Set",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty6/product/media/images/20200715/14/4528400/76945484/1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.7,
-          "yorum": 48
-        }
-      ],
-      "en_ucuz": 1661,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty6/product/media/images/20200715/14/4528400/76945484/1/1_org_zoom.jpg",
-      "id": "genel-green-clean-baby-camasir-deterjani-yumusatici-2-75-lt-2-li"
-    },
-    {
       "anahtar": "genel|green-clean-ugc-baby-bitkisel-camasir-deterjani-2750-ml-ve-bitkisel-camasir-y",
       "ad": "Green Clean Ugc Baby Bitkisel Çamaşır Deterjanı 2750 Ml Ve Bitkisel Çamaşır Y...",
       "marka": "Green",
@@ -48801,33 +48188,6 @@
       "id": "genel-uni-baby-aktif-sivi-camasir-deterjani-6-x-1500ml"
     },
     {
-      "anahtar": "genel|siveno-dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-vegan-5000-ml",
-      "ad": "Siveno Doğal Bebek Çamaşır Sabunu Yumuşatıcılı Bitkisel Deterjan Vegan 5000 ml",
-      "marka": "Siveno",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1999,
-          "url": "https://www.trendyol.com/siveno/dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-vegan-5000-ml-p-776641370",
-          "baslik": "Siveno Doğal Bebek Çamaşır Sabunu Yumuşatıcılı Bitkisel Deterjan Vegan 5000 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1329/product/media/images/prod/QC/20240525/09/4befb0f6-d6d9-3ea6-ad3e-863b37a507ca/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.5,
-          "yorum": 152
-        }
-      ],
-      "en_ucuz": 1999,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1329/product/media/images/prod/QC/20240525/09/4befb0f6-d6d9-3ea6-ad3e-863b37a507ca/1_org_zoom.jpg",
-      "id": "genel-siveno-dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-vegan-5000-ml"
-    },
-    {
       "anahtar": "genel|green-clean-organik-lavanta-yagli-baby-bitkisel-sivi-camasir-deterjani-2-75l",
       "ad": "Green Clean Organik Lavanta Yağlı Baby Bitkisel Sıvı Çamaşır Deterjanı 2,75l ...",
       "marka": "Green",
@@ -48853,33 +48213,6 @@
       "en_ucuz": 2108,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty25/product/media/images/20201124/18/31282296/111376322/1/1_org_zoom.jpg",
       "id": "genel-green-clean-organik-lavanta-yagli-baby-bitkisel-sivi-camasir-deterjani-2-75l"
-    },
-    {
-      "anahtar": "genel|baby-camasir-deterjani-ve-camasir-yumusatici-2-li-5-l",
-      "ad": "Baby Çamaşır Deterjanı Ve Çamaşır Yumuşatıcı 2' Li Set 5 L",
-      "marka": "Diğer",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 2316,
-          "url": "https://www.trendyol.com/genel-markalar/baby-camasir-deterjani-ve-camasir-yumusatici-2-li-set-5-l-p-449586424",
-          "baslik": "Genel Markalar Baby Çamaşır Deterjanı Ve Çamaşır Yumuşatıcı 2' Li Set 5 L",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1424/product/media/images/prod/QC/20240716/01/ab3e9809-b217-3f32-b036-6472234c7da6/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.8,
-          "yorum": 103
-        }
-      ],
-      "en_ucuz": 2316,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1424/product/media/images/prod/QC/20240716/01/ab3e9809-b217-3f32-b036-6472234c7da6/1_org_zoom.jpg",
-      "id": "genel-baby-camasir-deterjani-ve-camasir-yumusatici-2-li-5-l"
     },
     {
       "anahtar": "genel|life-by-fakir-by-life-dogal-granul-sabun-1000gr-x6-adet",
@@ -48934,31 +48267,6 @@
       "en_ucuz": 3299,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1640/prod/QC/20250219/16/cc5866d0-c962-313e-9f48-06172c0b8eae/1_org_zoom.jpg",
       "id": "genel-omo-bebek-hipoalerjenik-sivi-camasir-deterjani-1495-ml-x3"
-    },
-    {
-      "anahtar": "genel|libescarf-life-by-fakir-bebek-camasir-deterjani-ve-yumusaticisi-3-adet",
-      "ad": "libescarf Life by Fakir bebek çamaşır deterjanı ve yumuşatıcısı ( 3+3 adet )",
-      "marka": "libescarf",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-deterjani",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 3299,
-          "url": "https://www.trendyol.com/libescarf/life-by-fakir-bebek-camasir-deterjani-ve-yumusaticisi-3-3-adet-p-1133308752",
-          "baslik": "libescarf Life by Fakir bebek çamaşır deterjanı ve yumuşatıcısı ( 3+3 adet )",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1854/prod/QC_PREP/20260414/20/f85d810d-1458-3337-bb44-3da413c4ee12/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 3299,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1854/prod/QC_PREP/20260414/20/f85d810d-1458-3337-bb44-3da413c4ee12/1_org_zoom.jpg",
-      "id": "genel-libescarf-life-by-fakir-bebek-camasir-deterjani-ve-yumusaticisi-3-adet"
     },
     {
       "anahtar": "genel|omo-bebek-sivi-camasir-deterjani-parfumsuz-hipoalerjenik-900-ml-18-yikama-3-adet",
@@ -82160,52 +81468,6 @@
       "id": "genel-enha-baby-zararli-kimyasallar-icermeyen-bebek-camasir-yumusaticisi-bebek-kok"
     },
     {
-      "anahtar": "genel|just-green-organic-baby-biberon-ve-emzik-temizleyici-bebekleriniz-icin-doga",
-      "ad": "Just Green Organic Baby Biberon Ve Emzik Temizleyici - Bebekleriniz Için Doğa...",
-      "marka": "Just",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 181.23,
-          "url": "https://www.trendyol.com/just-green-organic/baby-biberon-ve-emzik-temizleyici-bebekleriniz-icin-dogal-ve-guvenli-temizlik-100-dogal-750-ml-p-88740524",
-          "baslik": "Just Green Organic Baby Biberon Ve Emzik Temizleyici - Bebekleriniz Için Doğa...",
-          "resim": "https://cdn.dsmcdn.com/ty2045/prod/QC_ENRICHMENT/20261204/09/89ab53ff-a470-32fc-bb54-3855a506979f/1_org.jpg"
-        }
-      ],
-      "en_ucuz": 181.23,
-      "resim": "https://cdn.dsmcdn.com/ty2045/prod/QC_ENRICHMENT/20261204/09/89ab53ff-a470-32fc-bb54-3855a506979f/1_org.jpg",
-      "id": "genel-just-green-organic-baby-biberon-ve-emzik-temizleyici-bebekleriniz-icin-doga"
-    },
-    {
-      "anahtar": "genel|just-green-organic-baby-leke-cikartici-bebekler-icin-100-dogal-ve-100-bit",
-      "ad": "Just Green Organic Baby Leke Çıkartıcı - Bebekler Için %100 Doğal Ve %100 Bit...",
-      "marka": "Just",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 195,
-          "url": "https://www.trendyol.com/just-green-organic/baby-leke-cikartici-bebekler-icin-100-dogal-ve-100-bitkisel-temizlik-500-ml-yerli-uretim-vegan-p-196571724",
-          "baslik": "Just Green Organic Baby Leke Çıkartıcı - Bebekler Için %100 Doğal Ve %100 Bit...",
-          "resim": "https://cdn.dsmcdn.com/ty2045/prod/QC_ENRICHMENT/20261204/09/4de3ad5e-7768-3207-b96f-669dc0cb976a/1_org.jpg"
-        }
-      ],
-      "en_ucuz": 195,
-      "resim": "https://cdn.dsmcdn.com/ty2045/prod/QC_ENRICHMENT/20261204/09/4de3ad5e-7768-3207-b96f-669dc0cb976a/1_org.jpg",
-      "id": "genel-just-green-organic-baby-leke-cikartici-bebekler-icin-100-dogal-ve-100-bit"
-    },
-    {
       "anahtar": "genel|uni-baby-hipoalerjenik-camasir-yumusaticisi-1500-ml",
       "ad": "Uni Baby Hipoalerjenik Çamaşır Yumuşatıcısı 1500 ml",
       "marka": "Uni Baby",
@@ -82644,30 +81906,6 @@
       "id": "genel-abc-yumusatici-sensitive-3-lt"
     },
     {
-      "anahtar": "genel|uni-baby-bebek-deterjani",
-      "ad": "Uni Baby bebek deterjanı",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 336,
-          "url": "https://www.trendyol.com/uni-baby/bebek-deterjani-p-1024260358",
-          "baslik": "Uni Baby bebek deterjanı",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1772/prod/QC_PREP/20251014/00/9fb90449-af53-39b2-9f20-96b3e17e32d4/1_org_zoom.jpg",
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 336,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1772/prod/QC_PREP/20251014/00/9fb90449-af53-39b2-9f20-96b3e17e32d4/1_org_zoom.jpg",
-      "id": "genel-uni-baby-bebek-deterjani"
-    },
-    {
       "anahtar": "genel|uni-baby-camasir-yumusaticisi-1000-ml",
       "ad": "Uni Baby Çamaşır Yumuşatıcısı 1000 ml",
       "marka": "Uni Baby",
@@ -82902,81 +82140,6 @@
       "en_ucuz": 394.99,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1679/prod/QC/20250515/14/b9daedf1-faf5-3087-a5ca-4f0ed6b679f4/1_org_zoom.jpg",
       "id": "genel-kitikate-organik-bebek-camasir-yumusaticisi"
-    },
-    {
-      "anahtar": "genel|pureal-dogal-camasir-durulama-suyu-bebek-ve-cocuk-camasirlari-hassas-ciltl",
-      "ad": "Pureal Doğal Çamaşır Durulama Suyu | Bebek ve Çocuk Çamaşırları, Hassas Ciltl...",
-      "marka": "Pureal",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 395,
-          "url": "https://www.trendyol.com/pureal/dogal-camasir-durulama-suyu-bebek-ve-cocuk-camasirlari-hassas-ciltlere-ozel-p-741504594",
-          "baslik": "Pureal Doğal Çamaşır Durulama Suyu | Bebek ve Çocuk Çamaşırları, Hassas Ciltl...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1813/prod/QC_ENRICHMENT/20260120/11/5f0bb7b3-fd79-398f-a3e8-23d52f88fd96/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 395,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1813/prod/QC_ENRICHMENT/20260120/11/5f0bb7b3-fd79-398f-a3e8-23d52f88fd96/1_org_zoom.jpg",
-      "id": "genel-pureal-dogal-camasir-durulama-suyu-bebek-ve-cocuk-camasirlari-hassas-ciltl"
-    },
-    {
-      "anahtar": "genel|just-green-organic-bebek-camasir-deterjani-baby-camasir-temizleyici-bebekler",
-      "ad": "Just Green Organic Bebek Çamaşır Deterjanı,baby Çamaşır Temizleyici,bebekler ...",
-      "marka": "Just",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 425,
-          "url": "https://www.trendyol.com/just-green-organic/bebek-camasir-deterjani-baby-camasir-temizleyici-bebekler-icin-100-dogal-ve-hassas-temizlik-1500-ml-p-65318147",
-          "baslik": "Just Green Organic Bebek Çamaşır Deterjanı,baby Çamaşır Temizleyici,bebekler ...",
-          "resim": "https://cdn.dsmcdn.com/ty2044/prod/QC_ENRICHMENT/20261204/09/e9b89169-5f28-33b3-a7cf-99794738dba4/1_org.jpg"
-        }
-      ],
-      "en_ucuz": 425,
-      "resim": "https://cdn.dsmcdn.com/ty2044/prod/QC_ENRICHMENT/20261204/09/e9b89169-5f28-33b3-a7cf-99794738dba4/1_org.jpg",
-      "id": "genel-just-green-organic-bebek-camasir-deterjani-baby-camasir-temizleyici-bebekler"
-    },
-    {
-      "anahtar": "genel|siveno-bebek-camasir-sabunu-pudra-kokulu-1500-ml",
-      "ad": "Siveno Bebek Çamaşır Sabunu Pudra Kokulu 1500 ml",
-      "marka": "Siveno",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 427.99,
-          "url": "https://www.trendyol.com/siveno/bebek-camasir-sabunu-pudra-kokulu-1500-ml-p-1211544777",
-          "baslik": "Siveno Bebek Çamaşır Sabunu Pudra Kokulu 1500 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1972/prod/QC_PREP/20261008/14/733580e7-8df3-3eec-bb57-17ed0507f54d/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4,
-          "yorum": 1
-        }
-      ],
-      "en_ucuz": 427.99,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1972/prod/QC_PREP/20261008/14/733580e7-8df3-3eec-bb57-17ed0507f54d/1_org_zoom.jpg",
-      "id": "genel-siveno-bebek-camasir-sabunu-pudra-kokulu-1500-ml"
     },
     {
       "anahtar": "genel|minies-camasir-yumusatici-1-500-ml",
@@ -83292,33 +82455,6 @@
       "en_ucuz": 554,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1650/prod/QC/20250321/16/6386f64b-1a27-310b-8493-e4c5b9834b63/1_org_zoom.jpg",
       "id": "genel-uni-baby-camasir-yumusatici-1500ml-hassas-ciltler-icin-hipoalerjenik-pembe"
-    },
-    {
-      "anahtar": "genel|life-by-fakir-100-bitkisel-bazli-vegan-baby-sivi-camasir-deterjani-ve-yumusa",
-      "ad": "Life By Fakir %100 Bitkisel Bazlı Vegan Baby Sıvı Çamaşır Deterjanı Ve Yumuşa...",
-      "marka": "Life",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 569.9,
-          "url": "https://www.trendyol.com/life-by-fakir/100-bitkisel-bazli-vegan-baby-sivi-camasir-deterjani-ve-yumusatici-seti-100-dogal-temizlik-p-695652378",
-          "baslik": "Life By Fakir %100 Bitkisel Bazlı Vegan Baby Sıvı Çamaşır Deterjanı Ve Yumuşa...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1687/prod/QC_ENRICHMENT/20250603/15/3f50b68a-cbe0-3b9e-ab9b-dcf76a69cfb0/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.4,
-          "yorum": 73
-        }
-      ],
-      "en_ucuz": 569.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1687/prod/QC_ENRICHMENT/20250603/15/3f50b68a-cbe0-3b9e-ab9b-dcf76a69cfb0/1_org_zoom.jpg",
-      "id": "genel-life-by-fakir-100-bitkisel-bazli-vegan-baby-sivi-camasir-deterjani-ve-yumusa"
     },
     {
       "anahtar": "genel|dalin-bahar-ninnisi-hipoalerjenik-camasir-yumusatici-3-x-1500-ml",
@@ -83758,31 +82894,6 @@
       "id": "genel-enha-baby-zararli-kimyasal-icermeyen-bebek-sivi-camasir-sabunu-ve-yumusatici"
     },
     {
-      "anahtar": "genel|uni-baby-bebek-camasir-deterjani-1500ml",
-      "ad": "Uni Baby Bebek Çamaşır Deterjanı 1500Ml",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 704.82,
-          "url": "https://www.trendyol.com/uni-baby/bebek-camasir-deterjani-1500ml-p-1205263996",
-          "baslik": "Uni Baby Bebek Çamaşır Deterjanı 1500Ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2032/prod/QC_ENRICHMENT/20261124/17/4cbe2e5f-8887-323b-8e97-62027c39ffd1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 704.82,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2032/prod/QC_ENRICHMENT/20261124/17/4cbe2e5f-8887-323b-8e97-62027c39ffd1/1_org_zoom.jpg",
-      "id": "genel-uni-baby-bebek-camasir-deterjani-1500ml"
-    },
-    {
       "anahtar": "genel|uni-baby-camasir-yumusaticisi-1500-ml-3-lu",
       "ad": "Uni Baby Çamaşır Yumuşatıcısı 1500 ml 3'lü",
       "marka": "Uni Baby",
@@ -83914,33 +83025,6 @@
       "en_ucuz": 799,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1572/prod/QC/20240927/16/43db4b2f-a8d4-3680-a570-74bfa01f6a67/1_org_zoom.jpg",
       "id": "genel-yumos-dogal-ozler-konsantre-camasir-yumusaticisi-bebek-1200-ml-50-yikama-4-adet"
-    },
-    {
-      "anahtar": "genel|uni-baby-active-camasir-deterjani-1500ml-2-li",
-      "ad": "Uni Baby Active Çamaşır Deterjanı 1500ml - 2'li Paket",
-      "marka": "Uni Baby",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 832.2,
-          "url": "https://www.trendyol.com/uni-baby/active-camasir-deterjani-1500ml-2-li-paket-p-852768206",
-          "baslik": "Uni Baby Active Çamaşır Deterjanı 1500ml - 2'li Paket",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1499/product/media/images/prod/QC/20240823/13/896788f1-4634-3543-afbe-c6c644cbea35/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3,
-          "yorum": 1
-        }
-      ],
-      "en_ucuz": 832.2,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1499/product/media/images/prod/QC/20240823/13/896788f1-4634-3543-afbe-c6c644cbea35/1_org_zoom.jpg",
-      "id": "genel-uni-baby-active-camasir-deterjani-1500ml-2-li"
     },
     {
       "anahtar": "genel|uni-baby-bebek-yumusaticisi-1500-ml-x2-bebek-deterjani-1500-ml-x2",
@@ -84883,31 +83967,6 @@
       "id": "genel-dalin-camasir-yumusatici-1500ml-bahar-ninnisi-9-lu-bebeklere"
     },
     {
-      "anahtar": "genel|dalin-dogal-sabun-sivi-camasir-deterjani-1500-ml-3-adet-granul-sabun-toz-de",
-      "ad": "Dalin Doğal Sabun Sıvı Çamaşır Deterjanı 1500 ml 3 Adet + Granül Sabun Toz De...",
-      "marka": "Dalin",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "camasir-yumusatici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 3712.5,
-          "url": "https://www.trendyol.com/dalin/dogal-sabun-sivi-camasir-deterjani-1500-ml-3-adet-granul-sabun-toz-deterjan-500-gr-3-adet-p-756107893",
-          "baslik": "Dalin Doğal Sabun Sıvı Çamaşır Deterjanı 1500 ml 3 Adet + Granül Sabun Toz De...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty992/product/media/images/prod/SPM/PIM/20230828/17/3c969dc3-9997-3c7a-8d7e-00b0e5c370aa/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 3712.5,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty992/product/media/images/prod/SPM/PIM/20230828/17/3c969dc3-9997-3c7a-8d7e-00b0e5c370aa/1_org_zoom.jpg",
-      "id": "genel-dalin-dogal-sabun-sivi-camasir-deterjani-1500-ml-3-adet-granul-sabun-toz-de"
-    },
-    {
       "anahtar": "genel|dalin-camasir-yumusatici-1500ml-bahar-ninnisi-1500ml-dus-bahcesi-karma-10",
       "ad": "Dalin Çamaşır Yumuşatıcı 1500ML Bahar Ninnisi + 1500ML Düş Bahçesi (Karma 10 ...",
       "marka": "Dalin",
@@ -84983,29 +84042,6 @@
       "en_ucuz": 160.13,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1914/prod/QC_PREP/20260718/20/3e81c8e3-a37e-34fb-b4ab-cdd124d8285f/1_org_zoom.jpg",
       "id": "genel-greenworldlaboratory-natureclean-oksijen-bazli-toz-leke-cikarici-250g"
-    },
-    {
-      "anahtar": "genel|just-green-organic-baby-biberon-ve-emzik-temizleyici-bebekleriniz-icin-doga",
-      "ad": "Just Green Organic Baby Biberon Ve Emzik Temizleyici - Bebekleriniz Için Doğa...",
-      "marka": "Just",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 181.23,
-          "url": "https://www.trendyol.com/just-green-organic/baby-biberon-ve-emzik-temizleyici-bebekleriniz-icin-dogal-ve-guvenli-temizlik-100-dogal-750-ml-p-88740524",
-          "baslik": "Just Green Organic Baby Biberon Ve Emzik Temizleyici - Bebekleriniz Için Doğa...",
-          "resim": "https://cdn.dsmcdn.com/ty2044/prod/QC_ENRICHMENT/20261204/15/b9fce5d5-07f4-347d-9470-e78f6cefce48/1_org.jpg"
-        }
-      ],
-      "en_ucuz": 181.23,
-      "resim": "https://cdn.dsmcdn.com/ty2044/prod/QC_ENRICHMENT/20261204/15/b9fce5d5-07f4-347d-9470-e78f6cefce48/1_org.jpg",
-      "id": "genel-just-green-organic-baby-biberon-ve-emzik-temizleyici-bebekleriniz-icin-doga"
     },
     {
       "anahtar": "genel|just-green-organic-baby-leke-cikartici-bebekler-icin-100-dogal-ve-100-bit",
@@ -85312,29 +84348,6 @@
       "id": "genel-wagg-cosmetics-bebek-leke-cikarici-sprey-organik-300-ml"
     },
     {
-      "anahtar": "genel|just-green-organic-baby-camasir-yumusatici-bebekler-icin-100-dogal-ve-hass",
-      "ad": "Just Green Organic Baby Çamaşır Yumuşatıcı - Bebekler Için %100 Doğal Ve Hass...",
-      "marka": "Just",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 232.03,
-          "url": "https://www.trendyol.com/just-green-organic/baby-camasir-yumusatici-bebekler-icin-100-dogal-ve-hassas-yumusaklik-1000-ml-yerli-uretim-p-69454173",
-          "baslik": "Just Green Organic Baby Çamaşır Yumuşatıcı - Bebekler Için %100 Doğal Ve Hass...",
-          "resim": "https://cdn.dsmcdn.com/ty2045/prod/QC_ENRICHMENT/20261204/09/4de3ad5e-7768-3207-b96f-669dc0cb976a/1_org.jpg"
-        }
-      ],
-      "en_ucuz": 232.03,
-      "resim": "https://cdn.dsmcdn.com/ty2045/prod/QC_ENRICHMENT/20261204/09/4de3ad5e-7768-3207-b96f-669dc0cb976a/1_org.jpg",
-      "id": "genel-just-green-organic-baby-camasir-yumusatici-bebekler-icin-100-dogal-ve-hass"
-    },
-    {
       "anahtar": "genel|minoris-baby-organik-leke-cikarici-500ml",
       "ad": "Minoris Baby Organik Leke Çıkarıcı 500ml",
       "marka": "Minoris",
@@ -85487,32 +84500,6 @@
       "id": "genel-uni-baby-leke-cikarici-sprey-500-ml-inatci-lekelere-karsi-etkili-temizlik-urunu"
     },
     {
-      "anahtar": "genel|siveno-dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-konsantre-ve",
-      "ad": "Siveno Doğal Bebek Çamaşır Sabunu Yumuşatıcılı Bitkisel Deterjan Konsantre Ve...",
-      "marka": "Siveno",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 294.9,
-          "url": "https://www.trendyol.com/siveno/dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-konsantre-vegan-750-ml-p-6641548",
-          "baslik": "Siveno Doğal Bebek Çamaşır Sabunu Yumuşatıcılı Bitkisel Deterjan Konsantre Ve...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000510/product/media/images/prod/PIM/20261127/06/71a21b0d-1161-49f8-b8f8-875ebaeb19d4/1_org_zoom.jpg",
-          "hizli": true,
-          "puan": 4.5,
-          "yorum": 3022
-        }
-      ],
-      "en_ucuz": 294.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000510/product/media/images/prod/PIM/20261127/06/71a21b0d-1161-49f8-b8f8-875ebaeb19d4/1_org_zoom.jpg",
-      "id": "genel-siveno-dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-konsantre-ve"
-    },
-    {
       "anahtar": "genel|lole-s-toz-leke-cikarici-camasirlar-icin-750g-bebek-icin-guvenli-klor-ve",
       "ad": "Lole's Toz Leke Çıkarıcı, Çamaşırlar Için, 750g, Bebek Için Güvenli, Klor Ve ...",
       "marka": "Lole's",
@@ -85539,32 +84526,6 @@
       "id": "genel-lole-s-toz-leke-cikarici-camasirlar-icin-750g-bebek-icin-guvenli-klor-ve"
     },
     {
-      "anahtar": "genel|babyton-dogal-oyuncak-ve-mama-sandalyesi-temizleyici-sprey-500-ml",
-      "ad": "BABYTON Doğal Oyuncak Ve Mama Sandalyesi Temizleyici Sprey 500 ml",
-      "marka": "BABYTON",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 299,
-          "url": "https://www.trendyol.com/babyton/dogal-oyuncak-ve-mama-sandalyesi-temizleyici-sprey-500-ml-p-891706960",
-          "baslik": "BABYTON Doğal Oyuncak Ve Mama Sandalyesi Temizleyici Sprey 500 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1937/prod/QC_ENRICHMENT/20260522/15/9cbf1a0b-e937-354d-8094-8ae68b9713b6/1_org_zoom.jpg",
-          "hizli": true,
-          "puan": 4.4,
-          "yorum": 47
-        }
-      ],
-      "en_ucuz": 299,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1937/prod/QC_ENRICHMENT/20260522/15/9cbf1a0b-e937-354d-8094-8ae68b9713b6/1_org_zoom.jpg",
-      "id": "genel-babyton-dogal-oyuncak-ve-mama-sandalyesi-temizleyici-sprey-500-ml"
-    },
-    {
       "anahtar": "genel|cleanity-baby-bitkisel-kokusuz-leke-cikarici-750-ml-bebek-camasiri-ev-y",
       "ad": "cleanity Baby - Bitkisel Kokusuz Leke Çıkarıcı 750 ml | Bebek Çamaşırı & Ev Y...",
       "marka": "cleanity",
@@ -85589,32 +84550,6 @@
       "en_ucuz": 299,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1779/prod/QC_PREP/20251024/15/5d3151c2-d17b-3cca-b67d-15a73e27678e/1_org_zoom.jpg",
       "id": "genel-cleanity-baby-bitkisel-kokusuz-leke-cikarici-750-ml-bebek-camasiri-ev-y"
-    },
-    {
-      "anahtar": "genel|bebe-zartpflege-hassas-cocuk-dudak-bakim-balsami-dogal-gul",
-      "ad": "Bebe Zartpflege Hassas Çocuk Dudak Bakım Balsamı - Doğal Gül",
-      "marka": "Bebe",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 305,
-          "url": "https://www.trendyol.com/bebe-zartpflege/hassas-cocuk-dudak-bakim-balsami-dogal-gul-p-1200022313",
-          "baslik": "Bebe Zartpflege Hassas Çocuk Dudak Bakım Balsamı - Doğal Gül",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1624/prod/QC/20250117/01/af96c8c6-979f-3828-9ba0-7fc04056abd8/1_org_zoom.jpg",
-          "hizli": true,
-          "puan": 5,
-          "yorum": 2
-        }
-      ],
-      "en_ucuz": 305,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1624/prod/QC/20250117/01/af96c8c6-979f-3828-9ba0-7fc04056abd8/1_org_zoom.jpg",
-      "id": "genel-bebe-zartpflege-hassas-cocuk-dudak-bakim-balsami-dogal-gul"
     },
     {
       "anahtar": "genel|baby-me-leke-cikarici-500-ml",
@@ -85917,33 +84852,6 @@
       "id": "genel-uni-baby-leke-cikarici-sprey-500-ml-2-adet"
     },
     {
-      "anahtar": "genel|siveno-dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-vegan-1000-ml",
-      "ad": "Siveno Doğal Bebek Çamaşır Sabunu Yumuşatıcılı Bitkisel Deterjan Vegan 1000 ml",
-      "marka": "Siveno",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 399.9,
-          "url": "https://www.trendyol.com/siveno/dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-vegan-1000-ml-p-1137003579",
-          "baslik": "Siveno Doğal Bebek Çamaşır Sabunu Yumuşatıcılı Bitkisel Deterjan Vegan 1000 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000505/product/media/images/prod/PIM/20261125/05/5640c30d-8602-4da1-8996-6389af788ddd/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.6,
-          "yorum": 132
-        }
-      ],
-      "en_ucuz": 399.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1000505/product/media/images/prod/PIM/20261125/05/5640c30d-8602-4da1-8996-6389af788ddd/1_org_zoom.jpg",
-      "id": "genel-siveno-dogal-bebek-camasir-sabunu-yumusaticili-bitkisel-deterjan-vegan-1000-ml"
-    },
-    {
       "anahtar": "genel|babymatik-camasir-leke-cikarici-kokusuz-toz-deterjan-ve-cok-amacli-leke-cikar",
       "ad": "BabyMatik Çamaşır Leke Çıkarıcı Kokusuz Toz Deterjan ve Çok Amaçlı Leke Çıkar...",
       "marka": "BabyMatik",
@@ -85971,29 +84879,6 @@
       "id": "genel-babymatik-camasir-leke-cikarici-kokusuz-toz-deterjan-ve-cok-amacli-leke-cikar"
     },
     {
-      "anahtar": "genel|just-green-organic-bebek-camasir-deterjani-baby-camasir-temizleyici-bebekler",
-      "ad": "Just Green Organic Bebek Çamaşır Deterjanı,baby Çamaşır Temizleyici,bebekler ...",
-      "marka": "Just",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 425,
-          "url": "https://www.trendyol.com/just-green-organic/bebek-camasir-deterjani-baby-camasir-temizleyici-bebekler-icin-100-dogal-ve-hassas-temizlik-1500-ml-p-65318147",
-          "baslik": "Just Green Organic Bebek Çamaşır Deterjanı,baby Çamaşır Temizleyici,bebekler ...",
-          "resim": "https://cdn.dsmcdn.com/ty2044/prod/QC_ENRICHMENT/20261204/09/e9b89169-5f28-33b3-a7cf-99794738dba4/1_org.jpg"
-        }
-      ],
-      "en_ucuz": 425,
-      "resim": "https://cdn.dsmcdn.com/ty2044/prod/QC_ENRICHMENT/20261204/09/e9b89169-5f28-33b3-a7cf-99794738dba4/1_org.jpg",
-      "id": "genel-just-green-organic-bebek-camasir-deterjani-baby-camasir-temizleyici-bebekler"
-    },
-    {
       "anahtar": "genel|greenworldlaboratory-natureclean-oksijenli-leke-cikarici-toz-1000gram",
       "ad": "Greenworldlaboratory NatureClean Oksijenli Leke Çıkarıcı Toz-1000gram",
       "marka": "Greenworldlaboratory",
@@ -86019,31 +84904,6 @@
       "en_ucuz": 426.55,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1927/prod/QC_ENRICHMENT/20260729/04/3279b957-f4c3-39e1-98f0-b19e496d2ab6/1_org_zoom.jpg",
       "id": "genel-greenworldlaboratory-natureclean-oksijenli-leke-cikarici-toz-1000gram"
-    },
-    {
-      "anahtar": "genel|baby-icon-camasir-detarjani-1-5-lt",
-      "ad": "Baby İcon Çamaşır Detarjanı 1,5 lt",
-      "marka": "Baby İcon",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 449,
-          "url": "https://www.trendyol.com/baby-icon/camasir-detarjani-1-5-lt-p-1241701499",
-          "baslik": "Baby İcon Çamaşır Detarjanı 1,5 lt",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2021/prod/QC_PREP/20261116/15/7efea9ba-1c1c-3188-8706-655654d4144d/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 449,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2021/prod/QC_PREP/20261116/15/7efea9ba-1c1c-3188-8706-655654d4144d/1_org_zoom.jpg",
-      "id": "genel-baby-icon-camasir-detarjani-1-5-lt"
     },
     {
       "anahtar": "genel|baby-me-toz-leke-cikarici-2-adet-1-5kg-leke-cikarici",
@@ -86348,33 +85208,6 @@
       "id": "genel-babyton-dogal-camasir-leke-cikartici-sprey-2-li"
     },
     {
-      "anahtar": "genel|babyton-dogal-oyuncak-ve-mama-sandalyesi-temizleyici-2-li",
-      "ad": "BABYTON Doğal Oyuncak ve Mama Sandalyesi Temizleyici 2'li Set",
-      "marka": "BABYTON",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 606.05,
-          "url": "https://www.trendyol.com/babyton/dogal-oyuncak-ve-mama-sandalyesi-temizleyici-2-li-set-p-1028604004",
-          "baslik": "BABYTON Doğal Oyuncak ve Mama Sandalyesi Temizleyici 2'li Set",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1773/prod/QC_PREP/20251018/12/e0aaa7e9-034b-3d15-a60a-a6b39afdab5c/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3,
-          "yorum": 1
-        }
-      ],
-      "en_ucuz": 606.05,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1773/prod/QC_PREP/20251018/12/e0aaa7e9-034b-3d15-a60a-a6b39afdab5c/1_org_zoom.jpg",
-      "id": "genel-babyton-dogal-oyuncak-ve-mama-sandalyesi-temizleyici-2-li"
-    },
-    {
       "anahtar": "genel|wiik-naturel-e-bebek-toz-leke-cikartici-aktif-oksijen-icerikli-750gr",
       "ad": "WİİK NATUREL E BEBEK Toz Leke Çıkartıcı Aktif Oksijen İçerikli 750gr",
       "marka": "WİİK",
@@ -86481,33 +85314,6 @@
       "id": "genel-green-clean-baby-leke-cikarici-2-75-lt"
     },
     {
-      "anahtar": "genel|bitkisel-baby-cikarici-elde-ve-makinede-2-75-lt",
-      "ad": "Bitkisel Baby Çıkarıcı Elde Ve Makinede 2,75 lt",
-      "marka": "Diğer",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 712,
-          "url": "https://www.trendyol.com/genel-markalar/bitkisel-baby-cikarici-elde-ve-makinede-2-75-lt-p-68808326",
-          "baslik": "Genel Markalar Bitkisel Baby Çıkarıcı Elde Ve Makinede 2,75 lt",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty32/product/media/images/20201214/13/38363408/119151693/1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4,
-          "yorum": 33
-        }
-      ],
-      "en_ucuz": 712,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty32/product/media/images/20201214/13/38363408/119151693/1/1_org_zoom.jpg",
-      "id": "genel-bitkisel-baby-cikarici-elde-ve-makinede-2-75-lt"
-    },
-    {
       "anahtar": "genel|frosch-baby-on-yikama-leke-cikarici-sprey-300-ml-3-adet",
       "ad": "Frosch Baby Ön Yıkama Leke Çıkarıcı Sprey 300 ml *3 Adet",
       "marka": "Frosch",
@@ -86531,31 +85337,6 @@
       "en_ucuz": 767.2,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1990/prod/QC_PREP/20261024/10/f7bdac0e-9603-3b36-9052-9f72a10b0ef2/1_org_zoom.jpg",
       "id": "genel-frosch-baby-on-yikama-leke-cikarici-sprey-300-ml-3-adet"
-    },
-    {
-      "anahtar": "genel|cleenest-dogal-oyuncak-temizleyici-100-bitkisel-durulama-kimyasal-icermez",
-      "ad": "Cleenest Doğal Oyuncak Temizleyici %100 Bitkisel, Durulama ,Kimyasal İçermez,...",
-      "marka": "Cleenest",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 864.9,
-          "url": "https://www.trendyol.com/cleenest/dogal-oyuncak-temizleyici-100-bitkisel-durulama-kimyasal-icermez-bebekler-icin-guvenli-hijyen-p-366495569",
-          "baslik": "Cleenest Doğal Oyuncak Temizleyici %100 Bitkisel, Durulama ,Kimyasal İçermez,...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1841/prod/QC_ENRICHMENT/20260314/21/c4200a07-99f1-3794-a8fd-0aa969c168de/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 864.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1841/prod/QC_ENRICHMENT/20260314/21/c4200a07-99f1-3794-a8fd-0aa969c168de/1_org_zoom.jpg",
-      "id": "genel-cleenest-dogal-oyuncak-temizleyici-100-bitkisel-durulama-kimyasal-icermez"
     },
     {
       "anahtar": "genel|babyton-dogal-camasir-leke-cikartici-sprey-3-lu",
@@ -86723,33 +85504,6 @@
       "en_ucuz": 1150,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1821/prod/QC_PREP/20260209/16/9fc901da-27c4-3fb5-9ccc-d022f4d33778/1_org_zoom.jpg",
       "id": "genel-the-elite-home-leke-savascilari"
-    },
-    {
-      "anahtar": "genel|cire-aseptine-cicek-ozlu-nemlendirici-bakim-kremi-250-ml",
-      "ad": "Cire Aseptine Çiçek Özlü Nemlendirici Bakım Kremi 250 ml",
-      "marka": "Cire",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "leke-cikarici",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1560,
-          "url": "https://www.trendyol.com/cire-aseptine/cicek-ozlu-nemlendirici-bakim-kremi-250-ml-p-1174080593",
-          "baslik": "Cire Aseptine Çiçek Özlü Nemlendirici Bakım Kremi 250 ml",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1918/prod/QC_PREP/20260428/13/78f75ef8-c292-32cc-8122-bcaa306b9e7b/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 5,
-          "yorum": 1
-        }
-      ],
-      "en_ucuz": 1560,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1918/prod/QC_PREP/20260428/13/78f75ef8-c292-32cc-8122-bcaa306b9e7b/1_org_zoom.jpg",
-      "id": "genel-cire-aseptine-cicek-ozlu-nemlendirici-bakim-kremi-250-ml"
     },
     {
       "anahtar": "genel|baby-me-baby-me-toz-leke-cikarici-2-adet-granul-matik-sabun-1-adet",
@@ -132401,33 +131155,6 @@
       "id": "genel-chicco-physioforma-crystal-2-6-ay-2li-emzik"
     },
     {
-      "anahtar": "genel|welysoo-yetiskin-stres-emzigi-gunluk-denge-anlari-icin-saklama-kutulu",
-      "ad": "WelySoo Yetişkin Stres Emziği | Günlük Denge Anları İçin, Saklama Kutulu",
-      "marka": "WelySoo",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "emzik",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 450,
-          "url": "https://www.trendyol.com/welysoo/yetiskin-stres-emzigi-gunluk-denge-anlari-icin-saklama-kutulu-p-1072394055",
-          "baslik": "WelySoo Yetişkin Stres Emziği | Günlük Denge Anları İçin, Saklama Kutulu",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1847/prod/QC_ENRICHMENT/20260330/11/cba729f3-bcd4-32b0-a8a9-1303e9ac6893/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3.9,
-          "yorum": 31
-        }
-      ],
-      "en_ucuz": 450,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1847/prod/QC_ENRICHMENT/20260330/11/cba729f3-bcd4-32b0-a8a9-1303e9ac6893/1_org_zoom.jpg",
-      "id": "genel-welysoo-yetiskin-stres-emzigi-gunluk-denge-anlari-icin-saklama-kutulu"
-    },
-    {
       "anahtar": "genel|mooma-clown-butterfly-silikon-emzik-2-li-no-2-6-18-ay-ball-blue-river-g",
       "ad": "MOOMA Clown & Butterfly Silikon Emzik 2’li No:2 (6–18 Ay) Ball Blue & River G...",
       "marka": "MOOMA",
@@ -140219,7 +138946,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -140273,7 +139000,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -140525,7 +139252,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -140631,7 +139358,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -140685,7 +139412,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141332,7 +140059,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141359,7 +140086,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141386,7 +140113,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141413,7 +140140,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141602,7 +140329,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141737,7 +140464,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141764,7 +140491,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141791,7 +140518,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141818,7 +140545,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141910,7 +140637,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -141935,7 +140662,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "mama-sandalyesi",
+      "kategori": "mama-sandalyesi-yukseltici",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -151546,33 +150273,6 @@
       "en_ucuz": 785,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty460/product/media/images/20220624/12/129498130/505845508/1/1_org_zoom.jpg",
       "id": "genel-silver-crest-sc-ly01-35-40-derece-5v-biberon-isitici"
-    },
-    {
-      "anahtar": "genel|bbluv-ste-m-mikrodalga-sterilizasyon-poseti",
-      "ad": "bblüv Steäm Mikrodalga Sterilizasyon Poşeti",
-      "marka": "bblüv",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "sterilizator",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 969.03,
-          "url": "https://www.trendyol.com/bbluv/steam-mikrodalga-sterilizasyon-poseti-p-756265447",
-          "baslik": "bblüv Steäm Mikrodalga Sterilizasyon Poşeti",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1695/prod/QC_ENRICHMENT/20250617/18/f40269e3-8a6f-3702-af0a-9b9321cc257f/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4,
-          "yorum": 1
-        }
-      ],
-      "en_ucuz": 969.03,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1695/prod/QC_ENRICHMENT/20250617/18/f40269e3-8a6f-3702-af0a-9b9321cc257f/1_org_zoom.jpg",
-      "id": "genel-bbluv-ste-m-mikrodalga-sterilizasyon-poseti"
     },
     {
       "anahtar": "genel|kiwibaby-biberon-isitici-usb-tasinabilir-3-kademeli-sut-sise-bebek-biberon-i",
@@ -171099,33 +169799,6 @@
       "id": "genel-kiwi-baby-kbaby-58-elektrikli-gogus-pompasi"
     },
     {
-      "anahtar": "genel|lustlove-2-adet-gogus-ucu-pompasi-meme-ucu-cikarici-guzellestirici",
-      "ad": "Lustlove 2 ADET Göğüs Ucu Pompası / Meme Ucu Çıkarıcı / Güzelleştirici",
-      "marka": "Lustlove",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "gogus-pompasi",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 999.9,
-          "url": "https://www.trendyol.com/lustlove/2-adet-gogus-ucu-pompasi-meme-ucu-cikarici-guzellestirici-p-993843812",
-          "baslik": "Lustlove 2 ADET Göğüs Ucu Pompası / Meme Ucu Çıkarıcı / Güzelleştirici",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1792/prod/QC_ENRICHMENT/20251122/09/64a47ae7-a989-3a34-8bd3-5fafa3404fbb/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3.3,
-          "yorum": 7
-        }
-      ],
-      "en_ucuz": 999.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1792/prod/QC_ENRICHMENT/20251122/09/64a47ae7-a989-3a34-8bd3-5fafa3404fbb/1_org_zoom.jpg",
-      "id": "genel-lustlove-2-adet-gogus-ucu-pompasi-meme-ucu-cikarici-guzellestirici"
-    },
-    {
       "anahtar": "genel|acura-ac-3020-sarjli-lcd-ekranli-biberon-ozellikli-ciftli-gogus-pompasi",
       "ad": "Acura AC-3020 Şarjlı, LCD Ekranlı, Biberon Özellikli Çiftli Göğüs Pompası",
       "marka": "Acura",
@@ -190531,44 +189204,6 @@
       "id": "genel-huggy-mommy-siyah-ergonomik-bebek-tasima-cantasi-bebek-tasiyici-sling-puset-a"
     },
     {
-      "anahtar": "genel|babyjem-bel-destekli-terletmez-syling-anakucagi-bebek-tasima-ortusu-gri",
-      "ad": "Babyjem Bel Destekli Terletmez Syling Anakucağı Bebek Taşıma Örtüsü Gri",
-      "marka": "Babyjem",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "portbebe-kanguru",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 999,
-          "url": "https://www.trendyol.com/babyjem/bel-destekli-terletmez-syling-anakucagi-bebek-tasima-ortusu-gri-p-218042095",
-          "baslik": "Babyjem Bel Destekli Terletmez Syling Anakucağı Bebek Taşıma Örtüsü Gri",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1807/prod/QC_ENRICHMENT/20260106/18/dc465cf6-5fb4-3011-b230-9fac24173732/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3.1,
-          "yorum": 10
-        },
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1175.93,
-          "url": "https://www.trendyol.com/babyjem/bel-destekli-terletmez-syling-anakucagi-bebek-tasima-ortusu-gri-p-286205263",
-          "baslik": "Babyjem Bel Destekli Terletmez Syling Anakucağı Bebek Taşıma Örtüsü Gri",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1781/prod/QC_ENRICHMENT/20251028/20/b71e8993-1b07-3756-852e-8d550c47fb44/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.1,
-          "yorum": 32
-        }
-      ],
-      "en_ucuz": 999,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1807/prod/QC_ENRICHMENT/20260106/18/dc465cf6-5fb4-3011-b230-9fac24173732/1_org_zoom.jpg",
-      "id": "genel-babyjem-bel-destekli-terletmez-syling-anakucagi-bebek-tasima-ortusu-gri"
-    },
-    {
       "anahtar": "genel|yhh-kids-carryme-ergonomik-ana-kucagi-bebek-tasiyici-bel-destekli-kanguru",
       "ad": "YHH Kids CarryMe Ergonomik Ana Kucağı Bebek Taşıyıcı – Bel Destekli Kanguru, ...",
       "marka": "YHH",
@@ -191402,114 +190037,6 @@
       "en_ucuz": 1769,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2004/prod/QC_PREP/20261103/11/d70ecf07-2d59-3576-a4df-2e888d0d6594/1_org_zoom.jpg",
       "id": "genel-elele-elelelife-portami-4in1-ergonomik-bebek-kanguru-siyah-gri"
-    },
-    {
-      "anahtar": "genel|baby-boroosh-baby-kanguru-ve-puset-ortusu-karamel",
-      "ad": "Baby Boroosh Boroosh Baby Kanguru ve Puset Örtüsü - Karamel",
-      "marka": "Baby Boroosh",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "portbebe-kanguru",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1837.5,
-          "url": "https://www.trendyol.com/baby-boroosh/boroosh-baby-kanguru-ve-puset-ortusu-karamel-p-37848638",
-          "baslik": "Baby Boroosh Boroosh Baby Kanguru ve Puset Örtüsü - Karamel",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty447/product/media/images/20220604/23/121068933/67300022/1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.8,
-          "yorum": 33
-        }
-      ],
-      "en_ucuz": 1837.5,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty447/product/media/images/20220604/23/121068933/67300022/1/1_org_zoom.jpg",
-      "id": "genel-baby-boroosh-baby-kanguru-ve-puset-ortusu-karamel"
-    },
-    {
-      "anahtar": "genel|baby-boroosh-kanguru-ortusu-ve-bebek-arabasi-ortusu-siyah",
-      "ad": "Baby Boroosh Kanguru Örtüsü ve Bebek Arabası Örtüsü, Siyah",
-      "marka": "Baby Boroosh",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "portbebe-kanguru",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1837.5,
-          "url": "https://www.trendyol.com/baby-boroosh/kanguru-ortusu-ve-bebek-arabasi-ortusu-siyah-p-39122259",
-          "baslik": "Baby Boroosh Kanguru Örtüsü ve Bebek Arabası Örtüsü, Siyah",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1608/prod/QC/20241129/19/b3f0756c-35ae-39f9-a389-9f3a581abab4/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.7,
-          "yorum": 38
-        }
-      ],
-      "en_ucuz": 1837.5,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1608/prod/QC/20241129/19/b3f0756c-35ae-39f9-a389-9f3a581abab4/1_org_zoom.jpg",
-      "id": "genel-baby-boroosh-kanguru-ortusu-ve-bebek-arabasi-ortusu-siyah"
-    },
-    {
-      "anahtar": "genel|baby-boroosh-kanguru-ortusu-ve-bebek-arabasi-ortusu-lacivert",
-      "ad": "Baby Boroosh Kanguru Örtüsü ve Bebek Arabası Örtüsü, Lacivert",
-      "marka": "Baby Boroosh",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "portbebe-kanguru",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1837.5,
-          "url": "https://www.trendyol.com/baby-boroosh/kanguru-ortusu-ve-bebek-arabasi-ortusu-lacivert-p-39118888",
-          "baslik": "Baby Boroosh Kanguru Örtüsü ve Bebek Arabası Örtüsü, Lacivert",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty711/product/media/images/20230202/12/272084628/69228152/1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.9,
-          "yorum": 16
-        }
-      ],
-      "en_ucuz": 1837.5,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty711/product/media/images/20230202/12/272084628/69228152/1/1_org_zoom.jpg",
-      "id": "genel-baby-boroosh-kanguru-ortusu-ve-bebek-arabasi-ortusu-lacivert"
-    },
-    {
-      "anahtar": "genel|baby-boroosh-kanguru-puset-ortusu-haki",
-      "ad": "Baby Boroosh Kanguru - Puset Örtüsü Haki",
-      "marka": "Baby Boroosh",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "portbebe-kanguru",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1837.5,
-          "url": "https://www.trendyol.com/baby-boroosh/kanguru-puset-ortusu-haki-p-72284111",
-          "baslik": "Baby Boroosh Kanguru - Puset Örtüsü Haki",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty223/product/media/images/20211103/13/164630100/124698192/1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.8,
-          "yorum": 9
-        }
-      ],
-      "en_ucuz": 1837.5,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty223/product/media/images/20211103/13/164630100/124698192/1/1_org_zoom.jpg",
-      "id": "genel-baby-boroosh-kanguru-puset-ortusu-haki"
     },
     {
       "anahtar": "genel|ilays-mabel-premium-birinci-sinif-pamuklu-esnek-wrap-sling-soft-bej-babywear",
@@ -192552,33 +191079,6 @@
       "id": "genel-bundeba-rita-bebek-el-yuruteci-hoppala-pratik-guvenli-bebek"
     },
     {
-      "anahtar": "genel|meleni-toys-ilk-arabam-yurume-arkadasi-bebek-cocuk-ilk-adim-arabasi-yurume",
-      "ad": "Meleni Toys İlk Arabam Yürüme Arkadaşı - Bebek Çocuk İlk Adım Arabası Yürüme ...",
-      "marka": "Meleni",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 629.91,
-          "url": "https://www.trendyol.com/meleni-toys/ilk-arabam-yurume-arkadasi-bebek-cocuk-ilk-adim-arabasi-yurume-yardimcisi-p-949040075",
-          "baslik": "Meleni Toys İlk Arabam Yürüme Arkadaşı - Bebek Çocuk İlk Adım Arabası Yürüme ...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1698/prod/QC_PREP/20250626/11/71556f92-3ee2-3312-a9c5-d53c72203a9f/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 2,
-          "yorum": 12
-        }
-      ],
-      "en_ucuz": 629.91,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1698/prod/QC_PREP/20250626/11/71556f92-3ee2-3312-a9c5-d53c72203a9f/1_org_zoom.jpg",
-      "id": "genel-meleni-toys-ilk-arabam-yurume-arkadasi-bebek-cocuk-ilk-adim-arabasi-yurume"
-    },
-    {
       "anahtar": "genel|sevi-bebe-bebek-yurume-yardimcisi-art-688-bordo",
       "ad": "Sevi Bebe Bebek Yürüme Yardımcısı Art-688 Bordo Bordo",
       "marka": "Sevi",
@@ -192633,33 +191133,6 @@
       "id": "genel-sevi-bebe-bebek-yurume-yardimcisi-lacivert"
     },
     {
-      "anahtar": "genel|fisher-price-ilk-adim-arabam-oyuncak-araba-bebegimin-ilk-arabasi-dolu-marka",
-      "ad": "Fisher Price Ilk Adım Arabam Oyuncak Araba Bebeğimin Ilk Arabası Dolu Marka",
-      "marka": "Fisher",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 771.39,
-          "url": "https://www.trendyol.com/fisher-price/ilk-adim-arabam-oyuncak-araba-bebegimin-ilk-arabasi-dolu-marka-p-58748480",
-          "baslik": "Fisher Price Ilk Adım Arabam Oyuncak Araba Bebeğimin Ilk Arabası Dolu Marka",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty43/product/media/images/20210103/15/44756181/104049710/1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.6,
-          "yorum": 582
-        }
-      ],
-      "en_ucuz": 771.39,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty43/product/media/images/20210103/15/44756181/104049710/1/1_org_zoom.jpg",
-      "id": "genel-fisher-price-ilk-adim-arabam-oyuncak-araba-bebegimin-ilk-arabasi-dolu-marka"
-    },
-    {
       "anahtar": "genel|ortolife-lux-hasta-yuruteci-walker-yurutec-4-ayakli-yuruec",
       "ad": "ORTOLİFE Lüx Hasta Yürüteci Walker Yürüteç 4 Ayaklı Yürüeç",
       "marka": "ORTOLİFE",
@@ -192685,60 +191158,6 @@
       "en_ucuz": 813,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1537/product/media/images/prod/QC/20240911/15/ba3beb33-94ce-3e2c-a66d-cebc10be65c4/1_org_zoom.jpg",
       "id": "genel-ortolife-lux-hasta-yuruteci-walker-yurutec-4-ayakli-yuruec"
-    },
-    {
-      "anahtar": "genel|uniqlion-2-si-1-arada-yurume-yardimcisi-ilk-adim-arabasi-ve-sekil-eslestirme",
-      "ad": "Uniqlion 2'si 1 Arada Yürüme Yardımcısı İlk Adım Arabası ve Şekil Eşleştirme ...",
-      "marka": "Uniqlion",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 829.06,
-          "url": "https://www.trendyol.com/uniqlion/2-si-1-arada-yurume-yardimcisi-ilk-adim-arabasi-ve-sekil-eslestirme-oyuncagi-10-ay-p-960631420",
-          "baslik": "Uniqlion 2'si 1 Arada Yürüme Yardımcısı İlk Adım Arabası ve Şekil Eşleştirme ...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1715/prod/QC_PREP/20250724/16/29f8caa9-ede0-358e-a872-424ba949d5ce/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.2,
-          "yorum": 718
-        }
-      ],
-      "en_ucuz": 829.06,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1715/prod/QC_PREP/20250724/16/29f8caa9-ede0-358e-a872-424ba949d5ce/1_org_zoom.jpg",
-      "id": "genel-uniqlion-2-si-1-arada-yurume-yardimcisi-ilk-adim-arabasi-ve-sekil-eslestirme"
-    },
-    {
-      "anahtar": "genel|2-si-1-arada-yurume-yardimcisi-ilk-adim-arabasi-ve-sekil-esles",
-      "ad": "2'si 1 Arada Yürüme Yardımcısı İlk Adım Arabası ve Şekil Eşleş...",
-      "marka": "Diğer",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 835.35,
-          "url": "https://www.trendyol.com/genel-markalar/2-si-1-arada-yurume-yardimcisi-ilk-adim-arabasi-ve-sekil-eslestirme-oyuncagi-10-ay-p-960631521",
-          "baslik": "Genel Markalar 2'si 1 Arada Yürüme Yardımcısı İlk Adım Arabası ve Şekil Eşleş...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1732/prod/QC_ENRICHMENT/20250822/15/03a38aac-01a5-3281-9c14-13f3df60d4c7/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.3,
-          "yorum": 804
-        }
-      ],
-      "en_ucuz": 835.35,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1732/prod/QC_ENRICHMENT/20250822/15/03a38aac-01a5-3281-9c14-13f3df60d4c7/1_org_zoom.jpg",
-      "id": "genel-2-si-1-arada-yurume-yardimcisi-ilk-adim-arabasi-ve-sekil-esles"
     },
     {
       "anahtar": "genel|aktiviteli-ilk-adim-yurutec",
@@ -192793,85 +191212,6 @@
       "en_ucuz": 884.2,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1757/prod/QC_ENRICHMENT/20250918/14/9b524953-2b8d-382b-8f8f-cc9b60c0edcf/1_org_zoom.jpg",
       "id": "genel-revubaby-yurume-yardimcisi-belden-kavramali-baby-walker"
-    },
-    {
-      "anahtar": "genel|zuzu-ilk-arabam-ilk-adim-2in1",
-      "ad": "Zuzu Ilk Arabam & Ilk Adım 2in1",
-      "marka": "Zuzu",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 896.9,
-          "url": "https://www.trendyol.com/zuzu/ilk-arabam-ilk-adim-2in1-p-276399692",
-          "baslik": "Zuzu Ilk Arabam & Ilk Adım 2in1",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1817/prod/QC_ENRICHMENT/20260127/13/f29d64e2-b062-3f40-8b19-022b4bbadaea/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.3,
-          "yorum": 216
-        }
-      ],
-      "en_ucuz": 896.9,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1817/prod/QC_ENRICHMENT/20260127/13/f29d64e2-b062-3f40-8b19-022b4bbadaea/1_org_zoom.jpg",
-      "id": "genel-zuzu-ilk-arabam-ilk-adim-2in1"
-    },
-    {
-      "anahtar": "genel|realx-oyuncak-ilk-arabam-bebek-ilk-adim-yurume-yardimcisi-turk-mali",
-      "ad": "Realx Oyuncak Ilk Arabam Bebek Ilk Adım Yürüme Yardımcısı Türk Malı",
-      "marka": "Realx",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 899,
-          "url": "https://www.trendyol.com/realx/oyuncak-ilk-arabam-bebek-ilk-adim-yurume-yardimcisi-turk-mali-p-79557889",
-          "baslik": "Realx Oyuncak Ilk Arabam Bebek Ilk Adım Yürüme Yardımcısı Türk Malı",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty63/product/media/images/20210127/16/57727636/134940339/1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.3,
-          "yorum": 65
-        }
-      ],
-      "en_ucuz": 899,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty63/product/media/images/20210127/16/57727636/134940339/1/1_org_zoom.jpg",
-      "id": "genel-realx-oyuncak-ilk-arabam-bebek-ilk-adim-yurume-yardimcisi-turk-mali"
-    },
-    {
-      "anahtar": "genel|let-s-be-child-aktiviteli-ilk-adim-arabam-10-ay-ve-uzeri-2-si-1-arada-egitici",
-      "ad": "let's be child Aktiviteli İlk Adım Arabam 10 Ay ve Üzeri 2'si 1 Arada Eğitici...",
-      "marka": "let's",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 999.99,
-          "url": "https://www.trendyol.com/let-s-be-child/aktiviteli-ilk-adim-arabam-10-ay-ve-uzeri-2-si-1-arada-egitici-bebek-yuruteci-p-1268327663",
-          "baslik": "let's be child Aktiviteli İlk Adım Arabam 10 Ay ve Üzeri 2'si 1 Arada Eğitici...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2057/prod/QC_PREP/20261209/16/fce6a183-e4f0-364e-ad84-b9fa4300572a/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 999.99,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2057/prod/QC_PREP/20261209/16/fce6a183-e4f0-364e-ad84-b9fa4300572a/1_org_zoom.jpg",
-      "id": "genel-let-s-be-child-aktiviteli-ilk-adim-arabam-10-ay-ve-uzeri-2-si-1-arada-egitici"
     },
     {
       "anahtar": "genel|dede-ilk-yuruyus-arkadasim-aktiviteli-ilk-adim-yurume-yardimcisi",
@@ -193455,33 +191795,6 @@
       "id": "genel-abalam-turhan-bebe-oyuncakli-muzikli-3-kademeli-orumcek-bebek-yuruteci"
     },
     {
-      "anahtar": "genel|jest-dekor-konsept-happy-walker-ahsap-ilk-adim-arabasi-yurume-arkadasi-y",
-      "ad": "Jest Dekor Konsept Happy Walker -Ahşap İlk Adım Arabası - Yürüme arkadaşı - Y...",
-      "marka": "Jest",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1711,
-          "url": "https://www.trendyol.com/jest-dekor-konsept/happy-walker-ahsap-ilk-adim-arabasi-yurume-arkadasi-yurutec-oyuncak-organizer-p-978768833",
-          "baslik": "Jest Dekor Konsept Happy Walker -Ahşap İlk Adım Arabası - Yürüme arkadaşı - Y...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1737/prod/QC_ENRICHMENT/20250827/17/9fe03767-975b-3b01-91c3-18909a7becae/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.6,
-          "yorum": 97
-        }
-      ],
-      "en_ucuz": 1711,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1737/prod/QC_ENRICHMENT/20250827/17/9fe03767-975b-3b01-91c3-18909a7becae/1_org_zoom.jpg",
-      "id": "genel-jest-dekor-konsept-happy-walker-ahsap-ilk-adim-arabasi-yurume-arkadasi-y"
-    },
-    {
       "anahtar": "genel|baby-home-ilk-adim-muzikli-yurutec-oyuncakli-yurutec-muzikli-yurutec-oyuncakl",
       "ad": "Baby Home İlk Adım Müzikli Yürüteç Oyuncaklı Yürüteç Müzikli Yürüteç Oyuncakl...",
       "marka": "Baby Home",
@@ -193569,44 +191882,6 @@
       "id": "genel-boby-muzikli-yurutec-cocuk-yuruteci-yesil-beyaz"
     },
     {
-      "anahtar": "genel|pozart-ilk-arabam-ittirmeli-traktor-romorklu-isikli-muzikli-binbin-bingit-itt",
-      "ad": "POZART İlk Arabam İttirmeli Traktör Römorklu Işıklı Müzikli Binbin Bingit İtt...",
-      "marka": "POZART",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1894.14,
-          "url": "https://www.trendyol.com/pozart/ilk-arabam-ittirmeli-traktor-romorklu-isikli-muzikli-binbin-bingit-ittirmeli-araba-traktor-1-kalite-1-4yas-p-1205229523",
-          "baslik": "POZART İlk Arabam İttirmeli Traktör Römorklu Işıklı Müzikli Binbin Bingit İtt...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1963/prod/QC_ENRICHMENT/20260926/16/bd4bc305-48fa-3519-b4db-dc9c56551800/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3.7,
-          "yorum": 3
-        },
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1894.6,
-          "url": "https://www.trendyol.com/pozart/ilk-arabam-ittirmeli-traktor-romorklu-isikli-muzikli-binbin-bingit-ittirmeli-araba-traktor-1-kalite-1-4yas-p-1205229491",
-          "baslik": "POZART İlk Arabam İttirmeli Traktör Römorklu Işıklı Müzikli Binbin Bingit İtt...",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1964/prod/QC_PREP/20260926/15/f72a63f8-710f-3d83-aeff-c96ab182471d/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3.2,
-          "yorum": 5
-        }
-      ],
-      "en_ucuz": 1894.14,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1963/prod/QC_ENRICHMENT/20260926/16/bd4bc305-48fa-3519-b4db-dc9c56551800/1_org_zoom.jpg",
-      "id": "genel-pozart-ilk-arabam-ittirmeli-traktor-romorklu-isikli-muzikli-binbin-bingit-itt"
-    },
-    {
       "anahtar": "genel|fisher-price-fisher-price-turtle-activity-walker-push-walker-2-si-1-arada-jkd63",
       "ad": "Fisher Price Fisher-Price Turtle Activity Walker-Push Walker 2'si 1 Arada Jkd63",
       "marka": "Fisher",
@@ -193632,60 +191907,6 @@
       "en_ucuz": 1949,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1923/prod/QC_PREP/20260814/03/6bca8dce-bbaa-300f-9371-703cd023d068/1_org_zoom.jpg",
       "id": "genel-fisher-price-fisher-price-turtle-activity-walker-push-walker-2-si-1-arada-jkd63"
-    },
-    {
-      "anahtar": "genel|pilsan-07-539m-happy-ilk-adim-arabasi-mavi",
-      "ad": "PİLSAN 07 539M HAPPY İLK ADIM ARABASI MAVİ",
-      "marka": "PİLSAN",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1979.01,
-          "url": "https://www.trendyol.com/pilsan/07-539m-happy-ilk-adim-arabasi-mavi-p-51889201",
-          "baslik": "PİLSAN 07 539M HAPPY İLK ADIM ARABASI MAVİ",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1598/prod/QC/20241106/12/9df97f61-0f30-34f8-92a0-508efec959ec/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.4,
-          "yorum": 864
-        }
-      ],
-      "en_ucuz": 1979.01,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1598/prod/QC/20241106/12/9df97f61-0f30-34f8-92a0-508efec959ec/1_org_zoom.jpg",
-      "id": "genel-pilsan-07-539m-happy-ilk-adim-arabasi-mavi"
-    },
-    {
-      "anahtar": "genel|pilsan-07-539-happy-ilk-adim-arabasi-egitici-eglenceli",
-      "ad": "Pilsan 07-539 Happy Ilk Adım Arabası Eğitici Eğlenceli",
-      "marka": "Pilsan",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 1979.01,
-          "url": "https://www.trendyol.com/pilsan/pilsan-07-539-happy-ilk-adim-arabasi-egitici-eglenceli-p-380550166",
-          "baslik": "PİLSAN Pilsan 07-539 Happy Ilk Adım Arabası Eğitici Eğlenceli",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1434/product/media/images/prod/QC/20240711/18/d9140cc6-fde3-319e-a37d-1270c5e55514/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 5,
-          "yorum": 1
-        }
-      ],
-      "en_ucuz": 1979.01,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1434/product/media/images/prod/QC/20240711/18/d9140cc6-fde3-319e-a37d-1270c5e55514/1_org_zoom.jpg",
-      "id": "genel-pilsan-07-539-happy-ilk-adim-arabasi-egitici-eglenceli"
     },
     {
       "anahtar": "genel|sunny-baby-9227-duffy-yurutec-turkuaz",
@@ -193801,33 +192022,6 @@
       "en_ucuz": 2070,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1954/prod/QC_PREP/20260909/11/2e27fb32-559c-3271-8528-0823f0678a4f/1_org_zoom.jpg",
       "id": "genel-fisher-price-fisher-price-her-yerde-benimle-yurutec-kaplumbaga"
-    },
-    {
-      "anahtar": "genel|pilsan-happy-ilk-adim-arabasi",
-      "ad": "PİLSAN Happy Ilk Adım Arabası",
-      "marka": "PİLSAN",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 2078.01,
-          "url": "https://www.trendyol.com/pilsan/happy-ilk-adim-arabasi-p-163527847",
-          "baslik": "PİLSAN Happy Ilk Adım Arabası",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1239/product/media/images/prod/SPM/PIM/20240405/16/6cd1e4b0-6673-398c-8c3f-2b72cdc14fae/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 3.9,
-          "yorum": 79
-        }
-      ],
-      "en_ucuz": 2078.01,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1239/product/media/images/prod/SPM/PIM/20240405/16/6cd1e4b0-6673-398c-8c3f-2b72cdc14fae/1_org_zoom.jpg",
-      "id": "genel-pilsan-happy-ilk-adim-arabasi"
     },
     {
       "anahtar": "genel|baby2go-toodle-luks-yurutec",
@@ -194453,31 +192647,6 @@
       "id": "genel-modabebekler-test-edildi-onaylandi-3-kademeli-sallanmada-bile-devrilmeyen-ul"
     },
     {
-      "anahtar": "genel|baby-home-3in1-mama-sandalyesi-ilk-adim-araba-yurutec-bebek-yuruteci",
-      "ad": "Baby Home 3in1 Set Mama Sandalyesi İlk Adım Araba Yürüteç Bebek yürüteci",
-      "marka": "Baby Home",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "yurutec",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 3199,
-          "url": "https://www.trendyol.com/baby-home/3in1-set-mama-sandalyesi-ilk-adim-araba-yurutec-bebek-yuruteci-p-1213064065",
-          "baslik": "Baby Home 3in1 Set Mama Sandalyesi İlk Adım Araba Yürüteç Bebek yürüteci",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1975/prod/QC_PREP/20261009/21/dd0bcb53-dcd0-308c-b2a4-eeb37d43cff1/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true
-        }
-      ],
-      "en_ucuz": 3199,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1975/prod/QC_PREP/20261009/21/dd0bcb53-dcd0-308c-b2a4-eeb37d43cff1/1_org_zoom.jpg",
-      "id": "genel-baby-home-3in1-mama-sandalyesi-ilk-adim-araba-yurutec-bebek-yuruteci"
-    },
-    {
       "anahtar": "genel|kornali-oyuncakli-mama-tablali-zip-hoppala-yurutec-orumc",
       "ad": "Kornalı Oyuncaklı Mama Tablalı Zıp Zıp Hoppala Yürüteç & Örümc...",
       "marka": "Diğer",
@@ -194754,7 +192923,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -194781,7 +192950,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -194808,7 +192977,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -194873,7 +193042,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -194954,7 +193123,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195062,7 +193231,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195089,7 +193258,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195116,7 +193285,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195143,7 +193312,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195262,7 +193431,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195289,7 +193458,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195316,7 +193485,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195370,7 +193539,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195397,7 +193566,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195424,7 +193593,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195451,7 +193620,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195489,7 +193658,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195516,7 +193685,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -195649,7 +193818,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -196148,7 +194317,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -196175,7 +194344,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -196229,7 +194398,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -196256,7 +194425,7 @@
       "miktar": null,
       "birim": "",
       "adet": 1,
-      "kategori": "salincak",
+      "kategori": "besik",
       "teklifler": [
         {
           "magaza": "Trendyol",
@@ -207065,60 +205234,6 @@
       "en_ucuz": 37500,
       "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty2001/prod/QC_PREP/20261101/22/02238076-250f-3f1e-ba92-23a74621fbdf/1_org_zoom.jpg",
       "id": "genel-bebetu-mobilya-luks-kugu-besik"
-    },
-    {
-      "anahtar": "genel|moje-cok-amacli-reflu-yastigi-beyaz",
-      "ad": "Moje Çok Amaçlı Reflü Yastığı Beyaz",
-      "marka": "Moje",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-yatagi",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 655.5,
-          "url": "https://www.trendyol.com/moje/cok-amacli-reflu-yastigi-beyaz-p-6466789",
-          "baslik": "Moje Çok Amaçlı Reflü Yastığı Beyaz",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1506/product/media/images/prod/QC/20240827/12/3ba0de9d-40cd-3e63-8db4-0604e6925823/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 4.2,
-          "yorum": 4
-        }
-      ],
-      "en_ucuz": 655.5,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1506/product/media/images/prod/QC/20240827/12/3ba0de9d-40cd-3e63-8db4-0604e6925823/1_org_zoom.jpg",
-      "id": "genel-moje-cok-amacli-reflu-yastigi-beyaz"
-    },
-    {
-      "anahtar": "genel|moje-cok-amacli-reflu-yastigi-gri",
-      "ad": "Moje Çok Amaçlı Reflü Yastığı Gri",
-      "marka": "Moje",
-      "seri": "",
-      "numara": null,
-      "miktar": null,
-      "birim": "",
-      "adet": 1,
-      "kategori": "bebek-yatagi",
-      "teklifler": [
-        {
-          "magaza": "Trendyol",
-          "fiyat": 822.46,
-          "url": "https://www.trendyol.com/moje/cok-amacli-reflu-yastigi-gri-p-6466786",
-          "baslik": "Moje Çok Amaçlı Reflü Yastığı Gri",
-          "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1507/product/media/images/prod/QC/20240827/12/dfcc578a-a7f0-3209-a4fb-c2f035c96438/1_org_zoom.jpg",
-          "kargo_bedava": true,
-          "hizli": true,
-          "puan": 5,
-          "yorum": 2
-        }
-      ],
-      "en_ucuz": 822.46,
-      "resim": "https://cdn.dsmcdn.com/mnresize/400/-/ty1507/product/media/images/prod/QC/20240827/12/dfcc578a-a7f0-3209-a4fb-c2f035c96438/1_org_zoom.jpg",
-      "id": "genel-moje-cok-amacli-reflu-yastigi-gri"
     },
     {
       "anahtar": "genel|debdebe-10-cm-bebek-yatagi-besik-yatagi-park-yatak",
