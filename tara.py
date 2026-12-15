@@ -175,6 +175,15 @@ def _kart_bilgileri(html):
                 sat_ad = re.sub(r"\s+", " ", sat_ad).strip()[:60]
                 if sat_ad:
                     ek["satici"] = sat_ad
+            ad_json = x.get("name") or x.get("title")
+            if isinstance(ad_json, str) and len(ad_json.strip()) > 4:
+                mk = x.get("brand")
+                mk_ad = (mk.get("name") if isinstance(mk, dict) else mk) or ""
+                ad_temiz = re.sub(r"\s+", " ", ad_json).strip()
+                mk_temiz = re.sub(r"\s+", " ", str(mk_ad)).strip()
+                if mk_temiz and not ad_temiz.lower().startswith(mk_temiz.lower()):
+                    ad_temiz = f"{mk_temiz} {ad_temiz}"
+                ek["_tam_baslik"] = ad_temiz
             bilgi[no[1]] = ek
     return bilgi
 
@@ -197,7 +206,11 @@ def sayfa_ilanlari(html, temel):
     for il in ilanlar:
         no = re.search(r"-p-(\d+)", il["url"])
         if no and no[1] in ek:
-            il.update(ek[no[1]])
+            bil = dict(ek[no[1]])
+            tam = bil.pop("_tam_baslik", None)
+            if tam and (il["baslik"].endswith("...") or il["baslik"].endswith("…") or len(tam) > len(il["baslik"])):
+                il["baslik"] = tam
+            il.update(bil)
     return ilanlar
 
 
