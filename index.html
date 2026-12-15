@@ -710,17 +710,60 @@ function tiles(){
   if($('gunun'))$('gunun').hidden=!!w.length;
   if($('deals'))$('deals').hidden=!!w.length;
   if(!w.length){document.querySelectorAll('#groups .tiles[data-g]').forEach(el=>{if(!el.childElementCount)el.innerHTML=C.filter(c=>vis(c)&&anaOf(c)===el.dataset.g).sort(sira).map(tile).join('')});return}
-  const ARA_AYIR=[
-    {k:w=>w.includes('oto')&&w.some(x=>x.startsWith('koltuk')||x.startsWith('koltug')),i:w=>w.some(x=>x.includes('yukselt')||x.includes('booster')),dk:['oto-koltugu-yukseltici'],dr:/yukseltici|booster/},
-    {k:w=>w.includes('mama')&&w.some(x=>x.startsWith('sandalye')),i:w=>w.some(x=>/yukselt|oturag|oturak|minder/.test(x)),dk:['mama-sandalyesi-yukseltici'],dr:/yukseltici|mama oturag|sandalye ustu/},
-    {k:w=>w.some(x=>x.startsWith('biberon')),i:w=>w.some(x=>/temiz|firca|steril|isit|canta|termos|kurut|mama/.test(x)),dk:['biberon-temizleyici','sterilizator','mama-isitici','termal-canta']},
-    {k:w=>w.some(x=>x.startsWith('emzik')),i:w=>w.some(x=>/aski|zincir|kutu|klips/.test(x)),dk:['emzik-askisi']},
-    {k:w=>(w.includes('bebek')&&w.some(x=>x.startsWith('araba')))||w.some(x=>x.startsWith('puset')),i:w=>w.some(x=>/ortu|yagmur|canta|minder|kilif|sineklik/.test(x)),dk:['bebek-cantasi','bakim-ortusu','koruyucu-tekstil']},
-    {k:w=>w.some(x=>x.startsWith('deterjan')),i:w=>w.some(x=>/yumusat|leke/.test(x)),dk:['camasir-yumusatici','leke-cikarici']},
-    {k:w=>w.some(x=>x.startsWith('gogus'))&&w.some(x=>x.startsWith('pompa')),i:w=>w.some(x=>/ped|krem|poset/.test(x)),dk:['gogus-pedi','gogus-kremi']}
+  const qn=norm(q).trim().replace(/\s+/g,' ');
+  // Kategori adlari ve yaygin es anlamlilar (en uzun eslesme once denenir: or. "oto koltugu yukseltici" > "oto koltugu")
+  const KAT_ES=[
+    ['oto koltugu yukseltici',['oto-koltugu-yukseltici']],['oto koltuk yukseltici',['oto-koltugu-yukseltici']],['yukseltici',['oto-koltugu-yukseltici','mama-sandalyesi-yukseltici']],['booster',['oto-koltugu-yukseltici']],
+    ['oto koltugu',['oto-koltugu']],['oto koltuk',['oto-koltugu']],
+    ['mama sandalyesi yukseltici',['mama-sandalyesi-yukseltici']],['mama oturagi',['mama-sandalyesi-yukseltici']],['mama sandalyesi',['mama-sandalyesi']],['mama sandalye',['mama-sandalyesi']],
+    ['bebek arabasi',['puset']],['bebek araba',['puset']],['baston puset',['puset']],['travel sistem',['puset']],['puset',['puset']],
+    ['biberon temizleyici',['biberon-temizleyici']],['biberon isitici',['mama-isitici','sterilizator']],['biberon',['biberon']],
+    ['emzik askisi',['emzik-askisi']],['emzik zinciri',['emzik-askisi']],['emzik',['emzik']],
+    ['bebek bezi',['bebek-bezi']],['kulot bez',['bebek-bezi']],
+    ['islak mendil',['islak-mendil']],['islak havlu',['islak-mendil']],
+    ['bebek sampuani',['sampuan-banyo']],['sampuan',['sampuan-banyo']],
+    ['bebek deterjani',['bebek-deterjani']],['camasir deterjani',['bebek-deterjani']],['deterjan',['bebek-deterjani']],
+    ['camasir yumusatici',['camasir-yumusatici']],['yumusatici',['camasir-yumusatici']],
+    ['leke cikarici',['leke-cikarici']],
+    ['gogus pompasi',['gogus-pompasi']],['sut pompasi',['gogus-pompasi']],
+    ['gogus pedi',['gogus-pedi']],['gogus kremi',['gogus-kremi']],['gogus ucu kremi',['gogus-kremi']],
+    ['bebek sutu',['bebek-sutu']],['devam sutu',['devam-sutu','bebek-sutu']],
+    ['kavanoz mama',['kavanoz-mama']],['kasik mama',['kasik-mama']],['kasik mamasi',['kasik-mama']],
+    ['mama onlugu',['mama-onlugu']],['mama isitici',['mama-isitici']],
+    ['sterilizator',['sterilizator']],['buharli pisirici',['buharli-pisirici']],
+    ['alistirma bardagi',['alistirma-bardagi']],['suluk',['alistirma-bardagi']],
+    ['ana kucagi',['ana-kucagi']],['park yatak',['park-yatak']],['oyun parki',['park-yatak']],
+    ['portbebe',['portbebe-kanguru']],['kanguru',['portbebe-kanguru']],
+    ['yurutec',['yurutec']],['salincak',['salincak']],
+    ['bebek telsizi',['telsiz-kamera']],['bebek kamerasi',['telsiz-kamera']],['bebek monitoru',['telsiz-kamera']],['telsiz',['telsiz-kamera']],
+    ['ates olcer',['ates-olcer']],['termometre',['ates-olcer']],
+    ['burun aspiratoru',['burun-aspiratoru']],['buhar makinesi',['buhar-makinesi']],
+    ['gunes kremi',['gunes-kremi']],['pisik kremi',['bebek-krem-yag']],['bebek kremi',['bebek-krem-yag']],['bebek yagi',['bebek-krem-yag']],
+    ['bebek sabunu',['bebek-sabunu']],['bakim ortusu',['bakim-ortusu']],['alt acma',['bakim-ortusu']],
+    ['bebek cantasi',['bebek-cantasi']],['bakim cantasi',['bebek-cantasi']],['anne bebek cantasi',['bebek-cantasi']],
+    ['bebek besigi',['besik']],['anne yani besik',['besik']],['besik',['besik']],
+    ['bebek yatagi',['bebek-yatagi']],['nevresim',['nevresim']],['cibinlik',['cibinlik']],['oyun mati',['oyun-mati']],
+    ['dis fircasi',['dis-fircasi']],['dis macunu',['dis-macunu']],
+    ['emzirme onlugu',['emzirme-onlugu']],['emzirme minderi',['emzirme-minderi']]
   ];
-  const aktifAyir=ARA_AYIR.filter(a=>a.k(w)&&!a.i(w));
-  const r=araListe().filter(o=>w.every(x=>/^\d+\+?$/.test(x)?o.k.has(x):o.t.includes(x))&&aktifAyir.every(a=>!a.dk.includes(o.p.c.id)&&(!a.dr||!a.dr.test(o.t)))).map(o=>o.p);
+  for(const c of C){if(!vis(c))continue;const cn=norm(c.n).replace(/\s+/g,' ');if(cn.length>=4&&!KAT_ES.some(x=>x[0]===cn))KAT_ES.push([cn,[c.id]])}
+  KAT_ES.sort((a,b)=>b[0].length-a[0].length);
+  let esKat=null,kalanW=w;
+  for(const [ifade,kats] of KAT_ES){
+    const re=new RegExp('(?:^|\\s)'+ifade.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:$|\\s)');
+    if(re.test(qn)){
+      esKat=kats;
+      kalanW=qn.replace(re,' ').trim().split(/\s+/).filter(Boolean);
+      break;
+    }
+  }
+  const r=araListe().filter(o=>{
+    if(esKat){
+      if(!esKat.includes(o.p.c.id))return false;
+      return kalanW.every(x=>/^\d+\+?$/.test(x)?o.k.has(x):o.t.includes(x));
+    }
+    return w.every(x=>/^\d+\+?$/.test(x)?o.k.has(x):o.t.includes(x));
+  }).map(o=>o.p);
   const [pg,parca]=sayfaKes(r,sPg);sPg=pg;
   $('rc').textContent=r.length?`${r.length} ürün bulundu · en ucuzdan pahalıya`+(r.length>SAYFA?` · sayfa ${pg}/${Math.ceil(r.length/SAYFA)}`:''):'';
   $('rl').innerHTML=r.length?parca.map(p=>kartCiz(p,{link:p.id,baslik:p.baslik||p.name,alt:esc(p.c.n),favId:p.id})).join('')
