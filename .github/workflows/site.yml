@@ -2,8 +2,8 @@ name: Fiyatlari guncelle ve siteyi yayinla
 
 on:
   schedule:
-    - cron: "0 21 * * *" # Türkiye saatiyle gece 00:00 (fiyat + satıcı taraması)
-    - cron: "0 9 * * *"  # Türkiye saatiyle öğlen 12:00 (hızlı fiyat taraması)
+    - cron: "17 21 * * *" # Türkiye saatiyle gece 00:17 (fiyat + satıcı taraması; :00 yoğunluğundan kaçınır)
+    - cron: "17 9 * * *"  # Türkiye saatiyle öğlen 12:17 (fiyat + satıcı taraması)
   workflow_dispatch:         # Actions sekmesinden elle çalıştırmak için
   push:
     branches: [main]         # siteyi değiştirince hemen yayınla (fiyat taraması yapmadan)
@@ -45,7 +45,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 130
         env:
-          SATICI_SURE: ${{ github.event.schedule == '0 9 * * *' && '5400' || '7200' }}
+          SATICI_SURE: ${{ github.event.schedule == '17 9 * * *' && '5400' || '7200' }}
         run: python saticilar.py
 
       - name: Fiyatlari kaydet
@@ -53,14 +53,18 @@ jobs:
         run: |
           git config user.name "trendbaby-bot"
           git config user.email "bot@users.noreply.github.com"
-          [ -f fiyatlar.json ] && git add fiyatlar.json
-          [ -f saticilar.json ] && git add saticilar.json || true
-          [ -f gecmis.json ] && git add gecmis.json || true
-          [ -f sistem_raporu.json ] && git add sistem_raporu.json || true
-          [ -f okunamayan_sayfa.html ] && git add okunamayan_sayfa.html || true
+          mkdir -p /tmp/veri_out
+          for f in fiyatlar.json saticilar.json gecmis.json sistem_raporu.json okunamayan_sayfa.html; do
+            [ -f "$f" ] && cp "$f" /tmp/veri_out/
+          done
+          git fetch origin main
+          git checkout -B main origin/main
+          cp /tmp/veri_out/* . 2>/dev/null || true
+          for f in fiyatlar.json saticilar.json gecmis.json sistem_raporu.json okunamayan_sayfa.html; do
+            [ -f "$f" ] && git add "$f"
+          done
           git diff --cached --quiet || git commit -m "Fiyatlar guncellendi"
-          git pull --rebase -q origin main
-          git push
+          git push origin main
 
       - name: Fiyat bildirimlerini gonder
         if: github.event_name != 'push'
