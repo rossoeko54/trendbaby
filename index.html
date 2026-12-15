@@ -89,7 +89,10 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .kbtn:hover{border-color:var(--field);color:var(--field)}
 .kbtn[aria-pressed=true]{background:#eef2ff;border-color:var(--field);color:var(--field)}
 .paks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px}
-.paks .fav,.paks .kbtn,.paks .bildir{margin:0;min-height:42px}
+.paks .fav,.paks .kbtn,.paks .bildir,.paks .wa{margin:0;min-height:42px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border-radius:999px;border:1.5px solid #25d366;background:#ecfdf5;color:#128c7e;font:800 13.5px/1 Nunito,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .15s,color .15s}
+.wa:hover{background:#25d366;color:#fff}
+.wa svg{width:17px;height:17px;flex-shrink:0}
 /* Cimri/Akakce tarzi temiz yatay urun karti */
 .pcard{background:#fff;border:1px solid #e4e9f2;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px 18px;align-items:center;transition:box-shadow .15s,border-color .15s}
 .pcard:hover{border-color:#cbd5e1;box-shadow:0 4px 16px rgba(20,33,61,.07)}
@@ -1111,14 +1114,16 @@ function saticiSayfasi(p){
     <div class="list">${S.map((x,i)=>satSatiri(x,i,mn,p)).join('')}</div>
     ${bekliyor?'<p class="cnot" style="margin-top:12px">Diğer Trendyol satıcıları sıradaki taramada eklenecek.</p>':''}`;
 }
+const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.16 1.41z"/></svg>';
 function product(p){
   const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,3);
   const gh=gecmisBilgi(p.id,p.min);
   const ghHtml=gh?`<div class="ghist"><div class="gh"><span>Son ${GEC.gunler.length} gün · En düşük ${tl0(gh.mn)} ₺ · En yüksek ${tl0(gh.mx)} ₺</span>${gh.low?'<span class="low">Son dönemin en düşüğü</span>':''}</div>${gh.svg}</div>`:'';
   const yedek=o.map(x=>({ad:x.satAd||'',m:x.s,p:x.p,pu:0,yi:x.pu||0,yo:x.yo||0,kb:x.kb,url:x.url,t:x.t}));
+  const waUrl='https://wa.me/?text='+encodeURIComponent(`${p.baslik||p.name} – TrendBaby'de en ucuz ${tl0(p.min)} TL: ${KOK}${idYol(p.id)}`);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><div class="in">${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" referrerpolicy="no-referrer">`:''}
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
-    <h1>${esc(p.baslik||p.name)}</h1>${(()=>{const po=o.find(x=>x.pu>0);return po?`<div class="pmeta" style="margin:6px 0 4px"><span class="pstar" style="font-size:13px;padding:4px 10px"><b>★</b> ${pf(po.pu)}${po.yo?` <small>(${po.yo.toLocaleString('tr-TR')} değerlendirme)</small>`:''}</span></div>`:''})()}<div class="paks"><button type="button" class="fav" data-fav="${esc(p.id)}" aria-pressed="false"></button><button type="button" class="kbtn" data-kars="${esc(p.id)}" aria-pressed="${KARS.includes(p.id)}">${KARS.includes(p.id)?'✓ Karşılaştırmada':'Karşılaştır'}</button><button type="button" class="bildir" data-bildir="${esc(p.id)}">Fiyat farklı mı? Bildir</button>${p.bp?`<span class="bp" style="background:var(--tag)">${esc(p.bp.t)}</span>`:''}</div>${ghHtml}${p.sat?saticiSayfasi(p):`<p class="lead">${yedek.length>1?`${yedek.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'En ucuz Trendyol teklifi.'}</p>
+    <h1>${esc(p.baslik||p.name)}</h1>${(()=>{const po=o.find(x=>x.pu>0);return po?`<div class="pmeta" style="margin:6px 0 4px"><span class="pstar" style="font-size:13px;padding:4px 10px"><b>★</b> ${pf(po.pu)}${po.yo?` <small>(${po.yo.toLocaleString('tr-TR')} değerlendirme)</small>`:''}</span></div>`:''})()}<div class="paks"><button type="button" class="fav" data-fav="${esc(p.id)}" aria-pressed="false"></button><button type="button" class="kbtn" data-kars="${esc(p.id)}" aria-pressed="${KARS.includes(p.id)}">${KARS.includes(p.id)?'✓ Karşılaştırmada':'Karşılaştır'}</button><a class="wa" href="${esc(waUrl)}" target="_blank" rel="noopener">${WA_SVG}WhatsApp'ta paylaş</a><button type="button" class="bildir" data-bildir="${esc(p.id)}">Fiyat farklı mı? Bildir</button>${p.bp?`<span class="bp" style="background:var(--tag)">${esc(p.bp.t)}</span>`:''}</div>${ghHtml}${p.sat?saticiSayfasi(p):`<p class="lead">${yedek.length>1?`${yedek.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'En ucuz Trendyol teklifi.'}</p>
     <div class="sum${yedek[yedek.length-1].p>yedek[0].p?'':' iki'}"><div><span>En ucuz</span><b>${tl0(yedek[0].p)} ₺</b></div>${yedek[yedek.length-1].p>yedek[0].p?`<div><span>En pahalı</span><b>${tl0(yedek[yedek.length-1].p)} ₺</b></div><div><span>Fark</span><b>${tl0(yedek[yedek.length-1].p-yedek[0].p)} ₺</b></div>`:`<div><span>Satıcı</span><b>${yedek.length}</b></div>`}</div>
     <div class="list">${yedek.map((x,i)=>satSatiri(x,i,yedek[0].p,p)).join('')}</div>`}${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki en ucuz 3 alternatif</h2>
