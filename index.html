@@ -110,8 +110,7 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .pkars{border:1.5px solid #dbe2ee;background:#fff;color:var(--mut);font:700 12.5px/1 Nunito,sans-serif;border-radius:999px;padding:0 11px;min-height:34px;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .pkars:hover{border-color:#1d3a8a;color:#1d3a8a}
 .pkars[aria-pressed=true]{background:#eef2ff;border-color:#1d3a8a;color:#1d3a8a}
-.pstrip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 114px;gap:10px;align-items:stretch}
-.pstrip.tek{grid-template-columns:minmax(0,1fr) 128px}
+.pstrip{display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:10px;align-items:stretch}
 .pbox{border:1px solid #e6ebf2;border-radius:10px;padding:10px 12px;background:#fff;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-height:102px;transition:border-color .15s,box-shadow .15s}
 .pbox:hover{border-color:#93c5fd;box-shadow:0 2px 8px rgba(29,104,216,.08)}
 .pbag{display:inline-flex;align-items:center;gap:5px;color:#15803d;font:800 12.5px/1 Nunito,sans-serif;margin-bottom:2px}
@@ -136,8 +135,7 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
   .phd{grid-column:2;align-items:flex-start}
   .ptitle{font-size:15px}
   .pkars{display:none}
-  .pstrip,.pstrip.tek{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
-  .pstrip.tek{grid-template-columns:1fr}
+  .pstrip{grid-column:1/-1;grid-template-columns:1fr;gap:8px;margin-top:2px}
   .pbox{padding:9px 10px;min-height:90px}
   .pprc b{font-size:17px}
   .pprc small{font-size:12px}
@@ -784,19 +782,19 @@ function kartCiz(d,opts={}){
   const link=opts.link||d.link||d.id,baslik=opts.baslik||d.name,alt=opts.alt||'';
   const favId=opts.favId||(d.vars&&d.vars[0]?d.vars[0].id:d.id),onFav=!!favHarita()[favId],onK=KARS.includes(d.id);
   const {ilk2,toplam}=kartTeklifleri(d);
-  const kutu=(x,i)=>{
+  const enUcuz=ilk2[0];
+  const kutu=x=>{
     const href=x.url?esc(magazaUrl(x.url,x.ad||'Trendyol')):`#${link}`;
     const dis=x.url?' target="_blank" rel="sponsored noopener"':'';
     const satHtml=x.ad?`${sAv(x.ad)}<span>${esc(x.ad)}</span>`:'<span style="color:var(--mut)">Trendyol satıcısı</span>';
-    return`<a class="pbox${i===0?' enucuz':''}" href="${href}"${dis}>
-      <div>${i===0?`<span class="pbag">${BAG_SVG}En Ucuz</span>`:''}
+    return`<a class="pbox enucuz" href="${href}"${dis}>
+      <div><span class="pbag">${BAG_SVG}En Ucuz</span>
         <div class="pprc">${tlParca(x.p)}<i class="parr" aria-hidden="true">›</i></div>
         ${x.bpText?`<div class="punit">${esc(x.bpText)}</div>`:''}
-        ${i>0&&x.kb?'<div class="pkb">Kargo Bedava</div>':''}
+        ${x.kb?'<div class="pkb">Kargo Bedava</div>':''}
       </div>
       <div class="psat">${satHtml}</div></a>`;
   };
-  const ctaYazi=toplam>1?'fiyatı<br>incele':'ürünü<br>incele';
   return`<article class="pcard">
     <a class="pimg" href="#${link}" aria-label="${esc(baslik)}">${d.img?`<img src="${esc(d.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph" aria-hidden="true">${esc((d.b||baslik||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}</a>
     <div class="pbody">
@@ -807,9 +805,9 @@ function kartCiz(d,opts={}){
           <button type="button" class="pbell" data-fav="${esc(favId)}" aria-pressed="${onFav}" aria-label="${onFav?'Favorilerden çıkar':'Fiyat alarmı / Favorilere ekle'}" title="${onFav?'Favorilerde':'Fiyat alarmı / Favorilere ekle'}">${BELL_SVG}</button>
         </div>
       </div>
-      <div class="pstrip${ilk2.length<2?' tek':''}">
-        ${ilk2.map(kutu).join('')}
-        <a class="pcta" href="#${link}"><b>${toplam}</b><span>${ctaYazi}</span></a>
+      <div class="pstrip">
+        ${enUcuz?kutu(enUcuz):''}
+        <a class="pcta" href="#${link}">${toplam>1?`<b>${toplam}</b>`:''}<span>Satıcıları<br>gör</span></a>
       </div>
     </div>
   </article>`;
@@ -989,20 +987,20 @@ function aile(f){
 function satSatiri(x,i,mn,p){
   const ad=x.t||(p&&(p.baslik||p.name))||x.ad||'Ürün',img=x.img||(p&&p.img)||'',satVar=!!x.ad;
   return`<div class="row">
-      <div class="who">${img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc((x.ad||ad).charAt(0))}">`:`<span class="th ph" aria-hidden="true">${esc((x.ad||ad).charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}<div class="txt">${i===0?'<span class="best">En ucuz</span>':`<span class="best alt">${i}. Alternatif</span>`}<h3>${esc(ad)}</h3><span class="meta smeta">${satVar?`${sAv(x.ad)}<span>Satıcı: <b>${esc(x.ad)}</b></span>`:'<span>Satıcı adı sıradaki taramada güncellenecek</span>'}</span><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
+      <div class="who">${img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc((x.ad||ad).charAt(0))}">`:`<span class="th ph" aria-hidden="true">${esc((x.ad||ad).charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}<div class="txt">${i===0?'<span class="best">En ucuz</span>':`<span class="best alt">${i+1}. Satıcı</span>`}<h3>${esc(ad)}</h3><span class="meta smeta">${satVar?`${sAv(x.ad)}<span>Satıcı: <b>${esc(x.ad)}</b></span>`:'<span>Satıcı adı sıradaki taramada güncellenecek</span>'}</span><span class="rozet">${x.pu?`<span class="pu">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.yi?`<span class="pu">★ ${pf(x.yi)}${x.yo?` (${x.yo.toLocaleString('tr-TR')})`:''}</span>`:''}${x.kb?'<span class="kb">Kargo bedava</span>':''}</span></div></div>
       <div class="price"><span class="u">${tl0(x.p)} <small>₺</small></span></div>
       <div class="go"><span>${satVar?esc(x.ad):'Trendyol satıcısı'}</span>${x.url?`<a class="btn" href="${esc(magazaUrl(x.url,x.m||x.ad||'Trendyol'))}" target="_blank" rel="sponsored noopener">${ETIKET}Mağazaya git</a>`:''}</div></div>`;
 }
 function saticiSayfasi(p){
-  const S=p.sat.slice(0,4),mn=S[0].p,mx=S[S.length-1].p;
-  const bekliyor=S.length<4&&!p.offers.some(o=>o.s==='Trendyol'&&SAT[(o.url||'').split('?')[0]]);
-  return`<p class="lead">${S.length>1?`En ucuz teklif ve ${S.length-1} ucuz alternatif satıcı, fiyata göre sıralı.`:'En ucuz Trendyol satıcısı.'}</p>
-    <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tl0(mn)} ₺</b></div>${mx>mn?`<div><span>${S.length}. sıradaki</span><b>${tl0(mx)} ₺</b></div><div><span>Fark</span><b>${tl0(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
+  const S=p.sat,mn=S[0].p,mx=S[S.length-1].p;
+  const bekliyor=S.length<2&&!p.offers.some(o=>o.s==='Trendyol'&&SAT[(o.url||'').split('?')[0]]);
+  return`<p class="lead">${S.length>1?`${S.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'En ucuz Trendyol satıcısı.'}</p>
+    <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tl0(mn)} ₺</b></div>${mx>mn?`<div><span>En pahalı</span><b>${tl0(mx)} ₺</b></div><div><span>Fark</span><b>${tl0(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
     <div class="list">${S.map((x,i)=>satSatiri(x,i,mn,p)).join('')}</div>
     ${bekliyor?'<p class="cnot" style="margin-top:12px">Diğer Trendyol satıcıları sıradaki taramada eklenecek.</p>':''}`;
 }
 function product(p){
-  const c=p.c,o=p.offers.slice(0,4),others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,3);
+  const c=p.c,o=p.offers,others=prods(c).filter(x=>x!==p&&(!c.sz||x.s===p.s)).sort((x,y)=>x.min-y.min).slice(0,3);
   const gh=gecmisBilgi(p.id,p.min);
   const ghHtml=gh?`<div class="ghist"><div class="gh"><span>Son ${GEC.gunler.length} gün · En düşük ${tl0(gh.mn)} ₺ · En yüksek ${tl0(gh.mx)} ₺</span>${gh.low?'<span class="low">Son dönemin en düşüğü</span>':''}</div>${gh.svg}</div>`:'';
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><div class="in">${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" referrerpolicy="no-referrer">`:''}
