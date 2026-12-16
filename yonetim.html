@@ -467,13 +467,24 @@ async function spYukle(){
   if($('spAff'))$('spAff').value=spVeri.affTrendyol||'';
   spCiz();
 }
+async function spOtoGiris(){
+  await spFbYukle();
+  const mail='yonetim@trendbaby.com.tr';
+  if(spKul&&spKul.email===mail)return;
+  if(!SIF)throw new Error('Oturum süresi doldu, sayfayı yenileyip şifrenle tekrar giriş yap.');
+  const pw=SIF+'#TB2026';
+  try{
+    await firebase.auth().signInWithEmailAndPassword(mail,pw);
+  }catch(e){
+    const k=e&&e.code||'';
+    if(k==='auth/user-not-found'||k==='auth/invalid-credential'){
+      await firebase.auth().createUserWithEmailAndPassword(mail,pw);
+    }else throw e;
+  }
+}
 async function spKaydet(){
   try{
-    await spFbYukle();
-    if(!spKul){
-      const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
-      await firebase.auth().signInWithPopup(pr);
-    }
+    await spOtoGiris();
     await firebase.firestore().collection('ayarlar').doc('gelir').set({
       affTrendyol:spVeri.affTrendyol||'',
       urunler:spVeri.urunler||[],
@@ -483,9 +494,7 @@ async function spKaydet(){
     spCiz();
     return true;
   }catch(e){
-    const kod=e&&e.code||'';
-    if(kod==='permission-denied')spMsg('Yazma izni yok: Yönetici Google hesabınla (ekotubi54@gmail.com / trendbabycomtr@gmail.com) giriş yapmalısın.');
-    else spMsg('Kaydedilemedi: '+(e&&e.message||'Tekrar dene.'));
+    spMsg('Kaydedilemedi: '+(e&&e.message||'Tekrar dene.'));
     return false;
   }
 }
@@ -594,22 +603,16 @@ async function xmlYukle(){
 }
 async function xmlKaydet(){
   try{
-    await spFbYukle();
-    if(!spKul){
-      const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
-      await firebase.auth().signInWithPopup(pr);
-    }
+    await spOtoGiris();
     await firebase.firestore().collection('ayarlar').doc('xml_kaynaklar').set({
       kaynaklar:xmlListe,
       guncelleme:Date.now()
     });
-    xmlMsg('XML listesi kaydedildi! Bir sonraki taramada (veya şimdi Taramayı başlat dersen hemen) tüm ürünler çekilecek.',true);
+    xmlMsg('XML listesi kaydedildi! 30 dk içinde (veya şimdi çek dersen hemen) tüm ürünler güncellenecek.',true);
     xmlCiz();
     return true;
   }catch(e){
-    const kod=e&&e.code||'';
-    if(kod==='permission-denied')xmlMsg('Yazma izni yok: Yönetici Google hesabınla (ekotubi54@gmail.com / trendbabycomtr@gmail.com) giriş yapmalısın.');
-    else xmlMsg('Kaydedilemedi: '+(e&&e.message||'Tekrar dene.'));
+    xmlMsg('Kaydedilemedi: '+(e&&e.message||'Tekrar dene.'));
     return false;
   }
 }
