@@ -495,13 +495,16 @@ const prods=c=>Object.values(P).filter(p=>p.c===c);
 /* Aile: aynı ürünün farklı boyutları (Johnson's Bebek Şampuanı 200 ml / 500 ml) tek satırda toplanır. */
 const A={},M={};let SAT={},KR={},ARA=null,GEC={gunler:[],fiyat:{}},SPON=[],TAM=false,TAM_P=null;
 const mSlug=b=>'m-'+norm(b).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const guvenliUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u.trim())?u.trim():'';
 const AFF={trendyol:'',gratis:'',joker:''}; // Gelir ortaklığı şablonu: '{url}' veya '{url_enc}' (boşken doğrudan link)
 function magazaUrl(url,mag){
-  if(!url)return'';
+  const g=guvenliUrl(url);
+  if(!g)return'';
   const k=String(mag||'').toLocaleLowerCase('tr-TR');
-  const t=AFF[k]||(url.includes('trendyol.com')?AFF.trendyol:url.includes('gratis.com')?AFF.gratis:url.includes('joker.com.tr')?AFF.joker:'');
-  if(!t)return url;
-  return t.includes('{url_enc}')?t.replace('{url_enc}',encodeURIComponent(url)):t.includes('{url}')?t.replace('{url}',url):t+encodeURIComponent(url);
+  const t=AFF[k]||(g.includes('trendyol.com')?AFF.trendyol:g.includes('gratis.com')?AFF.gratis:g.includes('joker.com.tr')?AFF.joker:'');
+  if(!t||!/^https:\/\//i.test(t))return g;
+  const son=t.includes('{url_enc}')?t.replace('{url_enc}',encodeURIComponent(g)):t.includes('{url}')?t.replace('{url}',g):t+encodeURIComponent(g);
+  return guvenliUrl(son)||g;
 }
 function tlK(v){return v<10?v.toFixed(2).replace('.',','):v<100?v.toFixed(1).replace('.',','):Math.round(v).toLocaleString('tr-TR')}
 const BIRIM_KAT=new Set(['bebek-bezi','islak-mendil','temizleme-pamugu','bakim-ortusu','gogus-pedi','bebek-sutu','devam-sutu','kavanoz-mama','kasik-mama','ek-gida','bebek-biskuvisi','bebek-corbasi','bebek-icecek','sut-arttirici','sampuan-banyo','bebek-krem-yag','bebek-sabunu','bebek-deterjani','camasir-yumusatici','leke-cikarici','biberon-temizleyici','pudra-kolonya','dis-macunu','gunes-kremi','gogus-kremi','damla-serum-sprey']);
@@ -916,7 +919,7 @@ function kartCiz(d,opts={}){
 function sponFiltre(kid,w){
   const bg=new Date(Date.now()+10800000).toISOString().slice(0,10);
   return SPON.filter(u=>{
-    if(!u||u.aktif===false||!u.ad||!(u.fiyat>0)||!u.url)return false;
+    if(!u||u.aktif===false||!u.ad||!(u.fiyat>0)||!guvenliUrl(u.url))return false;
     if(u.bitis&&u.bitis<bg)return false;
     if(kid)return u.kategori===kid||(kid!=='anasayfa'&&u.kategori==='hepsi');
     if(w&&w.length){const t=norm(`${u.ad} ${u.magaza||''} ${u.kategori||''}`);return w.every(x=>t.includes(x))}
@@ -924,15 +927,17 @@ function sponFiltre(kid,w){
   });
 }
 function spKartCiz(u){
-  const href=esc(u.url),roz=esc(u.rozet||'Sponsorlu Ürün');
+  const gUrl=guvenliUrl(u.url),gRes=guvenliUrl(u.resim);
+  if(!gUrl)return'';
+  const href=esc(gUrl),roz=esc(u.rozet||'Sponsorlu Ürün');
   return`<article class="pcard spcard">
-    <a class="pimg" href="${href}" target="_blank" rel="sponsored noopener" aria-label="${esc(u.ad)}">${u.resim?`<img src="${esc(u.resim)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph" aria-hidden="true">${esc(u.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}</a>
+    <a class="pimg" href="${href}" target="_blank" rel="sponsored noopener noreferrer" aria-label="${esc(u.ad)}">${gRes?`<img src="${esc(gRes)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph" aria-hidden="true">${esc(u.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}</a>
     <div class="pbody">
       <div class="phd">
-        <div class="ptw"><div style="margin-bottom:3px"><span class="spbadge">★ ${roz}</span></div><a class="ptitle" href="${href}" target="_blank" rel="sponsored noopener">${esc(u.ad)}</a></div>
+        <div class="ptw"><div style="margin-bottom:3px"><span class="spbadge">★ ${roz}</span></div><a class="ptitle" href="${href}" target="_blank" rel="sponsored noopener noreferrer">${esc(u.ad)}</a></div>
       </div>
       <div class="pstrip">
-        <a class="pbox enucuz" href="${href}" target="_blank" rel="sponsored noopener">
+        <a class="pbox enucuz" href="${href}" target="_blank" rel="sponsored noopener noreferrer">
           <div><span class="pbag" style="color:#92400e">${roz}</span>
             <div class="pprc">${tlParca(u.fiyat)}<i class="parr" aria-hidden="true">›</i></div>
             ${u.birim?`<div class="punit">${esc(u.birim)}</div>`:''}
@@ -940,7 +945,7 @@ function spKartCiz(u){
           </div>
           <div class="psat">${u.magaza?`${sAv(u.magaza)}<span>${esc(u.magaza)}</span>`:'<span>Mağaza</span>'}</div>
         </a>
-        <a class="pcta" href="${href}" target="_blank" rel="sponsored noopener"><span>Mağazaya git ›</span></a>
+        <a class="pcta" href="${href}" target="_blank" rel="sponsored noopener noreferrer"><span>Mağazaya git ›</span></a>
       </div>
     </div>
   </article>`;
@@ -1557,6 +1562,7 @@ async function epostaIslem(e){
   const sf2=($('lsifre2')&&$('lsifre2').value||'');
   const ad=($('lad')&&$('lad').value||'').trim();
   if(!ep||!ep.includes('@')){lmsg('Geçerli bir e-posta adresi gir.');return}
+  if(LMOD==='kayit'&&/@trendbaby\.com\.tr$/i.test(ep)){lmsg('Bu e-posta alan adı sistem hesapları için ayrılmıştır.');return}
   if(sf.length<6){lmsg('Şifre en az 6 karakter olmalı.');return}
   if(LMOD==='kayit'&&sf!==sf2){lmsg('Şifreler birbiriyle eşleşmiyor.');return}
   const btn=$('lsub');if(btn)btn.disabled=true;
@@ -1721,7 +1727,7 @@ function sponsorYukle(){
   ]).then(([j,oto])=>{
       if(!j||!j.fields)return;
       const aff=fsCoz(j.fields.affTrendyol),ur=fsCoz(j.fields.urunler);
-      if(typeof aff==='string'&&aff.trim())AFF.trendyol=aff.trim();
+      if(typeof aff==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(aff.trim()))AFF.trendyol=aff.trim();
       if(Array.isArray(ur)){
         const otoMap=(oto&&typeof oto==='object')?oto:{};
         SPON=ur.map(u=>{

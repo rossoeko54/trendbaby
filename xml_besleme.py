@@ -8,8 +8,11 @@ anlaşmalı firmaların XML ürün linklerini okur, Türk e-ticaret XML biçimle
 stokta olan giyim dışı bebek ürünlerini TrendBaby kategorilerine eşler.
 """
 import datetime as dt
+import ipaddress
 import json
 import re
+import socket
+import urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -23,6 +26,61 @@ YEREL_XML = KLASOR / "xml_kaynaklar.json"
 FS_XML_URL = "https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/xml_kaynaklar"
 FS_GELIR_URL = "https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/gelir"
 MIN_FIYAT = 10
+MAX_XML_BAYT = 25 * 1024 * 1024  # 25 MB üst sınır (DoS koruması)
+
+
+def _guvenli_url_mi(url):
+    """SSRF koruması: yalnızca kamuya açık https:// (veya http://) adreslere izin verir; iç ağ ve yerel IP'leri engeller."""
+    try:
+        p = urllib.parse.urlparse(str(url or "").strip())
+    except Exception:
+        return False
+    if p.scheme not in ("https", "http") or not p.hostname:
+        return False
+    host = p.hostname.lower().strip(".")
+    if host in ("localhost", "ip6-localhost") or host.endswith((".local", ".internal", ".localhost")):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+        return not (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_reserved or ip.is_unspecified)
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
+        for info in infos:
+            ip = ipaddress.ip_address(info[4][0])
+            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_reserved or ip.is_unspecified:
+                return False
+    except Exception:
+        return False
+    return True
+
+
+def _guvenli_get(oturum, url, timeout=45):
+    """SSRF ve boyut sınırı kontrollü HTTP GET."""
+    if not _guvenli_url_mi(url):
+        raise ValueError("Güvensiz veya yerel ağ adresi engellendi")
+    r = oturum.get(url, timeout=timeout, stream=True, allow_redirects=True)
+    if r.url and r.url != url and not _guvenli_url_mi(r.url):
+        r.close()
+        raise ValueError("Yönlendirilen adres yerel ağ olduğu için engellendi")
+    cl = r.headers.get("Content-Length")
+    if cl and cl.isdigit() and int(cl) > MAX_XML_BAYT:
+        r.close()
+        raise ValueError(f"Dosya boyutu sınırı aşıldı (> {MAX_XML_BAYT // (1024*1024)} MB)")
+    parcalar, toplam = [], 0
+    for chunk in r.iter_content(chunk_size=65536):
+        if not chunk:
+            continue
+        toplam += len(chunk)
+        if toplam > MAX_XML_BAYT:
+            r.close()
+            raise ValueError(f"Dosya boyutu sınırı aşıldı (> {MAX_XML_BAYT // (1024*1024)} MB)")
+        parcalar.append(chunk)
+    r.close()
+    ham = b"".join(parcalar)
+    enc = r.encoding or "utf-8"
+    return r.status_code, r.url or url, r.headers, ham.decode(enc, errors="replace")
 
 # Giyim ürünlerini kesin olarak dışla
 GIYIM_RE = re.compile(
@@ -149,6 +207,10 @@ def _metin_bul(el, adlar):
 def xml_ayristir(xml_metin, magaza, sponsorlu=True):
     """Herhangi bir standart e-ticaret XML'inden ürün ilanları çıkarır."""
     temiz = xml_metin.lstrip("\ufeff \t\r\n")
+    # XXE / Billion Laughs entity genişletme saldırılarını reddet
+    if re.search(r"<!\s*ENTITY\b", temiz[:8192], re.I):
+        print(f"  ✗ {magaza} XML reddedildi (güvensiz ENTITY tanımı)")
+        return []
     try:
         kok = ET.fromstring(temiz)
     except ET.ParseError as hata:
@@ -430,12 +492,11 @@ def sponsorlu_urunleri_tara(kategoriler):
         if bitis and bitis < bugun:
             continue
         try:
-            resp = oturum.get(url, timeout=25, allow_redirects=True)
-            if resp.status_code != 200:
-                print(f"  ✗ Sponsorlu ürün okunamadı ({resp.status_code}): {url}")
+            durum, son_url, _hdr, govde = _guvenli_get(oturum, url, timeout=25)
+            if durum != 200:
+                print(f"  ✗ Sponsorlu ürün okunamadı ({durum}): {url}")
                 continue
-            resp.encoding = resp.encoding or "utf-8"
-            ilanlar = sayfa_ayristir(resp.text, resp.url or url, magaza=str(u.get("magaza") or "").strip(), sponsorlu=True, filtrele=False)
+            ilanlar = sayfa_ayristir(govde, son_url, magaza=str(u.get("magaza") or "").strip(), sponsorlu=True, filtrele=False)
             if not ilanlar:
                 print(f"  ✗ Sponsorlu ürün bilgisi çıkarılamadı: {url}")
                 continue
@@ -478,18 +539,17 @@ def tum_xml_tara(kategoriler):
         sponsorlu = k.get("sponsorlu") is not False
         print(f"Kaynak okunuyor: {magaza} ({url})")
         try:
-            r = oturum.get(url, timeout=45)
-            if r.status_code != 200:
-                rapor.append({"magaza": magaza, "url": url, "durum": f"HTTP {r.status_code}", "urun": 0})
-                print(f"  ✗ {magaza}: HTTP {r.status_code}")
+            durum, son_url, hdr, govde = _guvenli_get(oturum, url, timeout=45)
+            if durum != 200:
+                rapor.append({"magaza": magaza, "url": url, "durum": f"HTTP {durum}", "urun": 0})
+                print(f"  ✗ {magaza}: HTTP {durum}")
                 continue
-            r.encoding = r.encoding or "utf-8"
-            ct = (r.headers.get("Content-Type") or "").lower()
-            bas = r.text.lstrip("\ufeff \t\r\n")[:200].lower()
+            ct = (hdr.get("Content-Type") or "").lower()
+            bas = govde.lstrip("\ufeff \t\r\n")[:200].lower()
             if "text/html" in ct or bas.startswith(("<!doctype html", "<html")):
-                ilanlar = sayfa_ayristir(r.text, url, magaza, sponsorlu=sponsorlu)
+                ilanlar = sayfa_ayristir(govde, son_url, magaza, sponsorlu=sponsorlu)
             else:
-                ilanlar = xml_ayristir(r.text, magaza, sponsorlu=sponsorlu)
+                ilanlar = xml_ayristir(govde, magaza, sponsorlu=sponsorlu)
             eklenen = 0
             for il in ilanlar:
                 kid = kategori_esle(il, kategoriler, sabit_kat)

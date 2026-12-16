@@ -211,6 +211,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guvenliUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u.trim())?u.trim():'';
 const say=n=>Number(n||0).toLocaleString('tr-TR');
 const tl=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:0})+' ₺';
 const tarih=s=>{const d=new Date(s);return isNaN(d)?'—':d.toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})};
@@ -528,8 +529,9 @@ function spCiz(){
     const fiy=(oto&&oto.fiyat)||u.fiyat||0;
     const kat=u.kategori&&u.kategori!=='otomatik'?u.kategori:((oto&&oto.kategori)||'otomatik');
     const stokYok=oto&&oto.stok_var===false;
+    const gHref=guvenliUrl(u.url);
     return`<tr>
-      <td><b>${esc(ad)}</b><small>${esc(mag)} · <span class="rozet r-run">${esc(u.rozet||'Sponsorlu Ürün')}</span>${stokYok?' · <span class="rozet r-err">Stokta yok</span>':''}${u.bitis?' · Bitiş: '+esc(u.bitis):''}</small><small><a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(String(u.url||'').slice(0,55))}</a></small></td>
+      <td><b>${esc(ad)}</b><small>${esc(mag)} · <span class="rozet r-run">${esc(u.rozet||'Sponsorlu Ürün')}</span>${stokYok?' · <span class="rozet r-err">Stokta yok</span>':''}${u.bitis?' · Bitiş: '+esc(u.bitis):''}</small><small>${gHref?`<a href="${esc(gHref)}" target="_blank" rel="noopener noreferrer">${esc(gHref.slice(0,55))}</a>`:esc(String(u.url||'').slice(0,55))}</small></td>
       <td>${esc(spKatMap[kat]||kat)}</td>
       <td>${fiy>0?`<b>${tl(fiy)}</b>`:'<span class="mut">Bekliyor</span>'}</td>
       <td><button type="button" class="sp-btn ${u.aktif!==false?'dur':'pas'}" data-sptog="${i}">${u.aktif!==false?'Aktif':'Pasif'}</button></td>
@@ -538,7 +540,9 @@ function spCiz(){
   }).join('');
 }
 $('spAffKaydet').addEventListener('click',async()=>{
-  spVeri.affTrendyol=($('spAff').value||'').trim();
+  const v=($('spAff').value||'').trim();
+  if(v&&!/^https:\/\/[^\s"'<>]+$/i.test(v)){spMsg('Affiliate şablonu https:// ile başlamalı.');return}
+  spVeri.affTrendyol=v;
   await spKaydet();
 });
 $('spYedek').addEventListener('click',()=>{
@@ -555,8 +559,8 @@ function domaindenAd(u){
 $('xmlUrl').addEventListener('change',e=>{if(!$('xmlAd').value.trim()){const a=domaindenAd(e.target.value);if(a)$('xmlAd').value=a}});
 $('spForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const url=$('spUrl').value.trim();
-  if(!url.startsWith('http')){spMsg('Geçerli bir ürün linki (https://...) yapıştır.');return}
+  const url=guvenliUrl($('spUrl').value);
+  if(!url){spMsg('Geçerli bir https:// ürün linki yapıştır.');return}
   const temizUrl=url.split('?')[0];
   const eslesen=spTumUrun.find(u=>(u.teklifler||[]).some(t=>t.url&&(t.url===url||t.url.split('?')[0]===temizUrl)));
   const katSec=$('spKat').value||'otomatik';
@@ -625,8 +629,9 @@ function xmlCiz(){
     const rp=rapMap[x.url];
     const doldu=x.bitis&&x.bitis<bg;
     const rapHtml=rp?(rp.durum==='ok'?`<span class="rozet r-ok">${say(rp.urun)} ürün</span>`:`<span class="rozet r-err">${esc(rp.durum)}</span>`):'<span class="mut">Bekliyor</span>';
+    const gHref=guvenliUrl(x.url);
     return`<tr>
-      <td><b>${esc(x.magaza)}</b>${x.sponsorlu!==false?' <span class="rozet r-run">Sponsorlu Mağaza</span>':''}${x.bitis?`<small>Bitiş: ${esc(x.bitis)}${doldu?' (süresi doldu)':''}</small>`:''}<small><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(String(x.url||'').slice(0,58))}</a></small></td>
+      <td><b>${esc(x.magaza)}</b>${x.sponsorlu!==false?' <span class="rozet r-run">Sponsorlu Mağaza</span>':''}${x.bitis?`<small>Bitiş: ${esc(x.bitis)}${doldu?' (süresi doldu)':''}</small>`:''}<small>${gHref?`<a href="${esc(gHref)}" target="_blank" rel="noopener noreferrer">${esc(gHref.slice(0,58))}</a>`:esc(String(x.url||'').slice(0,58))}</small></td>
       <td>${esc(x.kategori==='otomatik'?'Otomatik':(spKatMap[x.kategori]||x.kategori))}</td>
       <td>${rapHtml}</td>
       <td><button type="button" class="sp-btn ${x.aktif!==false&&!doldu?'dur':'pas'}" data-xtog="${i}">${doldu?'Süresi doldu':(x.aktif!==false?'Aktif':'Pasif')}</button></td>
@@ -636,8 +641,8 @@ function xmlCiz(){
 }
 $('xmlForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const magaza=$('xmlAd').value.trim(),url=$('xmlUrl').value.trim();
-  if(!magaza||!url.startsWith('http')){xmlMsg('Firma adı ve geçerli XML linki (https://...) zorunlu.');return}
+  const magaza=$('xmlAd').value.trim(),url=guvenliUrl($('xmlUrl').value);
+  if(!magaza||!url){xmlMsg('Firma adı ve geçerli https:// XML linki zorunlu.');return}
   if(xmlListe.some(x=>x.url===url)){xmlMsg('Bu XML linki zaten listede ekli.');return}
   xmlListe.unshift({
     id:'xml-'+Date.now(),
