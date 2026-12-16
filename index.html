@@ -864,17 +864,17 @@ function kartTeklifleri(d){
   if(d.vars&&d.vars.length){
     for(const v of d.vars){
       const vKb=!!(v.offers&&v.offers.some(o=>o.kb)),[vyi,vyo]=yBul(v.offers);
-      const ls=v.sat&&v.sat.length?v.sat:v.offers.map(o=>({p:o.p,ad:o.satAd||(o.xml?o.s:''),url:o.url,kb:o.kb,pu:0,spon:o.spon}));
+      const ls=v.sat&&v.sat.length?v.sat:v.offers.map(o=>({p:o.p,ad:o.satAd||(o.xml?o.s:''),url:o.url,kb:o.kb,pu:0,spon:o.xml||o.spon}));
       toplam+=ls.length;
       for(const x of ls){
-        if(tekler.length<6)ekle(x.p,x.ad||'',x.url||'',!!(x.kb||vKb),x.pu||0,x.yi||vyi,x.yo||vyo,birimMetin(v.bp,x.p,v),x.spon);
+        if(tekler.length<6)ekle(x.p,x.ad||'',x.url||'',!!(x.kb||vKb),x.pu||0,x.yi||vyi,x.yo||vyo,birimMetin(v.bp,x.p,v),x.xml||x.spon);
       }
     }
   }else{
     const [dyi,dyo]=yBul(d.offers);
-    const ls=d.sat&&d.sat.length?d.sat:d.offers.map(o=>({p:o.p,ad:o.satAd||(o.xml?o.s:''),url:o.url,kb:o.kb,pu:0,spon:o.spon}));
+    const ls=d.sat&&d.sat.length?d.sat:d.offers.map(o=>({p:o.p,ad:o.satAd||(o.xml?o.s:''),url:o.url,kb:o.kb,pu:0,spon:o.xml||o.spon}));
     toplam=ls.length;
-    for(const x of ls)ekle(x.p,x.ad||'',x.url||'',!!x.kb,x.pu||0,x.yi||dyi,x.yo||dyo,birimMetin(d.bp,x.p,d),x.spon);
+    for(const x of ls)ekle(x.p,x.ad||'',x.url||'',!!x.kb,x.pu||0,x.yi||dyi,x.yo||dyo,birimMetin(d.bp,x.p,d),x.xml||x.spon);
   }
   tekler.sort((a,b)=>a.p-b.p);
   return{ilk2:tekler.slice(0,2),toplam:Math.max(toplam,tekler.length,1)};
@@ -887,7 +887,7 @@ function kartCiz(d,opts={}){
   const kutu=x=>{
     const href=x.url?esc(magazaUrl(x.url,x.ad||'Trendyol')):`#${link}`;
     const dis=x.url?' target="_blank" rel="sponsored noopener"':'';
-    const satHtml=x.ad?`${sAv(x.ad)}<span>${esc(x.ad)}</span>${x.spon?'<span class="spbadge" style="margin-left:auto">★ Sponsorlu</span>':''}`:'<span style="color:var(--mut)">Trendyol satıcısı</span>';
+    const satHtml=x.ad?`${sAv(x.ad)}<span>${esc(x.ad)}</span>${x.spon?'<span class="spbadge" style="margin-left:auto">★ Sponsorlu Mağaza</span>':''}`:'<span style="color:var(--mut)">Trendyol satıcısı</span>';
     return`<a class="pbox enucuz" href="${href}"${dis}>
       <div><span class="pbag">${BAG_SVG}En Ucuz</span>
         <div class="pprc">${tlParca(x.p)}<i class="parr" aria-hidden="true">›</i></div>
@@ -924,7 +924,7 @@ function sponFiltre(kid,w){
   });
 }
 function spKartCiz(u){
-  const href=esc(u.url),roz=esc(u.rozet||'Sponsorlu');
+  const href=esc(u.url),roz=esc(u.rozet||'Sponsorlu Ürün');
   return`<article class="pcard spcard">
     <a class="pimg" href="${href}" target="_blank" rel="sponsored noopener" aria-label="${esc(u.ad)}">${u.resim?`<img src="${esc(u.resim)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph" aria-hidden="true">${esc(u.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span>`}</a>
     <div class="pbody">
@@ -1139,7 +1139,7 @@ function satSatiri(x,i,mn,p){
   const dis=x.url?' target="_blank" rel="sponsored noopener"':'';
   return`<article class="scard${i===0?' enucuz':''}">
     <div class="sc-who">
-      <div class="sc-top">${i===0?`<span class="pbag" style="margin:0">${BAG_SVG}En Ucuz</span>`:'<span class="sc-sira">Satıcı</span>'}${x.spon?'<span class="spbadge" style="margin-left:6px">★ Sponsorlu</span>':''}</div>
+      <div class="sc-top">${i===0?`<span class="pbag" style="margin:0">${BAG_SVG}En Ucuz</span>`:'<span class="sc-sira">Satıcı</span>'}${x.xml||x.spon?'<span class="spbadge" style="margin-left:6px">★ Sponsorlu Mağaza</span>':''}</div>
       <div class="sc-ad">${satVar?`${sAv(x.ad)}<span>${esc(x.ad)}</span>`:'<span style="color:var(--mut);font-weight:700">Satıcı adı sıradaki taramada güncellenecek</span>'}</div>
       ${x.t&&p&&x.t!==(p.baslik||p.name)?`<div class="sc-ilan">${esc(x.t)}</div>`:''}
       ${x.pu||x.kb?`<div class="pmeta">${x.pu?`<span class="pscore">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.kb?'<span class="pkb">Kargo Bedava</span>':''}</div>`:''}

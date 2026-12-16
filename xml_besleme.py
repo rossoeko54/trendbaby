@@ -145,7 +145,7 @@ def _metin_bul(el, adlar):
     return ""
 
 
-def xml_ayristir(xml_metin, magaza, sponsorlu=False):
+def xml_ayristir(xml_metin, magaza, sponsorlu=True):
     """Herhangi bir standart e-ticaret XML'inden ürün ilanları çıkarır."""
     temiz = xml_metin.lstrip("\ufeff \t\r\n")
     try:
@@ -307,7 +307,7 @@ def tum_xml_tara(kategoriler):
         magaza = str(k["magaza"]).strip()
         url = str(k["url"]).strip()
         sabit_kat = str(k.get("kategori") or "otomatik").strip()
-        sponsorlu = bool(k.get("sponsorlu"))
+        sponsorlu = k.get("sponsorlu") is not False
         print(f"XML okunuyor: {magaza} ({url})")
         try:
             r = oturum.get(url, timeout=45)
