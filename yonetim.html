@@ -160,6 +160,28 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
     <table id="sptab"><thead><tr><th>Sponsorlu Ürün</th><th>Kategori</th><th>Fiyat</th><th>Durum</th><th>İşlem</th></tr></thead><tbody><tr><td colspan="5" class="mut">Yükleniyor…</td></tr></tbody></table>
   </div>
 </div>
+
+<h2>Anlaşmalı Mağaza XML Feed Yönetimi</h2>
+<div class="sp-kutu" style="background:#f8fbff;border-color:#93c5fd">
+  <p class="mut" style="margin-bottom:10px">Aylık anlaşma yaptığın firmaların <b>XML ürün feed linklerini</b> buraya istediğin kadar ekleyebilirsin. Bot her taramada (6 saatte bir) bu XML'leri otomatik okuyup stokta olan giyim dışı bebek ürünlerini güncel fiyatlarıyla siteye ekler; anlaşma bitiş tarihi dolduğunda otomatik durdurur.</p>
+  <form id="xmlForm">
+    <div class="sp-grid">
+      <label>Firma / Mağaza Adı<input id="xmlAd" type="text" required placeholder="Örn. BebeMarkt, AnneBebekDunyasi"></label>
+      <label>Hedef Kategori<select id="xmlKat"></select></label>
+      <label class="sp-tam">XML Feed Linki (Google Merchant, Ticimax, IdeaSoft, T-Soft, Cimri/Akakçe uyumlu)<input id="xmlUrl" type="url" required placeholder="https://firma.com/xml/google-merchant.xml"></label>
+      <label>Anlaşma Bitiş Tarihi (isteğe bağlı)<input id="xmlBitis" type="date"></label>
+      <label style="display:flex;align-items:center;gap:8px;align-self:end;min-height:40px;cursor:pointer"><input type="checkbox" id="xmlSpon" style="width:18px;height:18px"> <span>Anlaşmalı / Sponsorlu rozetli göster</span></label>
+    </div>
+    <div class="sp-bar">
+      <button type="submit" class="sp-btn" id="xmlEkleBtn">+ XML Kaynağı Ekle &amp; Kaydet</button>
+      <button type="button" class="csvbtn" id="xmlYedek">xml_kaynaklar.json İndir</button>
+    </div>
+    <p id="xmlMsg" class="sp-msg" aria-live="polite"></p>
+  </form>
+  <div class="kutu tbl urun" style="margin-top:12px;background:#fff">
+    <table id="xmltab"><thead><tr><th>Firma &amp; XML Linki</th><th>Kategori</th><th>Son Tarama</th><th>Durum</th><th>İşlem</th></tr></thead><tbody><tr><td colspan="5" class="mut">Yükleniyor…</td></tr></tbody></table>
+  </div>
+</div>
 </div>
 
 <h2>Sistem sağlığı</h2>
@@ -384,6 +406,7 @@ function baslat(){
     if(r){
       const dk=Math.max(1,Math.round((r.sure_sn||0)/60)),hataTop=Object.values(r.hatalar||{}).reduce((a,b)=>a+b,0);
       const kor=(r.korunan_kategoriler||[]).length;
+      xmlSonRapor=Array.isArray(r.xml_kaynaklar)?r.xml_kaynaklar:[];xmlCiz();
       $('saglik').innerHTML=`<div class="kartlar">
         <div class="kart"><span>Son tarama süresi</span><b>${dk} dk</b><small>${r.guncelleme?tarih(r.guncelleme):'—'}</small></div>
         <div class="kart"><span>Çapraz eşleşen</span><b>${say(r.capraz_eslesen||0)}</b><small>çoklu mağaza ürünü</small></div>
@@ -405,12 +428,14 @@ function baslat(){
     }).join('');
   });
   spYukle();
+  xmlYukle();
 }
 
 /* ---- Gelir & Sponsorlu Ürün Yönetimi (Firebase Firestore ayarlar/gelir) ---- */
 const FB={apiKey:'AIzaSyAtPX3K7qzkFeJwS14t9MLPn6Q8W_vP6IY',authDomain:'trendbaby-4999a.firebaseapp.com',projectId:'trendbaby-4999a',appId:'1:590387673550:web:e176dd47629a8cf303139f'};
 const FS_REST='https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/gelir';
-let spFb=null,spKul=null,spVeri={affTrendyol:'',urunler:[]},spKatMap={},spTumUrun=[];
+const FS_XML_REST='https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/xml_kaynaklar';
+let spFb=null,spKul=null,spVeri={affTrendyol:'',urunler:[]},spKatMap={},spTumUrun=[],xmlListe=[],xmlSonRapor=[];
 
 function spMsg(t,ok){const m=$('spMsg');if(m){m.textContent=t;m.style.color=ok?'#11643a':'#b42318'}}
 function fsVal(v){
@@ -487,6 +512,11 @@ function spKatalogHazirla(urunler,kats){
     opts.push([k.kategori,ad]);
   }
   sel.innerHTML=opts.map(([v,ad])=>`<option value="${esc(v)}">${esc(ad)}</option>`).join('');
+  const xsel=$('xmlKat');
+  if(xsel){
+    const xopts=[['otomatik','Otomatik kategori eşleştir (önerilen)'],...kats.map(k=>[k.kategori,ADLAR[k.kategori]||k.ad||k.kategori])];
+    xsel.innerHTML=xopts.map(([v,ad])=>`<option value="${esc(v)}">${esc(ad)}</option>`).join('');
+  }
 }
 function spCiz(){
   const tb=$('sptab')&&$('sptab').tBodies[0];if(!tb)return;
@@ -559,6 +589,88 @@ $('sptab').addEventListener('click',async e=>{
   if(t){const i=+t.dataset.sptog;if(spVeri.urunler[i]){spVeri.urunler[i].aktif=spVeri.urunler[i].aktif===false;await spKaydet()}return}
   const s=e.target.closest('[data-spsil]');
   if(s){const i=+s.dataset.spsil;if(spVeri.urunler[i]&&confirm('Bu sponsorlu ürünü silmek istiyor musun?')){spVeri.urunler.splice(i,1);await spKaydet()}}
+});
+
+/* ---- Çoklu XML Feed Yönetimi (Firestore ayarlar/xml_kaynaklar) ---- */
+function xmlMsg(t,ok){const m=$('xmlMsg');if(m){m.textContent=t;m.style.color=ok?'#11643a':'#b42318'}}
+async function xmlYukle(){
+  try{
+    const r=await fetch(FS_XML_REST,{cache:'no-store'});
+    if(r.ok){
+      const j=await r.json(),f=j.fields||{};
+      xmlListe=Array.isArray(fsVal(f.kaynaklar))?fsVal(f.kaynaklar):[];
+    }else{
+      const y=await al('/xml_kaynaklar.json');
+      if(y)xmlListe=Array.isArray(y.kaynaklar)?y.kaynaklar:(Array.isArray(y)?y:[]);
+    }
+  }catch(e){}
+  xmlCiz();
+}
+async function xmlKaydet(){
+  try{
+    await spFbYukle();
+    if(!spKul){
+      const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+      await firebase.auth().signInWithPopup(pr);
+    }
+    await firebase.firestore().collection('ayarlar').doc('xml_kaynaklar').set({
+      kaynaklar:xmlListe,
+      guncelleme:Date.now()
+    });
+    xmlMsg('XML listesi kaydedildi! Bir sonraki taramada (veya şimdi Taramayı başlat dersen hemen) tüm ürünler çekilecek.',true);
+    xmlCiz();
+    return true;
+  }catch(e){
+    const kod=e&&e.code||'';
+    if(kod==='permission-denied')xmlMsg('Yazma izni yok: Yönetici Google hesabınla (ekotubi54@gmail.com / trendbabycomtr@gmail.com) giriş yapmalısın.');
+    else xmlMsg('Kaydedilemedi: '+(e&&e.message||'Tekrar dene.'));
+    return false;
+  }
+}
+function xmlCiz(){
+  const tb=$('xmltab')&&$('xmltab').tBodies[0];if(!tb)return;
+  if(!xmlListe.length){tb.innerHTML='<tr><td colspan="5" class="mut">Henüz anlaşmalı XML linki eklenmedi.</td></tr>';return}
+  const rapMap=Object.fromEntries(xmlSonRapor.map(x=>[x.url,x]));
+  const bg=bugunTR();
+  tb.innerHTML=xmlListe.map((x,i)=>{
+    const rp=rapMap[x.url];
+    const doldu=x.bitis&&x.bitis<bg;
+    const rapHtml=rp?(rp.durum==='ok'?`<span class="rozet r-ok">${say(rp.urun)} ürün</span>`:`<span class="rozet r-err">${esc(rp.durum)}</span>`):'<span class="mut">Bekliyor</span>';
+    return`<tr>
+      <td><b>${esc(x.magaza)}</b>${x.sponsorlu?' <span class="rozet r-run">Sponsorlu</span>':''}${x.bitis?`<small>Bitiş: ${esc(x.bitis)}${doldu?' (süresi doldu)':''}</small>`:''}<small><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(String(x.url||'').slice(0,58))}</a></small></td>
+      <td>${esc(x.kategori==='otomatik'?'Otomatik':(spKatMap[x.kategori]||x.kategori))}</td>
+      <td>${rapHtml}</td>
+      <td><button type="button" class="sp-btn ${x.aktif!==false&&!doldu?'dur':'pas'}" data-xtog="${i}">${doldu?'Süresi doldu':(x.aktif!==false?'Aktif':'Pasif')}</button></td>
+      <td><button type="button" class="sp-btn sil" data-xsil="${i}">Sil</button></td>
+    </tr>`;
+  }).join('');
+}
+$('xmlForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const magaza=$('xmlAd').value.trim(),url=$('xmlUrl').value.trim();
+  if(!magaza||!url.startsWith('http')){xmlMsg('Firma adı ve geçerli XML linki (https://...) zorunlu.');return}
+  if(xmlListe.some(x=>x.url===url)){xmlMsg('Bu XML linki zaten listede ekli.');return}
+  xmlListe.unshift({
+    id:'xml-'+Date.now(),
+    magaza,
+    url,
+    kategori:$('xmlKat').value||'otomatik',
+    bitis:$('xmlBitis').value||'',
+    sponsorlu:$('xmlSpon').checked,
+    aktif:true
+  });
+  if(await xmlKaydet()){$('xmlForm').reset()}
+});
+$('xmlYedek').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({kaynaklar:xmlListe},null,2)],{type:'application/json'}));
+  a.download='xml_kaynaklar.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$('xmltab').addEventListener('click',async e=>{
+  const t=e.target.closest('[data-xtog]');
+  if(t){const i=+t.dataset.xtog;if(xmlListe[i]){xmlListe[i].aktif=xmlListe[i].aktif===false;await xmlKaydet()}return}
+  const s=e.target.closest('[data-xsil]');
+  if(s){const i=+s.dataset.xsil;if(xmlListe[i]&&confirm('Bu XML kaynağını silmek istiyor musun?')){xmlListe.splice(i,1);await xmlKaydet()}}
 });
 </script>
 </body>

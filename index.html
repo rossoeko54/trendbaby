@@ -574,8 +574,13 @@ function saticiBul(offers){
   let enYi=0,enYo=0;
   for(const o of offers){if((o.pu||0)>0&&((o.yo||0)>=enYo||!enYi)){enYi=o.pu;enYo=o.yo||0}}
   for(const o of offers){
-    const e=o.s==='Trendyol'?SAT[(o.url||'').split('?')[0]]:null;
     const yi=o.pu||enYi,yo=o.pu?(o.yo||0):enYo;
+    if(o.xml){
+      const satAd=(o.satAd||o.s||'Anlaşmalı Mağaza').slice(0,60);
+      ekle('x:'+satAd.toLocaleLowerCase('tr-TR')+'|'+(o.url||''),{ad:satAd,m:o.s||satAd,p:o.p,pu:0,yi,yo,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||'',xml:true,spon:!!o.spon});
+      continue;
+    }
+    const e=o.s==='Trendyol'?SAT[(o.url||'').split('?')[0]]:null;
     if(e&&Array.isArray(e.saticilar)&&e.saticilar.length){
       for(const x of e.saticilar){
         if(!x||typeof x.ad!=='string'||!(x.fiyat>=10))continue;
@@ -849,27 +854,27 @@ function birimMetin(bp,fiyat,v){
 function kartTeklifleri(d){
   // Aile (kategori listesi) veya tek urun icin en ucuz teklif ve toplam sayi
   const tekler=[],gor=new Set();
-  const ekle=(p,ad,url,kb,pu,yi,yo,bpText)=>{
+  const ekle=(p,ad,url,kb,pu,yi,yo,bpText,spon)=>{
     const k=(ad?ad.toLocaleLowerCase('tr-TR'):'')+'|'+Math.round(p*100);
     if(gor.has(k))return;gor.add(k);
-    tekler.push({p,ad,url,kb,pu,yi,yo,bpText});
+    tekler.push({p,ad,url,kb,pu,yi,yo,bpText,spon:!!spon});
   };
   const yBul=offs=>{let yi=0,yo=0;for(const o of (offs||[])){if((o.pu||0)>0&&((o.yo||0)>=yo||!yi)){yi=o.pu;yo=o.yo||0}}return[yi,yo]};
   let toplam=0;
   if(d.vars&&d.vars.length){
     for(const v of d.vars){
       const vKb=!!(v.offers&&v.offers.some(o=>o.kb)),[vyi,vyo]=yBul(v.offers);
-      const ls=v.sat&&v.sat.length?v.sat:v.offers.map(o=>({p:o.p,ad:o.satAd||'',url:o.url,kb:o.kb,pu:0}));
+      const ls=v.sat&&v.sat.length?v.sat:v.offers.map(o=>({p:o.p,ad:o.satAd||(o.xml?o.s:''),url:o.url,kb:o.kb,pu:0,spon:o.spon}));
       toplam+=ls.length;
       for(const x of ls){
-        if(tekler.length<6)ekle(x.p,x.ad||'',x.url||'',!!(x.kb||vKb),x.pu||0,x.yi||vyi,x.yo||vyo,birimMetin(v.bp,x.p,v));
+        if(tekler.length<6)ekle(x.p,x.ad||'',x.url||'',!!(x.kb||vKb),x.pu||0,x.yi||vyi,x.yo||vyo,birimMetin(v.bp,x.p,v),x.spon);
       }
     }
   }else{
     const [dyi,dyo]=yBul(d.offers);
-    const ls=d.sat&&d.sat.length?d.sat:d.offers.map(o=>({p:o.p,ad:o.satAd||'',url:o.url,kb:o.kb,pu:0}));
+    const ls=d.sat&&d.sat.length?d.sat:d.offers.map(o=>({p:o.p,ad:o.satAd||(o.xml?o.s:''),url:o.url,kb:o.kb,pu:0,spon:o.spon}));
     toplam=ls.length;
-    for(const x of ls)ekle(x.p,x.ad||'',x.url||'',!!x.kb,x.pu||0,x.yi||dyi,x.yo||dyo,birimMetin(d.bp,x.p,d));
+    for(const x of ls)ekle(x.p,x.ad||'',x.url||'',!!x.kb,x.pu||0,x.yi||dyi,x.yo||dyo,birimMetin(d.bp,x.p,d),x.spon);
   }
   tekler.sort((a,b)=>a.p-b.p);
   return{ilk2:tekler.slice(0,2),toplam:Math.max(toplam,tekler.length,1)};
@@ -882,7 +887,7 @@ function kartCiz(d,opts={}){
   const kutu=x=>{
     const href=x.url?esc(magazaUrl(x.url,x.ad||'Trendyol')):`#${link}`;
     const dis=x.url?' target="_blank" rel="sponsored noopener"':'';
-    const satHtml=x.ad?`${sAv(x.ad)}<span>${esc(x.ad)}</span>`:'<span style="color:var(--mut)">Trendyol satıcısı</span>';
+    const satHtml=x.ad?`${sAv(x.ad)}<span>${esc(x.ad)}</span>${x.spon?'<span class="spbadge" style="margin-left:auto">★ Sponsorlu</span>':''}`:'<span style="color:var(--mut)">Trendyol satıcısı</span>';
     return`<a class="pbox enucuz" href="${href}"${dis}>
       <div><span class="pbag">${BAG_SVG}En Ucuz</span>
         <div class="pprc">${tlParca(x.p)}<i class="parr" aria-hidden="true">›</i></div>
@@ -1134,7 +1139,7 @@ function satSatiri(x,i,mn,p){
   const dis=x.url?' target="_blank" rel="sponsored noopener"':'';
   return`<article class="scard${i===0?' enucuz':''}">
     <div class="sc-who">
-      <div class="sc-top">${i===0?`<span class="pbag" style="margin:0">${BAG_SVG}En Ucuz</span>`:'<span class="sc-sira">Satıcı</span>'}</div>
+      <div class="sc-top">${i===0?`<span class="pbag" style="margin:0">${BAG_SVG}En Ucuz</span>`:'<span class="sc-sira">Satıcı</span>'}${x.spon?'<span class="spbadge" style="margin-left:6px">★ Sponsorlu</span>':''}</div>
       <div class="sc-ad">${satVar?`${sAv(x.ad)}<span>${esc(x.ad)}</span>`:'<span style="color:var(--mut);font-weight:700">Satıcı adı sıradaki taramada güncellenecek</span>'}</div>
       ${x.t&&p&&x.t!==(p.baslik||p.name)?`<div class="sc-ilan">${esc(x.t)}</div>`:''}
       ${x.pu||x.kb?`<div class="pmeta">${x.pu?`<span class="pscore">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.kb?'<span class="pkb">Kargo Bedava</span>':''}</div>`:''}
@@ -1148,8 +1153,8 @@ function satSatiri(x,i,mn,p){
 }
 function saticiSayfasi(p){
   const S=p.sat,mn=S[0].p,mx=S[S.length-1].p;
-  const bekliyor=S.length<2&&!p.offers.some(o=>o.s==='Trendyol'&&SAT[(o.url||'').split('?')[0]]);
-  return`<p class="lead">${S.length>1?`${S.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'En ucuz Trendyol satıcısı.'}</p>
+  const bekliyor=S.length<2&&p.offers.some(o=>o.s==='Trendyol'&&!o.xml)&&!p.offers.some(o=>o.s==='Trendyol'&&SAT[(o.url||'').split('?')[0]]);
+  return`<p class="lead">${S.length>1?`${S.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:(S[0].xml?`${esc(S[0].ad||'Anlaşmalı mağaza')} teklifi.`:'En ucuz Trendyol satıcısı.')}</p>
     <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tl0(mn)} ₺</b></div>${mx>mn?`<div><span>En pahalı</span><b>${tl0(mx)} ₺</b></div><div><span>Fark</span><b>${tl0(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
     <div class="list">${S.map((x,i)=>satSatiri(x,i,mn,p)).join('')}</div>
     ${bekliyor?'<p class="cnot" style="margin-top:12px">Diğer Trendyol satıcıları sıradaki taramada eklenecek.</p>':''}`;
@@ -1447,7 +1452,7 @@ function yukle(d){
     const bez=kid==='bebek-bezi';
     for(const u of list){
       const id='p-'+String(u.id||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
-      const gor=new Set(),offers=u.teklifler.filter(t=>(t.magaza||'Trendyol')==='Trendyol').map(t=>({s:String(t.magaza||'Trendyol'),satAd:typeof t.satici==='string'?t.satici.trim():'',p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&!(t.url&&SAT[t.url.split('?')[0]]&&SAT[t.url.split('?')[0]].tukendi)&&uygunMu(t.t||u.ad||'',t.p,kid)&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
+      const gor=new Set(),offers=u.teklifler.filter(t=>(t.magaza||'Trendyol')==='Trendyol'||t.xml===true).map(t=>({s:String(t.magaza||'Trendyol'),satAd:typeof t.satici==='string'?t.satici.trim():'',p:+t.fiyat,t:String(t.baslik||''),kb:t.kargo_bedava===true,xml:t.xml===true,spon:t.sponsorlu===true,pu:typeof t.puan==='number'&&t.puan>0&&t.puan<=5?t.puan:0,yo:Number.isInteger(t.yorum)?t.yorum:0,img:/^https:\/\/[^\s"<>]+$/.test(t.resim||'')?t.resim:'',url:/^https:\/\/[^\s"<>]+$/.test(t.url||'')?t.url:''})).filter(t=>t.p>0&&!(t.url&&SAT[t.url.split('?')[0]]&&SAT[t.url.split('?')[0]].tukendi)&&uygunMu(t.t||u.ad||'',t.p,kid)&&!(t.url&&gor.has(t.url))&&(gor.add(t.url),true)).sort((x,y)=>x.p-y.p);
       const img=[u.resim,...offers.map(o=>o.img)].find(x=>/^https:\/\/[^\s"<>]+$/.test(x||''))||'';
       if(!offers.length||!img)continue;   // resmi olmayan ürün listelenmez
       u.ad=String(u.ad||'').replace(/\\(['"])/g,'$1');

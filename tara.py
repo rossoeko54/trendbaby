@@ -26,6 +26,7 @@ from bs4 import BeautifulSoup
 
 import katalog
 import magazalar
+import xml_besleme
 from fiyat_bot import BEKLEME, oturum, robots_izin, simdi, fiyat_cevir
 
 KLASOR = Path(__file__).resolve().parent
@@ -341,11 +342,20 @@ def main():
         except (OSError, ValueError):
             eski_kat = {}
 
+    xml_kat, xml_rapor = {}, []
+    try:
+        xml_kat, xml_rapor = xml_besleme.tum_xml_tara(kategoriler)
+    except Exception as hata:
+        print(f"XML besleme hatası: {hata}")
+
     tum, ozet, korunan = [], [], []
     for kat in kategoriler:
         kid = kat["kategori"]
         print(f"\n{kat['ad']}")
         ilanlar = kategori_tara(kat)
+        if kid in xml_kat:
+            ilanlar += xml_kat[kid]
+            print(f"  anlaşmalı XML: +{len(xml_kat[kid])} ilan")
         urunler, ayrilamayan = katalog.birlestir(ilanlar, kat["grup"], kid)
         eski = eski_kat.get(kid) or []
         if len(eski) >= 10 and (len(urunler) < 5 or len(urunler) < len(eski) * 0.25):
@@ -378,6 +388,7 @@ def main():
         "toplam_urun": len(tum),
         "capraz_eslesen": capraz,
         "magazalar": magaza_say,
+        "xml_kaynaklar": xml_rapor,
         "korunan_kategoriler": korunan,
         "hatalar": dict(magazalar.HATA_SAYAC),
     }
