@@ -163,7 +163,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 
 <h2>Anlaşmalı Mağaza XML Feed Yönetimi</h2>
 <div class="sp-kutu" style="background:#f8fbff;border-color:#93c5fd">
-  <p class="mut" style="margin-bottom:10px">Aylık anlaşma yaptığın firmaların <b>XML ürün feed linklerini</b> buraya istediğin kadar ekleyebilirsin. Bot her taramada (6 saatte bir) bu XML'leri otomatik okuyup stokta olan giyim dışı bebek ürünlerini güncel fiyatlarıyla siteye ekler; anlaşma bitiş tarihi dolduğunda otomatik durdurur.</p>
+  <p class="mut" style="margin-bottom:10px">Aylık anlaşma yaptığın firmaların <b>XML ürün feed linklerini</b> buraya istediğin kadar ekleyebilirsin. Sistem <b>yalnızca anne &amp; bebek ürünlerini</b> süzer (giyim, yetişkin, evcil hayvan vb. otomatik elenir), ürünleri 70 kategoriye <b>otomatik yerleştirir</b> ve <b>30 dakikada bir</b> stok ile fiyat değişikliklerini otomatik takip eder; anlaşma bitiş tarihi dolduğunda ürünleri otomatik kaldırır.</p>
   <form id="xmlForm">
     <div class="sp-grid">
       <label>Firma / Mağaza Adı<input id="xmlAd" type="text" required placeholder="Örn. BebeMarkt, AnneBebekDunyasi"></label>
@@ -174,6 +174,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
     </div>
     <div class="sp-bar">
       <button type="submit" class="sp-btn" id="xmlEkleBtn">+ XML Kaynağı Ekle &amp; Kaydet</button>
+      <a class="csvbtn" href="https://github.com/rossoeko54/trendbaby/actions/workflows/xml-takip.yml" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">XML'leri Şimdi Çek ↗</a>
       <button type="button" class="csvbtn" id="xmlYedek">xml_kaynaklar.json İndir</button>
     </div>
     <p id="xmlMsg" class="sp-msg" aria-live="polite"></p>

@@ -231,7 +231,7 @@ def birlestir(ilanlar, grup, kategori):
         u = urunler.setdefault(p["anahtar"], {**p, "kategori": kategori, "teklifler": []})
         if il.get("url") and any(t.get("url") == il["url"] for t in u["teklifler"]):
             continue  # aynı ilan birden fazla sayfada çıktıysa bir kez say
-        u["teklifler"].append({k: il[k] for k in ("magaza", "fiyat", "url", "baslik", "resim", "kargo_bedava", "hizli", "puan", "yorum", "satici", "xml", "sponsorlu") if il.get(k)})
+        u["teklifler"].append({k: il[k] for k in ("magaza", "fiyat", "url", "baslik", "resim", "kargo_bedava", "hizli", "puan", "yorum", "satici", "xml", "sponsorlu", "stok") if il.get(k)})
     liste = list(urunler.values())
     if grup == "genel":
         liste = _capraz_birlestir(liste)

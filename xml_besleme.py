@@ -31,6 +31,46 @@ GIYIM_RE = re.compile(
     re.I,
 )
 
+# Anne & bebek dışı (evcil hayvan, yetişkin kozmetik, elektronik, oto aksesuar vb.) ürünleri kesin dışla
+DISLA_GENEL_RE = re.compile(
+    r"\b(kedi|kopek|köpek|evcil|petshop|kus yemi|kuş yemi|akvaryum|kedi kumu|"
+    r"parfum|parfüm|deodorant|ruj|fondoten|fondöten|maskara|rimel|far paleti|oje|sac boyasi|saç boyası|"
+    r"tiras|tıraş|epilasyon|agda|ağda|prezervatif|yetiskin hasta bezi|yetişkin hasta bezi|mesane pedi|"
+    r"cep telefonu|akilli saat|akıllı saat|laptop|notebook|televizyon|buzdolabi|buzdolabı|"
+    r"camasir makinesi|çamaşır makinesi|bulasik makinesi|bulaşık makinesi|supurge|süpürge|"
+    r"oto kilif|oto kılıf|arac lastik|araç lastik|motor yagi|motor yağı|sigara|tütün|tutun|alkol)\b",
+    re.I,
+)
+
+# Anne & bebek sinyali (genel kelimeli kategorilerde zorunlu doğrulama)
+ANNE_BEBEK_RE = re.compile(
+    r"\b(bebek|baby|anne|emzirme|hamile|lohusa|yenidogan|yenidoğan|cocuk|çocuk|kids|junior|"
+    r"biberon|emzik|puset|besik|beşik|kanguru|ana kucagi|ana kucağı|mama sandalyesi|bebek bezi|"
+    r"kulot bez|külot bez|devam sutu|devam sütü|kavanoz mama|sut pompasi|süt pompası|"
+    r"gogus pedi|göğüs pedi|gogus ucu|göğüs ucu|lanolin|pisik|pişik|alt acma|alt açma|"
+    r"sterilizator|sterilizatör|burun aspiratoru|burun aspiratörü|dis kasiyici|diş kaşıyıcı|"
+    r"alistirma bardagi|alıştırma bardağı|oyun halisi|oyun halısı|yurutec|yürüteç|park yatak|"
+    r"oto koltugu|oto koltuğu|yukseltici|yükseltici|lazimlik|lazımlık|"
+    r"prima|pampers|molfix|sleepy|baby turco|goon|huggies|canbebe|minies|"
+    r"aptamil|sma|bebelac|hipp|evolvia|hero baby|humana|golden goat|similac|milupa|"
+    r"philips avent|avent|chicco|wee baby|lansinoh|mustela|sebamed baby|dalin|unibaby|uni baby|"
+    r"bubchen|bübchen|sudocrem|bepanthol baby|joie|cybex|maxi cosi|kraft|elele|prego|kikkaboo|"
+    r"besafe|britax|nuk|mamajoo|tommee tippee|dr brown|medela|kiwy|babyjem|sevi bebe|mordesign|oioi)\b",
+    re.I,
+)
+
+# Kendi anahtar kelimeleri doğası gereği zaten anne-bebek olan kategoriler
+SADECE_BEBEK_KAT = {
+    "bebek-bezi", "bebek-sutu", "devam-sutu", "kavanoz-mama", "ek-gidalar",
+    "biberon", "emzik", "emzirme-pompasi", "gogus-pedi", "gogus-kremi",
+    "emzirme-yastigi", "emzirme-onlugu", "sut-saklama", "sterilizator",
+    "alistirma-bardagi", "dis-kasiyici", "burun-aspiratoru", "pisik-kremi",
+    "puset", "oto-koltugu", "oto-koltugu-yukseltici", "mama-sandalyesi",
+    "mama-sandalyesi-yukseltici", "besik", "park-yatak", "ana-kucagi",
+    "kanguru", "yurutec", "oyun-halisi", "alt-acma", "bebek-telsizi",
+    "bebek-arabasi-aksesuar", "lazimlik", "tuvalet-egitimi",
+}
+
 
 def _fs_coz(v):
     if not isinstance(v, dict):
@@ -126,13 +166,17 @@ def xml_ayristir(xml_metin, magaza, sponsorlu=False):
         if url in gorulen:
             continue
 
-        # Stok kontrolü
+        # Stok kontrolü (stokta olmayan veya 0 adet olanları anında çıkar)
         stok_txt = _metin_bul(el, ("availability", "stok", "stock", "stokadedi", "quantity", "stockamount")).lower()
+        stok_sayi = None
         if stok_txt:
-            if any(x in stok_txt for x in ("out of stock", "out_of_stock", "outofstock", "yok", "tukendi", "tükendi", "false")):
+            if any(x in stok_txt for x in ("out of stock", "out_of_stock", "outofstock", "yok", "tukendi", "tükendi", "false", "pasif")):
                 continue
-            if re.fullmatch(r"0+(?:[.,]0+)?", stok_txt):
-                continue
+            m_st = re.fullmatch(r"(-?\d+)(?:[.,]\d+)?", stok_txt.strip())
+            if m_st:
+                stok_sayi = int(m_st.group(1))
+                if stok_sayi <= 0:
+                    continue
 
         # İndirimli fiyat öncelikli
         fiyat_ham = (
@@ -157,7 +201,8 @@ def xml_ayristir(xml_metin, magaza, sponsorlu=False):
                     if kargo_txt:
                         break
 
-        if GIYIM_RE.search(f"{ad} {kat_ham}"):
+        tam_metin = f"{ad} {kat_ham}"
+        if GIYIM_RE.search(tam_metin) or DISLA_GENEL_RE.search(tam_metin):
             continue
 
         gorulen.add(url)
@@ -169,6 +214,8 @@ def xml_ayristir(xml_metin, magaza, sponsorlu=False):
             "xml": True,
             "_kat_ham": kat_ham,
         }
+        if stok_sayi is not None:
+            il["stok"] = stok_sayi
         if sponsorlu:
             il["sponsorlu"] = True
         if resim and resim.startswith("https://"):
@@ -180,11 +227,38 @@ def xml_ayristir(xml_metin, magaza, sponsorlu=False):
     return ilanlar
 
 
+def anne_bebek_mi(metin):
+    """Metnin anne & bebek ürünü olup olmadığını doğrular."""
+    return bool(ANNE_BEBEK_RE.search(metin))
+
+
+_GENEL_KELIME = {"bebek", "baby", "cocuk", "anne", "ve", "ile", "icin", "urun", "urunleri"}
+
+
+def _kok_kelimeler(metin):
+    """Kategori adından ayırt edici ürün tipi kelimelerini ve temel köklerini çıkarır."""
+    ham = [w for w in re.split(r"[^a-z0-9]+", katalog.katla(metin)) if len(w) >= 3 and w not in _GENEL_KELIME]
+    sonuc = []
+    for w in ham:
+        sonuc.append(w)
+        # Türkçe iyelik/çoğul eklerini sadeleştir (deterjani -> deterjan, sampuani -> sampuan, bezleri -> bez)
+        for ek in ("lari", "leri", "lar", "ler", "si", "su", "yi", "yu", "ni", "nu", "i", "u"):
+            if len(w) > len(ek) + 3 and w.endswith(ek):
+                sonuc.append(w[:-len(ek)])
+                break
+    return list(dict.fromkeys(sonuc))
+
+
 def kategori_esle(il, kategoriler, sabit_kat=""):
-    """İlanı sabit kategoriye veya kategoriler.json kurallarına göre en uygun kategoriye eşler."""
+    """İlanı yalnızca anne & bebek ürünü ise en uygun kategoriye otomatik yerleştirir."""
+    ham = f"{il.get('baslik', '')} {il.get('_kat_ham', '')}"
+    if GIYIM_RE.search(ham) or DISLA_GENEL_RE.search(ham):
+        return None
+    if not anne_bebek_mi(ham):
+        return None
     if sabit_kat and sabit_kat != "otomatik":
         return sabit_kat
-    metin = " " + katalog.katla(f"{il.get('baslik', '')} {il.get('_kat_ham', '')}") + " "
+    metin = " " + katalog.katla(ham) + " "
     en_iyi, en_skor = None, 0
     for kat in kategoriler:
         kid = kat.get("kategori") or ""
@@ -197,18 +271,21 @@ def kategori_esle(il, kategoriler, sabit_kat=""):
         gerekli = kat.get("gerekli") or []
         if gerekli and not any(katalog.katla(w) in metin for w in gerekli):
             continue
-        # Kategori adı ve anahtar kelimelere göre skor
-        ad_kelime = [w for w in katalog.katla(kat.get("ad") or "").split() if len(w) >= 3 and w not in ("bebek", "ve", "ile")]
+
+        # Kategori adından ayırt edici ürün tipi kelimeleri (en az 1 tanesi mutlaka geçmeli)
+        kat_ad = f"{kat.get('ad') or ''} {kat.get('site_ad') or ''}"
+        tip_kelimeler = _kok_kelimeler(kat_ad)
+        tip_eslesen = [w for w in tip_kelimeler if w in metin]
+        ozgun_gerekli = [w for w in gerekli if katalog.katla(w) not in _GENEL_KELIME and katalog.katla(w) in metin]
+        if not tip_eslesen and not ozgun_gerekli:
+            continue
+
         skor = 0
         kat_tam = katalog.katla(kat.get("ad") or "")
         if kat_tam and kat_tam in metin:
-            skor += 10
-        for w in ad_kelime:
-            if w in metin:
-                skor += 3
-        for w in gerekli:
-            if katalog.katla(w) in metin:
-                skor += 4
+            skor += 12
+        skor += len(set(tip_eslesen)) * 6
+        skor += len(set(ozgun_gerekli)) * 4
         if skor > en_skor:
             en_skor = skor
             en_iyi = kid

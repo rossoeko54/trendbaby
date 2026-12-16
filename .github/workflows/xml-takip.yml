@@ -1,0 +1,49 @@
+name: XML stok ve fiyat takibi
+
+on:
+  schedule:
+    - cron: "*/30 * * * *" # Her 30 dakikada bir anlaşmalı XML stok/fiyat kontrolü
+  workflow_dispatch:       # Admin panelinden veya Actions'tan anında çalıştırmak için
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xml-takip
+  cancel-in-progress: false
+
+jobs:
+  xml_guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: XML kaynaklarini kontrol et
+        run: |
+          pip install -q requests beautifulsoup4
+          python xml_takip.py
+
+      - name: Degisiklik varsa kaydet
+        run: |
+          if git diff --quiet fiyatlar.json; then
+            echo "XML urunlerinde degisiklik yok, commit atlandi."
+            exit 0
+          fi
+          git config user.name "trendbaby-bot"
+          git config user.email "bot@users.noreply.github.com"
+          mkdir -p /tmp/xml_out
+          for f in fiyatlar.json sistem_raporu.json; do
+            [ -f "$f" ] && cp "$f" /tmp/xml_out/
+          done
+          git fetch origin main
+          git checkout -f -B main origin/main
+          cp /tmp/xml_out/* . 2>/dev/null || true
+          git add fiyatlar.json sistem_raporu.json
+          git diff --cached --quiet || git commit -m "XML stok ve fiyatlar guncellendi"
+          git push origin main
