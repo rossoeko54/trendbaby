@@ -292,8 +292,94 @@ def kategori_esle(il, kategoriler, sabit_kat=""):
     return en_iyi if en_skor >= 6 else None
 
 
+def sayfa_ayristir(html_metin, url, magaza, sponsorlu=True):
+    """Trendyol harici herhangi bir firmanın tekil ürün HTML sayfasından JSON-LD / OpenGraph ile ürün çıkarır."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html_metin, "html.parser")
+    ad, fiyat, resim, marka, stok_var = "", None, "", "", True
+
+    # 1) JSON-LD Product / Offer tara
+    for sc in soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)}):
+        try:
+            veri = json.loads(sc.string or "")
+        except Exception:
+            continue
+        kuyruk = veri if isinstance(veri, list) else [veri]
+        while kuyruk:
+            cur = kuyruk.pop(0)
+            if not isinstance(cur, dict):
+                continue
+            if "@graph" in cur and isinstance(cur["@graph"], list):
+                kuyruk.extend(cur["@graph"])
+            tip = str(cur.get("@type") or "").lower()
+            if "product" not in tip:
+                continue
+            if not ad and cur.get("name"):
+                ad = str(cur["name"]).strip()
+            if not marka and cur.get("brand"):
+                b = cur["brand"]
+                marka = str(b.get("name") if isinstance(b, dict) else b).strip()
+            if not resim and cur.get("image"):
+                im = cur["image"]
+                if isinstance(im, list) and im:
+                    im = im[0]
+                if isinstance(im, dict):
+                    im = im.get("url") or im.get("contentUrl") or ""
+                resim = str(im or "").strip()
+            offs = cur.get("offers")
+            if isinstance(offs, dict):
+                offs = [offs]
+            if isinstance(offs, list):
+                for o in offs:
+                    if not isinstance(o, dict):
+                        continue
+                    av = str(o.get("availability") or "").lower()
+                    if any(x in av for x in ("outofstock", "out_of_stock", "discontinued", "soldout")):
+                        stok_var = False
+                    f = fiyat_cevir(str(o.get("price") or o.get("lowPrice") or ""))
+                    if f and f >= MIN_FIYAT and (fiyat is None or f < fiyat):
+                        fiyat = f
+            break
+
+    # 2) OpenGraph / Meta yedekleri
+    def _meta(prop):
+        el = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+        return str((el.get("content") if el else "") or "").strip()
+
+    if not ad:
+        ad = _meta("og:title") or (soup.title.string.strip() if soup.title and soup.title.string else "")
+    if not resim:
+        resim = _meta("og:image")
+    if not fiyat:
+        fiyat = fiyat_cevir(_meta("product:price:amount") or _meta("og:price:amount"))
+    av_meta = (_meta("product:availability") or _meta("og:availability")).lower()
+    if any(x in av_meta for x in ("out of stock", "out_of_stock", "outofstock", "yok", "tükendi")):
+        stok_var = False
+
+    if not stok_var or not ad or not fiyat or fiyat < MIN_FIYAT:
+        return []
+    if marka and marka.lower() not in ("genel", "diğer", "diger", magaza.lower()) and not ad.lower().startswith(marka.lower()):
+        ad = f"{marka} {ad}".strip()
+    if GIYIM_RE.search(ad) or DISLA_GENEL_RE.search(ad):
+        return []
+
+    il = {
+        "magaza": magaza,
+        "baslik": re.sub(r"\s+", " ", ad).strip()[:160],
+        "fiyat": round(fiyat, 2),
+        "url": url,
+        "xml": True,
+        "_kat_ham": "",
+    }
+    if sponsorlu:
+        il["sponsorlu"] = True
+    if resim and resim.startswith(("https://", "http://")):
+        il["resim"] = resim.replace("http://", "https://", 1) if resim.startswith("http://") else resim
+    return [il]
+
+
 def tum_xml_tara(kategoriler):
-    """Tüm aktif anlaşmalı XML feed'lerini tarar, kategori bazlı ilan haritası ve rapor döndürür."""
+    """Tüm aktif anlaşmalı XML feed'lerini ve dış firma ürün linklerini tarar."""
     kaynaklar = kaynaklari_getir()
     kat_ilan = {}
     rapor = []
@@ -301,14 +387,14 @@ def tum_xml_tara(kategoriler):
         return kat_ilan, rapor
 
     oturum = requests.Session()
-    oturum.headers.update({"User-Agent": UA, "Accept": "application/xml, text/xml, */*"})
+    oturum.headers.update({"User-Agent": UA, "Accept": "application/xml, text/xml, text/html, */*"})
 
     for k in kaynaklar:
         magaza = str(k["magaza"]).strip()
         url = str(k["url"]).strip()
         sabit_kat = str(k.get("kategori") or "otomatik").strip()
         sponsorlu = k.get("sponsorlu") is not False
-        print(f"XML okunuyor: {magaza} ({url})")
+        print(f"Kaynak okunuyor: {magaza} ({url})")
         try:
             r = oturum.get(url, timeout=45)
             if r.status_code != 200:
@@ -316,7 +402,12 @@ def tum_xml_tara(kategoriler):
                 print(f"  ✗ {magaza}: HTTP {r.status_code}")
                 continue
             r.encoding = r.encoding or "utf-8"
-            ilanlar = xml_ayristir(r.text, magaza, sponsorlu=sponsorlu)
+            ct = (r.headers.get("Content-Type") or "").lower()
+            bas = r.text.lstrip("\ufeff \t\r\n")[:200].lower()
+            if "text/html" in ct or bas.startswith(("<!doctype html", "<html")):
+                ilanlar = sayfa_ayristir(r.text, url, magaza, sponsorlu=sponsorlu)
+            else:
+                ilanlar = xml_ayristir(r.text, magaza, sponsorlu=sponsorlu)
             eklenen = 0
             for il in ilanlar:
                 kid = kategori_esle(il, kategoriler, sabit_kat)

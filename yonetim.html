@@ -145,10 +145,10 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
       <label class="sp-tam">Ürün Adı<input id="spAd" type="text" required placeholder="Örn. Molfix 4 Numara Maxi 100 Adet Bebek Bezi"></label>
       <label>Fiyat (₺)<input id="spFiyat" type="number" step="0.01" min="1" required placeholder="389.99"></label>
       <label>Birim Fiyat (isteğe bağlı)<input id="spBirim" type="text" placeholder="Örn. 3,90 TL / adet"></label>
-      <label>Mağaza / Satıcı Adı<input id="spMagaza" type="text" required placeholder="Örn. Trendyol / Molfix Resmi"></label>
+      <label>Mağaza / Firma Adı<input id="spMagaza" type="text" required placeholder="Örn. ebebek, Civil, Joker, Trendyol veya Firma Adı"></label>
       <label>Bitiş Tarihi (isteğe bağlı)<input id="spBitis" type="date"></label>
-      <label class="sp-tam">Referans / Affiliate Linki (Mağazaya git)<input id="spUrl" type="url" required placeholder="https://ty.gl/... veya referans mağaza linkin"></label>
-      <label class="sp-tam">Ürün Görsel URL<input id="spResim" type="url" placeholder="https://cdn.dsmcdn.com/..."></label>
+      <label class="sp-tam">Ürün / Referans Mağaza Linki (Trendyol veya herhangi bir dış firma sitesi)<input id="spUrl" type="url" required placeholder="https://www.firma.com.tr/urun-linki veya https://ty.gl/..."></label>
+      <label class="sp-tam">Ürün Görsel URL<input id="spResim" type="url" placeholder="https://firma.com.tr/gorsel.jpg"></label>
     </div>
     <div class="sp-bar">
       <label style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;cursor:pointer"><input type="checkbox" id="spKb" checked style="width:18px;height:18px"> Kargo Bedava</label>
@@ -161,14 +161,14 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
   </div>
 </div>
 
-<h2>Sponsorlu Mağaza Yönetimi (Çoklu XML Feed)</h2>
+<h2>Sponsorlu Mağaza Yönetimi (Çoklu XML &amp; Dış Firma Ürün Linkleri)</h2>
 <div class="sp-kutu" style="background:#f8fbff;border-color:#93c5fd">
-  <p class="mut" style="margin-bottom:10px">Aylık anlaşma yaptığın firmaların <b>XML ürün feed linklerini</b> buraya istediğin kadar ekleyebilirsin. XML'den çekilen tüm ürünler sitede otomatik olarak <b>★ Sponsorlu Mağaza</b> rozetiyle görünür. Sistem <b>yalnızca anne &amp; bebek ürünlerini</b> süzer, 70 kategoriye <b>otomatik yerleştirir</b> ve <b>30 dakikada bir</b> stok ile fiyat değişikliklerini takip eder; anlaşma bitiş tarihi dolduğunda ürünleri otomatik kaldırır.</p>
+  <p class="mut" style="margin-bottom:10px">Trendyol harici anlaşma yaptığın <b>tüm firmaların XML linklerini</b> veya <b>doğrudan ürün sayfası linklerini</b> buraya istediğin kadar ekleyebilirsin. Buradan çekilen tüm ürünler sitede otomatik olarak <b>★ Sponsorlu Mağaza</b> rozetiyle görünür. Sistem <b>yalnızca anne &amp; bebek ürünlerini</b> süzer, 70 kategoriye <b>otomatik yerleştirir</b> ve <b>30 dakikada bir</b> stok ile fiyat değişikliklerini takip eder; anlaşma bitiş tarihi dolduğunda ürünleri otomatik kaldırır.</p>
   <form id="xmlForm">
     <div class="sp-grid">
-      <label>Firma / Mağaza Adı<input id="xmlAd" type="text" required placeholder="Örn. BebeMarkt, AnneBebekDunyasi"></label>
+      <label>Firma / Mağaza Adı<input id="xmlAd" type="text" required placeholder="Örn. ebebek, Civil, BebeMarkt, Firma Adı"></label>
       <label>Hedef Kategori<select id="xmlKat"></select></label>
-      <label class="sp-tam">XML Feed Linki (Google Merchant, Ticimax, IdeaSoft, T-Soft, Cimri/Akakçe uyumlu)<input id="xmlUrl" type="url" required placeholder="https://firma.com/xml/google-merchant.xml"></label>
+      <label class="sp-tam">XML Feed Linki veya Dış Firma Ürün Linki (Google Merchant, Ticimax, IdeaSoft, T-Soft, Cimri/Akakçe veya doğrudan ürün sayfası)<input id="xmlUrl" type="url" required placeholder="https://firma.com.tr/xml/urunler.xml veya https://firma.com.tr/urun-linki"></label>
       <label>Anlaşma Bitiş Tarihi (isteğe bağlı)<input id="xmlBitis" type="date"></label>
       <label style="display:flex;align-items:center;gap:8px;align-self:end;min-height:40px;cursor:pointer"><input type="checkbox" id="xmlSpon" checked style="width:18px;height:18px"> <span>Tüm ürünlerde <b>★ Sponsorlu Mağaza</b> rozeti göster</span></label>
     </div>
@@ -567,6 +567,14 @@ $('spAraSonuc').addEventListener('click',e=>{
   $('spAraSonuc').innerHTML='';$('spKatalogAra').value='';
   $('spUrl').focus();
 });
+function domaindenAd(u){
+  try{
+    const h=new URL(u).hostname.replace(/^www\./,'').split('.')[0]||'';
+    return h?h.charAt(0).toLocaleUpperCase('tr-TR')+h.slice(1):'';
+  }catch(e){return''}
+}
+$('spUrl').addEventListener('change',e=>{if(!$('spMagaza').value.trim()){const a=domaindenAd(e.target.value);if(a)$('spMagaza').value=a}});
+$('xmlUrl').addEventListener('change',e=>{if(!$('xmlAd').value.trim()){const a=domaindenAd(e.target.value);if(a)$('xmlAd').value=a}});
 $('spForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const ad=$('spAd').value.trim(),fiyat=parseFloat($('spFiyat').value),url=$('spUrl').value.trim();
