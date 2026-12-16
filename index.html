@@ -862,10 +862,10 @@ function kartTeklifleri(d){
       }
     }
   }else{
-    const dKb=!!(d.offers&&d.offers.some(o=>o.kb)),[dyi,dyo]=yBul(d.offers);
+    const [dyi,dyo]=yBul(d.offers);
     const ls=d.sat&&d.sat.length?d.sat:d.offers.map(o=>({p:o.p,ad:o.satAd||'',url:o.url,kb:o.kb,pu:0}));
     toplam=ls.length;
-    for(const x of ls)ekle(x.p,x.ad||'',x.url||'',!!(x.kb||dKb),x.pu||0,x.yi||dyi,x.yo||dyo,birimMetin(d.bp,x.p,d));
+    for(const x of ls)ekle(x.p,x.ad||'',x.url||'',!!x.kb,x.pu||0,x.yi||dyi,x.yo||dyo,birimMetin(d.bp,x.p,d));
   }
   tekler.sort((a,b)=>a.p-b.p);
   return{ilk2:tekler.slice(0,2),toplam:Math.max(toplam,tekler.length,1)};
@@ -904,6 +904,8 @@ function kartCiz(d,opts={}){
     </div>
   </article>`;
 }
+const urunKb=p=>{const s0=p.sat&&p.sat[0];return !!(s0?s0.kb:(p.offers&&p.offers[0]&&p.offers[0].kb))};
+const urunPu=p=>{let y=0;for(const o of (p.offers||[]))if((o.pu||0)>y)y=o.pu;return y};
 function rows(c){
   if(c.sz&&size!=='hepsi'&&!c.sz.includes(size))size=c.sz.includes('4')?'4':c.sz[0];
   if(c.sz)$('blbl').textContent=size==='hepsi'?'Tüm bedenler':size+' numara';
@@ -918,8 +920,8 @@ function rows(c){
       &&(!F.mag||p.offers.some(o=>o.s===F.mag))
       &&(!F.num||p.num===F.num)
       &&(!F.oz||(F.oz==='kulot'?/kulot|pants/.test(norm(p.baslik||p.name)):F.oz==='bantli'?!/kulot|pants/.test(norm(p.baslik||p.name)):/natural|organik|bio|pure|bambu|hassas/.test(norm(p.baslik||p.name))))
-      &&(!F.kb||p.offers.some(o=>o.kb)||(p.sat&&p.sat.some(s=>s.kb)))
-      &&(!F.pu||p.offers.some(o=>o.pu>=4.5)||(p.sat&&p.sat.some(s=>s.pu>=9||s.yi>=4.5))))
+      &&(!F.kb||urunKb(p))
+      &&(!F.pu||urunPu(p)>=4.5))
     .sort((x,y)=>F.sort==='bp'?(((x.bp&&x.bp.v)??Infinity)-((y.bp&&y.bp.v)??Infinity)||x.min-y.min):(x.min-y.min));
   const sig=[c.id,size,[...F.br].sort().join('|'),F.lo,F.hi,F.sort,F.kb?1:0,F.pu?1:0,F.mag,F.num,F.oz].join('~');if(sig!==kSig){kSig=sig;kPg=1}
   const [pg,parca]=sayfaKes(r,kPg);kPg=pg;
@@ -988,7 +990,7 @@ const OZ_SEC=[['bantli','Bantlı bez'],['kulot','Külot bez'],['dogal','Natural 
 const OZ_AD={bantli:'Bantlı bez',kulot:'Külot bez',dogal:'Natural / Organik'};
 function cat(c){
   if(F.id!==c.id)F={id:c.id,br:new Set(),lo:'',hi:'',sort:'min',kb:false,pu:false,mag:'',num:'',oz:''};
-  const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps),birimVar=aileler(c).some(f=>f.bp!=null);
+  const ps=prods(c).map(p=>p.min),mn=Math.min(...ps),mx=Math.max(...ps),birimVar=prods(c).some(p=>p.bp!=null);
   const magSay={};for(const f of aileler(c)){const gor=new Set();for(const o of f.offers)if(o.s&&!gor.has(o.s)){gor.add(o.s);magSay[o.s]=(magSay[o.s]||0)+1}}
   const mags=Object.entries(magSay).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   const numSec=c.id==='bebek-bezi'?BEZ_KILO:(c.id==='bebek-sutu'||c.id==='devam-sutu')?MAMA_AY:null;
@@ -1044,7 +1046,7 @@ function cat(c){
     $('knumlist').addEventListener('click',e=>{const b=e.target.closest('[data-nm]');if(!b)return;F.num=b.dataset.nm;$('knumpan').hidden=true;$('knumbtn').setAttribute('aria-expanded',false);rows(c)});
   }
   if(c.id==='bebek-bezi'){
-    const ozList=()=>{const a=prods(c);const say={bantli:0,kulot:0,dogal:0};for(const p of a){const t=norm(p.baslik||p.name);if(t.includes('kulot'))say.kulot++;else say.bantli++;if(/natural|organik|bio|pure|bambu|hassas/.test(t))say.dogal++}
+    const ozList=()=>{const a=prods(c);const say={bantli:0,kulot:0,dogal:0};for(const p of a){const t=norm(p.baslik||p.name);if(/kulot|pants/.test(t))say.kulot++;else say.bantli++;if(/natural|organik|bio|pure|bambu|hassas/.test(t))say.dogal++}
       $('kozlist').innerHTML=[['','Tümü',a.length],...OZ_SEC.map(([v,l])=>[v,l,say[v]||0])].map(([v,l,n])=>`<button type="button" role="option" class="mrow bz" data-oz="${esc(v)}" aria-selected="${F.oz===v}"><span class="rad" aria-hidden="true"></span><span>${esc(l)}</span><small>${n}</small></button>`).join('')};
     $('kozbtn').addEventListener('click',()=>{const o=$('kozpan').hidden;if(o)kapaMsel('kozpan');$('kozpan').hidden=!o;$('kozbtn').setAttribute('aria-expanded',o);if(o)ozList()});
     $('kozlist').addEventListener('click',e=>{const b=e.target.closest('[data-oz]');if(!b)return;F.oz=b.dataset.oz;$('kozpan').hidden=true;$('kozbtn').setAttribute('aria-expanded',false);rows(c)});
