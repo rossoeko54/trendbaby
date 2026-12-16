@@ -1200,36 +1200,50 @@ let frKat='hepsi',frPg=1;
 function firsatlarSayfa(){
   const tum=firsatlar(0);
   const katSay={};for(const x of tum)katSay[x.p.c.id]=(katSay[x.p.c.id]||0)+1;
-  const kats=Object.entries(katSay).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([id])=>C.find(c=>c.id===id)).filter(Boolean);
+  const kats=Object.entries(katSay).sort((a,b)=>b[1]-a[1]).map(([id])=>C.find(c=>c.id===id)).filter(Boolean);
+  const secKat=kats.find(c=>c.id===frKat);
   const liste=tum.filter(x=>frKat==='hepsi'||x.p.c.id===frKat);
   const [pg,parca]=sayfaKes(liste,frPg);frPg=pg;
   app.innerHTML=`<section class="band hero kat" style="--c:#0b8a3e"><div class="in">
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><span>Günün Fırsatları</span></div>
     <h1>Günün Fırsatları</h1>
     <p class="lead">Gerçek fiyat düşüşü yakalanan anne &amp; bebek ürünleri, en yüksek indirim oranından başlayarak sıralı.</p>
-    ${kats.length>1?`<div class="qfl" id="frkats" style="margin-bottom:14px"><button type="button" class="qchip" data-fk="hepsi" aria-pressed="${frKat==='hepsi'}">Tümü (${tum.length})</button>${kats.map(c=>`<button type="button" class="qchip" data-fk="${esc(c.id)}" aria-pressed="${frKat===c.id}">${esc(c.n)} (${katSay[c.id]})</button>`).join('')}</div>`:''}
+    ${kats.length>1?`<div class="filters" style="margin-bottom:14px"><div class="fl"><span class="ft">Kategori</span>
+      <div class="msel"><button type="button" class="mbtn" id="frbtn" aria-expanded="false" aria-controls="frpan"><span>${secKat?`${esc(secKat.n)} (${katSay[secKat.id]})`:`Tüm kategoriler (${tum.length})`}</span><span aria-hidden="true">▾</span></button>
+        <div class="mpanel" id="frpan" hidden><div class="mlist" id="frkats" role="listbox" aria-label="Kategori seç">
+          <button type="button" role="option" class="mrow bz" data-fk="hepsi" aria-selected="${frKat==='hepsi'}"><span class="rad" aria-hidden="true"></span><span>Tüm kategoriler</span><small>${tum.length}</small></button>
+          ${kats.map(c=>`<button type="button" role="option" class="mrow bz" data-fk="${esc(c.id)}" aria-selected="${frKat===c.id}"><span class="rad" aria-hidden="true"></span><span>${esc(c.n)}</span><small>${katSay[c.id]}</small></button>`).join('')}
+        </div></div></div></div></div>`:''}
     <p class="count" id="frcount">${liste.length?`${liste.length} fırsat ürün`+(liste.length>SAYFA?` · sayfa ${pg}/${Math.ceil(liste.length/SAYFA)}`:''):'Şu an %5 üzeri fiyat düşüşü yok.'}</p>
     <div class="list" id="frlist">${parca.map(({p,prev,oran})=>kartCiz(p,{link:p.id,baslik:p.baslik||p.name,alt:`${esc(p.c.n)} · <s>${tl0(prev)} ₺</s> → <b>${tl0(p.min)} ₺</b> <span class="dtag">-%${oran}</span>`,favId:p.id})).join('')}${sayfalar(liste.length,pg)}</div>
     <a class="tgban" href="https://t.me/trendbabycomtr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2c.4-.2.8.1.7.6l-3.1 14.7c-.1.5-.6.8-1.1.5l-4.6-3.4-2.3 2.2c-.3.3-.8.1-.8-.3v-3.2l8.5-7.7c.3-.3-.1-.6-.4-.4L8.1 13.8l-4.5-1.4c-.5-.2-.5-.8 0-1l18.2-7.2z"/></svg><span>Anlık indirim bildirimleri için Telegram Fırsat Kanalına Katıl (@trendbabycomtr)</span></a>
   </div></section>`;
+  if($('frbtn'))$('frbtn').addEventListener('click',()=>{const o=$('frpan').hidden;$('frpan').hidden=!o;$('frbtn').setAttribute('aria-expanded',o)});
   if($('frkats'))$('frkats').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;frKat=b.dataset.fk;frPg=1;firsatlarSayfa()});
   $('frlist').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;frPg=+b.dataset.pg;firsatlarSayfa();$('frcount').scrollIntoView({block:'start'})});
 }
 let mKat={},mPg={};
 function markaSayfa(m){
   const tumP=m.items.flatMap(f=>f.vars).sort((a,b)=>a.min-b.min);
-  const kats=[...new Set(tumP.map(p=>p.c.id))].map(id=>C.find(x=>x.id===id)).filter(Boolean);
-  const sec=mKat[m.id]||'hepsi';
+  const katSay={};for(const p of tumP)katSay[p.c.id]=(katSay[p.c.id]||0)+1;
+  const kats=Object.entries(katSay).sort((a,b)=>b[1]-a[1]).map(([id])=>C.find(x=>x.id===id)).filter(Boolean);
+  const sec=mKat[m.id]||'hepsi',secKat=kats.find(c=>c.id===sec);
   const liste=tumP.filter(p=>sec==='hepsi'||p.c.id===sec);
   const [pg,parca]=sayfaKes(liste,mPg[m.id]||1);mPg[m.id]=pg;
   app.innerHTML=`<section class="band hero kat" style="--c:#1d3a8a"><div class="in">
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><span>${esc(m.name)}</span></div>
     <h1>${esc(m.name)} Fiyatları</h1>
     <p class="lead">${tumP.length} ${esc(m.name)} ürünü en ucuzdan pahalıya sıralı.</p>
-    ${kats.length>1?`<div class="qfl" id="mkats" style="margin-bottom:14px"><button type="button" class="qchip" data-mk="hepsi" aria-pressed="${sec==='hepsi'}">Tümü (${tumP.length})</button>${kats.map(c=>`<button type="button" class="qchip" data-mk="${esc(c.id)}" aria-pressed="${sec===c.id}">${esc(c.n)}</button>`).join('')}</div>`:''}
+    ${kats.length>1?`<div class="filters" style="margin-bottom:14px"><div class="fl"><span class="ft">Kategori</span>
+      <div class="msel"><button type="button" class="mbtn" id="mkbtn" aria-expanded="false" aria-controls="mkpan"><span>${secKat?`${esc(secKat.n)} (${katSay[secKat.id]})`:`Tüm kategoriler (${tumP.length})`}</span><span aria-hidden="true">▾</span></button>
+        <div class="mpanel" id="mkpan" hidden><div class="mlist" id="mkats" role="listbox" aria-label="Kategori seç">
+          <button type="button" role="option" class="mrow bz" data-mk="hepsi" aria-selected="${sec==='hepsi'}"><span class="rad" aria-hidden="true"></span><span>Tüm kategoriler</span><small>${tumP.length}</small></button>
+          ${kats.map(c=>`<button type="button" role="option" class="mrow bz" data-mk="${esc(c.id)}" aria-selected="${sec===c.id}"><span class="rad" aria-hidden="true"></span><span>${esc(c.n)}</span><small>${katSay[c.id]}</small></button>`).join('')}
+        </div></div></div></div></div>`:''}
     <p class="count" id="mcount">${liste.length} ürün · en ucuzdan pahalıya${liste.length>SAYFA?` · sayfa ${pg}/${Math.ceil(liste.length/SAYFA)}`:''}</p>
     <div class="list" id="mlist">${parca.map(p=>kartCiz(p,{link:p.id,baslik:p.baslik||p.name,alt:esc(p.c.n),favId:p.id})).join('')}${sayfalar(liste.length,pg)}</div>
     ${note(m.items[0]&&m.items[0].c)}</div></section>`;
+  if($('mkbtn'))$('mkbtn').addEventListener('click',()=>{const o=$('mkpan').hidden;$('mkpan').hidden=!o;$('mkbtn').setAttribute('aria-expanded',o)});
   if($('mkats'))$('mkats').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;mKat[m.id]=b.dataset.mk;mPg[m.id]=1;markaSayfa(m)});
   $('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;mPg[m.id]=+b.dataset.pg;markaSayfa(m);$('mcount').scrollIntoView({block:'start'})});
 }
