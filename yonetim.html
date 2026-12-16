@@ -126,13 +126,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 <div class="yonet">
 <h2>Gelir &amp; Sponsorlu Ürün Yönetimi</h2>
 <div class="sp-kutu">
-  <p class="mut" style="margin-bottom:10px">Referans (affiliate) linkli sponsorlu ürün ekle — seçtiğin kategoride <b>en üstte "Sponsorlu" rozetiyle</b> anında canlıya çıkar.</p>
-  <div class="sp-bar">
-    <button type="button" class="sp-btn" id="spGiris">Google ile bağlan (Yönetici)</button>
-    <span id="spDurum" class="rozet r-run">Bağlı değil</span>
-    <button type="button" class="csvbtn" id="spYedek">sponsorlu.json İndir</button>
-  </div>
-  <div class="sp-grid" style="margin-top:12px;padding-top:12px;border-top:1px solid #f3e2a7">
+  <p class="mut" style="margin-bottom:10px">Referans (affiliate) linkli sponsorlu ürün ekle — seçtiğin kategoride <b>en üstte "★ Sponsorlu Ürün" rozetiyle</b> canlıya çıkar.</p>
+  <div class="sp-grid" style="margin-top:10px;padding-top:10px;border-top:1px solid #f3e2a7">
     <label class="sp-tam">Genel Trendyol Referans / Affiliate Link Şablonu <small style="font-weight:400;color:var(--mut)">(Opsiyonel: örn. <code>https://ornek.com/git?url={url_enc}</code> — boşsa doğrudan link açılır)</small>
       <div class="sp-satir"><input id="spAff" type="text" placeholder="Affiliate şablonu ({url} veya {url_enc})"><button type="button" class="sp-btn alt" id="spAffKaydet">Kaydet</button></div>
     </label>
@@ -147,6 +142,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
     <div class="sp-bar">
       <button type="submit" class="sp-btn" id="spEkleBtn">+ Sponsorlu Ürün Ekle</button>
       <a class="csvbtn" href="https://github.com/rossoeko54/trendbaby/actions/workflows/xml-takip.yml" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Bilgileri Şimdi Çek ↗</a>
+      <button type="button" class="csvbtn" id="spYedek">sponsorlu.json İndir</button>
     </div>
     <p id="spMsg" class="sp-msg" aria-live="polite"></p>
   </form>
@@ -451,9 +447,6 @@ function spFbYukle(){
     let ilk=true;
     firebase.auth().onAuthStateChanged(u=>{
       spKul=u;
-      const d=$('spDurum'),b=$('spGiris');
-      if(u){d.className='rozet r-ok';d.textContent='Bağlı: '+(u.email||'Yönetici');b.textContent='Hesabı değiştir'}
-      else{d.className='rozet r-run';d.textContent='Bağlı değil (kaydetmek için bağlan)';b.textContent='Google ile bağlan (Yönetici)'}
       if(ilk){ilk=false;ok()}
     });
   }));
@@ -535,15 +528,6 @@ function spCiz(){
     </tr>`;
   }).join('');
 }
-$('spGiris').addEventListener('click',async()=>{
-  spMsg('Google giriş penceresi açılıyor…',true);
-  try{
-    await spFbYukle();
-    const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
-    await firebase.auth().signInWithPopup(pr);
-    spMsg('Yönetici hesabı bağlandı.',true);
-  }catch(e){spMsg('Giriş tamamlanamadı.')}
-});
 $('spAffKaydet').addEventListener('click',async()=>{
   spVeri.affTrendyol=($('spAff').value||'').trim();
   await spKaydet();
