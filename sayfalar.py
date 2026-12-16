@@ -61,6 +61,8 @@ def id_yol(i):
         return f"/seri/{i[2:]}/"
     if i.startswith("m-"):
         return f"/marka/{i[2:]}/"
+    if i.startswith("r-"):
+        return f"/rehber/{i[2:]}/"
     if i.startswith("g-") or i in ("anne-bebek", "kategoriler"):
         return f"/#{i}"
     return f"/{i}/"
