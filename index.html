@@ -1739,7 +1739,10 @@ function sponsorYukle(){
           }
           return u;
         }).filter(Boolean);
-        if(cur)rows(cur);else if((YOL?yolId(location.pathname):location.hash.slice(1))==='')home();
+        if(SPON.length){
+          if(cur)rows(cur);
+          else if(TAM&&(YOL?yolId(location.pathname):location.hash.slice(1))==='')home();
+        }
       }
     }).catch(()=>{});
 }
