@@ -31,19 +31,21 @@ jobs:
 
       - name: Degisiklik varsa kaydet
         run: |
-          if git diff --quiet fiyatlar.json; then
-            echo "XML urunlerinde degisiklik yok, commit atlandi."
+          if git diff --quiet fiyatlar.json && git diff --quiet sponsorlu_veri.json 2>/dev/null && [ -z "$(git status --porcelain sponsorlu_veri.json)" ]; then
+            echo "XML ve sponsorlu urunlerde degisiklik yok, commit atlandi."
             exit 0
           fi
           git config user.name "trendbaby-bot"
           git config user.email "bot@users.noreply.github.com"
           mkdir -p /tmp/xml_out
-          for f in fiyatlar.json sistem_raporu.json; do
+          for f in fiyatlar.json sistem_raporu.json sponsorlu_veri.json; do
             [ -f "$f" ] && cp "$f" /tmp/xml_out/
           done
           git fetch origin main
           git checkout -f -B main origin/main
           cp /tmp/xml_out/* . 2>/dev/null || true
-          git add fiyatlar.json sistem_raporu.json
-          git diff --cached --quiet || git commit -m "XML stok ve fiyatlar guncellendi"
+          for f in fiyatlar.json sistem_raporu.json sponsorlu_veri.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          git diff --cached --quiet || git commit -m "XML ve sponsorlu urun stok/fiyatlari guncellendi"
           git push origin main

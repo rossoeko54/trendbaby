@@ -21,6 +21,7 @@ from fiyat_bot import UA, fiyat_cevir
 KLASOR = Path(__file__).resolve().parent
 YEREL_XML = KLASOR / "xml_kaynaklar.json"
 FS_XML_URL = "https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/xml_kaynaklar"
+FS_GELIR_URL = "https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/gelir"
 MIN_FIYAT = 10
 
 # Giyim ürünlerini kesin olarak dışla
@@ -292,11 +293,20 @@ def kategori_esle(il, kategoriler, sabit_kat=""):
     return en_iyi if en_skor >= 6 else None
 
 
-def sayfa_ayristir(html_metin, url, magaza, sponsorlu=True):
-    """Trendyol harici herhangi bir firmanın tekil ürün HTML sayfasından JSON-LD / OpenGraph ile ürün çıkarır."""
+def _domain_magaza(url):
+    """URL'den temiz mağaza adı çıkarır (ör. https://www.ebebek.com/... -> Ebebek)."""
+    m = re.search(r"https?://(?:www\.)?([^/]+)", url or "", re.I)
+    if not m:
+        return "Mağaza"
+    kok = m.group(1).split(".")[0]
+    return kok[:1].upper() + kok[1:] if kok else "Mağaza"
+
+
+def sayfa_ayristir(html_metin, url, magaza="", sponsorlu=True, filtrele=True):
+    """Herhangi bir firmanın (Trendyol veya dış site) ürün HTML sayfasından başlık, fiyat, görsel, mağaza ve stok çıkarır."""
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html_metin, "html.parser")
-    ad, fiyat, resim, marka, stok_var = "", None, "", "", True
+    ad, fiyat, resim, marka, satici, stok_var, kb = "", None, "", "", "", True, False
 
     # 1) JSON-LD Product / Offer tara
     for sc in soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)}):
@@ -336,6 +346,9 @@ def sayfa_ayristir(html_metin, url, magaza, sponsorlu=True):
                     av = str(o.get("availability") or "").lower()
                     if any(x in av for x in ("outofstock", "out_of_stock", "discontinued", "soldout")):
                         stok_var = False
+                    sel = o.get("seller")
+                    if not satici and sel:
+                        satici = str(sel.get("name") if isinstance(sel, dict) else sel).strip()
                     f = fiyat_cevir(str(o.get("price") or o.get("lowPrice") or ""))
                     if f and f >= MIN_FIYAT and (fiyat is None or f < fiyat):
                         fiyat = f
@@ -352,30 +365,99 @@ def sayfa_ayristir(html_metin, url, magaza, sponsorlu=True):
         resim = _meta("og:image")
     if not fiyat:
         fiyat = fiyat_cevir(_meta("product:price:amount") or _meta("og:price:amount"))
+    if not satici:
+        satici = _meta("og:site_name")
     av_meta = (_meta("product:availability") or _meta("og:availability")).lower()
     if any(x in av_meta for x in ("out of stock", "out_of_stock", "outofstock", "yok", "tükendi")):
         stok_var = False
 
-    if not stok_var or not ad or not fiyat or fiyat < MIN_FIYAT:
+    if "kargo bedava" in html_metin.lower() or "ücretsiz kargo" in html_metin.lower():
+        kb = True
+
+    if filtrele and not stok_var:
         return []
-    if marka and marka.lower() not in ("genel", "diğer", "diger", magaza.lower()) and not ad.lower().startswith(marka.lower()):
+    if not ad or not fiyat or fiyat < MIN_FIYAT:
+        return []
+    magaza_son = (magaza or satici or _domain_magaza(url)).strip()
+    if marka and marka.lower() not in ("genel", "diğer", "diger", magaza_son.lower()) and not ad.lower().startswith(marka.lower()):
         ad = f"{marka} {ad}".strip()
-    if GIYIM_RE.search(ad) or DISLA_GENEL_RE.search(ad):
+    if filtrele and (GIYIM_RE.search(ad) or DISLA_GENEL_RE.search(ad)):
         return []
 
     il = {
-        "magaza": magaza,
+        "magaza": magaza_son,
         "baslik": re.sub(r"\s+", " ", ad).strip()[:160],
         "fiyat": round(fiyat, 2),
         "url": url,
         "xml": True,
+        "stok_var": stok_var,
         "_kat_ham": "",
     }
+    if kb:
+        il["kargo_bedava"] = True
     if sponsorlu:
         il["sponsorlu"] = True
     if resim and resim.startswith(("https://", "http://")):
         il["resim"] = resim.replace("http://", "https://", 1) if resim.startswith("http://") else resim
     return [il]
+
+
+def sponsorlu_urunleri_tara(kategoriler):
+    """Firestore ayarlar/gelir'deki tekil Sponsorlu Ürün linklerinden başlık, fiyat, görsel, mağaza, kategori ve stok çeker."""
+    try:
+        r = requests.get(FS_GELIR_URL, timeout=15)
+        if r.status_code != 200:
+            return {}
+        fields = (r.json() or {}).get("fields") or {}
+        urunler = _fs_coz(fields.get("urunler")) or []
+    except Exception as hata:
+        print(f"  Sponsorlu ürün listesi alınamadı: {hata}")
+        return {}
+
+    bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime("%Y-%m-%d")
+    oturum = requests.Session()
+    oturum.headers.update({"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8", "Accept-Language": "tr-TR,tr;q=0.9"})
+    sonuc = {}
+
+    for u in urunler:
+        if not isinstance(u, dict) or u.get("aktif") is False:
+            continue
+        url = str(u.get("url") or "").strip()
+        uid = str(u.get("id") or url).strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        bitis = str(u.get("bitis") or "").strip()
+        if bitis and bitis < bugun:
+            continue
+        try:
+            resp = oturum.get(url, timeout=25, allow_redirects=True)
+            if resp.status_code != 200:
+                print(f"  ✗ Sponsorlu ürün okunamadı ({resp.status_code}): {url}")
+                continue
+            resp.encoding = resp.encoding or "utf-8"
+            ilanlar = sayfa_ayristir(resp.text, resp.url or url, magaza=str(u.get("magaza") or "").strip(), sponsorlu=True, filtrele=False)
+            if not ilanlar:
+                print(f"  ✗ Sponsorlu ürün bilgisi çıkarılamadı: {url}")
+                continue
+            il = ilanlar[0]
+            sabit_kat = str(u.get("kategori") or "otomatik").strip()
+            kid = sabit_kat if (sabit_kat and sabit_kat != "otomatik") else (kategori_esle(il, kategoriler) or "hepsi")
+            sonuc[uid] = {
+                "id": uid,
+                "url": url,
+                "ad": il["baslik"],
+                "fiyat": il["fiyat"],
+                "resim": il.get("resim") or "",
+                "magaza": il["magaza"],
+                "kategori": kid,
+                "kb": bool(il.get("kargo_bedava")),
+                "stok_var": bool(il.get("stok_var", True)),
+                "guncelleme": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            }
+            print(f"  ✓ Sponsorlu ürün güncellendi: {il['baslik'][:50]} -> {il['fiyat']} TL ({il['magaza']} / {kid})")
+        except Exception as hata:
+            print(f"  ✗ Sponsorlu ürün hatası ({url}): {hata}")
+    return sonuc
 
 
 def tum_xml_tara(kategoriler):

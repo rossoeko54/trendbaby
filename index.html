@@ -1714,12 +1714,27 @@ function fsCoz(v){
 }
 function sponsorYukle(){
   if(/[?&]yap=1/.test(location.search))return;
-  fetch('https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/gelir',{cache:'no-store'})
-    .then(r=>r.ok?r.json():null).then(j=>{
+  const kd=YOL?'/':'';
+  Promise.all([
+    fetch('https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/gelir',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    al(kd+'sponsorlu_veri.json')
+  ]).then(([j,oto])=>{
       if(!j||!j.fields)return;
       const aff=fsCoz(j.fields.affTrendyol),ur=fsCoz(j.fields.urunler);
       if(typeof aff==='string'&&aff.trim())AFF.trendyol=aff.trim();
-      if(Array.isArray(ur)){SPON=ur;if(cur)rows(cur);else if((YOL?yolId(location.pathname):location.hash.slice(1))==='')home()}
+      if(Array.isArray(ur)){
+        const otoMap=(oto&&typeof oto==='object')?oto:{};
+        SPON=ur.map(u=>{
+          if(!u)return null;
+          const b=otoMap[u.id]||Object.values(otoMap).find(x=>x&&x.url===u.url);
+          if(b){
+            if(b.stok_var===false)return null;
+            return{...u,ad:b.ad||u.ad||'',fiyat:b.fiyat||u.fiyat||0,resim:b.resim||u.resim||'',magaza:b.magaza||u.magaza||'',kategori:u.kategori&&u.kategori!=='otomatik'?u.kategori:(b.kategori||'hepsi'),kb:b.kb!=null?b.kb:u.kb};
+          }
+          return u;
+        }).filter(Boolean);
+        if(cur)rows(cur);else if((YOL?yolId(location.pathname):location.hash.slice(1))==='')home();
+      }
     }).catch(()=>{});
 }
 sponsorYukle();

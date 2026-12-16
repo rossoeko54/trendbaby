@@ -133,26 +133,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
     </label>
   </div>
   <form id="spForm" style="margin-top:14px;padding-top:14px;border-top:1px solid #f3e2a7">
-    <div style="margin-bottom:10px">
-      <label style="display:grid;gap:4px;font-size:13.5px;font-weight:700">Katalogdan Hızlı Seç (isteğe bağlı — başlık, fiyat, resim ve kategoriyi otomatik doldurur)
-        <input id="spKatalogAra" type="search" placeholder="Ürün adı yaz (ör. Molfix 4, Aptamil 1, Kraft puset…)" autocomplete="off">
-      </label>
-      <div id="spAraSonuc" class="sp-ara-sonuc"></div>
-    </div>
+    <p class="mut" style="margin-bottom:10px"><b>Tek yapman gereken ürün linkini yapıştırmak.</b> Başlık, fiyat, görsel, mağaza adı, kategori ve stok bilgisi linkten otomatik çekilir ve 30 dakikada bir güncellenir.</p>
     <div class="sp-grid">
-      <label>Kategori<select id="spKat" required></select></label>
-      <label>Rozet<select id="spRozet"><option value="Sponsorlu Ürün">Sponsorlu Ürün</option><option value="Önerilen">Önerilen</option><option value="Fırsat">Fırsat</option></select></label>
-      <label class="sp-tam">Ürün Adı<input id="spAd" type="text" required placeholder="Örn. Molfix 4 Numara Maxi 100 Adet Bebek Bezi"></label>
-      <label>Fiyat (₺)<input id="spFiyat" type="number" step="0.01" min="1" required placeholder="389.99"></label>
-      <label>Birim Fiyat (isteğe bağlı)<input id="spBirim" type="text" placeholder="Örn. 3,90 TL / adet"></label>
-      <label>Mağaza / Firma Adı<input id="spMagaza" type="text" required placeholder="Örn. ebebek, Civil, Joker, Trendyol veya Firma Adı"></label>
-      <label>Bitiş Tarihi (isteğe bağlı)<input id="spBitis" type="date"></label>
-      <label class="sp-tam">Ürün / Referans Mağaza Linki (Trendyol veya herhangi bir dış firma sitesi)<input id="spUrl" type="url" required placeholder="https://www.firma.com.tr/urun-linki veya https://ty.gl/..."></label>
-      <label class="sp-tam">Ürün Görsel URL<input id="spResim" type="url" placeholder="https://firma.com.tr/gorsel.jpg"></label>
+      <label class="sp-tam">Ürün / Referans Linki (Trendyol veya herhangi bir dış firma sitesi)<input id="spUrl" type="url" required placeholder="https://www.firma.com.tr/urun-linki veya https://ty.gl/..."></label>
+      <label>Kategori <small style="font-weight:400;color:var(--mut)">(isteğe bağlı)</small><select id="spKat"></select></label>
+      <label>Bitiş Tarihi <small style="font-weight:400;color:var(--mut)">(isteğe bağlı)</small><input id="spBitis" type="date"></label>
     </div>
     <div class="sp-bar">
-      <label style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;cursor:pointer"><input type="checkbox" id="spKb" checked style="width:18px;height:18px"> Kargo Bedava</label>
-      <button type="submit" class="sp-btn" id="spEkleBtn">+ Sponsorlu Ürün Ekle &amp; Yayınla</button>
+      <button type="submit" class="sp-btn" id="spEkleBtn">+ Sponsorlu Ürün Ekle</button>
+      <a class="csvbtn" href="https://github.com/rossoeko54/trendbaby/actions/workflows/xml-takip.yml" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Bilgileri Şimdi Çek ↗</a>
     </div>
     <p id="spMsg" class="sp-msg" aria-live="polite"></p>
   </form>
@@ -505,8 +494,8 @@ async function spKaydet(){
 function spKatalogHazirla(urunler,kats){
   spTumUrun=urunler||[];
   const sel=$('spKat');if(!sel)return;
-  spKatMap={'anasayfa':'Anasayfa (Günün Fırsatları)','hepsi':'Tüm Kategoriler'};
-  const opts=[['anasayfa','Anasayfa (Günün Fırsatları)'],['hepsi','Tüm Kategoriler']];
+  spKatMap={'otomatik':'Otomatik (linkten bul)','anasayfa':'Anasayfa (Günün Fırsatları)','hepsi':'Tüm Kategoriler'};
+  const opts=[['otomatik','Otomatik (linkten bul)'],['anasayfa','Anasayfa (Günün Fırsatları)'],['hepsi','Tüm Kategoriler']];
   for(const k of kats){
     const ad=ADLAR[k.kategori]||k.ad||k.kategori;
     spKatMap[k.kategori]=ad;
@@ -519,17 +508,27 @@ function spKatalogHazirla(urunler,kats){
     xsel.innerHTML=xopts.map(([v,ad])=>`<option value="${esc(v)}">${esc(ad)}</option>`).join('');
   }
 }
+let spOtoVeri={};
+al('/sponsorlu_veri.json').then(d=>{if(d&&typeof d==='object'){spOtoVeri=d;spCiz()}});
 function spCiz(){
   const tb=$('sptab')&&$('sptab').tBodies[0];if(!tb)return;
   const l=spVeri.urunler||[];
   if(!l.length){tb.innerHTML='<tr><td colspan="5" class="mut">Henüz sponsorlu ürün eklenmedi.</td></tr>';return}
-  tb.innerHTML=l.map((u,i)=>`<tr>
-    <td><b>${esc(u.ad)}</b><small>${esc(u.magaza||'')} · <span class="rozet r-run">${esc(u.rozet||'Sponsorlu')}</span>${u.bitis?' · Bitiş: '+esc(u.bitis):''}</small><small><a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(String(u.url||'').slice(0,55))}</a></small></td>
-    <td>${esc(spKatMap[u.kategori]||u.kategori)}</td>
-    <td><b>${tl(u.fiyat)}</b>${u.birim?`<small>${esc(u.birim)}</small>`:''}</td>
-    <td><button type="button" class="sp-btn ${u.aktif!==false?'dur':'pas'}" data-sptog="${i}">${u.aktif!==false?'Aktif':'Pasif'}</button></td>
-    <td><button type="button" class="sp-btn sil" data-spsil="${i}">Sil</button></td>
-  </tr>`).join('');
+  tb.innerHTML=l.map((u,i)=>{
+    const oto=spOtoVeri[u.id]||Object.values(spOtoVeri).find(x=>x&&x.url===u.url)||null;
+    const ad=(oto&&oto.ad)||u.ad||'Bilgiler linkten otomatik çekilecek…';
+    const mag=(oto&&oto.magaza)||u.magaza||domaindenAd(u.url);
+    const fiy=(oto&&oto.fiyat)||u.fiyat||0;
+    const kat=u.kategori&&u.kategori!=='otomatik'?u.kategori:((oto&&oto.kategori)||'otomatik');
+    const stokYok=oto&&oto.stok_var===false;
+    return`<tr>
+      <td><b>${esc(ad)}</b><small>${esc(mag)} · <span class="rozet r-run">${esc(u.rozet||'Sponsorlu Ürün')}</span>${stokYok?' · <span class="rozet r-err">Stokta yok</span>':''}${u.bitis?' · Bitiş: '+esc(u.bitis):''}</small><small><a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(String(u.url||'').slice(0,55))}</a></small></td>
+      <td>${esc(spKatMap[kat]||kat)}</td>
+      <td>${fiy>0?`<b>${tl(fiy)}</b>`:'<span class="mut">Bekliyor</span>'}</td>
+      <td><button type="button" class="sp-btn ${u.aktif!==false?'dur':'pas'}" data-sptog="${i}">${u.aktif!==false?'Aktif':'Pasif'}</button></td>
+      <td><button type="button" class="sp-btn sil" data-spsil="${i}">Sil</button></td>
+    </tr>`;
+  }).join('');
 }
 $('spGiris').addEventListener('click',async()=>{
   spMsg('Google giriş penceresi açılıyor…',true);
@@ -549,49 +548,38 @@ $('spYedek').addEventListener('click',()=>{
   a.href=URL.createObjectURL(new Blob([JSON.stringify(spVeri,null,2)],{type:'application/json'}));
   a.download='sponsorlu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
-$('spKatalogAra').addEventListener('input',e=>{
-  const q=e.target.value.trim().toLocaleLowerCase('tr-TR'),box=$('spAraSonuc');
-  if(q.length<2){box.innerHTML='';return}
-  const w=q.split(/\s+/).filter(Boolean);
-  const bul=spTumUrun.filter(u=>w.every(x=>(u.ad||'').toLocaleLowerCase('tr-TR').includes(x))).slice(0,8);
-  box.innerHTML=bul.map((u,i)=>`<button type="button" data-spsec="${esc(u.id)}"><span>${esc(u.ad.slice(0,70))}</span><b>${tl(u.en_ucuz)}</b></button>`).join('');
-});
-$('spAraSonuc').addEventListener('click',e=>{
-  const b=e.target.closest('[data-spsec]');if(!b)return;
-  const u=spTumUrun.find(x=>String(x.id)===b.dataset.spsec);if(!u)return;
-  $('spKat').value=u.kategori||'bebek-bezi';
-  $('spAd').value=u.ad||'';
-  $('spFiyat').value=u.en_ucuz||'';
-  $('spResim').value=u.resim||(u.teklifler&&u.teklifler[0]&&u.teklifler[0].resim)||'';
-  $('spMagaza').value=(u.teklifler&&u.teklifler[0]&&u.teklifler[0].magaza)||'Trendyol';
-  $('spAraSonuc').innerHTML='';$('spKatalogAra').value='';
-  $('spUrl').focus();
-});
 function domaindenAd(u){
   try{
     const h=new URL(u).hostname.replace(/^www\./,'').split('.')[0]||'';
     return h?h.charAt(0).toLocaleUpperCase('tr-TR')+h.slice(1):'';
   }catch(e){return''}
 }
-$('spUrl').addEventListener('change',e=>{if(!$('spMagaza').value.trim()){const a=domaindenAd(e.target.value);if(a)$('spMagaza').value=a}});
 $('xmlUrl').addEventListener('change',e=>{if(!$('xmlAd').value.trim()){const a=domaindenAd(e.target.value);if(a)$('xmlAd').value=a}});
 $('spForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const ad=$('spAd').value.trim(),fiyat=parseFloat($('spFiyat').value),url=$('spUrl').value.trim();
-  if(!ad||!(fiyat>0)||!url.startsWith('http')){spMsg('Ürün adı, fiyat ve geçerli referans linki zorunlu.');return}
-  spVeri.urunler.unshift({
+  const url=$('spUrl').value.trim();
+  if(!url.startsWith('http')){spMsg('Geçerli bir ürün linki (https://...) yapıştır.');return}
+  const temizUrl=url.split('?')[0];
+  const eslesen=spTumUrun.find(u=>(u.teklifler||[]).some(t=>t.url&&(t.url===url||t.url.split('?')[0]===temizUrl)));
+  const katSec=$('spKat').value||'otomatik';
+  const yeni={
     id:'sp-'+Date.now(),
-    kategori:$('spKat').value,
-    ad,fiyat:Math.round(fiyat*100)/100,
-    birim:$('spBirim').value.trim(),
-    magaza:$('spMagaza').value.trim()||'Mağaza',
-    url,resim:$('spResim').value.trim(),
-    rozet:$('spRozet').value||'Sponsorlu Ürün',
+    url,
+    kategori:katSec!=='otomatik'?katSec:(eslesen?eslesen.kategori:'otomatik'),
+    ad:eslesen?eslesen.ad:'',
+    fiyat:eslesen?Math.round(Number(eslesen.en_ucuz||0)*100)/100:0,
+    magaza:eslesen?((eslesen.teklifler&&eslesen.teklifler[0]&&eslesen.teklifler[0].magaza)||domaindenAd(url)):domaindenAd(url),
+    resim:eslesen?(eslesen.resim||(eslesen.teklifler&&eslesen.teklifler[0]&&eslesen.teklifler[0].resim)||''):'',
+    kb:eslesen?!!(eslesen.teklifler&&eslesen.teklifler[0]&&eslesen.teklifler[0].kargo_bedava):false,
+    rozet:'Sponsorlu Ürün',
     bitis:$('spBitis').value||'',
-    kb:$('spKb').checked,
     aktif:true
-  });
-  if(await spKaydet()){$('spForm').reset();$('spKb').checked=true}
+  };
+  spVeri.urunler.unshift(yeni);
+  if(await spKaydet()){
+    $('spForm').reset();
+    if(!eslesen)spMsg('Link eklendi! Başlık, fiyat, görsel ve stok bilgisi linkten otomatik çekilecek (istersen "Bilgileri Şimdi Çek" ile hemen başlatabilirsin).',true);
+  }
 });
 $('sptab').addEventListener('click',async e=>{
   const t=e.target.closest('[data-sptog]');

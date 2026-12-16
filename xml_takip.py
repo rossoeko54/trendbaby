@@ -21,6 +21,7 @@ KLASOR = Path(__file__).resolve().parent
 FIYATLAR_YOL = KLASOR / "fiyatlar.json"
 KAT_YOL = KLASOR / "kategoriler.json"
 RAPOR_YOL = KLASOR / "sistem_raporu.json"
+SPON_YOL = KLASOR / "sponsorlu_veri.json"
 
 
 def _xml_imza(urunler):
@@ -43,6 +44,27 @@ def _xml_imza(urunler):
     return ozet
 
 
+def _spon_guncelle(kategoriler):
+    """Tekil Sponsorlu Ürün linklerinden güncel başlık, fiyat, görsel, mağaza, kategori ve stok çeker."""
+    yeni = xml_besleme.sponsorlu_urunleri_tara(kategoriler)
+    eski = {}
+    if SPON_YOL.exists():
+        try:
+            eski = json.loads(SPON_YOL.read_text(encoding="utf-8"))
+        except Exception:
+            eski = {}
+    def _ozet(d):
+        return sorted(
+            (k, v.get("ad"), v.get("fiyat"), v.get("resim"), v.get("magaza"), v.get("kategori"), v.get("kb"), v.get("stok_var"))
+            for k, v in (d or {}).items() if isinstance(v, dict)
+        )
+    if _ozet(yeni) == _ozet(eski):
+        return False
+    SPON_YOL.write_text(json.dumps(yeni, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"✓ sponsorlu_veri.json güncellendi ({len(yeni)} sponsorlu ürün).")
+    return True
+
+
 def calistir():
     if not FIYATLAR_YOL.exists() or not KAT_YOL.exists():
         print("fiyatlar.json veya kategoriler.json bulunamadı, çıkılıyor.")
@@ -50,14 +72,15 @@ def calistir():
 
     veri = json.loads(FIYATLAR_YOL.read_text(encoding="utf-8"))
     kategoriler = json.loads(KAT_YOL.read_text(encoding="utf-8"))
+    spon_degisti = _spon_guncelle(kategoriler)
     kat_harita = {k["kategori"]: k for k in kategoriler if k.get("kategori")}
     eski_urunler = veri.get("urunler") or []
 
     eski_imza = _xml_imza(eski_urunler)
     kaynaklar = xml_besleme.kaynaklari_getir()
     if not kaynaklar and not eski_imza:
-        print("Aktif XML kaynağı yok ve sitede eski XML ürünü yok. İşlem yapılmadı.")
-        return False
+        print("Aktif XML kaynağı yok ve sitede eski XML ürünü yok.")
+        return spon_degisti
 
     xml_ilanlar, xml_rapor = xml_besleme.tum_xml_tara(kategoriler)
 
