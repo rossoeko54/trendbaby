@@ -76,6 +76,22 @@ th.sira{cursor:pointer;user-select:none}th.sira:hover{color:var(--field)}
 .dus{color:#0b8a3e;font-weight:800}.fark{color:#1d3a8a;font-weight:800}
 details.ayr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
 details.ayr summary{cursor:pointer;font-weight:800}details.ayr ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--mut)}
+.sp-kutu{background:#fffdf5;border:1.5px solid #fcd34d;border-radius:18px;padding:16px;margin:14px 0 22px}
+.sp-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.sp-grid{grid-template-columns:1fr 1fr}}
+.sp-grid label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.sp-grid input,.sp-grid select{width:100%;min-height:40px;padding:7px 11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.sp-tam{grid-column:1/-1}
+.sp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.sp-btn{border:0;border-radius:999px;background:var(--field);color:#fff;font:800 14px Nunito,sans-serif;padding:9px 18px;min-height:40px;cursor:pointer}
+.sp-btn.alt{background:#fff;color:var(--field);border:1.5px solid var(--field)}
+.sp-btn.sil{background:#fde8e6;color:#b42318;padding:6px 12px;min-height:32px;font-size:12.5px}
+.sp-btn.dur{background:#e3f5ea;color:#11643a;padding:6px 12px;min-height:32px;font-size:12.5px}
+.sp-btn.pas{background:#f1f5f9;color:#64748b;padding:6px 12px;min-height:32px;font-size:12.5px}
+.sp-ara-sonuc{display:grid;gap:4px;max-height:200px;overflow:auto;margin-top:6px}
+.sp-ara-sonuc button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.sp-ara-sonuc button:hover{background:#eff6ff;border-color:#93c5fd}
+.sp-msg{font-size:13.5px;font-weight:700;margin:6px 0 0;min-height:1.2em}
 .cikis{border:0;background:none;color:#fff;font:700 14px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer}
 @media print{header,.yonet,.yazdir,.secim,.cikis,footer{display:none!important}main{padding:0}.kutu,.kart{break-inside:avoid}}
 footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
@@ -102,12 +118,56 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 <h2>Site içeriği</h2>
 <div class="kartlar" id="kartlar"></div>
 
+<div class="yonet">
+<h2>Gelir &amp; Sponsorlu Ürün Yönetimi</h2>
+<div class="sp-kutu">
+  <p class="mut" style="margin-bottom:10px">Referans (affiliate) linkli sponsorlu ürün ekle — seçtiğin kategoride <b>en üstte "Sponsorlu" rozetiyle</b> anında canlıya çıkar.</p>
+  <div class="sp-bar">
+    <button type="button" class="sp-btn" id="spGiris">Google ile bağlan (Yönetici)</button>
+    <span id="spDurum" class="rozet r-run">Bağlı değil</span>
+    <button type="button" class="csvbtn" id="spYedek">sponsorlu.json İndir</button>
+  </div>
+  <div class="sp-grid" style="margin-top:12px;padding-top:12px;border-top:1px solid #f3e2a7">
+    <label class="sp-tam">Genel Trendyol Referans / Affiliate Link Şablonu <small style="font-weight:400;color:var(--mut)">(Opsiyonel: örn. <code>https://ornek.com/git?url={url_enc}</code> — boşsa doğrudan link açılır)</small>
+      <div style="display:flex;gap:8px"><input id="spAff" type="text" placeholder="Affiliate şablonu ({url} veya {url_enc})"><button type="button" class="sp-btn alt" id="spAffKaydet">Kaydet</button></div>
+    </label>
+  </div>
+  <form id="spForm" style="margin-top:14px;padding-top:14px;border-top:1px solid #f3e2a7">
+    <div style="margin-bottom:10px">
+      <label style="display:grid;gap:4px;font-size:13.5px;font-weight:700">Katalogdan Hızlı Seç (isteğe bağlı — başlık, fiyat, resim ve kategoriyi otomatik doldurur)
+        <input id="spKatalogAra" type="search" placeholder="Ürün adı yaz (ör. Molfix 4, Aptamil 1, Kraft puset…)" autocomplete="off">
+      </label>
+      <div id="spAraSonuc" class="sp-ara-sonuc"></div>
+    </div>
+    <div class="sp-grid">
+      <label>Kategori<select id="spKat" required></select></label>
+      <label>Rozet<select id="spRozet"><option value="Sponsorlu">Sponsorlu</option><option value="Önerilen">Önerilen</option><option value="Fırsat">Fırsat</option></select></label>
+      <label class="sp-tam">Ürün Adı<input id="spAd" type="text" required placeholder="Örn. Molfix 4 Numara Maxi 100 Adet Bebek Bezi"></label>
+      <label>Fiyat (₺)<input id="spFiyat" type="number" step="0.01" min="1" required placeholder="389.99"></label>
+      <label>Birim Fiyat (isteğe bağlı)<input id="spBirim" type="text" placeholder="Örn. 3,90 TL / adet"></label>
+      <label>Mağaza / Satıcı Adı<input id="spMagaza" type="text" required placeholder="Örn. Trendyol / Molfix Resmi"></label>
+      <label>Bitiş Tarihi (isteğe bağlı)<input id="spBitis" type="date"></label>
+      <label class="sp-tam">Referans / Affiliate Linki (Mağazaya git)<input id="spUrl" type="url" required placeholder="https://ty.gl/... veya referans mağaza linkin"></label>
+      <label class="sp-tam">Ürün Görsel URL<input id="spResim" type="url" placeholder="https://cdn.dsmcdn.com/..."></label>
+    </div>
+    <div class="sp-bar">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;cursor:pointer"><input type="checkbox" id="spKb" checked style="width:18px;height:18px"> Kargo Bedava</label>
+      <button type="submit" class="sp-btn" id="spEkleBtn">+ Sponsorlu Ürün Ekle &amp; Yayınla</button>
+    </div>
+    <p id="spMsg" class="sp-msg" aria-live="polite"></p>
+  </form>
+  <div class="kutu tbl urun" style="margin-top:14px;background:#fff">
+    <table id="sptab"><thead><tr><th>Sponsorlu Ürün</th><th>Kategori</th><th>Fiyat</th><th>Durum</th><th>İşlem</th></tr></thead><tbody><tr><td colspan="5" class="mut">Yükleniyor…</td></tr></tbody></table>
+  </div>
+</div>
+</div>
+
 <h2>Sistem sağlığı</h2>
 <div id="saglik"><p class="mut">Yükleniyor…</p></div>
 
 <div class="yonet">
 <h2>Fiyatları şimdi güncelle</h2>
-<p class="mut">Fiyatlar günde 2 kez (öğlen 12:00 ve gece 00:00) kendiliğinden güncellenir. Beklemek istemezsen taramayı elle başlatabilirsin.</p>
+<p class="mut">Fiyatlar günde 4 kez (00:17, 06:17, 12:17 ve 18:17) kendiliğinden güncellenir. Beklemek istemezsen taramayı elle başlatabilirsin.</p>
 <a class="btn" href="https://github.com/rossoeko54/trendbaby/actions/workflows/site.yml" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg>Taramayı başlat</a>
 <div class="adim"><b>Açılan tarama sayfasında:</b>
 <ol><li>Sağdaki <b>Run workflow</b> düğmesine dokun (telefonda sayfayı biraz sağa kaydırman gerekebilir).</li>
@@ -294,7 +354,8 @@ function baslat(){
       }
     }
     const satToplam=Object.values(kat).reduce((a,k)=>a+k.s,0);
-    $('ozet').textContent=`Son fiyat güncellemesi: ${tarih(f.guncelleme)} (${once(f.guncelleme)}). Otomatik güncelleme: her gün 12:00 ve 00:00.`;
+    $('ozet').textContent=`Son fiyat güncellemesi: ${tarih(f.guncelleme)} (${once(f.guncelleme)}). Otomatik güncelleme: günde 4 kez (6 saatte bir).`;
+    spKatalogHazirla(U, f.kategoriler||[]);
     $('kartlar').innerHTML=[
       ['Ürün',say(U.length),`${Object.keys(kat).length} kategori`],
       ['İlan',say(ilanSay),`${Object.keys(mag).length} mağaza`],
@@ -343,7 +404,162 @@ function baslat(){
       return`<a href="${esc(x.html_url)}" target="_blank" rel="noopener"><b>${TUR[x.event]||esc(x.event)}</b><span class="rozet ${durum[0]}">${durum[1]}</span><small>${tarih(x.created_at)} · ${sure}</small></a>`;
     }).join('');
   });
+  spYukle();
 }
+
+/* ---- Gelir & Sponsorlu Ürün Yönetimi (Firebase Firestore ayarlar/gelir) ---- */
+const FB={apiKey:'AIzaSyAtPX3K7qzkFeJwS14t9MLPn6Q8W_vP6IY',authDomain:'trendbaby-4999a.firebaseapp.com',projectId:'trendbaby-4999a',appId:'1:590387673550:web:e176dd47629a8cf303139f'};
+const FS_REST='https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/gelir';
+let spFb=null,spKul=null,spVeri={affTrendyol:'',urunler:[]},spKatMap={},spTumUrun=[];
+
+function spMsg(t,ok){const m=$('spMsg');if(m){m.textContent=t;m.style.color=ok?'#11643a':'#b42318'}}
+function fsVal(v){
+  if(!v)return null;
+  if('stringValue' in v)return v.stringValue;
+  if('booleanValue' in v)return v.booleanValue;
+  if('integerValue' in v)return Number(v.integerValue);
+  if('doubleValue' in v)return Number(v.doubleValue);
+  if('arrayValue' in v)return (v.arrayValue.values||[]).map(fsVal);
+  if('mapValue' in v){const o={};for(const [k,x] of Object.entries(v.mapValue.fields||{}))o[k]=fsVal(x);return o}
+  return null;
+}
+function spFbYukle(){
+  if(spFb)return spFb;
+  const v='10.12.5',js=n=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=`https://www.gstatic.com/firebasejs/${v}/firebase-${n}-compat.js`;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  spFb=js('app').then(()=>Promise.all([js('auth'),js('firestore')])).then(()=>new Promise(ok=>{
+    if(!firebase.apps.length)firebase.initializeApp(FB);
+    let ilk=true;
+    firebase.auth().onAuthStateChanged(u=>{
+      spKul=u;
+      const d=$('spDurum'),b=$('spGiris');
+      if(u){d.className='rozet r-ok';d.textContent='Bağlı: '+(u.email||'Yönetici');b.textContent='Hesabı değiştir'}
+      else{d.className='rozet r-run';d.textContent='Bağlı değil (kaydetmek için bağlan)';b.textContent='Google ile bağlan (Yönetici)'}
+      if(ilk){ilk=false;ok()}
+    });
+  }));
+  spFb.catch(()=>{spFb=null});
+  return spFb;
+}
+async function spYukle(){
+  try{
+    const r=await fetch(FS_REST,{cache:'no-store'});
+    if(r.ok){
+      const j=await r.json(),f=j.fields||{};
+      spVeri={affTrendyol:fsVal(f.affTrendyol)||'',urunler:Array.isArray(fsVal(f.urunler))?fsVal(f.urunler):[]};
+    }else{
+      const y=await al('/sponsorlu.json');
+      if(y)spVeri={affTrendyol:y.affTrendyol||'',urunler:Array.isArray(y.urunler)?y.urunler:[]};
+    }
+  }catch(e){}
+  if($('spAff'))$('spAff').value=spVeri.affTrendyol||'';
+  spCiz();
+}
+async function spKaydet(){
+  try{
+    await spFbYukle();
+    if(!spKul){
+      const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+      await firebase.auth().signInWithPopup(pr);
+    }
+    await firebase.firestore().collection('ayarlar').doc('gelir').set({
+      affTrendyol:spVeri.affTrendyol||'',
+      urunler:spVeri.urunler||[],
+      guncelleme:Date.now()
+    });
+    spMsg('Kaydedildi! Canlı sitede anında yayınlandı.',true);
+    spCiz();
+    return true;
+  }catch(e){
+    const kod=e&&e.code||'';
+    if(kod==='permission-denied')spMsg('Yazma izni yok: Yönetici Google hesabınla (ekotubi54@gmail.com / trendbabycomtr@gmail.com) giriş yapmalısın.');
+    else spMsg('Kaydedilemedi: '+(e&&e.message||'Tekrar dene.'));
+    return false;
+  }
+}
+function spKatalogHazirla(urunler,kats){
+  spTumUrun=urunler||[];
+  const sel=$('spKat');if(!sel)return;
+  spKatMap={'anasayfa':'Anasayfa (Günün Fırsatları)','hepsi':'Tüm Kategoriler'};
+  const opts=[['anasayfa','Anasayfa (Günün Fırsatları)'],['hepsi','Tüm Kategoriler']];
+  for(const k of kats){
+    const ad=ADLAR[k.kategori]||k.ad||k.kategori;
+    spKatMap[k.kategori]=ad;
+    opts.push([k.kategori,ad]);
+  }
+  sel.innerHTML=opts.map(([v,ad])=>`<option value="${esc(v)}">${esc(ad)}</option>`).join('');
+}
+function spCiz(){
+  const tb=$('sptab')&&$('sptab').tBodies[0];if(!tb)return;
+  const l=spVeri.urunler||[];
+  if(!l.length){tb.innerHTML='<tr><td colspan="5" class="mut">Henüz sponsorlu ürün eklenmedi.</td></tr>';return}
+  tb.innerHTML=l.map((u,i)=>`<tr>
+    <td><b>${esc(u.ad)}</b><small>${esc(u.magaza||'')} · <span class="rozet r-run">${esc(u.rozet||'Sponsorlu')}</span>${u.bitis?' · Bitiş: '+esc(u.bitis):''}</small><small><a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(String(u.url||'').slice(0,55))}</a></small></td>
+    <td>${esc(spKatMap[u.kategori]||u.kategori)}</td>
+    <td><b>${tl(u.fiyat)}</b>${u.birim?`<small>${esc(u.birim)}</small>`:''}</td>
+    <td><button type="button" class="sp-btn ${u.aktif!==false?'dur':'pas'}" data-sptog="${i}">${u.aktif!==false?'Aktif':'Pasif'}</button></td>
+    <td><button type="button" class="sp-btn sil" data-spsil="${i}">Sil</button></td>
+  </tr>`).join('');
+}
+$('spGiris').addEventListener('click',async()=>{
+  spMsg('Google giriş penceresi açılıyor…',true);
+  try{
+    await spFbYukle();
+    const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+    await firebase.auth().signInWithPopup(pr);
+    spMsg('Yönetici hesabı bağlandı.',true);
+  }catch(e){spMsg('Giriş tamamlanamadı.')}
+});
+$('spAffKaydet').addEventListener('click',async()=>{
+  spVeri.affTrendyol=($('spAff').value||'').trim();
+  await spKaydet();
+});
+$('spYedek').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(spVeri,null,2)],{type:'application/json'}));
+  a.download='sponsorlu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$('spKatalogAra').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLocaleLowerCase('tr-TR'),box=$('spAraSonuc');
+  if(q.length<2){box.innerHTML='';return}
+  const w=q.split(/\s+/).filter(Boolean);
+  const bul=spTumUrun.filter(u=>w.every(x=>(u.ad||'').toLocaleLowerCase('tr-TR').includes(x))).slice(0,8);
+  box.innerHTML=bul.map((u,i)=>`<button type="button" data-spsec="${esc(u.id)}"><span>${esc(u.ad.slice(0,70))}</span><b>${tl(u.en_ucuz)}</b></button>`).join('');
+});
+$('spAraSonuc').addEventListener('click',e=>{
+  const b=e.target.closest('[data-spsec]');if(!b)return;
+  const u=spTumUrun.find(x=>String(x.id)===b.dataset.spsec);if(!u)return;
+  $('spKat').value=u.kategori||'bebek-bezi';
+  $('spAd').value=u.ad||'';
+  $('spFiyat').value=u.en_ucuz||'';
+  $('spResim').value=u.resim||(u.teklifler&&u.teklifler[0]&&u.teklifler[0].resim)||'';
+  $('spMagaza').value=(u.teklifler&&u.teklifler[0]&&u.teklifler[0].magaza)||'Trendyol';
+  $('spAraSonuc').innerHTML='';$('spKatalogAra').value='';
+  $('spUrl').focus();
+});
+$('spForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const ad=$('spAd').value.trim(),fiyat=parseFloat($('spFiyat').value),url=$('spUrl').value.trim();
+  if(!ad||!(fiyat>0)||!url.startsWith('http')){spMsg('Ürün adı, fiyat ve geçerli referans linki zorunlu.');return}
+  spVeri.urunler.unshift({
+    id:'sp-'+Date.now(),
+    kategori:$('spKat').value,
+    ad,fiyat:Math.round(fiyat*100)/100,
+    birim:$('spBirim').value.trim(),
+    magaza:$('spMagaza').value.trim()||'Mağaza',
+    url,resim:$('spResim').value.trim(),
+    rozet:$('spRozet').value||'Sponsorlu',
+    bitis:$('spBitis').value||'',
+    kb:$('spKb').checked,
+    aktif:true
+  });
+  if(await spKaydet()){$('spForm').reset();$('spKb').checked=true}
+});
+$('sptab').addEventListener('click',async e=>{
+  const t=e.target.closest('[data-sptog]');
+  if(t){const i=+t.dataset.sptog;if(spVeri.urunler[i]){spVeri.urunler[i].aktif=spVeri.urunler[i].aktif===false;await spKaydet()}return}
+  const s=e.target.closest('[data-spsil]');
+  if(s){const i=+s.dataset.spsil;if(spVeri.urunler[i]&&confirm('Bu sponsorlu ürünü silmek istiyor musun?')){spVeri.urunler.splice(i,1);await spKaydet()}}
+});
 </script>
 </body>
 </html>
