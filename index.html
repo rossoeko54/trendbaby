@@ -715,16 +715,24 @@ function araListe(){
   return ARA;
 }
 function gununUrunleri(){
-  const aday=[];
+  const aday=[],yedek=[];
   for(const p of Object.values(P)){
     if(!p.real||!p.img||!(p.min>=10))continue;
     let yo=0,pu=0;
     for(const o of p.offers){if((o.yo||0)>yo){yo=o.yo;pu=o.pu||0}}
     if(yo>=150&&pu>=4.4)aday.push({p,yo,pu});
+    else{
+      const sSay=(p.sat&&p.sat.length)||p.offers.length||1;
+      const spu=(p.sat&&p.sat[0]&&p.sat[0].pu)||0;
+      const kb=urunKb(p)?1:0;
+      yedek.push({p,yo,pu,sk:sSay*10+spu+kb*5});
+    }
   }
   aday.sort((a,b)=>b.yo-a.yo);
+  yedek.sort((a,b)=>b.sk-a.sk||a.p.min-b.p.min);
+  const kaynak=aday.length>=10?aday:aday.concat(yedek);
   const katlar=new Map();
-  for(const x of aday){
+  for(const x of kaynak){
     const l=katlar.get(x.p.c.id)||[];
     if(l.length<8){l.push(x);katlar.set(x.p.c.id,l)}
   }
@@ -739,8 +747,8 @@ function gununUrunleri(){
     if(gor.has(x.p.id)||gor.has(x.p.name))continue;
     gor.add(x.p.id);gor.add(x.p.name);sec.push(x);
   }
-  for(let i=0;i<aday.length&&sec.length<10;i++){
-    const x=aday[(gunNo*7+i)%aday.length];
+  for(let i=0;i<kaynak.length&&sec.length<10;i++){
+    const x=kaynak[(gunNo*7+i)%kaynak.length];
     if(gor.has(x.p.id)||gor.has(x.p.name))continue;
     gor.add(x.p.id);gor.add(x.p.name);sec.push(x);
   }
