@@ -1,11 +1,12 @@
 {
-  "guncelleme": "2026-12-16T13:23:35+03:00",
-  "sure_sn": 3198,
-  "toplam_urun": 7962,
+  "guncelleme": "2026-12-16T18:20:14+03:00",
+  "sure_sn": 3161,
+  "toplam_urun": 7966,
   "capraz_eslesen": 0,
   "magazalar": {
-    "Trendyol": 7962
+    "Trendyol": 7966
   },
+  "xml_kaynaklar": [],
   "korunan_kategoriler": [],
   "hatalar": {}
 }
