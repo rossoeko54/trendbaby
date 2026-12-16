@@ -354,13 +354,18 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .qfl{display:flex;flex-wrap:wrap;gap:8px}
 .qchip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
 .qchip[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
-.gun{max-width:760px;margin:10px auto 18px}
+.gun{max-width:960px;margin:12px auto 18px}
 .gun .ghd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
 .gun h2{font-size:19px;margin:0;color:var(--ink);display:flex;align-items:center;gap:6px}
 .gun .ghd small{font:700 13px "Nunito Sans",sans-serif;color:var(--mut)}
-.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media(max-width:680px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 6px rgba(20,33,61,.05);transition:transform .15s,border-color .15s}
+.gnav{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.gnav button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:900 18px/1 Nunito,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s,color .15s}
+.gnav button:hover{border-color:var(--field);background:var(--field);color:#fff}
+.ggrid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;scrollbar-width:none}
+.ggrid::-webkit-scrollbar{display:none}
+.gcard{flex:0 0 218px;min-width:0;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 6px rgba(20,33,61,.05);transition:transform .15s,border-color .15s}
+@media(min-width:860px){.gcard{flex:0 0 calc((100% - 36px)/4)}}
+@media(max-width:520px){.gcard{flex:0 0 202px}}
 .gcard:hover{transform:translateY(-2px);border-color:var(--tag)}
 .gcard img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid #eef2f7;padding:6px;border-radius:12px;display:block}
 .gcard .gkat{font:700 11.5px "Nunito Sans",sans-serif;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -725,12 +730,17 @@ function gununUrunleri(){
   }
   const katList=[...katlar.values()];
   if(!katList.length)return[];
-  // Turkiye saatine gore (UTC+3) her gun 00:00'da hem kategoriler hem urunler degisir
+  // Turkiye saatine gore (UTC+3) her gun 00:00'da 10 farkli kategori ve urun degisir
   const gunNo=Math.floor((Date.now()+10800000)/86400000);
   const sec=[],gor=new Set();
-  for(let i=0;i<katList.length&&sec.length<4;i++){
-    const l=katList[(gunNo*4+i)%katList.length];
+  for(let i=0;i<katList.length&&sec.length<10;i++){
+    const l=katList[(gunNo*10+i)%katList.length];
     const x=l[(gunNo+i)%l.length]||l[0];
+    if(gor.has(x.p.id)||gor.has(x.p.name))continue;
+    gor.add(x.p.id);gor.add(x.p.name);sec.push(x);
+  }
+  for(let i=0;i<aday.length&&sec.length<10;i++){
+    const x=aday[(gunNo*7+i)%aday.length];
     if(gor.has(x.p.id)||gor.has(x.p.name))continue;
     gor.add(x.p.id);gor.add(x.p.name);sec.push(x);
   }
@@ -813,7 +823,7 @@ function home(){
     <p class="lead">Ürünün adını yaz ya da bir kategoriye dokun. Ürünler markalarıyla birlikte en ucuzdan pahalıya sıralanır.</p>
     <form class="search" id="sform" role="search" autocomplete="off"><button type="button" class="sban" id="sban">${ETIKET}Ürün ara</button><div class="srow"><input id="q" name="tb_ara" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" aria-label="Ürün ara" placeholder="Örneğin bebek arabası, bebek bezi, oto koltuğu" value=""><button type="button" class="sbtn" id="sbtn" aria-label="Ara"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Ara</span></button></div></form>
     <div id="res" hidden><div class="sbar"><p class="count" id="rc" aria-live="polite"></p><button type="button" class="clear sclr" id="sclr">Aramayı temizle</button></div><div class="list" id="rl"></div></div>
-    ${(()=>{const gu=gununUrunleri();return gu.length?`<div class="gun" id="gunun"><div class="ghd"><h2>Günün Fırsatları</h2><small>En çok değerlendirilenler</small></div><div class="ggrid">${gu.map(({p,yo,pu})=>{const s0=p.sat&&p.sat[0],sat=s0&&s0.ad?s0.ad:'',spu=s0&&s0.pu?s0.pu:0,kb=!!((s0&&s0.kb)||(p.offers&&p.offers[0]&&p.offers[0].kb));return`<a class="gcard" href="#${p.id}"><img src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="gkat">${esc(p.c.n)}</span><h3>${esc(p.baslik||p.name)}</h3><span class="pbag" style="margin-top:auto">${BAG_SVG}En Ucuz</span><div class="pprc">${tlParca(p.min)}<i class="parr" aria-hidden="true">›</i></div>${p.bp?`<div class="punit">${esc(p.bp.t.replace('₺ /','TL /').replace('₺','TL'))}</div>`:''}${pu||spu||kb?`<div class="pmeta">${pu?`<span class="pstar" title="Ürün puanı"><b>★</b> ${pf(pu)}${yo?` <small>(${yo.toLocaleString('tr-TR')})</small>`:''}</span>`:''}${spu?`<span class="pscore">Satıcı ${pf(spu)}</span>`:''}${kb?'<span class="pkb">Kargo Bedava</span>':''}</div>`:''}<div class="psat">${sat?`${sAv(sat)}<span>${esc(sat)}</span>`:'<span style="color:var(--mut)">Trendyol satıcısı</span>'}</div></a>`}).join('')}</div></div>`:''})()}
+    ${(()=>{const gu=gununUrunleri();return gu.length?`<div class="gun" id="gunun"><div class="ghd"><div><h2>Günün Ürünleri</h2><small>Her gün yenilenen 10 seçkin ürün · yana kaydır</small></div><div class="gnav"><button type="button" id="gprev" aria-label="Önceki ürünler">‹</button><button type="button" id="gnext" aria-label="Sonraki ürünler">›</button></div></div><div class="ggrid" id="gslider">${gu.map(({p,yo,pu})=>{const s0=p.sat&&p.sat[0],sat=s0&&s0.ad?s0.ad:'',spu=s0&&s0.pu?s0.pu:0,kb=!!((s0&&s0.kb)||(p.offers&&p.offers[0]&&p.offers[0].kb));return`<a class="gcard" href="#${p.id}"><img src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" loading="lazy" referrerpolicy="no-referrer"><span class="gkat">${esc(p.c.n)}</span><h3>${esc(p.baslik||p.name)}</h3><span class="pbag" style="margin-top:auto">${BAG_SVG}En Ucuz</span><div class="pprc">${tlParca(p.min)}<i class="parr" aria-hidden="true">›</i></div>${p.bp?`<div class="punit">${esc(p.bp.t.replace('₺ /','TL /').replace('₺','TL'))}</div>`:''}${pu||spu||kb?`<div class="pmeta">${pu?`<span class="pstar" title="Ürün puanı"><b>★</b> ${pf(pu)}${yo?` <small>(${yo.toLocaleString('tr-TR')})</small>`:''}</span>`:''}${spu?`<span class="pscore">Satıcı ${pf(spu)}</span>`:''}${kb?'<span class="pkb">Kargo Bedava</span>':''}</div>`:''}<div class="psat">${sat?`${sAv(sat)}<span>${esc(sat)}</span>`:'<span style="color:var(--mut)">Trendyol satıcısı</span>'}</div></a>`}).join('')}</div></div>`:''})()}
     ${(()=>{const spA=sponFiltre('anasayfa');return spA.length?`<div class="deals" id="sponAna" style="background:#fffdf5;border-color:#fcd34d"><div class="ghd"><h2>Öne Çıkan Sponsorlu Ürünler</h2></div><div class="list">${spA.map(spKartCiz).join('')}</div></div>`:''})()}
     ${(()=>{const fs=firsatlar(6);return fs.length?`<div class="deals" id="deals"><div class="ghd"><h2>Bugün en çok ucuzlayanlar</h2><a href="#firsatlar" style="font:800 14px Nunito,sans-serif;color:#1a6ce7">Tüm fırsatları gör →</a></div><div class="list">${fs.map(({p,prev,oran})=>kartCiz(p,{link:p.id,baslik:p.baslik||p.name,alt:`${esc(p.c.n)} · <s>${tl0(prev)} ₺</s> → <b>${tl0(p.min)} ₺</b> <span class="dtag">-%${oran}</span>`,favId:p.id,kars:false})).join('')}</div></div>`:''})()}
     <div id="groups">
@@ -827,6 +837,12 @@ function home(){
   $('sbtn').addEventListener('click',araYap);
   $('sban').addEventListener('click',araYap);
   $('sclr').addEventListener('click',()=>{q='';$('q').value='';sPg=1;tiles();$('q').focus()});
+  const gs=$('gslider'),gp=$('gprev'),gn=$('gnext');
+  if(gs&&gp&&gn){
+    const kay=y=>{const k=gs.querySelector('.gcard');const adim=(k?k.offsetWidth+12:230)*(window.innerWidth>=860?2:1);gs.scrollBy({left:y*adim,behavior:'smooth'})};
+    gp.addEventListener('click',()=>kay(-1));
+    gn.addEventListener('click',()=>kay(1));
+  }
   $('rl').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;sPg=+b.dataset.pg;tiles();$('rc').scrollIntoView({block:'start'})});
 }
 function sAv(ad){let h=0;for(const c of String(ad))h=(h*31+c.charCodeAt(0))%360;return`<span class="sav" style="--h:${h}" aria-hidden="true">${esc(String(ad).trim().charAt(0).toLocaleUpperCase('tr-TR')||'?')}</span>`}
