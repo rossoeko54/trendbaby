@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:light;--ink:#14213d;--mut:#56627f;--field:#1d3a8a;--card:#f3f5fb;--line:#e1e6f1;--ok:#11643a;--okbg:#e3f5ea;--err:#b42318;--errbg:#fde8e6;--warn:#7a5b00;--warnbg:#fff6d6}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+body{margin:0;font:16px/1.5 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 header{background:var(--field);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 header a{color:#fff;text-decoration:none;font:900 22px Nunito,sans-serif;display:flex;align-items:center;gap:8px}
 header a b{color:#ffc928}header svg{width:30px;height:30px}
@@ -25,8 +25,8 @@ p.mut{color:var(--mut);margin:0 0 14px}
 .kart span{display:block;color:var(--mut);font-size:13px;font-weight:600}
 .kart b{display:block;font:900 24px Nunito,sans-serif;margin-top:2px}
 .kart small{color:var(--mut);font-size:12.5px}
-.kutu{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
-.tbl{overflow-x:auto}
+.kutu{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;max-width:100%}
+.tbl{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
 th,td{padding:10px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
@@ -66,8 +66,8 @@ tfoot td{font-weight:800;background:#fafbfe}
 .cubuk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}.cubuk b{font:800 14.5px Nunito,sans-serif}
 .cubuk em{grid-column:1/-1;height:7px;border-radius:9px;background:var(--card);overflow:hidden;display:block}
 .cubuk em s{display:block;height:100%;background:#1d3a8a;border-radius:9px}
-.ikili{display:grid;gap:18px}@media(min-width:720px){.ikili{grid-template-columns:1fr 1fr}}
-.urun td:first-child{white-space:normal;min-width:180px}.urun small{display:block;color:var(--mut);font-size:12.5px}
+.ikili{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}@media(min-width:720px){.ikili{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.urun td:first-child{white-space:normal;min-width:160px;overflow-wrap:anywhere;word-break:break-word}.urun small{display:block;color:var(--mut);font-size:12.5px}
 .yazdir{border:1.5px solid var(--field);background:#fff;color:var(--field);font:800 14px Nunito,sans-serif;border-radius:999px;padding:8px 16px;cursor:pointer}
 .csvbtn{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 13px "Nunito Sans",sans-serif;border-radius:999px;padding:5px 12px;cursor:pointer}
 .csvbtn:hover{border-color:var(--field);color:var(--field)}
@@ -76,12 +76,17 @@ th.sira{cursor:pointer;user-select:none}th.sira:hover{color:var(--field)}
 .dus{color:#0b8a3e;font-weight:800}.fark{color:#1d3a8a;font-weight:800}
 details.ayr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
 details.ayr summary{cursor:pointer;font-weight:800}details.ayr ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--mut)}
-.sp-kutu{background:#fffdf5;border:1.5px solid #fcd34d;border-radius:18px;padding:16px;margin:14px 0 22px}
-.sp-grid{display:grid;gap:10px;grid-template-columns:1fr}
-@media(min-width:640px){.sp-grid{grid-template-columns:1fr 1fr}}
-.sp-grid label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--ink)}
-.sp-grid input,.sp-grid select{width:100%;min-height:40px;padding:7px 11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
-.sp-tam{grid-column:1/-1}
+.sp-kutu{background:#fffdf5;border:1.5px solid #fcd34d;border-radius:18px;padding:16px;margin:14px 0 22px;max-width:100%;overflow:hidden}
+.sp-kutu code{overflow-wrap:anywhere;word-break:break-word}
+.sp-grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp-grid label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--ink);min-width:0;max-width:100%}
+.sp-grid input,.sp-grid select{width:100%;max-width:100%;min-width:0;min-height:40px;padding:7px 11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.sp-grid input[type="date"]{-webkit-appearance:none;appearance:none;display:block}
+.sp-grid input[type="checkbox"]{width:18px;min-width:18px;min-height:18px;height:18px;padding:0;flex:0 0 18px}
+.sp-tam{grid-column:1/-1;min-width:0}
+.sp-satir{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.sp-satir input{flex:1 1 200px;min-width:0}
 .sp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
 .sp-btn{border:0;border-radius:999px;background:var(--field);color:#fff;font:800 14px Nunito,sans-serif;padding:9px 18px;min-height:40px;cursor:pointer}
 .sp-btn.alt{background:#fff;color:var(--field);border:1.5px solid var(--field)}
@@ -129,7 +134,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
   </div>
   <div class="sp-grid" style="margin-top:12px;padding-top:12px;border-top:1px solid #f3e2a7">
     <label class="sp-tam">Genel Trendyol Referans / Affiliate Link Şablonu <small style="font-weight:400;color:var(--mut)">(Opsiyonel: örn. <code>https://ornek.com/git?url={url_enc}</code> — boşsa doğrudan link açılır)</small>
-      <div style="display:flex;gap:8px"><input id="spAff" type="text" placeholder="Affiliate şablonu ({url} veya {url_enc})"><button type="button" class="sp-btn alt" id="spAffKaydet">Kaydet</button></div>
+      <div class="sp-satir"><input id="spAff" type="text" placeholder="Affiliate şablonu ({url} veya {url_enc})"><button type="button" class="sp-btn alt" id="spAffKaydet">Kaydet</button></div>
     </label>
   </div>
   <form id="spForm" style="margin-top:14px;padding-top:14px;border-top:1px solid #f3e2a7">
@@ -159,7 +164,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
       <label>Hedef Kategori<select id="xmlKat"></select></label>
       <label class="sp-tam">XML Feed Linki veya Dış Firma Ürün Linki (Google Merchant, Ticimax, IdeaSoft, T-Soft, Cimri/Akakçe veya doğrudan ürün sayfası)<input id="xmlUrl" type="url" required placeholder="https://firma.com.tr/xml/urunler.xml veya https://firma.com.tr/urun-linki"></label>
       <label>Anlaşma Bitiş Tarihi (isteğe bağlı)<input id="xmlBitis" type="date"></label>
-      <label style="display:flex;align-items:center;gap:8px;align-self:end;min-height:40px;cursor:pointer"><input type="checkbox" id="xmlSpon" checked style="width:18px;height:18px"> <span>Tüm ürünlerde <b>★ Sponsorlu Mağaza</b> rozeti göster</span></label>
+      <label style="display:flex;align-items:center;gap:8px;align-self:end;min-height:40px;cursor:pointer"><input type="checkbox" id="xmlSpon" checked> <span>Tüm ürünlerde <b>★ Sponsorlu Mağaza</b> rozeti göster</span></label>
     </div>
     <div class="sp-bar">
       <button type="submit" class="sp-btn" id="xmlEkleBtn">+ XML Kaynağı Ekle &amp; Kaydet</button>
