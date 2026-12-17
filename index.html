@@ -598,13 +598,21 @@ function saticiBul(offers){
         if(!x||typeof x.ad!=='string'||!(x.fiyat>=10))continue;
         ekle('t:'+x.ad.toLocaleLowerCase('tr-TR'),{ad:x.ad.slice(0,60),m:'Trendyol',p:+x.fiyat,pu:x.puan>0&&x.puan<=10?+x.puan:0,yi,yo,kb:x.kargo_bedava===true||o.kb===true,url:/^https:\/\/www\.trendyol\.com\/[^\s"<>]+$/.test(x.url||'')?x.url:(o.url||''),z:e.zaman});
       }
+      /* Liste fiyatı satıcı listesinden daha yeni: satıcıların en ucuzundan düşükse fiyat düşmüştür, en ucuz olarak o gösterilir.
+         (Liste fiyatı daha yüksekse kartta başka bir satıcı görünüyordur; ürün sayfasındaki daha ucuz satıcılar geçerlidir.) */
+      const smin=Math.min(...e.saticilar.filter(x=>x&&x.fiyat>=10).map(x=>+x.fiyat));
+      if(o.p>=10&&o.p<smin-0.5){
+        const tek=e.saticilar.filter(x=>x&&typeof x.ad==='string'&&x.fiyat>=10);
+        if(tek.length===1){const k='t:'+tek[0].ad.toLocaleLowerCase('tr-TR');if(m[k])m[k]={...m[k],p:o.p}}   // tek satıcı: aynı satıcının fiyatı düşmüş
+        else ekle('u:'+o.url,{ad:o.satAd||'',ilan:true,m:'Trendyol',p:o.p,pu:0,yi,yo,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
+      }
     }else{
       const satAd=o.satAd||'';
       ekle('u:'+o.url,{ad:satAd,m:'Trendyol',p:o.p,pu:0,yi,yo,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
     }
   }
   let l=Object.values(m).sort((a,b)=>a.p-b.p);
-  if(l.some(x=>x.ad))l=l.filter(x=>x.ad);
+  if(l.some(x=>x.ad))l=l.filter(x=>x.ad||x.ilan);
   return l.length?l:null;
 }
 function boyAyir(ad){
