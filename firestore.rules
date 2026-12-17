@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// TrendBaby Firestore güvenlik kuralları
+// Firebase Console > Firestore Database > Kurallar (Rules) sekmesine yapıştırılıp "Yayınla" denir.
+// YONETIM_UID yerine Authentication > Users listesindeki yonetim@trendbaby.com.tr hesabının
+// "Kullanıcı UID" değeri yazılır. Bu dosya depoda yalnızca kopya olarak durur, siteye yüklenmez.
+//
+// Kim neyi kullanıyor:
+//   ayarlar/gelir, ayarlar/xml_kaynaklar : site ve botlar herkese açık okur, yalnızca yönetim paneli yazar
+//   kullanicilar/{uid}                   : ziyaretçinin kendi favorileri ve fiyat alarmı izni
+//   fiyat_alarm.py                       : yönetici (service account) anahtarıyla çalışır, bu kurallardan etkilenmez
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function yonetici() {
+      return request.auth != null && request.auth.uid == 'YONETIM_UID';
+    }
+
+    // Site ayarları (affiliate linki, sponsorlu ürünler, anlaşmalı XML kaynakları)
+    match /ayarlar/{belge} {
+      allow read: if true;
+      allow write: if yonetici();
+    }
+
+    // Ziyaretçi hesapları: herkes yalnızca kendi belgesine erişir.
+    // E-posta alanı oturumdaki e-postayla aynı olmalı; böylece başkasının adresine fiyat alarmı kurulamaz.
+    match /kullanicilar/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && (!('eposta' in request.resource.data)
+            || request.resource.data.eposta == ''
+            || request.resource.data.eposta == request.auth.token.email);
+    }
+
+    // Geri kalan her şey kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
