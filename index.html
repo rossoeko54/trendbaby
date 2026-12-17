@@ -1179,7 +1179,7 @@ function satSatiri(x,i,mn,p){
   return`<article class="scard${i===0?' enucuz':''}">
     <div class="sc-who">
       <div class="sc-top">${i===0?`<span class="pbag" style="margin:0">${BAG_SVG}En Ucuz</span>`:'<span class="sc-sira">Satıcı</span>'}${x.xml||x.spon?'<span class="spbadge" style="margin-left:6px">★ Sponsorlu Mağaza</span>':''}</div>
-      <div class="sc-ad">${satVar?`${sAv(x.ad)}<span>${esc(x.ad)}</span>`:'<span style="color:var(--mut);font-weight:700">Satıcı adı sıradaki taramada güncellenecek</span>'}</div>
+      <div class="sc-ad">${satVar?`${sAv(x.ad)}<span>${esc(x.ad)}</span>`:'<span style="color:var(--mut);font-weight:700">Trendyol\'daki en ucuz ilan</span>'}</div>
       ${x.t&&p&&x.t!==(p.baslik||p.name)?`<div class="sc-ilan">${esc(x.t)}</div>`:''}
       ${x.pu||x.kb?`<div class="pmeta">${x.pu?`<span class="pscore">Satıcı puanı ${pf(x.pu)}</span>`:''}${x.kb?'<span class="pkb">Kargo Bedava</span>':''}</div>`:''}
     </div>
