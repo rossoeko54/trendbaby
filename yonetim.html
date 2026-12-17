@@ -118,7 +118,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 
 <div class="ust"><h2>Ziyaretçiler ve tıklamalar</h2><span class="canli eski" id="canli"><i></i><span>Yükleniyor</span></span></div>
 <div id="analiz"><p class="mut">Yükleniyor…</p></div>
-<p class="mut yonet" style="margin-top:14px">Bu bölüm yaklaşık 15 dakikada bir yenilenir. Saniye saniye görmek için: <a href="https://trendbaby.goatcounter.com" target="_blank" rel="noopener">anlık ziyaretçi panelini aç</a> (sayaç hesabınla giriş yaparsın).</p>
+<p class="mut yonet" id="benSay" style="margin-top:14px"></p>
+<p class="mut yonet" style="margin-top:6px">Bu bölüm panel açıkken 2 dakikada bir doğrudan sayaçtan yenilenir. Saniye saniye görmek için: <a href="https://trendbaby.goatcounter.com" target="_blank" rel="noopener">anlık ziyaretçi panelini aç</a> (sayaç hesabınla giriş yaparsın).</p>
 
 <h2>Site içeriği</h2>
 <div class="kartlar" id="kartlar"></div>
@@ -222,13 +223,21 @@ const VERI_URL=['https://raw.githubusercontent.com/rossoeko54/trendbaby/istatist
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
 /* ---- Şifre ---- */
-async function coz(sifre){
-  let paket=null;for(const u of VERI_URL){paket=await al(u+'?t='+Date.now());if(paket&&paket.veri)break}
-  if(!paket||!paket.veri)throw new Error('yok');
+async function paketCoz(paket,sifre){
   const ham=await crypto.subtle.importKey('raw',new TextEncoder().encode(sifre),'PBKDF2',false,['deriveKey']);
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(paket.tuz),iterations:paket.tur},ham,{name:'AES-GCM',length:256},false,['decrypt']);
-  try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(paket.iv)},k,b64(paket.veri))))}
-  catch(e){throw new Error('sifre')}
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(paket.iv)},k,b64(paket.veri))));
+}
+/* İki kaynaktan (istatistik dalı, site yayını) canlı okuma anahtarı olanı tercih edilir */
+async function coz(sifre){
+  let ilk=null,bulundu=false;
+  for(const u of VERI_URL){
+    const paket=await al(u+'?t='+Date.now());if(!paket||!paket.veri)continue;bulundu=true;
+    let z;try{z=await paketCoz(paket,sifre)}catch(e){continue}
+    if(z.gct)return z;ilk=ilk||z;
+  }
+  if(ilk)return ilk;
+  throw new Error(bulundu?'sifre':'yok');
 }
 let GIZ=null;
 async function ac(sifre,sessiz){
@@ -277,14 +286,64 @@ function isle(ham){
   return{seri,saat,sayfalar,urunler:Object.values(urunler),mag:Object.values(mag),bul:Object.values(bul),hat:Object.values(hat),toplam:{1:tp(1),7:tp(7),30:tp(30)},tik:{1:tk(1),7:tk(7),30:tk(30)},liste:ham.listeler||{}};
 }
 let SIF='';
+/* ---- Canlı istatistik: GitHub zamanlayıcısı saatlerce gecikebildiği için panel, şifreli paketteki
+   okuma anahtarıyla sayaç API'sinden doğrudan çeker (istatistik.py ile aynı sorgular). ---- */
+const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+async function gcApi(z,yol,q){
+  const u=`https://${z.gc}.goatcounter.com/api/v0${yol}?`+new URLSearchParams(q);
+  for(let d=0;d<4;d++){
+    const r=await fetch(u,{headers:{Authorization:'Bearer '+z.gct},cache:'no-store'});
+    if(r.status===429){await bekle(1500*(d+1));continue}
+    if(!r.ok)throw new Error('sayaç '+r.status);
+    return r.json();
+  }
+  throw new Error('sayaç 429');
+}
+async function canliHam(z){
+  const bg=bugunTR(),bas=new Date(gun(bg)-29*864e5).toISOString().slice(0,10),son=new Date(gun(bg)+864e5).toISOString().slice(0,10);
+  const hits=[],gor=new Set(),haric=[];
+  for(let i=0;i<10;i++){
+    const q={start:bas,end:son,limit:100};if(haric.length)q.exclude_paths=haric.join(',');
+    const r=await gcApi(z,'/stats/hits',q),yeni=(r.hits||[]).filter(h=>!gor.has(h.path_id));
+    if(!yeni.length)break;
+    for(const h of yeni){gor.add(h.path_id);haric.push(h.path_id);for(const s of h.stats||[])if(String(s.day).slice(0,10)!==bg)delete s.hourly;hits.push(h)}
+    if(!r.more)break;await bekle(300);
+  }
+  const listeler={};
+  for(const s of ['toprefs','browsers','systems','sizes','locations']){
+    await bekle(300);
+    try{listeler[s]=(await gcApi(z,'/stats/'+s,{start:bas,end:son,limit:15})).stats||[]}
+    catch(e){listeler[s]=(z.ham&&z.ham.listeler&&z.ham.listeler[s])||[]}
+  }
+  return{hits,listeler};
+}
+let CANLI=null,CANLI_T=0,CANLI_IS=null;
+async function canliTazele(z){
+  if(!z.gct||Date.now()-CANLI_T<60e3)return;
+  if(!CANLI_IS)CANLI_IS=canliHam(z).then(h=>{CANLI=h;CANLI_T=Date.now()}).catch(e=>console.warn('Canlı istatistik alınamadı:',e)).finally(()=>{CANLI_IS=null});
+  await CANLI_IS;
+}
+/* Bu cihaz sayılmasın: sitedeki sayaç 'skipgc' işaretli cihazda hiç yüklenmez */
+function benCiz(){
+  let ben=false;try{ben=localStorage.getItem('skipgc')==='t'}catch(e){}
+  $('benSay').innerHTML=ben?'✓ Bu cihazdaki ziyaretlerin istatistiğe sayılmıyor. <button type="button" class="csvbtn" id="benBtn">Bu cihazı da say</button>'
+    :'Bu cihazdaki ziyaretlerin istatistiğe sayılıyor. <button type="button" class="csvbtn" id="benBtn">Bu cihazı sayma</button>';
+  $('benBtn').onclick=()=>{try{ben?localStorage.removeItem('skipgc'):localStorage.setItem('skipgc','t')}catch(e){}benCiz()};
+}
 async function analizYenile(tazele){
-  if(tazele&&SIF){try{GIZ=await coz(SIF)}catch(e){}}
+  if(tazele&&SIF&&!(GIZ&&GIZ.gct)){try{GIZ=await coz(SIF)}catch(e){}}  // canlı anahtar varsa şifreli paketi yeniden çözmeye gerek yok
   const z=GIZ;if(!z)return;
   if(!z.bagli){$('analiz').innerHTML=`<div class="uyari">Ziyaret istatistikleri henüz bağlı değil. Sayaç anahtarı eklendiğinde burada görünecek.</div>`;$('canli').hidden=true;return}
-  if(!z.ham){$('analiz').innerHTML=`<div class="hata">${esc(z.hata||'İstatistikler şu an alınamadı.')}</div>`;return}
-  SON=z.zaman?new Date(z.zaman):null;const dk=SON?(Date.now()-SON)/60000:1e9;
-  const c=$('canli');c.className='canli'+(dk<45?'':' eski');c.querySelector('span').textContent='Güncelleme: '+(SON?once(SON):'—');
-  ciz(isle(z.ham));
+  if(z.ham||CANLI)analizCiz(z);
+  await canliTazele(z);
+  analizCiz(z);
+}
+function analizCiz(z){
+  const ham=CANLI||z.ham;
+  if(!ham){$('analiz').innerHTML=`<div class="hata">${esc(z.hata||'İstatistikler şu an alınamadı.')}</div>`;return}
+  SON=CANLI?new Date(CANLI_T):(z.zaman?new Date(z.zaman):null);const dk=SON?(Date.now()-SON)/60000:1e9;
+  const c=$('canli');c.className='canli'+(dk<45?'':' eski');c.querySelector('span').textContent=(CANLI?'Canlı · ':'Güncelleme: ')+(SON?once(SON):'—');
+  ciz(isle(ham));
 }
 function cubuk(l,an){const mx=Math.max(1,...l.map(x=>x[1]));return l.length?`<div class="cubuk">${l.map(([a,n])=>`<div><span title="${esc(a)}">${esc(a)}</span><b>${say(n)}</b><em><s style="width:${Math.max(2,n/mx*100)}%"></s></em></div>`).join('')}</div>`:`<p class="mut">${an||'Henüz veri yok.'}</p>`}
 const DAD={1:'Bugün',7:'Son 7 gün',30:'Son 30 gün'};
@@ -332,7 +391,8 @@ function csvIndir(tid,dosya){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-csv]');if(b)csvIndir(b.dataset.csv,b.dataset.ad||'rapor.csv')});
 /* ---- Site içeriği ---- */
 function baslat(){
-  analizYenile();setInterval(()=>{if(!document.hidden)analizYenile(true)},120000);
+  try{if(!localStorage.getItem('tb-ben-ilk')){localStorage.setItem('skipgc','t');localStorage.setItem('tb-ben-ilk','1')}}catch(e){}
+  benCiz();analizYenile();setInterval(()=>{if(!document.hidden)analizYenile(true)},120000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)analizYenile(true)});
   Promise.all([al('/fiyatlar.json'),al('/saticilar.json'),al('/sistem_raporu.json'),al('/gecmis.json')]).then(([f,s,r,g])=>{
     if(!f||!Array.isArray(f.urunler)){$('ozet').innerHTML='<span class="hata">Fiyat dosyası okunamadı.</span>';return}

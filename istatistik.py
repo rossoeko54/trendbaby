@@ -92,8 +92,10 @@ def main():
         print("ADMIN_SIFRE tanımlı değil; panel verisi üretilmedi.")
         return
     anahtar = os.environ.get("GOATCOUNTER_TOKEN", "")
+    # "gct": sayaç okuma anahtarı da şifreli pakete girer; panel giriş yapılınca istatistikleri
+    # GitHub zamanlayıcısını beklemeden doğrudan sayaçtan canlı çeker (zamanlayıcı saatlerce gecikebiliyor).
     veri = {"zaman": datetime.now(timezone.utc).isoformat(timespec="seconds"), "gc": GC,
-            "bagli": bool(anahtar), "ham": None, "hata": ""}
+            "bagli": bool(anahtar), "gct": anahtar, "ham": None, "hata": ""}
     if anahtar:
         try:
             veri["ham"] = ham_veri(anahtar)

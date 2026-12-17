@@ -1725,7 +1725,9 @@ function sayac(){
   const h=YOL?location.pathname.replace(/^\//,''):location.hash.slice(1);
   window.goatcounter.count({path:'/'+(h||''),title:(document.querySelector('h1')||{}).textContent||document.title});
 }
-if(GC){
+/* Site sahibinin cihazı sayılmaz: yönetim paneline giriş yapılan cihazda 'skipgc' işareti vardır (GoatCounter'ın kendi kuralı) */
+let BEN=false;try{BEN=localStorage.getItem('skipgc')==='t'}catch(e){}
+if(GC&&!BEN){
   window.goatcounter={no_onload:true};
   const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
   sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';sc.onload=()=>setTimeout(sayac,300);document.head.appendChild(sc);
