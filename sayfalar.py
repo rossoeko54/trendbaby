@@ -223,7 +223,8 @@ def main():
             l = gveri.get(pid)
             if not isinstance(l, list) or len(l) < 2:
                 continue
-            eski = l[-2][1] if l[-1][1] == round(yeni) else l[-1][1]
+            # Eski fiyat = geçmişteki en düşük fiyat (gidip gelen fiyatlar sahte indirim sayılmasın)
+            eski = min(p for _, p in (l[:-1] if l[-1][1] == round(yeni) else l))
             if eski <= yeni + 4:
                 continue
             oran = round((eski - yeni) / eski * 100)

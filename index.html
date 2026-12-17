@@ -560,7 +560,8 @@ function firsatlar(sinir=6){
     if(!p.real||!(p.min>=10))continue;
     const l=GEC.fiyat[p.id];
     if(!Array.isArray(l)||l.length<2)continue;
-    const prev=l[l.length-1][1]===Math.round(p.min)?l[l.length-2][1]:l[l.length-1][1];
+    /* Eski fiyat = geçmişteki en düşük fiyat (gidip gelen fiyatlar sahte indirim sayılmasın) */
+    const prev=Math.min(...(l[l.length-1][1]===Math.round(p.min)?l.slice(0,-1):l).map(x=>x[1]));
     const oran=Math.round(((prev-p.min)/prev)*100);
     if(prev>p.min+4&&oran>=5&&oran<=65)out.push({p,prev,oran});
   }

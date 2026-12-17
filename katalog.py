@@ -80,6 +80,13 @@ def ayir(baslik, grup):
         return None
     seri = next((s for s, ad in MARKALAR[grup][marka]["seriler"].items() if any(duz(a) in td for a in ad)), "")
 
+    # Parantez içindeki paket adedi silinmeden önce okunur: "( 10 Paket )", "( 4 Lü )", "(5 Li Set)"
+    paket_ic = None
+    for ic in re.findall(r"\(([^)]*)\)", t):
+        m = re.search(r"(\d+)\s*(?:adet|'?\s*l[ıiuü]\b|li\b|lı\b|lu\b|lü\b|kutu|paket)", ic)
+        if m and 2 <= int(m[1]) <= 24:
+            paket_ic = int(m[1])
+            break
     t = re.sub(r"\(.*?\)|skt\s*:?\s*[\d/.]+", " ", t)            # parantez içi ve SKT bilgisi
     t = re.sub(r"\d+\s*-\s*\d+\s*(ay|yaş|yas)", " ", t)          # 0-6 ay, 1-3 yaş
     if re.search(r"\d\s*(gr|g)?\s*\+\s*\d", t):                    # 1200+800 g gibi karma paketler
@@ -106,6 +113,8 @@ def ayir(baslik, grup):
     if m and int(m[1]) <= 24:
         adet = int(m[1])
         t = t[:m.start()] + " " + t[m.end():]
+    if adet == 1 and paket_ic:
+        adet = paket_ic
     if grup == "bez":
         numara, miktar = bez_beden(kucuk(baslik)), bez_adet(kucuk(baslik))
         adet = 1
@@ -242,7 +251,8 @@ def birlestir(ilanlar, grup, kategori):
         u["resim"] = next((t["resim"] for t in u["teklifler"] if t.get("resim")), None)
         if not u["resim"]:
             continue  # resmi olmayan ürün siteye konmaz
-        u["id"] = re.sub(r"[^a-z0-9]+", "-", kucuk(u["anahtar"]).translate(str.maketrans("çğıöşü", "cgiosu"))).strip("-")
+        # "+" silinirse 4 ve 4+ beden aynı kimliği alır (sayfa ve fiyat geçmişi karışır): "4+" -> "4plus"
+        u["id"] = re.sub(r"[^a-z0-9]+", "-", kucuk(u["anahtar"]).replace("+", "plus").translate(str.maketrans("çğıöşü", "cgiosu"))).strip("-")
         sonuc.append(u)
     sonuc.sort(key=lambda u: u["en_ucuz"])
     return sonuc, ayrilamayan

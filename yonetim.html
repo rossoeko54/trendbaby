@@ -363,7 +363,9 @@ function baslat(){
       const gl=gf[pid];
       if(Array.isArray(gl)&&gl.length>=2&&u.en_ucuz>=10){
         const prev=gl[gl.length-1][1]===Math.round(u.en_ucuz)?gl[gl.length-2][1]:gl[gl.length-1][1];
-        if(prev>u.en_ucuz+4&&(prev-u.en_ucuz)/prev>=0.05)dusus.push({id:u.id,ad:u.ad,kat:k.ad,eski:prev,yeni:u.en_ucuz,oran:Math.round((prev-u.en_ucuz)/prev*100)});
+        const enDusuk=Math.min(...(gl[gl.length-1][1]===Math.round(u.en_ucuz)?gl.slice(0,-1):gl).map(x=>x[1]));
+        const dOran=(enDusuk-u.en_ucuz)/enDusuk;
+        if(enDusuk>u.en_ucuz+4&&dOran>=0.05&&dOran<=0.65)dusus.push({id:u.id,ad:u.ad,kat:k.ad,eski:enDusuk,yeni:u.en_ucuz,oran:Math.round(dOran*100)});
         if(prev>=10&&Math.abs(u.en_ucuz-prev)/prev>=0.70)anormal.push({id:u.id,ad:u.ad,kat:k.ad,eski:prev,yeni:u.en_ucuz});
       }
     }

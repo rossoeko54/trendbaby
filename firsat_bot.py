@@ -67,7 +67,9 @@ def en_iyi_firsatlar(adet=5):
         l = g.get(pid)
         if not isinstance(l, list) or len(l) < 2:
             continue
-        eski = l[-2][1] if l[-1][1] == round(yeni) else l[-1][1]
+        # Eski fiyat = geçmişteki EN DÜŞÜK fiyat: 925 → 8600 → 925 gibi gidip gelmeler indirim sayılmaz
+        onceki = l[:-1] if l[-1][1] == round(yeni) else l
+        eski = min(p for _, p in onceki)
         if eski <= yeni + 14:
             continue
         oran = round((eski - yeni) / eski * 100)
