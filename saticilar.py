@@ -4,7 +4,7 @@ TrendBaby satıcı tarayıcı: her ürünün en ucuz ilanının Trendyol ürün 
 o ürünü satan tüm satıcıları (ad, satıcı puanı, fiyat, kargo bedava) saticilar.json dosyasına yazar.
 
 Ürün sayfaları robots.txt'ye göre açıktır. Her istek arasında BEKLEME kadar beklenir,
-bu yüzden bir gecede ürünlerin bir kısmı yenilenir: önce hiç bakılmamış, sonra en eski bilgiler.
+bu yüzden bir taramada ürünlerin bir kısmı yenilenir. Sıra önceliğe göredir: ziyaretçilerin baktığı\nürünler, öncelikli kategorilerin ilk sayfaları, sonra hiç bakılmamış ve en eski bilgiler.
 Satıcıların vergi no, adres gibi bilgileri alınmaz; yalnızca mağaza adı ve puanı saklanır.
 
   python saticilar.py                 # süre sınırı SATICI_SURE saniye (varsayılan 150 dk)
@@ -31,6 +31,34 @@ ESKIME_GUN = 21
 SATICI_BEKLEME = (4, 7)
 ONCELIKLI = ["bebek-bezi", "bebek-sutu", "islak-mendil", "puset", "oto-koltugu",
              "ana-kucagi", "biberon", "emzik", "sampuan-banyo", "gogus-pompasi"]
+# Öncelikli tarama: her ürün için hedef tazelik (saat). Süre yetmezse en önemliler yine yenilenir.
+HEDEF_SAAT = {"ilgi": 6, "oncelikli": 24, "diger": 96}
+ONCELIKLI_ILK = 60      # öncelikli kategorilerde sitenin ilk sayfalarında görünen en ucuz N ürün
+ILGI_GUN = 7            # ziyaretçi ilgisi için bakılan gün sayısı
+
+
+def ilgi_puanlari():
+    """Son ILGI_GUN günde sayfası açılan ya da mağazaya tıklanan ürünler: {ürün kimliği: puan}.
+    GoatCounter'dan okunur (GOATCOUNTER_TOKEN yoksa ya da alınamazsa boş döner, tarama yine çalışır)."""
+    anahtar = os.environ.get("GOATCOUNTER_TOKEN", "")
+    if not anahtar:
+        return {}
+    try:
+        import istatistik
+        ham = istatistik.ham_veri(anahtar)
+    except Exception as e:
+        print("Ziyaretçi ilgisi alınamadı, öncelik yalnızca kategoriye göre:", type(e).__name__)
+        return {}
+    bas = (datetime.now(timezone(timedelta(hours=3))).date() - timedelta(days=ILGI_GUN - 1)).isoformat()
+    puan = {}
+    for h in ham.get("hits") or []:
+        m = re.match(r"^(?:urun/|p-|tikla/p-)([a-z0-9-]+)", str(h.get("path") or "").strip("/"))
+        if not m:
+            continue
+        n = sum(int(s.get("daily") or 0) for s in h.get("stats") or [] if str(s.get("day"))[:10] >= bas)
+        if n:
+            puan[m[1]] = puan.get(m[1], 0) + n * (3 if h.get("event") else 1)   # mağazaya tıklama, görüntülemeden değerli
+    return puan
 
 
 def _fiyat(v):
@@ -130,7 +158,7 @@ def main():
 
     urunler = json.loads(FIYATLAR.read_text(encoding="utf-8"))["urunler"]
     eski = json.loads(SATICILAR.read_text(encoding="utf-8")).get("ilanlar", {}) if SATICILAR.exists() else {}
-    hedef_set, kat_url = set(), {}
+    hedef_set, kat_url, url_pid = set(), {}, {}
     for u in urunler:
         if not u.get("teklifler"):
             continue
@@ -140,28 +168,56 @@ def main():
             kat = u.get("kategori") or "diger"
             hedef_set.add(url)
             kat_url.setdefault(kat, []).append((t["fiyat"], url))
+            url_pid.setdefault(url, []).append(u.get("id") or "")
     sinir = datetime.now(timezone.utc) - timedelta(days=ESKIME_GUN)
     ilanlar = {u: e for u, e in eski.items() if u in hedef_set and datetime.fromisoformat(e["zaman"]) > sinir}
 
-    # Tüm kategorilere adil dağılım (round-robin): önce hiç taranmamış ürünler, kategori başına ucuzdan pahalıya
-    kat_sirali = sorted(kat_url.keys(), key=lambda k: (ONCELIKLI.index(k) if k in ONCELIKLI else 99, k))
-    taranmamis_kuyruk, eski_kuyruk = [], []
-    for k in kat_sirali:
-        gor = set()
-        t_yok, t_var = [], []
-        for fiyat, url in sorted(kat_url[k], key=lambda x: x[0]):
-            if url in gor:
-                continue
-            gor.add(url)
-            if url not in ilanlar:
-                t_yok.append(url)
-            else:
-                t_var.append((ilanlar[url].get("zaman", ""), url))
-        if t_yok:
-            taranmamis_kuyruk.append(t_yok)
-        if t_var:
-            t_var.sort(key=lambda x: x[0])
-            eski_kuyruk.append([u for _, u in t_var])
+    # ---- Öncelikli sıralama ----
+    # 1) Son 7 günde ziyaretçilerin baktığı/tıkladığı ürünler (hedef 6 saat), en ilgi görenden başlayarak
+    # 2) Öncelikli kategorilerde sitenin ilk sayfalarındaki en ucuz ürünler (hedef 24 saat), en eskiden
+    # 3) Hiç taranmamış diğer ürünler, kategorilere adil dağıtılarak (round-robin, ucuzdan pahalıya)
+    # 4) Süresi dolmuş diğer ürünler (hedef 4 gün), en eskiden
+    # 5) Süre kalırsa geri kalanlar, hedefine en çok yaklaşmış olandan
+    puan = ilgi_puanlari()
+    an = datetime.now(timezone.utc)
+
+    def yas(url):
+        e = ilanlar.get(url)
+        return (an - datetime.fromisoformat(e["zaman"])).total_seconds() / 3600 if e else None
+
+    oncelikli = set()
+    for k in ONCELIKLI:
+        oncelikli.update(url for _, url in sorted(kat_url.get(k, []))[:ONCELIKLI_ILK])
+
+    def katman(url):
+        if any(puan.get(pid) for pid in url_pid.get(url, [])):
+            return "ilgi"
+        return "oncelikli" if url in oncelikli else "diger"
+
+    gruplar = {1: [], 2: [], 4: [], 5: []}
+    for url in hedef_set:
+        k, y = katman(url), yas(url)
+        vadesi = y is None or y >= HEDEF_SAAT[k]
+        if k == "ilgi" and vadesi:
+            gruplar[1].append((-max(puan.get(pid, 0) for pid in url_pid[url]), url))
+        elif k == "oncelikli" and vadesi:
+            gruplar[2].append((-(y if y is not None else 1e9), url))
+        elif k == "diger" and y is None:
+            continue  # 3. grup aşağıda kategorilere adil dağıtılır
+        elif vadesi:
+            gruplar[4].append((-y, url))
+        else:
+            gruplar[5].append((-(y / HEDEF_SAAT[k]), url))
+
+    taranmamis_kuyruk = []
+    for k in sorted(kat_url.keys()):
+        gor, q = set(), []
+        for fiyat, url in sorted(kat_url[k]):
+            if url not in gor and url not in ilanlar and katman(url) == "diger":
+                gor.add(url)
+                q.append(url)
+        if q:
+            taranmamis_kuyruk.append(q)
 
     def _round_robin(kuyruklar):
         sonuc, gor = [], set()
@@ -180,7 +236,16 @@ def main():
             idx += 1
         return sonuc
 
-    sira = _round_robin(taranmamis_kuyruk) + _round_robin(eski_kuyruk)
+    grup3 = _round_robin(taranmamis_kuyruk)
+    sira, gor = [], set()
+    for liste in ([u for _, u in sorted(gruplar[1])], [u for _, u in sorted(gruplar[2])], grup3,
+                  [u for _, u in sorted(gruplar[4])], [u for _, u in sorted(gruplar[5])]):
+        for u in liste:
+            if u not in gor:
+                gor.add(u)
+                sira.append(u)
+    print(f"Öncelik: ilgi gören {len(gruplar[1])}, öncelikli kategori {len(gruplar[2])}, hiç taranmamış {len(grup3)}, "
+          f"süresi dolmuş {len(gruplar[4])}, diğer {len(gruplar[5])} (ziyaretçi ilgisi: {len(puan)} ürün)")
     hedef = list(hedef_set)
 
     dur = {"evet": False}

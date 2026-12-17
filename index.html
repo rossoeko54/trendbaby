@@ -579,6 +579,7 @@ function uygunMu(baslik,fiyat,kid){
   return !Array.isArray(r.gerekli)||!r.gerekli.length||r.gerekli.some(w=>b.includes(norm(w)));
 }
 const pf=v=>String(v).replace('.',',');
+const SAT_ESKI_MS=72*3600e3;
 function saticiBul(offers){
   const m={},ekle=(k,y)=>{if(!m[k]||y.p<m[k].p)m[k]=y};
   let enYi=0,enYo=0;
@@ -590,7 +591,8 @@ function saticiBul(offers){
       ekle('x:'+satAd.toLocaleLowerCase('tr-TR')+'|'+(o.url||''),{ad:satAd,m:o.s||satAd,p:o.p,pu:0,yi,yo,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||'',xml:true,spon:!!o.spon});
       continue;
     }
-    const e=o.s==='Trendyol'?SAT[(o.url||'').split('?')[0]]:null;
+    /* 3 günden eski satıcı listesi gösterilmez: ilanın kendi (en fazla birkaç saatlik) liste fiyatı kullanılır */
+    const e0=o.s==='Trendyol'?SAT[(o.url||'').split('?')[0]]:null,e=e0&&!(Date.now()-Date.parse(e0.zaman)>SAT_ESKI_MS)?e0:null;
     if(e&&Array.isArray(e.saticilar)&&e.saticilar.length){
       for(const x of e.saticilar){
         if(!x||typeof x.ad!=='string'||!(x.fiyat>=10))continue;

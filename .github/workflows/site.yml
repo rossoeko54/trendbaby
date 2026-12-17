@@ -48,6 +48,7 @@ jobs:
         timeout-minutes: 100
         env:
           SATICI_SURE: ${{ github.event.schedule == '17 21 * * *' && '5400' || '3600' }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}   # ziyaretçilerin baktığı ürünler önce taranır
         run: python saticilar.py
 
       - name: Fiyatlari kaydet
