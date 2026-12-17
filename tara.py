@@ -167,10 +167,13 @@ def _kart_bilgileri(html):
                 ek["kargo_bedava"] = True
             if x.get("nextDayDelivery") is True or x.get("rushDelivery") is True:
                 ek["hizli"] = True
-            puan = x.get("ratingScore") or {}
-            if isinstance(puan, dict) and isinstance(puan.get("averageRating"), (int, float)) and (puan.get("totalCount") or 0) > 0:
-                ek["puan"] = round(float(puan["averageRating"]), 1)
-                ek["yorum"] = int(puan["totalCount"])
+            puan = x.get("ratingScore") or x.get("rating") or {}
+            if isinstance(puan, dict):
+                ort = puan.get("averageRating") or puan.get("average")
+                say = puan.get("totalCount") or puan.get("totalRatingCount") or puan.get("ratingCount") or puan.get("count") or 0
+                if isinstance(ort, (int, float)) and 0 < ort <= 5 and int(say) > 0:
+                    ek["puan"] = round(float(ort), 1)
+                    ek["yorum"] = int(say)
             sat_ad = x.get("merchantName") or (x.get("merchant") or {}).get("name") or (x.get("seller") or {}).get("name")
             if isinstance(sat_ad, str):
                 sat_ad = re.sub(r"\s+", " ", sat_ad).strip()[:60]
@@ -200,7 +203,18 @@ def sayfa_ilanlari(html, temel):
         baslik, fiyat = _baslik(a, metin), _fiyat(a)
         if baslik and fiyat:
             gorulen.add(url)
-            ilanlar.append({"baslik": baslik, "fiyat": round(fiyat, 2), "url": url, "resim": _resim(a)})
+            il = {"baslik": baslik, "fiyat": round(fiyat, 2), "url": url, "resim": _resim(a)}
+            mp = re.search(r"(?<!\d)([1-5][.,]\d)\s*\(\s*([\d.,]+)\s*\)", metin)
+            if mp:
+                try:
+                    pv = round(float(mp.group(1).replace(",", ".")), 1)
+                    yv = int(re.sub(r"[^\d]", "", mp.group(2)))
+                    if 0 < pv <= 5 and yv > 0:
+                        il["puan"] = pv
+                        il["yorum"] = yv
+                except ValueError:
+                    pass
+            ilanlar.append(il)
     if not ilanlar:
         ilanlar = _json_ilanlar(soup, temel)
     ek = _kart_bilgileri(html)
@@ -334,13 +348,17 @@ def main():
         return
 
     baslangic = time.time()
-    eski_kat = {}
+    eski_kat, eski_puan = {}, {}
     if FIYATLAR.exists():
         try:
             for u in json.loads(FIYATLAR.read_text(encoding="utf-8")).get("urunler") or []:
                 eski_kat.setdefault(u.get("kategori"), []).append(u)
+                for t in u.get("teklifler") or []:
+                    u0 = (t.get("url") or "").split("?")[0]
+                    if u0 and isinstance(t.get("puan"), (int, float)) and t["puan"] > 0:
+                        eski_puan[u0] = (round(float(t["puan"]), 1), int(t.get("yorum") or 0))
         except (OSError, ValueError):
-            eski_kat = {}
+            eski_kat, eski_puan = {}, {}
 
     xml_kat, xml_rapor = {}, []
     try:
@@ -353,6 +371,11 @@ def main():
         kid = kat["kategori"]
         print(f"\n{kat['ad']}")
         ilanlar = kategori_tara(kat)
+        for il in ilanlar:
+            if not il.get("puan"):
+                ep = eski_puan.get((il.get("url") or "").split("?")[0])
+                if ep:
+                    il["puan"], il["yorum"] = ep
         if kid in xml_kat:
             ilanlar += xml_kat[kid]
             print(f"  anlaşmalı XML: +{len(xml_kat[kid])} ilan")

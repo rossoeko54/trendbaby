@@ -64,6 +64,25 @@ def _satici(m, v, temel):
     return s
 
 
+def sayfa_urun_puani(html):
+    """Ürün sayfasındaki gömülü JSON'dan ürün puanı ve yorum sayısını çıkarır."""
+    i = html.find(ANAHTAR)
+    if i < 0:
+        return None, 0
+    try:
+        veri, _ = json.JSONDecoder().raw_decode(html, i + len(ANAHTAR))
+    except ValueError:
+        return None, 0
+    rs = ((veri or {}).get("product") or {}).get("ratingScore") or {}
+    if not isinstance(rs, dict):
+        return None, 0
+    ort = rs.get("averageRating")
+    say = rs.get("totalRatingCount") or rs.get("totalCount") or rs.get("ratingCount") or 0
+    if isinstance(ort, (int, float)) and 0 < ort <= 5 and int(say) > 0:
+        return round(float(ort), 1), int(say)
+    return None, 0
+
+
 def sayfa_saticilari(html, temel):
     i = html.find(ANAHTAR)
     if i < 0:
@@ -203,7 +222,12 @@ def main():
             continue
         sat = sayfa_saticilari(r.text, url)
         if sat is not None:
-            ilanlar[url] = {"zaman": simdi(), "saticilar": sat, **({"tukendi": True} if not sat else {})}
+            up, uy = sayfa_urun_puani(r.text)
+            kayit = {"zaman": simdi(), "saticilar": sat, **({"tukendi": True} if not sat else {})}
+            if up:
+                kayit["urun_puan"] = up
+                kayit["urun_yorum"] = uy
+            ilanlar[url] = kayit
             sayi += 1
             if sayi % 50 == 0:
                 _kaydet(ilanlar)
