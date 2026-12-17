@@ -191,7 +191,7 @@ def main():
             return ("1.0", "daily")
         if y in ("/firsatlar/",) or y.startswith("/rehber/"):
             return ("0.9", "daily" if y == "/firsatlar/" else "weekly")
-        if y.startswith("/marka/"):
+        if y.startswith("/marka/") or y.startswith("/seri/"):
             return ("0.8", "daily")
         if y.startswith("/urun/"):
             return ("0.6", "daily")

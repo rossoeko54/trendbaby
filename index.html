@@ -186,7 +186,8 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .hedefok{display:inline-block;margin-left:6px;background:#e3f5ea;color:#11643a;font:800 12px Nunito,sans-serif;border-radius:999px;padding:2px 8px}
 .fvr .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--mut)}
 .izkut{max-width:760px;background:#fff8db;border-radius:14px;padding:4px 14px;margin-top:14px}
-.seo{background:var(--card)}.seo h2{font-size:22px;margin-bottom:8px}.seo p{max-width:75ch;color:var(--mut);margin:0 0 10px}.seol{display:flex;flex-wrap:wrap;gap:8px}.seol a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--ink);text-decoration:none}
+.seo{background:var(--card)}.seo h2{font-size:22px;margin-bottom:8px}.seo p{max-width:75ch;color:var(--mut);margin:0 0 10px}.seol{display:flex;flex-wrap:wrap;gap:8px}
+.seo h3{font-size:17px;margin:18px 0 8px}.seol a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--ink);text-decoration:none}
 .faqs{display:grid;gap:8px;margin:14px 0;max-width:75ch}
 .faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .faq summary{font:800 15px/1.35 Nunito,sans-serif;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -1053,11 +1054,14 @@ function katYazi(c){
   const ust=Object.entries(mr).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
   const af=ust.map(b=>ps.filter(p=>p.b===b).sort((x,y)=>x.min-y.min)[0]).filter(Boolean);
   const sss=katSss(c);
+  /* Numara/boyut seçenekli ürün aileleri ("Molfix Bebek Bezi 4 Numara"): arama motorlarının tüm ürünlere ulaşabilmesi için */
+  const aileler=Object.values(A).filter(f=>f.c===c&&f.real&&f.vars.length>1).sort((x,y)=>x.name.localeCompare(y.name,'tr'));
   return`<section class="band seo"><div class="in"><h2>${esc(c.n)} fiyatları ${YIL}</h2>
     <p>TrendBaby'de şu an <b>${ps.length} ${esc(c.n.toLocaleLowerCase('tr-TR'))}</b> ürününün fiyatı karşılaştırılıyor. En ucuz ${esc(c.n.toLocaleLowerCase('tr-TR'))} <b>${tl0(m.min)} TL</b>${m.b&&m.b!=='Diğer'?` ile ${esc(m.b)}`:''}, en pahalısı ${tl0(mx)} TL. Ürünler en ucuzdan pahalıya sıralanır ve her ürün için en uygun satıcılar gösterilir.</p>
     ${ust.length?`<p>Öne çıkan markalar: ${ust.map(b=>{const mid=mSlug(b);return M[mid]&&M[mid].items.length>=5?`<a href="#${mid}">${esc(b)}</a>`:esc(b)}).join(', ')}.</p>`:''}
     ${sss.length?`<div class="faqs">${sss.map(([s,cv],i)=>`<details class="faq"${i===0?' open':''}><summary>${esc(s)}</summary><p>${esc(cv)}</p></details>`).join('')}</div>`:''}
-    ${af.length?`<div class="seol">${af.map(p=>`<a href="#${p.id}">${esc(p.baslik||p.name)}</a>`).join('')}</div>`:''}</div></section>`;
+    ${af.length?`<div class="seol">${af.map(p=>`<a href="#${p.id}">${esc(p.baslik||p.name)}</a>`).join('')}</div>`:''}
+    ${aileler.length?`<h3>Marka ve seriye göre ${esc(c.n.toLocaleLowerCase('tr-TR'))} fiyatları</h3><div class="seol">${aileler.map(f=>`<a href="#${f.id}">${esc(f.name)}</a>`).join('')}</div>`:''}</div></section>`;
 }
 const BEZ_KILO=[['1','1 (2-5 kg)'],['2','2 (3-6 kg)'],['3','3 (4-9 kg)'],['4','4 (7-14 kg)'],['4+','4+ (9-15 kg)'],['5','5 (11-18 kg)'],['6','6 (13+ kg)']];
 const MAMA_AY=[['1','1 (0-6 ay)'],['2','2 (6-12 ay)'],['3','3 (1+ yaş)'],['4','4 (2+ yaş)']];
@@ -1200,7 +1204,7 @@ function product(p){
   const yedek=o.map(x=>({ad:x.satAd||'',m:x.s,p:x.p,pu:0,yi:x.pu||0,yo:x.yo||0,kb:x.kb,url:x.url,t:x.t}));
   const waUrl='https://wa.me/?text='+encodeURIComponent(`${p.baslik||p.name} – TrendBaby'de en ucuz ${tl0(p.min)} TL: ${KOK}${idYol(p.id)}`);
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><div class="in">${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" referrerpolicy="no-referrer">`:''}
-    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><a href="#${c.id}">${c.n}</a></div>
+    <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><a href="#${c.id}">${c.n}</a>${p.a&&p.a.vars.length>1?`<span>/</span><a href="#${p.a.id}">${esc(p.a.name)}</a>`:''}</div>
     <h1>${esc(p.baslik||p.name)}</h1>${(()=>{const po=o.find(x=>x.pu>0);return po?`<div class="pmeta" style="margin:6px 0 4px"><span class="pstar" style="font-size:13px;padding:4px 10px"><b>★</b> ${pf(po.pu)}${po.yo?` <small>(${po.yo.toLocaleString('tr-TR')} değerlendirme)</small>`:''}</span></div>`:''})()}<div class="paks"><button type="button" class="fav" data-fav="${esc(p.id)}" aria-pressed="false"></button><button type="button" class="kbtn" data-kars="${esc(p.id)}" aria-pressed="${KARS.includes(p.id)}">${KARS.includes(p.id)?'✓ Karşılaştırmada':'Karşılaştır'}</button><a class="wa" href="${esc(waUrl)}" target="_blank" rel="noopener">${WA_SVG}WhatsApp'ta paylaş</a><button type="button" class="bildir" data-bildir="${esc(p.id)}">Fiyat farklı mı? Bildir</button>${p.bp?`<span class="bp" style="background:var(--tag)">${esc(p.bp.t)}</span>`:''}</div>${ghHtml}${p.sat?saticiSayfasi(p):`<p class="lead">${yedek.length>1?`${yedek.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'En ucuz Trendyol teklifi.'}</p>
     <div class="sum${yedek[yedek.length-1].p>yedek[0].p?'':' iki'}"><div><span>En ucuz</span><b>${tl0(yedek[0].p)} ₺</b></div>${yedek[yedek.length-1].p>yedek[0].p?`<div><span>En pahalı</span><b>${tl0(yedek[yedek.length-1].p)} ₺</b></div><div><span>Fark</span><b>${tl0(yedek[yedek.length-1].p-yedek[0].p)} ₺</b></div>`:`<div><span>Satıcı</span><b>${yedek.length}</b></div>`}</div>
     <div class="list">${yedek.map((x,i)=>satSatiri(x,i,yedek[0].p,p)).join('')}</div>`}${note(c)}</div></section>
@@ -1433,19 +1437,19 @@ function seo(h){
   if(p){const ad=p.baslik||p.name,n=(p.sat&&p.sat.length)||p.offers.length,u=idYol(p.id),po=p.offers.find(x=>x.pu>0);
     const prodLd={'@context':'https://schema.org','@type':'Product',name:ad,image:p.img?[p.img]:undefined,brand:p.b&&p.b!=='Diğer'?{'@type':'Brand',name:p.b}:undefined,category:p.c.n,url:KOK+u,
       offers:{'@type':'AggregateOffer',priceCurrency:'TRY',lowPrice:+p.min.toFixed(2),highPrice:+Math.max(p.max||p.min,p.min).toFixed(2),offerCount:Math.max(1,n),availability:'https://schema.org/InStock',url:KOK+u}};
-    if(po)prodLd.aggregateRating={'@type':'AggregateRating',ratingValue:+po.pu.toFixed(1),reviewCount:Math.max(1,po.yo||1),bestRating:5,worstRating:1};
+    /* Puanlar Trendyol'dan geldiği için aggregateRating eklenmez: Google başka sitelerden toplanan puanları yapılandırılmış veride kabul etmiyor */
     return{t:kis(`${ad} Fiyatı – En Ucuz ${tl0(p.min)} TL`,62)+' | '+S,d:kis(`${ad} en ucuz ${tl0(p.min)} TL. ${n>1?n+' satıcı fiyatını':'Fiyatını'} karşılaştır, en uygun teklife git. Fiyatlar günde 4 kez güncellenir.`,158),u,img:p.img||OG,kat:p.c.id,
-      ld:[prodLd,iz([ab,[anaOf(p.c),'/#'+gSlug(anaOf(p.c))],[p.c.n,idYol(p.c.id)],[ad,u]])]}}
+      ld:[prodLd,iz([ab,[p.c.n,idYol(p.c.id)],...(p.a&&p.a.vars.length>1?[[p.a.name,idYol(p.a.id)]]:[]),[ad,u]])]}}
   if(f){const u=idYol(f.id),mn=Math.min(...f.vars.map(v=>v.min));
     return{t:kis(`${f.name} Fiyatları – En Ucuz ${tl0(mn)} TL`,62)+' | '+S,d:kis(`${f.name}: ${f.vars.length} seçenek, en ucuz ${tl0(mn)} TL. Tüm boyut ve numaraların en uygun satıcılarını karşılaştır.`,158),u,img:f.img||OG,kat:f.c.id,
       ld:[{'@context':'https://schema.org','@type':'ItemList',name:f.name,itemListElement:f.vars.slice(0,30).map((v,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(v.id)}))},
-        iz([ab,[anaOf(f.c),'/#'+gSlug(anaOf(f.c))],[f.c.n,idYol(f.c.id)],[f.name,u]])]}}
+        iz([ab,[f.c.n,idYol(f.c.id)],[f.name,u]])]}}
   if(c){const u=idYol(c.id),ps=prods(c);
     if(!ps.length)return{t:`${bas(c.n)} Fiyatları | ${S}`,d:`${c.n} fiyatları yakında TrendBaby'de.`,u,ni:1,img:OG,kat:c.id};
     const m=cheap(c),mr=[...new Set(ps.map(x=>x.b).filter(b=>b&&b!=='Diğer'))].slice(0,4),ilk=[...ps].sort((x,y)=>x.min-y.min).slice(0,20),sss=katSss(c);
     const B=bas(c.n),t1=`${B} Fiyatları ${YIL} – En Ucuz ${tl0(m.min)} TL`;
     const ld=[{'@context':'https://schema.org','@type':'ItemList',name:c.n+' fiyatları',numberOfItems:ps.length,itemListElement:ilk.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.id)}))},
-      iz([ab,[anaOf(c),'/#'+gSlug(anaOf(c))],[c.n,u]])];
+      iz([ab,[c.n,u]])];
     if(sss.length)ld.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:sss.map(([s,cv])=>({'@type':'Question',name:s,acceptedAnswer:{'@type':'Answer',text:cv}}))});
     return{t:kis(t1,62)+' | '+S,
       d:kis(`${c.n} fiyatlarını karşılaştır: ${ps.length} ürün, en ucuz ${tl0(m.min)} TL${m.b&&m.b!=='Diğer'?' ('+m.b+')':''}. ${mr.length?mr.join(', ')+' ve diğer markalar':'Tüm markalar'} en ucuzdan pahalıya. Fiyatlar günde 4 kez güncellenir.`,158),u,img:m.img||OG,kat:c.id,ld}}
@@ -1804,7 +1808,7 @@ const VERI=(async()=>{
 })();
 /* Sayfa üretimi (yalnızca derleme sırasında, ?yap=1) */
 if(/[?&]yap=1/.test(location.search))window.__TB={hazir:VERI,
-  rotalar:()=>{const l=['','firsatlar',...Object.keys(REHBER)];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const m of Object.values(M))if(m.items.length>=5)l.push(m.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
+  rotalar:()=>{const l=['','firsatlar',...Object.keys(REHBER)];for(const c of C.filter(vis).sort(sira))l.push(c.id);for(const m of Object.values(M))if(m.items.length>=5)l.push(m.id);for(const f of Object.values(A))if(f.real&&f.vars.length>1)l.push(f.id);for(const p of Object.values(P))if(p.real)l.push(p.id);return l.concat(Object.keys(YASAL),['favoriler'])},
   ciz:id=>{history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));ciz(id,id);document.querySelectorAll('details.acc').forEach(d=>d.open=false);
     const s=seo(id),k=app.cloneNode(true),dr=$('dlinks').cloneNode(true);linkler(k,1);linkler(dr,1);return{id,yol:idYol(id),html:k.innerHTML,drawer:dr.innerHTML,seo:s}}};
 }
