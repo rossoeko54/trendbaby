@@ -21,7 +21,7 @@ from pathlib import Path
 
 KOK = "https://trendbaby.com.tr"
 CIKTI = Path("_site")
-KOPYALA = ["fiyatlar.json", "saticilar.json", "kategoriler.json", "gecmis.json", "sistem_raporu.json", "sponsorlu_veri.json", "manifest.json", "sw.js", "7b4e9a2c1f8d63e0a5c2b94e1d7f3a8c.txt", "CNAME", "yonetim.html", "ads.txt"]
+KOPYALA = ["fiyatlar.json", "saticilar.json", "kategoriler.json", "gecmis.json", "sistem_raporu.json", "sponsorlu_veri.json", "manifest.json", "sw.js", "7b4e9a2c1f8d63e0a5c2b94e1d7f3a8c.txt", "CNAME", "yonetim.html"]
 
 
 def kaynak_ayir(src):
@@ -206,6 +206,21 @@ def main():
             for y in harita
         )
         + "</urlset>\n", encoding="utf-8")
+    # Google Ads dinamik arama reklamları için sayfa listesi (her taramada yenilenir; Google Ads günlük çeker).
+    # Etiketler: kategori (kat_...) ve fiyat aralığı (fiyat_...), kampanyada teklif ayırmak için.
+    if Path("fiyatlar.json").exists():
+        hset = set(harita)
+        satir = ['"Page URL","Custom label"']
+        for u in json.loads(Path("fiyatlar.json").read_text(encoding="utf-8")).get("urunler") or []:
+            yol = f"/urun/{u.get('id')}/"
+            f = float(u.get("en_ucuz") or 0)
+            if yol not in hset or f <= 0:
+                continue
+            bant = "0_300" if f < 300 else "300_1000" if f < 1000 else "1000_3000" if f < 3000 else "3000_ustu"
+            kat = re.sub(r"[^a-z0-9]+", "_", str(u.get("kategori") or "diger").lower())
+            satir.append(f'"{KOK}{yol}","kat_{kat};fiyat_{bant}"')
+        (CIKTI / "reklam-sayfalari.csv").write_text("\n".join(satir) + "\n", encoding="utf-8")
+        print(f"reklam-sayfalari.csv: {len(satir) - 1} ürün sayfası")
     (CIKTI / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nDisallow: /yonetim.html\nDisallow: /favoriler/\nDisallow: /medya/\n\n"
         f"Sitemap: {KOK}/sitemap.xml\n", encoding="utf-8")
