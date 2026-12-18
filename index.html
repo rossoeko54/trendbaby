@@ -404,7 +404,7 @@ footer p{max-width:75ch;margin:0 auto 8px;text-align:center}
 </style>
 <footer>
   <nav class="flinks" aria-label="Rehberler"><a href="#r-bebek-bezi-kilo-tablosu">Bez Kilo Tablosu</a><a href="#r-devam-sutu-ay-rehberi">Devam Sütü Rehberi</a><a href="#r-oto-koltugu-secim-rehberi">Oto Koltuğu Rehberi</a><a href="#r-yenidogan-ihtiyac-listesi">Yenidoğan İhtiyaç Listesi</a></nav>
-  <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a><a href="https://t.me/trendbabycomtr" target="_blank" rel="noopener">Telegram Fırsat Kanalı</a></nav>
+  <nav class="flinks" aria-label="Yasal bilgiler"><a href="#kosullar">Kullanım Koşulları</a><a href="#kvkk">KVKK Aydınlatma Metni</a><a href="#cerez">Çerez Politikası</a><a href="#iletisim">İletişim</a><a href="/reklamveren.html">Mağazanı listele</a><a href="https://t.me/trendbabycomtr" target="_blank" rel="noopener">Telegram Fırsat Kanalı</a></nav>
   <p>Fiyatlar mağazalarda anlık değişebilir. Satın almadan önce mağazadaki güncel fiyatı kontrol et.</p>
   <p>© 2026 TrendBaby · Baştürk E-Ticaret</p>
 </footer>
@@ -1792,6 +1792,8 @@ if(GC&&!BEN){
     const urun=((document.querySelector('h1')||{}).textContent||'').trim();
     const pid=(YOL?yolId(location.pathname):location.hash.slice(1))||'diger';
     window.goatcounter.count({path:'tikla/'+pid+'/'+m,title:(urun+' → '+m+(sat?' ('+sat.trim()+')':'')).slice(0,180),event:true});
+    // Reklamveren mağazalarının tekil tıklaması (reklamveren.py bakiyeden düşer); Trendyol tıklamaları sayılmaz.
+    if(m&&!/(^|\.)(trendyol\.com|ty\.gl)$/.test(m))window.goatcounter.count({path:'rv/'+m,title:'Mağazaya gidiş: '+m,event:true});
   });
 }
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);

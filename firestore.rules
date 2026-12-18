@@ -7,6 +7,8 @@ rules_version = '2';
 //
 // Kim neyi kullanıyor:
 //   ayarlar/gelir, ayarlar/xml_kaynaklar : site ve botlar herkese açık okur, yalnızca yönetim paneli yazar
+//   ayarlar/reklam, ayarlar/rv_kaynaklar : reklamveren ödeme ayarları / yayındaki reklamveren XML'leri (herkese açık okunur)
+//   reklamverenler/{uid}, rv_yuklemeler   : reklamveren paneli (aşağıda)
 //   kullanicilar/{uid}                   : ziyaretçinin kendi favorileri ve fiyat alarmı izni
 //   fiyat_alarm.py                       : yönetici (service account) anahtarıyla çalışır, bu kurallardan etkilenmez
 
@@ -31,6 +33,53 @@ service cloud.firestore {
         && (!('eposta' in request.resource.data)
             || request.resource.data.eposta == ''
             || request.resource.data.eposta == request.auth.token.email);
+    }
+
+    // Reklamverenler (reklamveren.html): mağaza kendi kaydını açar, görür ve düzenler.
+    // Durum onayı, tıklama ücreti ve yüklenen bakiye yalnızca yönetim panelinden; harcama ve
+    // istatistikler reklamveren.py botundan (yönetici anahtarı, kurallardan etkilenmez) yazılır.
+    function benim(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function metin(v, en, boy) {
+      return v is string && v.size() >= en && v.size() <= boy;
+    }
+    function rvGecerli(d) {
+      return metin(d.magaza, 2, 80) && metin(d.site, 12, 200) && d.site.matches('https://.+')
+        && d.xmller is list && d.xmller.size() >= 1 && d.xmller.size() <= 5
+        && metin(d.yetkili, 3, 80) && metin(d.telefon, 10, 30) && metin(d.vergi, 5, 120);
+    }
+    match /reklamverenler/{uid} {
+      allow read: if yonetici() || benim(uid);
+      allow create: if benim(uid)
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['magaza', 'site', 'xmller', 'yetkili', 'telefon', 'vergi', 'eposta', 'durum', 'olusturma', 'guncelleme', 'sozlesme'])
+        && request.resource.data.durum == 'bekliyor'
+        && request.resource.data.eposta == request.auth.token.email
+        && rvGecerli(request.resource.data);
+      allow update: if yonetici() || (benim(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['magaza', 'site', 'xmller', 'yetkili', 'telefon', 'vergi', 'durum', 'guncelleme'])
+        && rvGecerli(request.resource.data)
+        // Mağaza adı, site ya da XML değişirse kayıt yeniden incelemeye düşer; durdurulan hesap kendini açamaz.
+        && (request.resource.data.durum == resource.data.durum
+            || (request.resource.data.durum == 'bekliyor' && resource.data.durum in ['onayli', 'reddedildi']))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['magaza', 'site', 'xmller'])
+            || request.resource.data.durum == 'bekliyor'));
+      allow delete: if yonetici();
+    }
+
+    // Bakiye yükleme talepleri: mağaza havale yaptığını bildirir, yönetim paneli onaylar.
+    match /rv_yuklemeler/{id} {
+      allow read: if yonetici() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'magaza', 'tutar', 'durum', 'tarih', 'aciklama'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.durum == 'bekliyor'
+        && request.resource.data.tutar is number && request.resource.data.tutar >= 50 && request.resource.data.tutar <= 100000
+        && request.resource.data.tarih is int
+        && metin(request.resource.data.magaza, 0, 80) && metin(request.resource.data.aciklama, 0, 20)
+        && exists(/databases/$(database)/documents/reklamverenler/$(request.auth.uid));
+      allow update, delete: if yonetici();
     }
 
     // Geri kalan her şey kapalı

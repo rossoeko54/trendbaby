@@ -24,6 +24,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Reklamveren tiklamalari ve bakiyeleri
+        continue-on-error: true   # sayaç ya da Firebase geçici hata verirse XML taraması yine çalışsın
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          pip install -q firebase-admin
+          python reklamveren.py
+
       - name: XML kaynaklarini kontrol et
         run: |
           pip install -q requests beautifulsoup4

@@ -24,7 +24,8 @@ from fiyat_bot import UA, fiyat_cevir
 KLASOR = Path(__file__).resolve().parent
 YEREL_XML = KLASOR / "xml_kaynaklar.json"
 FS_XML_URL = "https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/xml_kaynaklar"
-FS_GELIR_URL = "https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/gelir"
+FS_RV_URL = "https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/rv_kaynaklar"
+FS_GELIR_URL ="https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/ayarlar/gelir"
 MIN_FIYAT = 10
 MAX_XML_BAYT = 25 * 1024 * 1024  # 25 MB üst sınır (DoS koruması)
 
@@ -165,6 +166,15 @@ def kaynaklari_getir():
             liste = veri.get("kaynaklar") if isinstance(veri, dict) else veri
         except Exception:
             liste = []
+    # Reklamveren panelinden gelen, onaylı ve bakiyesi olan mağazalar (reklamveren.py yazar)
+    try:
+        r = requests.get(FS_RV_URL, timeout=15)
+        if r.status_code == 200:
+            rv = _fs_coz(((r.json() or {}).get("fields") or {}).get("kaynaklar")) or []
+            mevcut = {str(k.get("url") or "").strip() for k in liste or [] if isinstance(k, dict)}
+            liste = list(liste or []) + [k for k in rv if isinstance(k, dict) and str(k.get("url") or "").strip() not in mevcut]
+    except Exception as hata:
+        print(f"  Reklamveren XML listesi alınamadı: {hata}")
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime("%Y-%m-%d")
     aktif = []
     for k in liste or []:

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrendBaby – Reklamveren Paneli</title>
+<meta name="description" content="Mağazanın bebek ürünlerini TrendBaby fiyat karşılaştırmalarında listele. XML linkini ver, yalnızca mağazana giden tekil ziyaretçi için öde.">
+<link rel="canonical" href="https://trendbaby.com.tr/reklamveren.html">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{color-scheme:light;--ink:#14213d;--mut:#56627f;--field:#1d3a8a;--card:#f3f5fb;--line:#e1e6f1;--ok:#11643a;--okbg:#e3f5ea;--err:#b42318;--errbg:#fde8e6;--warn:#7a5b00;--warnbg:#fff6d6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+header{background:var(--field);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header a{color:#fff;text-decoration:none;font:900 22px Nunito,sans-serif;display:flex;align-items:center;gap:8px}
+header a b{color:#ffc928}header svg{width:30px;height:30px}
+.hsag{display:flex;align-items:center;gap:12px}
+.hsag>span{font:800 14px Nunito,sans-serif;background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px}
+.cikis{border:0;background:none;color:#fff;font:700 14px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+h1{font:900 28px/1.2 Nunito,sans-serif;margin:6px 0 6px}
+h2{font:900 20px Nunito,sans-serif;margin:30px 0 10px}
+h3{font:900 16px Nunito,sans-serif;margin:0 0 6px}
+p.mut,.mut{color:var(--mut)}p.mut{margin:0 0 14px}
+a{color:var(--field)}
+.kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:680px){.kartlar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kart{background:var(--card);border-radius:16px;padding:14px;min-width:0}
+.kart span{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.kart b{display:block;font:900 24px/1.2 Nunito,sans-serif;margin-top:2px;font-variant-numeric:tabular-nums}
+.kart small{color:var(--mut);font-size:12.5px}
+.rozet{display:inline-block;font:800 13px Nunito,sans-serif;border-radius:999px;padding:3px 12px}
+.r-ok{background:var(--okbg);color:var(--ok)}.r-err{background:var(--errbg);color:var(--err)}.r-run{background:var(--warnbg);color:var(--warn)}
+.bilgi{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0 0}
+.uyari{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;font-weight:600}
+.hata{background:var(--errbg);color:var(--err);border-radius:14px;padding:10px 14px;font-weight:600}
+.tamam{background:var(--okbg);color:var(--ok);border-radius:14px;padding:10px 14px;font-weight:600}
+.msg:empty{display:none}.msg{margin-top:10px}
+/* Giriş */
+.giris{display:grid;gap:22px;align-items:start;margin-top:8px}
+@media(min-width:780px){.giris{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.adimlar{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px;counter-reset:a}
+.adimlar li{counter-increment:a;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.adimlar li::before{content:counter(a);width:34px;height:34px;border-radius:50%;background:#ffc928;color:var(--field);font:900 16px/34px Nunito,sans-serif;text-align:center}
+.adimlar b{display:block}
+.artilar{margin:0;padding-left:20px;color:var(--mut)}.artilar li{margin:4px 0}
+.kutu{background:var(--card);border-radius:22px;padding:22px 20px}
+.sekme2{display:flex;background:#fff;border-radius:999px;padding:3px;gap:2px;margin-bottom:14px}
+.sekme2 button{flex:1;border:0;background:none;font:800 14.5px Nunito,sans-serif;color:var(--mut);border-radius:999px;padding:9px 12px;cursor:pointer}
+.sekme2 button[aria-pressed=true]{background:var(--field);color:#fff}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:14px;font-weight:700;min-width:0}
+label small{font-weight:400;color:var(--mut)}
+input,textarea,select{font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%;min-width:0}
+textarea{min-height:96px;resize:vertical;font-size:14.5px}
+input:focus,textarea:focus{outline:2px solid var(--field);outline-offset:1px;border-color:var(--field)}
+input[type=checkbox]{width:20px;height:20px;padding:0;flex:0 0 20px;margin:2px 0 0}
+.onay{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--field);color:#fff;font:800 15.5px Nunito,sans-serif;border-radius:999px;min-height:46px;padding:8px 20px;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.alt{background:#fff;color:var(--field);border:1.5px solid var(--field)}
+.btn.google{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.google svg{width:20px;height:20px}
+.lnk{border:0;background:none;padding:0;color:var(--field);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;justify-self:start}
+.ayrac{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:4px 0}
+.ayrac::before,.ayrac::after{content:"";flex:1;height:1px;background:var(--line)}
+.iki{display:grid;gap:12px}@media(min-width:640px){.iki{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+details.kosul{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+details.kosul summary{cursor:pointer;font-weight:800;color:var(--field)}
+details.kosul ol{padding-left:20px;margin:10px 0 0}details.kosul li{margin:6px 0}
+.bolum{border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.iban{display:grid;gap:6px;background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px}
+.iban div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.iban code{font:800 15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.kopya{border:1.5px solid var(--line);background:#fff;border-radius:999px;font:700 12.5px "Nunito Sans",sans-serif;padding:4px 11px;cursor:pointer}
+.tbl{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{white-space:normal;overflow-wrap:anywhere}
+th{background:var(--card);font:800 13px Nunito,sans-serif;color:var(--mut)}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--mut);font-size:12.5px}
+/* Grafik */
+.gr{margin:0;padding:12px 14px 10px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+.gr-bas{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gr-bas small{color:var(--mut);font-size:12.5px}
+.gr-alan{position:relative;height:180px;margin-left:34px;touch-action:pan-y;cursor:crosshair}
+.gr-cz{position:absolute;left:0;right:0;border-top:1px solid #edf0f7;pointer-events:none}
+.gr-cz.taban{border-top:1.5px solid #c9d1e3}
+.gr-cz span{position:absolute;right:calc(100% + 6px);transform:translateY(-50%);font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.gr-sut{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2px}
+.gr-sut i{flex:1;min-width:0;background:#1d3a8a;border-radius:4px 4px 0 0;transition:opacity .12s}
+.gr-sut.odak i:not(.on){opacity:.4}
+.gr-ip{position:absolute;top:-6px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:6px 10px;font-size:12.5px;line-height:1.35;white-space:nowrap;pointer-events:none;z-index:2;box-shadow:0 4px 14px rgba(20,33,61,.18)}
+.gr-ip b{font:900 14px Nunito,sans-serif;display:block}
+.gr-x{position:relative;height:18px;margin:6px 0 0 34px;font-size:11.5px;color:var(--mut)}
+.gr-x span{position:absolute;white-space:nowrap}
+.gr details{margin-top:8px;font-size:13px}.gr summary{cursor:pointer;color:var(--field);font-weight:700}
+.gr details .tbl{max-height:260px;overflow:auto;margin-top:8px}
+.gr details td,.gr details th{padding:6px 10px;font-size:13px}
+footer{color:var(--mut);font-size:13px;text-align:center;margin:34px 16px 24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="TrendBaby ana sayfa"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h52a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H30L8 56a9 9 0 0 1 0-12z" fill="#ffc928"/><circle cx="26" cy="50" r="6" fill="#1d3a8a"/><path d="M60 74S40 62 40 48a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z" fill="#1d3a8a"/></svg><span>trend<b>baby</b></span></a><div class="hsag"><span>Reklamveren</span><button type="button" class="cikis" id="cikis" hidden>Çıkış</button></div></header>
+<main>
+<p class="mut" id="yukleniyor">Yükleniyor…</p>
+
+<!-- 1. Giriş / kayıt -->
+<section id="v-giris" hidden>
+<div class="giris">
+  <div>
+    <h1>Mağazanın bebek ürünlerini TrendBaby'de öne çıkar</h1>
+    <p class="mut">Bebek bezi, mama ve bebek ürünleri arayan ziyaretçiler fiyatları TrendBaby'de karşılaştırıyor. XML ürün linkini ver; stoktaki ürünlerin karşılaştırma sayfalarında <b>★ Sponsorlu Mağaza</b> rozetiyle görünsün.</p>
+    <ol class="adimlar">
+      <li><div><b>Kaydol, XML linkini yaz</b><span class="mut">Google Merchant, Ticimax, IdeaSoft, T-Soft ve Cimri/Akakçe biçimleri otomatik tanınır.</span></div></li>
+      <li><div><b>Onaydan sonra bakiye yükle</b><span class="mut">Başvurunu inceleriz. Bakiyeyi havale/EFT ile yüklersin.</span></div></li>
+      <li><div><b>Yalnızca gelen ziyaretçi için öde</b><span class="mut" id="ucretMetin">Ziyaretçi "Mağazaya git" ile sitene geçtiğinde, tekil tıklama başına ücret bakiyenden düşer.</span></div></li>
+    </ol>
+    <ul class="artilar">
+      <li>Fiyat ve stok bilgilerin 30 dakikada bir XML'inden güncellenir.</li>
+      <li>Günlük tekil tıklamalarını ve en çok tıklanan ürünlerini panelden izlersin.</li>
+      <li>Bakiye bittiğinde ürünlerin kendiliğinden yayından kalkar, sürpriz harcama olmaz.</li>
+      <li>Yalnızca anne &amp; bebek ürünleri listelenir (giyim hariç).</li>
+    </ul>
+  </div>
+  <div class="kutu">
+    <div class="sekme2" role="group" aria-label="Giriş türü"><button type="button" id="mGiris" aria-pressed="true">Giriş yap</button><button type="button" id="mKayit" aria-pressed="false">Kayıt ol</button></div>
+    <form id="fGiris" novalidate>
+      <label>E-posta<input type="email" id="gEposta" autocomplete="email" required></label>
+      <label>Şifre<input type="password" id="gSifre" autocomplete="current-password" required minlength="8"></label>
+      <label id="lSifre2" hidden>Şifre (tekrar)<input type="password" id="gSifre2" autocomplete="new-password" minlength="8"></label>
+      <button type="submit" class="btn" id="gBtn">Giriş yap</button>
+      <button type="button" class="lnk" id="unuttum">Şifremi unuttum</button>
+      <div class="ayrac">veya</div>
+      <button type="button" class="btn google" id="gGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google ile devam et</button>
+      <div class="msg" id="gMsg" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- 2. E-posta doğrulama -->
+<section id="v-dogrula" hidden>
+<div class="kutu" style="max-width:520px;margin:6vh auto 0">
+  <h1>E-postanı doğrula</h1>
+  <p class="mut"><b id="dMail"></b> adresine bir doğrulama bağlantısı gönderdik. Bağlantıya tıkladıktan sonra aşağıdaki düğmeye bas. E-posta gelmediyse istenmeyen (spam) klasörüne de bak.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="dTamam">Doğruladım, devam et</button><button type="button" class="btn alt" id="dTekrar">Bağlantıyı tekrar gönder</button></div>
+  <div class="msg" id="dMsg" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- 3. Başvuru -->
+<section id="v-basvuru" hidden>
+<h1>Reklamveren başvurusu</h1>
+<p class="mut">Bilgilerini doldur. Başvurunu genellikle 1 iş günü içinde inceleriz; onaylandığında bu sayfada görürsün.</p>
+<form id="fBasvuru" class="bolum" novalidate>
+  <div class="iki">
+    <label>Mağaza adı<input id="bMagaza" required maxlength="80" placeholder="Sitede görünecek ad"></label>
+    <label>Web sitesi<input id="bSite" type="url" required maxlength="200" placeholder="https://www.magazan.com"></label>
+  </div>
+  <label>XML ürün linkleri <small>Her satıra bir link, en fazla 5. Ürün linklerinin alan adı web sitenle aynı olmalı.</small><textarea id="bXml" required placeholder="https://www.magazan.com/xml/urunler.xml"></textarea></label>
+  <div class="iki">
+    <label>Yetkili adı soyadı<input id="bYetkili" required maxlength="80" autocomplete="name"></label>
+    <label>Telefon<input id="bTelefon" type="tel" required maxlength="30" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+  </div>
+  <label>Fatura bilgisi <small>Şirket unvanı, vergi dairesi ve vergi no (şahıs için TC kimlik no)</small><input id="bVergi" required maxlength="120"></label>
+  <label>E-posta<input id="bEposta" type="email" readonly></label>
+  <details class="kosul"><summary>Reklamveren koşullarını oku</summary><div class="kosulMetin"></div></details>
+  <label class="onay"><input type="checkbox" id="bOnay" required><span>Reklamveren koşullarını okudum ve kabul ediyorum.</span></label>
+  <button type="submit" class="btn" id="bBtn">Başvuruyu gönder</button>
+  <div class="msg" id="bMsg" aria-live="polite"></div>
+</form>
+</section>
+
+<!-- 4. Panel -->
+<section id="v-panel" hidden>
+<div class="ust"><h1 id="pAd"></h1><span class="rozet" id="pRozet"></span></div>
+<div class="bilgi" id="pDurum"></div>
+
+<h2>Özet</h2>
+<div class="kartlar" id="pKart"></div>
+<p class="mut" id="pGuncel" style="margin-top:8px;font-size:13px"></p>
+<div id="pGrafik"></div>
+
+<h2>En çok tıklanan ürünlerin <small class="mut" style="font:600 13px 'Nunito Sans',sans-serif">son 30 gün</small></h2>
+<div id="pUrun"></div>
+
+<h2>Bakiye yükle</h2>
+<div class="bolum" id="pOdeme"></div>
+<div id="pTalep" style="margin-top:12px"></div>
+
+<h2>XML linklerin ve mağaza bilgilerin</h2>
+<form id="fXml" class="bolum" novalidate>
+  <div class="iki">
+    <label>Mağaza adı<input id="xMagaza" required maxlength="80"></label>
+    <label>Web sitesi<input id="xSite" type="url" required maxlength="200"></label>
+  </div>
+  <label>XML ürün linkleri <small>Her satıra bir link, en fazla 5</small><textarea id="xXml" required></textarea></label>
+  <div id="xRapor"></div>
+  <p class="mut" id="xUyari" style="margin:0;font-size:13.5px"></p>
+  <button type="submit" class="btn" id="xBtn" style="justify-self:start">Kaydet</button>
+  <div class="msg" id="xMsg" aria-live="polite"></div>
+</form>
+
+<h2>Hesap bilgilerin</h2>
+<form id="fHesap" class="bolum" novalidate>
+  <div class="iki">
+    <label>Yetkili adı soyadı<input id="hYetkili" required maxlength="80"></label>
+    <label>Telefon<input id="hTelefon" type="tel" required maxlength="30"></label>
+  </div>
+  <label>Fatura bilgisi<input id="hVergi" required maxlength="120"></label>
+  <label>E-posta<input id="hEposta" type="email" readonly></label>
+  <button type="submit" class="btn alt" id="hBtn" style="justify-self:start">Bilgileri güncelle</button>
+  <div class="msg" id="hMsg" aria-live="polite"></div>
+</form>
+<details class="kosul" style="margin-top:18px"><summary>Reklamveren koşulları</summary><div class="kosulMetin"></div></details>
+</section>
+</main>
+<footer>Soru ya da sorun için: <a href="mailto:trendbabycomtr@gmail.com">trendbabycomtr@gmail.com</a> · © 2026 TrendBaby · Baştürk E-Ticaret</footer>
+<script>
+const FB={apiKey:'AIzaSyAtPX3K7qzkFeJwS14t9MLPn6Q8W_vP6IY',authDomain:'trendbaby-4999a.firebaseapp.com',projectId:'trendbaby-4999a',appId:'1:590387673550:web:e176dd47629a8cf303139f'};
+const FS='https://firestore.googleapis.com/v1/projects/trendbaby-4999a/databases/(default)/documents/';
+const EPOSTA='trendbabycomtr@gmail.com';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=n=>Number(n||0).toLocaleString('tr-TR');
+const tl=n=>Number(n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';
+const gunTR=(d=new Date())=>d.toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
+const gunAd=g=>new Date(g+'T12:00:00Z').toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+const tarih=t=>{const d=new Date(t);return isNaN(d)?'—':d.toLocaleString('tr-TR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})};
+const GORUNUM=['yukleniyor','v-giris','v-dogrula','v-basvuru','v-panel'];
+function goster(v){for(const id of GORUNUM)$(id).hidden=id!==v;$('cikis').hidden=!['v-dogrula','v-basvuru','v-panel'].includes(v)}
+function mesaj(id,t,tur){const m=$(id);m.className='msg '+(tur||'hata');m.textContent=t||''}
+let AYAR={tik_ucret:1,min_yukleme:250,iban:'',alici:'',banka:''},KUL=null,RV=null,TALEP=[],db=null,dinle=[];
+
+function fsVal(v){
+  if(!v)return null;
+  if('stringValue' in v)return v.stringValue;if('booleanValue' in v)return v.booleanValue;
+  if('integerValue' in v)return Number(v.integerValue);if('doubleValue' in v)return Number(v.doubleValue);
+  if('arrayValue' in v)return (v.arrayValue.values||[]).map(fsVal);
+  if('mapValue' in v){const o={};for(const [k,x] of Object.entries(v.mapValue.fields||{}))o[k]=fsVal(x);return o}
+  return null;
+}
+async function ayarYukle(){
+  try{const r=await fetch(FS+'ayarlar/reklam',{cache:'no-store'});if(r.ok){const f=(await r.json()).fields||{};for(const k of Object.keys(f))AYAR[k]=fsVal(f[k])}}catch(e){}
+  AYAR.tik_ucret=Number(AYAR.tik_ucret)||1;AYAR.min_yukleme=Number(AYAR.min_yukleme)||250;
+  $('ucretMetin').textContent=`Ziyaretçi "Mağazaya git" ile sitene geçtiğinde, tekil tıklama başına ${tl(AYAR.tik_ucret)} bakiyenden düşer.`;
+  document.querySelectorAll('.kosulMetin').forEach(d=>d.innerHTML=kosullar());
+}
+function kosullar(){
+  return`<ol>
+<li><b>Hizmet.</b> TrendBaby, reklamverenin XML ürün linklerindeki stokta olan anne ve bebek ürünlerini (giyim hariç) fiyat karşılaştırma sayfalarında "★ Sponsorlu Mağaza" rozetiyle gösterir. Ürünlerin sırası fiyata göre belirlenir; belirli bir sıra, sayfa veya gösterim sayısı garanti edilmez.</li>
+<li><b>Ücret.</b> Ücret, bir ziyaretçi "Mağazaya git" bağlantısıyla reklamverenin sitesine geçtiğinde alınır. Aynı ziyaretçinin birkaç saat içindeki tekrar tıklamaları tek tıklama sayılır. Güncel tıklama ücreti ${tl(AYAR.tik_ucret)}'dir. Ücret değişiklikleri en az 7 gün önce panelde ve e-postayla bildirilir; o güne kadar yapılan tıklamalar eski ücretle hesaplanır.</li>
+<li><b>Bakiye.</b> Bakiye, başvuru onaylandıktan sonra havale/EFT ile yüklenir ve ödeme hesaba geçip onaylandığında kullanılır. Bakiye bittiğinde ürünler en geç 30 dakika içinde yayından kalkar; bakiye hiçbir zaman eksiye düşmez. Yüklenen tutarlar için fatura düzenlenir.</li>
+<li><b>İade.</b> Hesabını kapatmak isteyen reklamverene, kullanılmayan bakiyesi yazılı talebinden sonra 30 gün içinde aynı hesaba iade edilir.</li>
+<li><b>Ürün bilgisi.</b> XML'deki fiyat, stok, kargo ve ürün bilgilerinin doğruluğundan reklamveren sorumludur. Yanıltıcı fiyat, stokta olmayan ürün ya da yasalara aykırı içerik tespit edilirse yayın, önceden bildirim yapılmadan durdurulabilir; o güne kadarki tıklamalar ücretlendirilir.</li>
+<li><b>İstatistik.</b> Tıklamalar çerez kullanmayan ve kişisel veri tutmayan bir sayaçla ölçülür. Reklam engelleyici kullanan ziyaretçilerin tıklamaları sayılmayabilir; bu tıklamalar ücretlendirilmez.</li>
+<li><b>Kişisel veriler.</b> Yetkili adı, telefon, e-posta ve fatura bilgileri yalnızca hesabın yönetilmesi, ödemelerin eşleştirilmesi ve faturalandırma için Baştürk E-Ticaret tarafından işlenir ve Google LLC'nin (Firebase) sunucularında saklanır. Sorular için: <a href="mailto:${EPOSTA}">${EPOSTA}</a>.</li>
+</ol>`;
+}
+
+/* ---- Firebase ---- */
+function fbYukle(){
+  const v='10.12.5',js=n=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=`https://www.gstatic.com/firebasejs/${v}/firebase-${n}-compat.js`;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  return js('app').then(()=>Promise.all([js('auth'),js('firestore')])).then(()=>{
+    if(!firebase.apps.length)firebase.initializeApp(FB);
+    db=firebase.firestore();
+    firebase.auth().languageCode='tr';
+    firebase.auth().onAuthStateChanged(durum);
+  });
+}
+const HATA={'auth/email-already-in-use':'Bu e-posta ile zaten bir hesap var. "Giriş yap" sekmesini kullan.','auth/invalid-credential':'E-posta ya da şifre hatalı.','auth/invalid-login-credentials':'E-posta ya da şifre hatalı.','auth/wrong-password':'E-posta ya da şifre hatalı.','auth/user-not-found':'Bu e-postayla kayıtlı hesap yok.','auth/weak-password':'Şifre en az 8 karakter olmalı.','auth/invalid-email':'E-posta adresini kontrol et.','auth/too-many-requests':'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.','auth/popup-closed-by-user':'Google penceresi kapatıldı.','auth/popup-blocked':'Tarayıcı Google penceresini engelledi; açılır pencerelere izin ver.','auth/network-request-failed':'İnternet bağlantını kontrol et.','permission-denied':'Bu işlem için yetkin yok. Sayfayı yenileyip tekrar dene.'};
+const hataMetni=e=>HATA[e&&e.code]||('Bir sorun oluştu: '+((e&&e.message)||e));
+
+function dinleKapat(){dinle.forEach(f=>{try{f()}catch(e){}});dinle=[]}
+async function durum(u){
+  KUL=u;dinleKapat();RV=null;TALEP=[];
+  if(!u){goster('v-giris');return}
+  const google=u.providerData.some(p=>p.providerId==='google.com');
+  if(!u.emailVerified&&!google){$('dMail').textContent=u.email;goster('v-dogrula');return}
+  goster('yukleniyor');
+  dinle.push(db.collection('reklamverenler').doc(u.uid).onSnapshot(s=>{
+    RV=s.exists?s.data():null;
+    if(!RV){$('bEposta').value=u.email||'';goster('v-basvuru');return}
+    panelCiz();goster('v-panel');
+  },e=>{goster('v-giris');mesaj('gMsg',hataMetni(e))}));
+  dinle.push(db.collection('rv_yuklemeler').where('uid','==',u.uid).onSnapshot(s=>{
+    TALEP=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.tarih||0)-(a.tarih||0));
+    if(RV)talepCiz();
+  },()=>{}));
+}
+
+/* ---- Giriş / kayıt ---- */
+let KAYIT=false;
+function mod(k){KAYIT=k;$('mGiris').setAttribute('aria-pressed',!k);$('mKayit').setAttribute('aria-pressed',k);$('lSifre2').hidden=!k;$('gBtn').textContent=k?'Kayıt ol':'Giriş yap';$('unuttum').hidden=k;$('gSifre').autocomplete=k?'new-password':'current-password';mesaj('gMsg','')}
+$('mGiris').onclick=()=>mod(false);$('mKayit').onclick=()=>mod(true);
+$('fGiris').onsubmit=async e=>{
+  e.preventDefault();
+  const mail=$('gEposta').value.trim(),pw=$('gSifre').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return mesaj('gMsg','E-posta adresini kontrol et.');
+  if(pw.length<8)return mesaj('gMsg','Şifre en az 8 karakter olmalı.');
+  if(KAYIT&&pw!==$('gSifre2').value)return mesaj('gMsg','Şifreler aynı değil.');
+  $('gBtn').disabled=true;mesaj('gMsg','');
+  try{
+    if(KAYIT){const c=await firebase.auth().createUserWithEmailAndPassword(mail,pw);await c.user.sendEmailVerification({url:location.origin+'/reklamveren.html'})}
+    else await firebase.auth().signInWithEmailAndPassword(mail,pw);
+  }catch(x){mesaj('gMsg',hataMetni(x))}
+  $('gBtn').disabled=false;
+};
+$('gGoogle').onclick=async()=>{mesaj('gMsg','');try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){mesaj('gMsg',hataMetni(x))}};
+$('unuttum').onclick=async()=>{
+  const mail=$('gEposta').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return mesaj('gMsg','Önce e-posta adresini yaz, sonra "Şifremi unuttum"a bas.');
+  try{await firebase.auth().sendPasswordResetEmail(mail,{url:location.origin+'/reklamveren.html'});mesaj('gMsg','Şifre sıfırlama bağlantısını e-postana gönderdik.','tamam')}catch(x){mesaj('gMsg',hataMetni(x))}
+};
+$('dTamam').onclick=async()=>{
+  await KUL.reload();
+  if(!firebase.auth().currentUser.emailVerified)return mesaj('dMsg','E-posta henüz doğrulanmamış görünüyor. Bağlantıya tıkladıktan sonra tekrar dene.');
+  await firebase.auth().currentUser.getIdToken(true);durum(firebase.auth().currentUser);
+};
+$('dTekrar').onclick=async()=>{try{await KUL.sendEmailVerification({url:location.origin+'/reklamveren.html'});mesaj('dMsg','Bağlantıyı tekrar gönderdik.','tamam')}catch(x){mesaj('dMsg',hataMetni(x))}};
+$('cikis').onclick=()=>firebase.auth().signOut();
+
+/* ---- Doğrulama yardımcıları ---- */
+const httpsMi=u=>/^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(u);
+function xmlListe(metin){return[...new Set(String(metin||'').split(/[\s,]+/).map(x=>x.trim()).filter(Boolean))]}
+function xmlKontrol(liste){
+  if(!liste.length)return'En az bir XML linki yaz.';
+  if(liste.length>5)return'En fazla 5 XML linki ekleyebilirsin.';
+  const kotu=liste.find(u=>!/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(u)||u.length>500);
+  return kotu?`Bu link geçerli görünmüyor: ${kotu}`:'';
+}
+const alan=u=>{try{return new URL(u).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return''}};
+
+$('fBasvuru').onsubmit=async e=>{
+  e.preventDefault();
+  const d={magaza:$('bMagaza').value.trim(),site:$('bSite').value.trim(),xmller:xmlListe($('bXml').value),yetkili:$('bYetkili').value.trim(),telefon:$('bTelefon').value.trim(),vergi:$('bVergi').value.trim()};
+  if(d.magaza.length<2)return mesaj('bMsg','Mağaza adını yaz.');
+  if(!httpsMi(d.site))return mesaj('bMsg','Web sitesi https:// ile başlamalı.');
+  const xh=xmlKontrol(d.xmller);if(xh)return mesaj('bMsg',xh);
+  if(d.yetkili.length<3||d.telefon.replace(/\D/g,'').length<10||d.vergi.length<5)return mesaj('bMsg','Yetkili, telefon ve fatura bilgilerini eksiksiz yaz.');
+  if(!$('bOnay').checked)return mesaj('bMsg','Devam etmek için reklamveren koşullarını kabul etmelisin.');
+  $('bBtn').disabled=true;mesaj('bMsg','');
+  const t=Date.now();
+  try{await db.collection('reklamverenler').doc(KUL.uid).set({...d,eposta:KUL.email,durum:'bekliyor',olusturma:t,guncelleme:t,sozlesme:t})}
+  catch(x){mesaj('bMsg',hataMetni(x))}
+  $('bBtn').disabled=false;
+};
+
+/* ---- Panel ---- */
+function bakiye(){return Math.round(((+RV.yuklenen||0)-(+RV.harcanan||0))*100)/100}
+function panelCiz(){
+  const b=bakiye(),d=RV.durum||'bekliyor',ucret=+RV.tik_ucret||AYAR.tik_ucret;
+  $('pAd').textContent=RV.magaza||'Mağazam';
+  let roz,metin;
+  if(d==='onayli'&&RV.yayinda&&b>0){roz=['r-ok','Yayında'];metin='Ürünlerin sitede yayında. Bakiyen bittiğinde ürünlerin kendiliğinden yayından kalkar.'}
+  else if(d==='onayli'&&b<=0){roz=['r-err','Bakiye bitti'];metin=(+RV.yuklenen?'Bakiyen bitti, ürünlerin şu an gösterilmiyor. ':'Başvurun onaylandı. ')+'Bakiye yüklediğinde ve ödemen onaylandığında ürünlerin en geç 30 dakika içinde yayına girer.'}
+  else if(d==='onayli'){roz=['r-run','Yayına alınıyor'];metin='Bakiyen hazır. Ürünlerin en geç 30 dakika içinde sitede görünmeye başlar.'}
+  else if(d==='durduruldu'){roz=['r-err','Durduruldu'];metin='Hesabın durduruldu, ürünlerin gösterilmiyor.'+(RV.not?' Not: '+RV.not:'')+' Ayrıntı için '+EPOSTA+' adresine yaz.'}
+  else if(d==='reddedildi'){roz=['r-err','Onaylanmadı'];metin='Başvurun onaylanmadı.'+(RV.not?' Sebep: '+RV.not:'')+' Bilgilerini aşağıdan düzeltip kaydedersen yeniden incelenir.'}
+  else{roz=['r-run','İnceleniyor'];metin='Başvurun inceleniyor. Onaylandığında bu sayfada görürsün; bakiyeyi şimdiden yükleyebilirsin.'}
+  $('pRozet').className='rozet '+roz[0];$('pRozet').textContent=roz[1];$('pDurum').textContent=metin;
+
+  const G=RV.gunluk||{},bugun=gunTR(),gunler=[];
+  for(let i=29;i>=0;i--){const g=gunTR(new Date(Date.now()-i*864e5));const x=G[g]||{};gunler.push({g,n:+x.tekil||0,t:+x.tutar||0})}
+  const t30=gunler.reduce((a,x)=>a+x.n,0),h30=gunler.reduce((a,x)=>a+x.t,0),bg=G[bugun]||{};
+  $('pKart').innerHTML=[
+    ['Bakiye',tl(b),`Yüklenen ${tl(RV.yuklenen)}`],
+    ['Bugün tekil tıklama',say(bg.tekil),tl(bg.tutar)+' harcandı'],
+    ['Son 30 gün tekil tıklama',say(t30),tl(h30)+' harcandı'],
+    ['Tıklama ücreti',tl(ucret),'tekil tıklama başına']
+  ].map(([a,v,s])=>`<div class="kart"><span>${a}</span><b>${v}</b><small>${s}</small></div>`).join('');
+  $('pGuncel').textContent=RV.istat_guncelleme?`Tıklamalar 30 dakikada bir güncellenir. Son güncelleme: ${tarih(RV.istat_guncelleme)}.`:'Tıklamalar 30 dakikada bir güncellenir.';
+  grafikCiz(gunler);
+
+  const U=RV.urunler_top||[];
+  $('pUrun').innerHTML=U.length?`<div class="tbl"><table><thead><tr><th>Ürün</th><th>Tekil tıklama</th></tr></thead><tbody>${U.map(u=>`<tr><td>${u.pid&&u.pid!=='diger'?`<a href="/urun/${esc(String(u.pid).replace(/^p-/,''))}/" target="_blank" rel="noopener">${esc(u.ad||u.pid)}</a>`:esc(u.ad||'Diğer sayfalar')}</td><td>${say(u.tekil)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Henüz tıklama yok. Ürünlerin yayına girdikten sonra en çok tıklananlar burada görünür.</p>';
+
+  odemeCiz();talepCiz();
+  const kilit=d==='durduruldu';
+  if(document.activeElement?.closest?.('#fXml,#fHesap')==null){
+    $('xMagaza').value=RV.magaza||'';$('xSite').value=RV.site||'';$('xXml').value=(RV.xmller||[]).join('\n');
+    $('hYetkili').value=RV.yetkili||'';$('hTelefon').value=RV.telefon||'';$('hVergi').value=RV.vergi||'';$('hEposta').value=RV.eposta||KUL.email||'';
+  }
+  ['xMagaza','xSite','xXml','xBtn'].forEach(id=>$(id).disabled=kilit);
+  $('xUyari').textContent=kilit?'Hesabın durdurulduğu için bu bilgiler değiştirilemez.':d==='onayli'?'Bu bilgileri değiştirirsen hesabın yeniden incelemeye alınır ve onaylanana kadar ürünlerin gösterilmez.':'';
+  const R=RV.xml_rapor||[];
+  $('xRapor').innerHTML=R.length?`<div class="tbl"><table><thead><tr><th>Son XML taraması</th><th>Okunan</th><th>Listelenen</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.url)}<small>${r.durum==='ok'?'Okundu':'Hata: '+esc(r.durum)}</small></td><td>${say(r.okunan)}</td><td>${say(r.urun)}</td></tr>`).join('')}</tbody></table></div><p class="mut" style="margin:6px 0 0;font-size:13px">"Listelenen", stokta olan ve bir bebek kategorisine yerleşen ürün sayısıdır.</p>`:'';
+}
+
+function grafikCiz(gunler){
+  const mx=Math.max(...gunler.map(x=>x.n),0);
+  let adim=1;if(mx>4){const k=Math.pow(10,Math.floor(Math.log10(mx/4)));adim=[1,2,5,10].map(m=>m*k).find(s=>s*4>=mx)}
+  const tavan=Math.max(adim*4,4);
+  const cz=[0,1,2,3,4].map(i=>{const v=tavan/4*i;return`<div class="gr-cz${i?'':' taban'}" style="top:${100-i*25}%"><span>${say(v)}</span></div>`}).join('');
+  const sut=gunler.map((x,i)=>`<i data-i="${i}" style="height:${x.n?Math.max(2,x.n/tavan*100):0}%"></i>`).join('');
+  const x=[0,14,29].map(i=>`<span style="left:${(i+.5)/30*100}%;transform:translateX(${i===0?'-10%':i===29?'-90%':'-50%'})">${gunAd(gunler[i].g)}</span>`).join('');
+  $('pGrafik').innerHTML=`<figure class="gr" style="margin-top:12px"><div class="gr-bas"><h3>Günlük tekil tıklama</h3><small>Son 30 gün · toplam ${say(gunler.reduce((a,x)=>a+x.n,0))}</small></div>
+  <div class="gr-alan" role="img" aria-label="Son 30 günün günlük tekil tıklama grafiği. Ayrıntılar aşağıdaki tabloda.">${cz}<div class="gr-sut">${sut}</div><div class="gr-ip" hidden></div></div>
+  <div class="gr-x">${x}</div>
+  <details><summary>Tablo olarak gör</summary><div class="tbl"><table><thead><tr><th>Gün</th><th>Tekil tıklama</th><th>Harcanan</th></tr></thead><tbody>${gunler.slice().reverse().map(x=>`<tr><td>${gunAd(x.g)}</td><td>${say(x.n)}</td><td>${tl(x.t)}</td></tr>`).join('')}</tbody></table></div></details></figure>`;
+  const alanEl=$('pGrafik').querySelector('.gr-alan'),ip=alanEl.querySelector('.gr-ip'),sEl=alanEl.querySelector('.gr-sut');
+  const goster=e=>{
+    const r=alanEl.getBoundingClientRect(),i=Math.min(29,Math.max(0,Math.floor((e.clientX-r.left)/r.width*30))),v=gunler[i];
+    sEl.classList.add('odak');sEl.querySelectorAll('i').forEach((b,j)=>b.classList.toggle('on',j===i));
+    ip.hidden=false;ip.innerHTML=`<b>${say(v.n)} tekil tıklama</b>${gunAd(v.g)} · ${tl(v.t)}`;
+    const xp=(i+.5)/30*r.width;ip.style.left=Math.min(r.width-ip.offsetWidth/2,Math.max(ip.offsetWidth/2,xp))+'px';
+  };
+  const gizle=()=>{ip.hidden=true;sEl.classList.remove('odak')};
+  alanEl.addEventListener('pointermove',goster);alanEl.addEventListener('pointerdown',goster);alanEl.addEventListener('pointerleave',gizle);
+}
+
+function odemeCiz(){
+  const d=RV.durum||'bekliyor',kod='TB-'+KUL.uid.slice(0,6).toUpperCase();
+  if(d==='durduruldu'||d==='reddedildi'){$('pOdeme').innerHTML='<p class="mut" style="margin:0">Hesabın şu an bakiye yüklemeye açık değil.</p>';return}
+  if(!AYAR.iban){$('pOdeme').innerHTML='<p class="mut" style="margin:0">Ödeme bilgileri henüz eklenmedi. Kısa süre içinde burada görünecek.</p>';return}
+  $('pOdeme').innerHTML=`<p class="mut">Aşağıdaki hesaba havale/EFT yap, açıklamaya <b>${kod}</b> kodunu yaz, sonra tutarı girip talep gönder. Ödemen hesaba geçip onaylandığında bakiyene eklenir.</p>
+  <div class="iban">
+    <div><span>Alıcı</span><b>${esc(AYAR.alici)}</b></div>
+    ${AYAR.banka?`<div><span>Banka</span><b>${esc(AYAR.banka)}</b></div>`:''}
+    <div><code id="ibanT">${esc(AYAR.iban)}</code><button type="button" class="kopya" data-kopya="ibanT">IBAN'ı kopyala</button></div>
+    <div><span>Açıklama</span><span><code id="kodT">${kod}</code> <button type="button" class="kopya" data-kopya="kodT">Kopyala</button></span></div>
+  </div>
+  <form id="fOdeme" novalidate style="margin-top:12px;grid-template-columns:minmax(0,220px) auto;align-items:end">
+    <label>Gönderdiğin tutar (₺)<input id="oTutar" type="number" inputmode="decimal" min="${AYAR.min_yukleme}" max="100000" step="1" placeholder="En az ${say(AYAR.min_yukleme)}"></label>
+    <button type="submit" class="btn" id="oBtn" style="justify-self:start">Ödeme yaptım, bildir</button>
+  </form>
+  <div class="msg" id="oMsg" aria-live="polite"></div>`;
+  $('fOdeme').onsubmit=async e=>{
+    e.preventDefault();
+    const t=Math.round(Number(String($('oTutar').value).replace(',','.'))*100)/100;
+    if(!(t>=AYAR.min_yukleme&&t<=100000))return mesaj('oMsg',`Tutar en az ${tl(AYAR.min_yukleme)}, en çok ${tl(100000)} olabilir.`);
+    if(TALEP.filter(x=>x.durum==='bekliyor').length>=3)return mesaj('oMsg','Onay bekleyen 3 talebin var. Onaylandıktan sonra yeni talep gönderebilirsin.');
+    $('oBtn').disabled=true;
+    try{await db.collection('rv_yuklemeler').add({uid:KUL.uid,magaza:String(RV.magaza||'').slice(0,80),tutar:t,durum:'bekliyor',tarih:Date.now(),aciklama:kod});$('oTutar').value='';mesaj('oMsg','Talebin alındı. Ödemen hesaba geçince onaylayacağız.','tamam')}
+    catch(x){mesaj('oMsg',hataMetni(x))}
+    $('oBtn').disabled=false;
+  };
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-kopya]');if(!b)return;
+  try{await navigator.clipboard.writeText($(b.dataset.kopya).textContent.replace(/\s/g,b.dataset.kopya==='ibanT'?'':' ').trim());b.textContent='Kopyalandı ✓'}catch(x){b.textContent='Elle kopyala'}
+});
+function talepCiz(){
+  const D={bekliyor:['r-run','Onay bekliyor'],onaylandi:['r-ok','Bakiyeye eklendi'],reddedildi:['r-err','Reddedildi']};
+  $('pTalep').innerHTML=TALEP.length?`<div class="tbl"><table><thead><tr><th>Yükleme talebi</th><th>Tutar</th><th>Durum</th></tr></thead><tbody>${TALEP.slice(0,20).map(x=>{const s=D[x.durum]||D.bekliyor;return`<tr><td>${tarih(x.tarih)}${x.not?`<small>${esc(x.not)}</small>`:''}</td><td>${tl(x.tutar)}</td><td><span class="rozet ${s[0]}">${s[1]}</span></td></tr>`}).join('')}</tbody></table></div>`:'';
+}
+
+$('fXml').onsubmit=async e=>{
+  e.preventDefault();
+  const d={magaza:$('xMagaza').value.trim(),site:$('xSite').value.trim(),xmller:xmlListe($('xXml').value)};
+  if(d.magaza.length<2)return mesaj('xMsg','Mağaza adını yaz.');
+  if(!httpsMi(d.site))return mesaj('xMsg','Web sitesi https:// ile başlamalı.');
+  const xh=xmlKontrol(d.xmller);if(xh)return mesaj('xMsg',xh);
+  const degisti=d.magaza!==RV.magaza||d.site!==RV.site||JSON.stringify(d.xmller)!==JSON.stringify(RV.xmller||[]);
+  if(!degisti)return mesaj('xMsg','Değişiklik yok.','tamam');
+  if(RV.durum==='onayli'&&!confirm('Değişiklik sonrası hesabın yeniden incelemeye alınacak ve onaylanana kadar ürünlerin gösterilmeyecek. Devam edilsin mi?'))return;
+  $('xBtn').disabled=true;
+  try{await db.collection('reklamverenler').doc(KUL.uid).update({...d,durum:'bekliyor',guncelleme:Date.now()});mesaj('xMsg','Kaydedildi. Değişikliğin inceleniyor.','tamam')}
+  catch(x){mesaj('xMsg',hataMetni(x))}
+  $('xBtn').disabled=false;
+};
+$('fHesap').onsubmit=async e=>{
+  e.preventDefault();
+  const d={yetkili:$('hYetkili').value.trim(),telefon:$('hTelefon').value.trim(),vergi:$('hVergi').value.trim()};
+  if(d.yetkili.length<3||d.telefon.replace(/\D/g,'').length<10||d.vergi.length<5)return mesaj('hMsg','Yetkili, telefon ve fatura bilgilerini eksiksiz yaz.');
+  $('hBtn').disabled=true;
+  try{await db.collection('reklamverenler').doc(KUL.uid).update({...d,guncelleme:Date.now()});mesaj('hMsg','Bilgilerin güncellendi.','tamam')}
+  catch(x){mesaj('hMsg',hataMetni(x))}
+  $('hBtn').disabled=false;
+};
+
+ayarYukle();
+fbYukle().catch(()=>{goster('v-giris');mesaj('gMsg','Giriş servisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.')});
+</script>
+</body>
+</html>
