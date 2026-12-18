@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="8szh4wf342QySn1D3C5hwLX_6PrAJfKcH2bnAftrINI">
+<meta name="google-adsense-account" content="ca-pub-5458916733294132">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrendBaby – Anne ve bebek ürünlerinde en uygun fiyat</title>
 <meta name="description" content="Bebek bezi, bebek sütü, bebek arabası, oto koltuğu, ıslak mendil ve göğüs pompası fiyatlarını karşılaştır. Ürünler markalarıyla birlikte en ucuzdan pahalıya sıralanır, fiyatlar her gece güncellenir.">
@@ -170,6 +171,11 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
   .pcta{grid-column:1/-1;flex-direction:row;gap:6px;padding:10px 12px;min-height:40px}
   .pcta b{font-size:15px}
 }
+.cerezb{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:620px;margin:0 auto;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(20,33,61,.22);font-size:14.5px;line-height:1.45}
+.cerezb p{margin:0 0 10px}.cerezb a{color:var(--field);font-weight:700}
+.cerezb div{display:flex;gap:8px;flex-wrap:wrap}
+.cerezb button{flex:1 1 140px;min-height:42px;border-radius:999px;font:800 14.5px Nunito,sans-serif;cursor:pointer;border:1.5px solid var(--field);background:#fff;color:var(--field)}
+.cerezb button.k{background:var(--field);color:#fff}
 .kbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:26;max-width:560px;margin:0 auto;background:#1d3a8a;color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(20,33,61,.32);display:flex;align-items:center;gap:10px}
 .kbar[hidden]{display:none}.kbar b{flex:1;font:800 14.5px Nunito,sans-serif}.kbar .kgo{border:0;border-radius:999px;background:#ffc928;color:#14213d;font:800 14px Nunito,sans-serif;padding:8px 16px;min-height:38px;cursor:pointer;white-space:nowrap}.kbar .kgo:disabled{opacity:.5;cursor:default}
 .kbar .kx{border:0;background:transparent;color:#dfe6ff;font:700 13px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
@@ -1222,10 +1228,11 @@ function product(p){
     <div class="list" style="margin-top:14px">${others.map(x=>kartCiz(x,{link:x.id,baslik:x.baslik||x.name,favId:x.id,kars:false})).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
+const ADS='ca-pub-5458916733294132'; // Google AdSense yayıncı kimliği; reklam kodu yalnızca ziyaretçi çerezlere izin verirse yüklenir
 const GC='trendbaby'; // GoatCounter kodu; boşken ziyaretçi sayacı kapalı (yonetim.html'deki ile aynı olmalı)
 const SAHIP={ad:'Baştürk E-Ticaret',eposta:'trendbabycomtr@gmail.com'};
 const bil=(v,ad)=>v?esc(v):`<span class="bos">[${ad} eklenecek]</span>`;
-const GUNCEL='11 Aralık 2026';
+const GUNCEL='18 Aralık 2026';
 const YASAL={
 kosullar:['Kullanım Koşulları',()=>`
 <p>Bu koşullar trendbaby.com.tr sitesinin (“TrendBaby”) kullanımına ilişkindir. Siteyi kullanarak bu koşulları kabul etmiş sayılırsın.</p>
@@ -1243,18 +1250,18 @@ kvkk:['KVKK Aydınlatma Metni',()=>`
 <h2>2. İşlenen kişisel veriler</h2><ul>
 <li><b>Teknik kayıtlar:</b> Siteyi ziyaret ettiğinde, sitenin barındırma (hosting) hizmeti sağlayıcısı tarafından IP adresin, tarayıcı ve cihaz bilgilerin ile ziyaret zamanı gibi teknik kayıtlar tutulur.</li>
 <li><b>İletişim bilgileri:</b> Bize e-posta ile ulaşırsan adın, e-posta adresin ve mesajının içeriği işlenir.</li>${FB.apiKey?"<li><b>Hesap bilgileri:</b> Google ile giriş yaparsan Google'ın bizimle paylaştığı adın, e-posta adresin ve hesap kimliğin; ayrıca favorilerine eklediğin ürünler ve fiyat bildirimi tercihin işlenir. Google hesabının şifresi bize iletilmez.</li>":''}</ul>
-<p>${FB.apiKey?'Üyelik isteğe bağlıdır; sitede ödeme alınmaz.':'Sitede üyelik ve ödeme bulunmamaktadır.'}${GC?' Ziyaret sayılarını görmek için çerez kullanmayan ve IP adresini saklamayan bir ziyaret sayacı kullanılır; bu sayaç seni tanımlayan bir bilgi tutmaz.':''} Bunların dışında kişisel veri toplanmaz.</p>
-<h2>3. İşleme amaçları</h2><p>Sitenin güvenli ve kesintisiz çalışmasının sağlanması, kötüye kullanımın önlenmesi ve iletişim taleplerinin yanıtlanması.${FB.apiKey?' Hesap açarsan: hesabının oluşturulması, favorilerinin saklanması ve fiyat bildirimini açtıysan favori ürünlerinin fiyatı düştüğünde sana e-posta gönderilmesi.':''}</p>
-<h2>4. Toplama yöntemi ve hukuki sebep</h2><p>Teknik kayıtlar site ziyareti sırasında otomatik yollarla, iletişim bilgileri ise e-posta yoluyla toplanır. Bu veriler, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca, temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati için işlenir.</p>${FB.apiKey?"<p>Hesap bilgileri, Google ile giriş yaptığında Google tarafından bize iletilerek toplanır ve KVKK'nın 5. maddesinin 2. fıkrasının (c) bendi uyarınca, hesabın ve istediğin hizmetler (favoriler, fiyat bildirimi) için gerekli olduğu ölçüde işlenir. Hesap bilgilerin, hesabını silene kadar saklanır; <b>Hesabımı sil</b> düğmesiyle hepsi hemen silinir.</p>":''}
-<h2>5. Aktarım</h2><p>Teknik kayıtlar, barındırma (hosting) hizmeti sağlayıcısının yurt dışındaki (ABD) sunucularında işlenir.${FB.apiKey?" Hesap bilgileri ve favoriler, giriş ve veri saklama hizmeti sağlayıcısı Google LLC'nin (Firebase) yurt dışındaki sunucularında saklanır; fiyat bildirimi e-postaları Google'ın e-posta hizmeti üzerinden gönderilir.":''} Bu aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak gerçekleştirilir. Kişisel veriler, yasal bir zorunluluk olması halinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir. Bunun dışında üçüncü kişilere aktarılmaz.</p>
+<p>${FB.apiKey?'Üyelik isteğe bağlıdır; sitede ödeme alınmaz.':'Sitede üyelik ve ödeme bulunmamaktadır.'}${GC?' Ziyaret sayılarını görmek için çerez kullanmayan ve IP adresini saklamayan bir ziyaret sayacı kullanılır; bu sayaç seni tanımlayan bir bilgi tutmaz.':''}${ADS?' Reklamlara izin verirsen Google AdSense, reklam göstermek için çerez ve cihaz tanımlayıcıları kullanır.':''} Bunların dışında kişisel veri toplanmaz.</p>
+<h2>3. İşleme amaçları</h2><p>Sitenin güvenli ve kesintisiz çalışmasının sağlanması, kötüye kullanımın önlenmesi ve iletişim taleplerinin yanıtlanması.${ADS?' İzin verirsen sitede reklam gösterilmesi.':''}${FB.apiKey?' Hesap açarsan: hesabının oluşturulması, favorilerinin saklanması ve fiyat bildirimini açtıysan favori ürünlerinin fiyatı düştüğünde sana e-posta gönderilmesi.':''}</p>
+<h2>4. Toplama yöntemi ve hukuki sebep</h2><p>Teknik kayıtlar site ziyareti sırasında otomatik yollarla, iletişim bilgileri ise e-posta yoluyla toplanır. Bu veriler, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca, temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati için işlenir.${ADS?' Reklam çerezleri yalnızca açık rızanla (KVKK 5/1) kullanılır; rızanı Çerez Politikası sayfasındaki "Çerez tercihimi değiştir" düğmesiyle istediğin zaman geri alabilirsin.':''}</p>${FB.apiKey?"<p>Hesap bilgileri, Google ile giriş yaptığında Google tarafından bize iletilerek toplanır ve KVKK'nın 5. maddesinin 2. fıkrasının (c) bendi uyarınca, hesabın ve istediğin hizmetler (favoriler, fiyat bildirimi) için gerekli olduğu ölçüde işlenir. Hesap bilgilerin, hesabını silene kadar saklanır; <b>Hesabımı sil</b> düğmesiyle hepsi hemen silinir.</p>":''}
+<h2>5. Aktarım</h2><p>Teknik kayıtlar, barındırma (hosting) hizmeti sağlayıcısının yurt dışındaki (ABD) sunucularında işlenir.${FB.apiKey?" Hesap bilgileri ve favoriler, giriş ve veri saklama hizmeti sağlayıcısı Google LLC'nin (Firebase) yurt dışındaki sunucularında saklanır; fiyat bildirimi e-postaları Google'ın e-posta hizmeti üzerinden gönderilir.":''}${ADS?' Reklam çerezlerine izin verirsen bu veriler Google LLC tarafından yurt dışındaki sunucularda işlenir.':''} Bu aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak gerçekleştirilir. Kişisel veriler, yasal bir zorunluluk olması halinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir. Bunun dışında üçüncü kişilere aktarılmaz.</p>
 <h2>6. Haklarınız</h2><p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğraman halinde zararın giderilmesini talep etme haklarına sahipsin.</p>
 <h2>7. Başvuru</h2><p>Bu haklarla ilgili taleplerini ${bil(SAHIP.eposta,'e-posta adresi')} adresine yazılı olarak iletebilirsin. Talebin en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>`],
 cerez:['Çerez Politikası',()=>`
 <p>Bu politika, trendbaby.com.tr sitesinde çerez ve benzeri teknolojilerin kullanımını açıklar.</p>
-<h2>1. Çerez kullanıyor muyuz?</h2><p>Hayır. TrendBaby çerez kullanmaz ve reklam amaçlı izleme yapmaz.</p>${GC?'<h2>Ziyaret istatistikleri</h2><p>Kaç kişinin siteyi ziyaret ettiğini ve hangi mağaza bağlantılarına tıklandığını toplu olarak görmek için GoatCounter kullanılır. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni tanımlayan bir bilgi tutmaz; yalnızca ziyaret edilen sayfa, tarayıcı türü, ekran boyutu ve ülke gibi toplu bilgiler sayılır.</p>':''}
+<h2>1. Çerez kullanıyor muyuz?</h2><p>TrendBaby'nin kendisi çerez kullanmaz. Sitedeki reklamlar Google AdSense ile gösterilir; Google ve iş ortakları, <b>yalnızca sen izin verirsen</b> reklam göstermek, reklam sayısını sınırlamak ve ilgi alanına göre reklam seçmek için çerez kullanır. İzin vermezsen reklam kodu hiç yüklenmez. Google'ın reklam çerezlerini nasıl kullandığını <a href="https://policies.google.com/technologies/ads?hl=tr" target="_blank" rel="noopener">Google'ın reklam politikasında</a> okuyabilir, kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Reklam Ayarları</a>'ndan kapatabilirsin.</p><p><button type="button" class="lnk" onclick="cerezSor(true)">Çerez tercihimi değiştir</button></p>${GC?'<h2>Ziyaret istatistikleri</h2><p>Kaç kişinin siteyi ziyaret ettiğini ve hangi mağaza bağlantılarına tıklandığını toplu olarak görmek için GoatCounter kullanılır. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni tanımlayan bir bilgi tutmaz; yalnızca ziyaret edilen sayfa, tarayıcı türü, ekran boyutu ve ülke gibi toplu bilgiler sayılır.</p>':''}
 <h2>2. Tarayıcıda saklanan bilgi</h2><p>${FB.apiKey?'Giriş yaptığında oturumunun açık kalması için gerekli oturum bilgisi tarayıcının depolama alanında saklanır; bu, hesabının çalışması için zorunludur ve çıkış yaptığında silinir. Google ile giriş penceresi Google\'ın kendi sayfasıdır ve Google\'ın çerez politikasına tabidir. ':''}Bebek bezi kategorisinde seçtiğin beden, bir sonraki ziyaretinde hatırlanması için tarayıcının yerel depolama alanında saklanır. Bu bilgi kimliğinle ilişkilendirilmez ve sunucuya gönderilmez. Tarayıcı ayarlarından site verilerini temizleyerek silebilirsin.</p>
 <h2>3. Üçüncü taraflar</h2><p>Ürün görselleri mağazaların sunucularından yüklenir ve bu sunucular kendi politikaları çerçevesinde teknik veri işleyebilir. Bir mağaza bağlantısına tıkladığında o sitenin çerez politikası geçerli olur.</p>
-<h2>4. Değişiklikler</h2><p>İleride analiz veya ortaklık çerezleri kullanılırsa, bunlar için önceden iznin alınır ve bu politika güncellenir.</p>`],
+<h2>4. Değişiklikler</h2><p>Yeni bir çerez türü kullanılırsa bunun için önceden iznin alınır ve bu politika güncellenir.</p>`],
 iletisim:['İletişim',()=>`
 <p>Görüş, öneri ya da bir sorun için aşağıdaki formu doldurabilirsin. Hatalı bir fiyat gördüysen ürünün adını yazman yeterli.</p>
 <form class="cform" id="cform" novalidate>
@@ -1729,6 +1736,25 @@ if(YOL){addEventListener('popstate',route);
     e.preventDefault();if(u.pathname+u.hash!==location.pathname+location.hash)history.pushState(null,'',u.pathname+u.hash);route()});
   new MutationObserver(()=>linkler(document)).observe(document.body,{childList:true,subtree:true});linkler(document)}
 else route();
+/* Reklam (Google AdSense): yalnızca ziyaretçi çerezlere izin verirse yüklenir; seçim tarayıcıda saklanır ('tb-cerez': e/h).
+   Sayfa üretimi (Playwright) sırasında kutu gösterilmez, böylece hazır sayfalara karışmaz. */
+function reklamYukle(){
+  if(!ADS||document.getElementById('adsjs'))return;
+  const sc=document.createElement('script');sc.id='adsjs';sc.async=true;sc.crossOrigin='anonymous';
+  sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS;document.head.appendChild(sc);
+}
+function cerezSor(zorla){
+  let sec='';try{sec=localStorage.getItem('tb-cerez')||''}catch(e){}
+  if(!zorla){if(sec==='e')reklamYukle();if(sec)return}
+  if(navigator.webdriver||document.getElementById('cerezb'))return;
+  const k=document.createElement('div');k.id='cerezb';k.className='cerezb';k.setAttribute('role','dialog');k.setAttribute('aria-label','Çerez tercihi');
+  k.innerHTML='<p>Sitede Google reklamları gösteriyoruz. İzin verirsen Google, reklamlar için çerez kullanır; vermezsen reklam yüklenmez, site aynı şekilde çalışır. <a href="'+(YOL?'/cerez/':'#cerez')+'">Çerez Politikası</a></p><div><button type="button" data-c="h">Reddet</button><button type="button" class="k" data-c="e">Kabul et</button></div>';
+  k.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;
+    const eski=sec;try{localStorage.setItem('tb-cerez',b.dataset.c)}catch(x){}k.remove();
+    if(b.dataset.c==='e')reklamYukle();else if(eski==='e')location.reload();});
+  document.body.appendChild(k);
+}
+if(ADS)setTimeout(cerezSor,1200);
 /* Ziyaretçi sayacı: GoatCounter (çerezsiz, kişisel veri tutmaz). GC boşken hiçbir şey yüklenmez. */
 function sayac(){
   if(!GC||!window.goatcounter||!window.goatcounter.count)return;
