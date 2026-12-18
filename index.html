@@ -1772,6 +1772,21 @@ document.addEventListener('click',e=>{
   gtag('event','conversion',{send_to:GADS_DONUSUM,value:tiklamaFiyat(a),currency:'TRY',transport_type:'beacon'});
 });
 if(GADS){reklamOlcum();setTimeout(cerezSor,1200)}
+/* Reklamveren tıklaması sayılsın mı? Bot/otomatik tıklamalar sayılmaz; aynı tarayıcıdan aynı mağazaya
+   gidiş 24 saatte bir kez sayılır (kayıt yalnızca bu tarayıcıda tutulur, sunucuya gitmez). Tarayıcı depolaması
+   kapalıysa GoatCounter'ın kendi oturum süzgeci tekrarları yine ayıklar. */
+function rvSayilir(e,m){
+  if(!e.isTrusted||navigator.webdriver)return false;
+  if(/headless|phantom|selenium|puppeteer|playwright|bot|crawl|spider|slurp|preview|fetch|python|curl|wget/i.test(navigator.userAgent||''))return false;
+  if(document.visibilityState==='hidden'||performance.now()<1500)return false; // sayfa açılır açılmaz gelen otomatik tıklama
+  try{
+    const k='tb-rv',t=Date.now(),o=JSON.parse(localStorage.getItem(k)||'{}');
+    for(const h of Object.keys(o))if(!(t-o[h]<864e5))delete o[h];
+    if(o[m])return false;
+    o[m]=t;localStorage.setItem(k,JSON.stringify(o));
+  }catch(x){}
+  return true;
+}
 /* Ziyaretçi sayacı: GoatCounter (çerezsiz, kişisel veri tutmaz). GC boşken hiçbir şey yüklenmez. */
 function sayac(){
   if(!GC||!window.goatcounter||!window.goatcounter.count)return;
@@ -1793,7 +1808,7 @@ if(GC&&!BEN){
     const pid=(YOL?yolId(location.pathname):location.hash.slice(1))||'diger';
     window.goatcounter.count({path:'tikla/'+pid+'/'+m,title:(urun+' → '+m+(sat?' ('+sat.trim()+')':'')).slice(0,180),event:true});
     // Reklamveren mağazalarının tekil tıklaması (reklamveren.py bakiyeden düşer); Trendyol tıklamaları sayılmaz.
-    if(m&&!/(^|\.)(trendyol\.com|ty\.gl)$/.test(m))window.goatcounter.count({path:'rv/'+m,title:'Mağazaya gidiş: '+m,event:true});
+    if(m&&!/(^|\.)(trendyol\.com|ty\.gl)$/.test(m)&&rvSayilir(e,m))window.goatcounter.count({path:'rv/'+m,title:'Mağazaya gidiş: '+m,event:true});
   });
 }
 const al=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);

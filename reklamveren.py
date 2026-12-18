@@ -5,8 +5,10 @@ TrendBaby reklamveren botu
 xml-takip iş akışında, XML taramasından hemen önce (30 dakikada bir) çalışır:
 - Firestore reklamverenler/{uid} belgelerini okur (yalnızca yönetici anahtarıyla erişilir).
 - GoatCounter'daki "rv/<alan adı>" olaylarından her reklamverenin günlük TEKİL tıklamasını alır.
-  (Sitede "Mağazaya git" ile Trendyol dışı bir mağazaya gidildiğinde index.html bu olayı sayar;
-  GoatCounter aynı ziyaretçinin kısa süre içindeki tekrar tıklamalarını tek sayar.)
+  (Sitede "Mağazaya git" ile Trendyol dışı bir mağazaya gidildiğinde index.html bu olayı sayar: bot ve
+  otomatik tıklamalar gönderilmez, aynı tarayıcıdan aynı mağazaya 24 saatte bir kez gönderilir; GoatCounter da
+  bilinen botları ve aynı ziyaretçinin oturum içindeki tekrarlarını ayrıca süzer.)
+- Ani artış koruması: bir günün tıklaması olağan günün 3 katını geçerse fazlası ücretlendirilmez ("supheli").
 - Tekil tıklama x tıklama ücreti kadar tutarı harcamaya yazar; bakiye hiçbir zaman eksiye düşmez.
 - Bakiyesi olan onaylı reklamverenlerin XML linklerini herkese açık ayarlar/rv_kaynaklar belgesine yazar;
   xml_besleme.py bu listeyi de tarar. Bakiyesi biten reklamverenin ürünleri bir sonraki taramada kalkar.
@@ -31,6 +33,8 @@ VARSAYILAN_UCRET = 1.0
 DONDUR_GUN = 2      # bundan eski günlerin tutarı bir kez hesaplanır, sonra değişmez
 GECMIS_GUN = 35     # sayaçtan geriye doğru okunan gün sayısı
 SAKLA_GUN = 400     # belgede saklanan günlük kayıt sayısı
+SUPHE_KAT = 3       # bir gün, olağan günün (14 gün ortancası) bu katından fazla tıklanırsa fazlası şüpheli sayılır
+SUPHE_MIN = 50      # geçmişi az olan mağazalarda bile günde bu kadar tekil tıklama her zaman ücretlendirilir
 
 
 def alan_adi(url):
@@ -90,12 +94,24 @@ def gc_olaylar(anahtar, filtre, bas, son):
     return sonuc
 
 
+def gunluk_tavan(g, temiz):
+    """Ani artış koruması: bir günün ücretlendirilecek tekil tıklaması, önceki 14 günün ortancasının
+    SUPHE_KAT katını (en az SUPHE_MIN) geçemez. Fazlası tıklama botu şüphesiyle ücretlendirilmez."""
+    onceki = [temiz[d] for d in sorted(temiz) if d < g][-14:]
+    if len(onceki) < 3:
+        return SUPHE_MIN
+    s = sorted(onceki)
+    orta = s[len(s) // 2] if len(s) % 2 else (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2
+    return max(SUPHE_MIN, int(SUPHE_KAT * orta))
+
+
 def faturalandir(gunluk, sayimlar, ucret, yuklenen, onay, bugun):
     """Günlük kayıtları günceller ve toplam harcamayı döndürür (bakiyeyi aşmaz)."""
     sinir = (bugun - dt.timedelta(days=DONDUR_GUN)).isoformat()
     gunluk = {g: dict(v) for g, v in (gunluk or {}).items() if isinstance(v, dict)}
     donmus = sum(float(v.get("tutar") or 0) for g, v in gunluk.items() if g < sinir)
     kalan = max(0.0, float(yuklenen) - donmus)
+    temiz = {g: int(v.get("tekil") or 0) - int(v.get("supheli") or 0) for g, v in gunluk.items()}
     for g in sorted(set(sayimlar) | {g for g in gunluk if g >= sinir}):
         if g < sinir and g in gunluk:
             continue
@@ -104,10 +120,14 @@ def faturalandir(gunluk, sayimlar, ucret, yuklenen, onay, bugun):
         n = int(sayimlar.get(g) or 0)
         eski = gunluk.get(g) or {}
         u = float(eski.get("ucret") or ucret)
-        tutar = round(min(n * u, kalan), 2)
+        supheli = max(0, n - gunluk_tavan(g, temiz))
+        temiz[g] = n - supheli
+        tutar = round(min((n - supheli) * u, kalan), 2)
         kalan = round(kalan - tutar, 2)
         if n or g in gunluk:
             gunluk[g] = {"tekil": n, "ucret": u, "tutar": tutar}
+            if supheli:
+                gunluk[g]["supheli"] = supheli
     for g in sorted(gunluk)[:-SAKLA_GUN]:
         gunluk.pop(g, None)
     harcanan = round(sum(float(v.get("tutar") or 0) for v in gunluk.values()), 2)

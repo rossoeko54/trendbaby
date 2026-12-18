@@ -124,6 +124,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin:34px 16px 24px}
       <li>Fiyat ve stok bilgilerin 30 dakikada bir XML'inden güncellenir.</li>
       <li>Günlük tekil tıklamalarını ve en çok tıklanan ürünlerini panelden izlersin.</li>
       <li>Bakiye bittiğinde ürünlerin kendiliğinden yayından kalkar, sürpriz harcama olmaz.</li>
+      <li>Tıklama botlarına karşı korumalı: aynı ziyaretçi 24 saatte bir kez sayılır, bot ve olağandışı tıklamalar ücretlendirilmez.</li>
       <li>Yalnızca anne &amp; bebek ürünleri listelenir (giyim hariç).</li>
     </ul>
   </div>
@@ -254,7 +255,7 @@ async function ayarYukle(){
 function kosullar(){
   return`<ol>
 <li><b>Hizmet.</b> TrendBaby, reklamverenin XML ürün linklerindeki stokta olan anne ve bebek ürünlerini (giyim hariç) fiyat karşılaştırma sayfalarında "★ Sponsorlu Mağaza" rozetiyle gösterir. Ürünlerin sırası fiyata göre belirlenir; belirli bir sıra, sayfa veya gösterim sayısı garanti edilmez.</li>
-<li><b>Ücret.</b> Ücret, bir ziyaretçi "Mağazaya git" bağlantısıyla reklamverenin sitesine geçtiğinde alınır. Aynı ziyaretçinin birkaç saat içindeki tekrar tıklamaları tek tıklama sayılır. Güncel tıklama ücreti ${tl(AYAR.tik_ucret)}'dir. Ücret değişiklikleri en az 7 gün önce panelde ve e-postayla bildirilir; o güne kadar yapılan tıklamalar eski ücretle hesaplanır.</li>
+<li><b>Ücret.</b> Ücret, bir ziyaretçi "Mağazaya git" bağlantısıyla reklamverenin sitesine geçtiğinde alınır. Aynı ziyaretçinin aynı mağazaya 24 saat içindeki tekrar tıklamaları tek tıklama sayılır. Otomatik (bot) tıklamalar sayılmaz. Bir günün tıklamaları mağazanın olağan günlük seviyesinin 3 katını aşarsa, aşan kısım tıklama botu şüphesiyle ücretlendirilmez ve panelde "şüpheli" olarak gösterilir. Güncel tıklama ücreti ${tl(AYAR.tik_ucret)}'dir. Ücret değişiklikleri en az 7 gün önce panelde ve e-postayla bildirilir; o güne kadar yapılan tıklamalar eski ücretle hesaplanır.</li>
 <li><b>Bakiye.</b> Bakiye, başvuru onaylandıktan sonra havale/EFT ile yüklenir ve ödeme hesaba geçip onaylandığında kullanılır. Bakiye bittiğinde ürünler en geç 30 dakika içinde yayından kalkar; bakiye hiçbir zaman eksiye düşmez. Yüklenen tutarlar için fatura düzenlenir.</li>
 <li><b>İade.</b> Hesabını kapatmak isteyen reklamverene, kullanılmayan bakiyesi yazılı talebinden sonra 30 gün içinde aynı hesaba iade edilir.</li>
 <li><b>Ürün bilgisi.</b> XML'deki fiyat, stok, kargo ve ürün bilgilerinin doğruluğundan reklamveren sorumludur. Yanıltıcı fiyat, stokta olmayan ürün ya da yasalara aykırı içerik tespit edilirse yayın, önceden bildirim yapılmadan durdurulabilir; o güne kadarki tıklamalar ücretlendirilir.</li>
@@ -366,15 +367,15 @@ function panelCiz(){
   $('pRozet').className='rozet '+roz[0];$('pRozet').textContent=roz[1];$('pDurum').textContent=metin;
 
   const G=RV.gunluk||{},bugun=gunTR(),gunler=[];
-  for(let i=29;i>=0;i--){const g=gunTR(new Date(Date.now()-i*864e5));const x=G[g]||{};gunler.push({g,n:+x.tekil||0,t:+x.tutar||0})}
-  const t30=gunler.reduce((a,x)=>a+x.n,0),h30=gunler.reduce((a,x)=>a+x.t,0),bg=G[bugun]||{};
+  for(let i=29;i>=0;i--){const g=gunTR(new Date(Date.now()-i*864e5));const x=G[g]||{};gunler.push({g,n:+x.tekil||0,t:+x.tutar||0,s:+x.supheli||0})}
+  const t30=gunler.reduce((a,x)=>a+x.n,0),h30=gunler.reduce((a,x)=>a+x.t,0),s30=gunler.reduce((a,x)=>a+x.s,0),bg=G[bugun]||{};
   $('pKart').innerHTML=[
     ['Bakiye',tl(b),`Yüklenen ${tl(RV.yuklenen)}`],
     ['Bugün tekil tıklama',say(bg.tekil),tl(bg.tutar)+' harcandı'],
-    ['Son 30 gün tekil tıklama',say(t30),tl(h30)+' harcandı'],
+    ['Son 30 gün tekil tıklama',say(t30),tl(h30)+' harcandı'+(s30?` · ${say(s30)} şüpheli tıklama ücretsiz`:'')],
     ['Tıklama ücreti',tl(ucret),'tekil tıklama başına']
   ].map(([a,v,s])=>`<div class="kart"><span>${a}</span><b>${v}</b><small>${s}</small></div>`).join('');
-  $('pGuncel').textContent=RV.istat_guncelleme?`Tıklamalar 30 dakikada bir güncellenir. Son güncelleme: ${tarih(RV.istat_guncelleme)}.`:'Tıklamalar 30 dakikada bir güncellenir.';
+  $('pGuncel').textContent=(RV.istat_guncelleme?`Tıklamalar 30 dakikada bir güncellenir. Son güncelleme: ${tarih(RV.istat_guncelleme)}.`:'Tıklamalar 30 dakikada bir güncellenir.')+' Aynı ziyaretçi aynı gün içinde (24 saat) tek sayılır; bot tıklamaları sayılmaz.';
   grafikCiz(gunler);
 
   const U=RV.urunler_top||[];
@@ -402,12 +403,12 @@ function grafikCiz(gunler){
   $('pGrafik').innerHTML=`<figure class="gr" style="margin-top:12px"><div class="gr-bas"><h3>Günlük tekil tıklama</h3><small>Son 30 gün · toplam ${say(gunler.reduce((a,x)=>a+x.n,0))}</small></div>
   <div class="gr-alan" role="img" aria-label="Son 30 günün günlük tekil tıklama grafiği. Ayrıntılar aşağıdaki tabloda.">${cz}<div class="gr-sut">${sut}</div><div class="gr-ip" hidden></div></div>
   <div class="gr-x">${x}</div>
-  <details><summary>Tablo olarak gör</summary><div class="tbl"><table><thead><tr><th>Gün</th><th>Tekil tıklama</th><th>Harcanan</th></tr></thead><tbody>${gunler.slice().reverse().map(x=>`<tr><td>${gunAd(x.g)}</td><td>${say(x.n)}</td><td>${tl(x.t)}</td></tr>`).join('')}</tbody></table></div></details></figure>`;
+  <details><summary>Tablo olarak gör</summary><div class="tbl"><table><thead><tr><th>Gün</th><th>Tekil tıklama</th><th>Şüpheli (ücretsiz)</th><th>Harcanan</th></tr></thead><tbody>${gunler.slice().reverse().map(x=>`<tr><td>${gunAd(x.g)}</td><td>${say(x.n)}</td><td>${x.s?say(x.s):'—'}</td><td>${tl(x.t)}</td></tr>`).join('')}</tbody></table></div></details></figure>`;
   const alanEl=$('pGrafik').querySelector('.gr-alan'),ip=alanEl.querySelector('.gr-ip'),sEl=alanEl.querySelector('.gr-sut');
   const goster=e=>{
     const r=alanEl.getBoundingClientRect(),i=Math.min(29,Math.max(0,Math.floor((e.clientX-r.left)/r.width*30))),v=gunler[i];
     sEl.classList.add('odak');sEl.querySelectorAll('i').forEach((b,j)=>b.classList.toggle('on',j===i));
-    ip.hidden=false;ip.innerHTML=`<b>${say(v.n)} tekil tıklama</b>${gunAd(v.g)} · ${tl(v.t)}`;
+    ip.hidden=false;ip.innerHTML=`<b>${say(v.n)} tekil tıklama</b>${gunAd(v.g)} · ${tl(v.t)}${v.s?`<br>${say(v.s)} şüpheli, ücretsiz`:''}`;
     const xp=(i+.5)/30*r.width;ip.style.left=Math.min(r.width-ip.offsetWidth/2,Math.max(ip.offsetWidth/2,xp))+'px';
   };
   const gizle=()=>{ip.hidden=true;sEl.classList.remove('odak')};
