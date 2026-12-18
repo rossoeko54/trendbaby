@@ -535,17 +535,15 @@ async function spOtoGiris(){
   const mail='yonetim@trendbaby.com.tr';
   if(spKul&&spKul.email===mail)return;
   if(!SIF)throw new Error('Oturum süresi doldu, sayfayı yenileyip şifrenle tekrar giriş yap.');
-  const pw=SIF+'#TB2026';
   /* Hesap burada kendiliğinden AÇILMAZ: yönetim hesabı Firebase Console'da elle oluşturulur ve
-     Firestore kurallarında UID'si ile sabitlenir (firestore.rules). Böylece başkası bu hesabı açıp ayarları değiştiremez. */
-  try{
-    await firebase.auth().signInWithEmailAndPassword(mail,pw);
-  }catch(e){
-    const k=e&&e.code||'';
-    if(k==='auth/user-not-found'||k==='auth/invalid-credential'||k==='auth/wrong-password'||k==='auth/invalid-login-credentials')
-      throw new Error('Yönetim hesabına girilemedi. Firebase Console > Authentication bölümünde '+mail+' hesabının oluşturulduğundan ve şifresinin doğru ayarlandığından emin ol.');
-    throw e;
+     Firestore kurallarında UID'si ile sabitlenir (firestore.rules). Böylece başkası bu hesabı açıp ayarları değiştiremez.
+     Firebase'deki şifre panel şifresinin aynısıdır; eski kurulumlar için sonuna '#TB2026' eklenmiş hali de denenir. */
+  const yanlis=k=>k==='auth/user-not-found'||k==='auth/invalid-credential'||k==='auth/wrong-password'||k==='auth/invalid-login-credentials';
+  for(const pw of [SIF,SIF+'#TB2026']){
+    try{await firebase.auth().signInWithEmailAndPassword(mail,pw);return}
+    catch(e){if(!yanlis(e&&e.code||''))throw e}
   }
+  throw new Error('Yönetim hesabına girilemedi. Firebase Console > Authentication bölümünde '+mail+' hesabının oluşturulduğundan ve şifresinin panel şifresiyle aynı olduğundan emin ol.');
 }
 async function spKaydet(){
   try{
