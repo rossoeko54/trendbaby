@@ -158,7 +158,7 @@ def main():
 
     urunler = json.loads(FIYATLAR.read_text(encoding="utf-8"))["urunler"]
     eski = json.loads(SATICILAR.read_text(encoding="utf-8")).get("ilanlar", {}) if SATICILAR.exists() else {}
-    hedef_set, kat_url, url_pid = set(), {}, {}
+    hedef_set, kat_url, url_pid, url_fiyat = set(), {}, {}, {}
     for u in urunler:
         if not u.get("teklifler"):
             continue
@@ -169,6 +169,7 @@ def main():
             hedef_set.add(url)
             kat_url.setdefault(kat, []).append((t["fiyat"], url))
             url_pid.setdefault(url, []).append(u.get("id") or "")
+            url_fiyat[url] = min(float(t["fiyat"]), url_fiyat.get(url, 1e12))
     sinir = datetime.now(timezone.utc) - timedelta(days=ESKIME_GUN)
     ilanlar = {u: e for u, e in eski.items() if u in hedef_set and datetime.fromisoformat(e["zaman"]) > sinir}
 
@@ -209,6 +210,18 @@ def main():
         else:
             gruplar[5].append((-(y / HEDEF_SAAT[k]), url))
 
+    # 2b) Satıcı listesi 3 günden eski ve ilanın güncel fiyatını tutan satıcı yok: sitede satıcı adı
+    #     görünmez (satıcı değişmiş). Fiyatı en çok değişenden başlayarak yenilenir.
+    degisen = []
+    for url in hedef_set:
+        y, e = yas(url), ilanlar.get(url)
+        if y is None or y < 72 or not e:
+            continue
+        fy = url_fiyat.get(url)
+        fl = [float(x["fiyat"]) for x in e.get("saticilar") or [] if isinstance(x.get("fiyat"), (int, float))]
+        if fy and fl and not any(abs(f - fy) <= 0.5 for f in fl):
+            degisen.append((-abs(min(fl) - fy) / max(fy, 1), url))
+
     taranmamis_kuyruk = []
     for k in sorted(kat_url.keys()):
         gor, q = set(), []
@@ -238,14 +251,15 @@ def main():
 
     grup3 = _round_robin(taranmamis_kuyruk)
     sira, gor = [], set()
-    for liste in ([u for _, u in sorted(gruplar[1])], [u for _, u in sorted(gruplar[2])], grup3,
+    for liste in ([u for _, u in sorted(gruplar[1])], [u for _, u in sorted(gruplar[2])],
+                  [u for _, u in sorted(degisen)], grup3,
                   [u for _, u in sorted(gruplar[4])], [u for _, u in sorted(gruplar[5])]):
         for u in liste:
             if u not in gor:
                 gor.add(u)
                 sira.append(u)
     print(f"Öncelik: ilgi gören {len(gruplar[1])}, öncelikli kategori {len(gruplar[2])}, hiç taranmamış {len(grup3)}, "
-          f"süresi dolmuş {len(gruplar[4])}, diğer {len(gruplar[5])} (ziyaretçi ilgisi: {len(puan)} ürün)")
+          f"satıcısı değişmiş {len(degisen)}, süresi dolmuş {len(gruplar[4])}, diğer {len(gruplar[5])} (ziyaretçi ilgisi: {len(puan)} ürün)")
     hedef = list(hedef_set)
 
     dur = {"evet": False}

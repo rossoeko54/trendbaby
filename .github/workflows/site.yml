@@ -57,13 +57,13 @@ jobs:
           git config user.name "trendbaby-bot"
           git config user.email "bot@users.noreply.github.com"
           mkdir -p /tmp/veri_out
-          for f in fiyatlar.json saticilar.json gecmis.json sistem_raporu.json okunamayan_sayfa.html; do
+          for f in fiyatlar.json saticilar.json satici_adlari.json gecmis.json sistem_raporu.json okunamayan_sayfa.html; do
             [ -f "$f" ] && cp "$f" /tmp/veri_out/
           done
           git fetch origin main
           git checkout -f -B main origin/main
           cp /tmp/veri_out/* . 2>/dev/null || true
-          for f in fiyatlar.json saticilar.json gecmis.json sistem_raporu.json okunamayan_sayfa.html; do
+          for f in fiyatlar.json saticilar.json satici_adlari.json gecmis.json sistem_raporu.json okunamayan_sayfa.html; do
             [ -f "$f" ] && git add "$f"
           done
           git diff --cached --quiet || git commit -m "Fiyatlar guncellendi"

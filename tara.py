@@ -35,6 +35,36 @@ FIYATLAR = KLASOR / "fiyatlar.json"
 GECMIS = KLASOR / "gecmis.json"
 RAPOR = KLASOR / "sistem_raporu.json"
 HATA_SAYFASI = KLASOR / "okunamayan_sayfa.html"
+SATICILAR = KLASOR / "saticilar.json"
+SATICI_ADLARI = KLASOR / "satici_adlari.json"   # Trendyol satıcı numarası (merchantId) -> mağaza adı
+_SATICI_AD = None
+
+
+def satici_haritasi():
+    """Liste sayfaları yalnızca satıcı numarasını verir. Adı, ürün sayfalarından toplanan satıcı
+    listesinden (saticilar.json) ve önceki taramalarda biriken kalıcı dosyadan bulunur."""
+    global _SATICI_AD
+    if _SATICI_AD is not None:
+        return _SATICI_AD
+    mp = {}
+    try:
+        eski = json.loads(SATICI_ADLARI.read_text(encoding="utf-8"))
+        if isinstance(eski, dict):
+            mp.update({str(k): str(v)[:60] for k, v in eski.items() if str(k).isdigit() and str(v).strip()})
+    except (OSError, ValueError):
+        pass
+    try:
+        ilanlar = json.loads(SATICILAR.read_text(encoding="utf-8")).get("ilanlar") or {}
+    except (OSError, ValueError, AttributeError):
+        ilanlar = {}
+    for e in ilanlar.values():
+        for x in (e or {}).get("saticilar") or []:
+            m = re.search(r"merchantId=(\d+)", str((x or {}).get("url") or ""))
+            ad = (x or {}).get("ad")
+            if m and isinstance(ad, str) and ad.strip():
+                mp[m[1]] = re.sub(r"\s+", " ", ad).strip()[:60]
+    _SATICI_AD = mp
+    return mp
 GECMIS_GUN = 45
 
 FIYAT_RE = re.compile(r"(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*TL(?!\s*/)")
@@ -179,6 +209,11 @@ def _kart_bilgileri(html):
                 sat_ad = re.sub(r"\s+", " ", sat_ad).strip()[:60]
                 if sat_ad:
                     ek["satici"] = sat_ad
+            mid = x.get("merchantId")
+            if not ek.get("satici") and isinstance(mid, (int, str)) and str(mid).isdigit():
+                ad = satici_haritasi().get(str(mid))
+                if ad:
+                    ek["satici"] = ad
             ad_json = x.get("name") or x.get("title")
             if isinstance(ad_json, str) and len(ad_json.strip()) > 4:
                 mk = x.get("brand")
@@ -397,6 +432,11 @@ def main():
     FIYATLAR.write_text(json.dumps({"guncelleme": simdi(), "kategoriler": meta, "ozet": ozet, "urunler": tum},
                                    ensure_ascii=False, indent=2), encoding="utf-8")
     gecmis_guncelle(tum)
+    harita = satici_haritasi()
+    if harita:
+        SATICI_ADLARI.write_text(json.dumps(dict(sorted(harita.items())), ensure_ascii=False, indent=0), encoding="utf-8")
+    adli = sum(1 for u in tum for t in (u.get("teklifler") or [])[:1] if t.get("satici"))
+    print(f"Satıcı adı bilinen ürün: {adli}/{len(tum)} ({len(harita)} satıcı adı biliniyor)")
     magaza_say = {}
     capraz = 0
     for u in tum:

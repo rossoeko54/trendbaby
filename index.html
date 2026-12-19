@@ -617,8 +617,14 @@ function saticiBul(offers){
         else ekle('u:'+o.url,{ad:o.satAd||'',ilan:true,m:'Trendyol',p:o.p,pu:0,yi,yo,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
       }
     }else{
-      const satAd=o.satAd||'';
-      ekle('u:'+o.url,{ad:satAd,m:'Trendyol',p:o.p,pu:0,yi,yo,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
+      /* Satıcı listesi 3 günden eskiyse liste gösterilmez; ama ilanın güncel fiyatını birebir tutan satıcı
+         hâlâ aynı satıcıdır, onun adı (ve puanı) kartta gösterilir. */
+      let satAd=o.satAd||'',spu=0;
+      if(!satAd&&e0&&Array.isArray(e0.saticilar)){
+        const es=e0.saticilar.find(x=>x&&typeof x.ad==='string'&&x.ad.trim()&&Math.abs(+x.fiyat-o.p)<=0.5);
+        if(es){satAd=es.ad.trim().slice(0,60);spu=es.puan>0&&es.puan<=10?+es.puan:0}
+      }
+      ekle('u:'+o.url,{ad:satAd,m:'Trendyol',p:o.p,pu:spu,yi,yo,kb:o.kb,url:o.url||'',t:o.t||'',img:o.img||''});
     }
   }
   let l=Object.values(m).sort((a,b)=>a.p-b.p);
