@@ -171,7 +171,7 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
   .pcta b{font-size:15px}
 }
 .cerezb{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:620px;margin:0 auto;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(20,33,61,.22);font-size:14.5px;line-height:1.45}
-.cerezb p{margin:0 0 10px}.cerezb a{color:var(--field);font-weight:700}
+.cerezb strong{display:block;font:800 16px Nunito,sans-serif;margin:0 0 4px}.cerezb p{margin:0 0 12px;font-size:13.5px;color:var(--mut)}.cerezb a{color:var(--field);font-weight:700}
 .cerezb div{display:flex;gap:8px;flex-wrap:wrap}
 .cerezb button{flex:1 1 140px;min-height:42px;border-radius:999px;font:800 14.5px Nunito,sans-serif;cursor:pointer;border:1.5px solid var(--field);background:#fff;color:var(--field)}
 .cerezb button.k{background:var(--field);color:#fff}
@@ -1757,7 +1757,7 @@ function cerezSor(zorla){
   if(!zorla&&sec)return;
   if(navigator.webdriver||document.getElementById('cerezb'))return;
   const k=document.createElement('div');k.id='cerezb';k.className='cerezb';k.setAttribute('role','dialog');k.setAttribute('aria-label','Çerez tercihi');
-  k.innerHTML='<p>Google reklamlarımızın işe yarayıp yaramadığını ölçmek için Google çerezlerini kullanmak istiyoruz. İzin vermezsen çerez kullanılmaz, site aynı şekilde çalışır. <a href="'+(YOL?'/cerez/':'#cerez')+'">Çerez Politikası</a></p><div><button type="button" data-c="h">Reddet</button><button type="button" class="k" data-c="e">Kabul et</button></div>';
+  k.innerHTML='<strong>Çerez Tercihleriniz</strong><p>Reklam kampanyalarımızın performansını ölçebilmek için, yalnızca onay vermeniz hâlinde Google çerezlerini kullanıyoruz. Bu çerezler kişiselleştirilmiş reklam göstermek veya sizi başka sitelerde takip etmek amacıyla kullanılmaz. Onay vermemeniz durumunda siteyi çerezsiz olarak kullanmaya devam edebilirsiniz. Ayrıntılı bilgi için <a href="'+(YOL?'/cerez/':'#cerez')+'">Çerez Politikası</a> ve <a href="'+(YOL?'/kvkk/':'#kvkk')+'">KVKK Aydınlatma Metni</a>\'ni inceleyebilirsiniz.</p><div><button type="button" data-c="h">Reddet</button><button type="button" class="k" data-c="e">Kabul Et</button></div>';
   k.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;
     try{localStorage.setItem('tb-cerez',b.dataset.c)}catch(x){}k.remove();izinVer(b.dataset.c==='e');});
   document.body.appendChild(k);
