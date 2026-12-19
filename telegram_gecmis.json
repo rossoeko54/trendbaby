@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-18",
+ "gunluk": "2026-12-19",
  "urunler": {
   "bez-sleepy-natural-2-100adet-1": {
    "fiyat": 404.0,
@@ -9,13 +9,33 @@
    "fiyat": 199.0,
    "t": "2026-12-18T14:35:57+03:00"
   },
+  "genel-ferdys-emzirme-onlugu-cok-amacli-emzirme-ortusu-puset-ortusu-100-pamuk": {
+   "fiyat": 199.99,
+   "t": "2026-12-19T14:17:11+03:00"
+  },
   "genel-holmer-aero-3d-profix-multi-pro-i-size-360-donebilir-0-36kg-oto-koltugu-is": {
    "fiyat": 8000.0,
    "t": "2026-12-18T20:44:22+03:00"
   },
+  "genel-ipek-bebek-temizleme-pamugu-60-li": {
+   "fiyat": 109.99,
+   "t": "2026-12-19T14:17:11+03:00"
+  },
+  "genel-karamila-3-lu-unisex-bebek-emzik-askisi-emzik-zinciri-kahve-tonlar": {
+   "fiyat": 189.9,
+   "t": "2026-12-19T14:17:11+03:00"
+  },
   "genel-kitchen-beauty-bebek-parmak-sekilli-dis-fircasi-silikon-hijyenik-kutulu-yumus": {
    "fiyat": 48.99,
    "t": "2026-12-18T14:35:57+03:00"
+  },
+  "genel-lansinoh-hpa-lanolin-gogus-ucu-kremi-40-ml": {
+   "fiyat": 979.0,
+   "t": "2026-12-19T14:17:11+03:00"
+  },
+  "genel-mordesign-cift-tarafli-emzirme-yastigi-bebek-destek-minderi-hamile-yastigi": {
+   "fiyat": 314.96,
+   "t": "2026-12-19T14:17:11+03:00"
   },
   "genel-ravla-mor-meyveli-karisim-330g": {
    "fiyat": 830.0,
@@ -32,6 +52,10 @@
   "mama-mamamil-1-400g-1": {
    "fiyat": 213.99,
    "t": "2026-12-18T20:44:22+03:00"
+  },
+  "mama-mamamil-2-400g-1": {
+   "fiyat": 213.99,
+   "t": "2026-12-19T14:17:11+03:00"
   },
   "mama-mamamil-3-400g-1": {
    "fiyat": 213.99,
