@@ -1,6 +1,10 @@
 {
  "gunluk": "2026-12-19",
  "urunler": {
+  "bez-sleepy-bio-natural-3-84adet-1": {
+   "fiyat": 428.8,
+   "t": "2026-12-19T19:54:18+03:00"
+  },
   "bez-sleepy-natural-2-100adet-1": {
    "fiyat": 404.0,
    "t": "2026-12-18T14:35:57+03:00"
@@ -29,9 +33,17 @@
    "fiyat": 48.99,
    "t": "2026-12-18T14:35:57+03:00"
   },
+  "genel-lanolin-krem-20-gr": {
+   "fiyat": 173.66,
+   "t": "2026-12-19T19:54:18+03:00"
+  },
   "genel-lansinoh-hpa-lanolin-gogus-ucu-kremi-40-ml": {
    "fiyat": 979.0,
    "t": "2026-12-19T14:17:11+03:00"
+  },
+  "genel-meleni-baby-13-lu-yenidogan-hastane-cikis-anne-bebek-bakim-alt-acma-ca": {
+   "fiyat": 962.9,
+   "t": "2026-12-19T19:54:18+03:00"
   },
   "genel-mordesign-cift-tarafli-emzirme-yastigi-bebek-destek-minderi-hamile-yastigi": {
    "fiyat": 314.96,
