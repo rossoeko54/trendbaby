@@ -560,8 +560,8 @@ function gecmisBilgi(pid,nowP){
   return{mn,mx,prev,low,svg:`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="#1d3a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${xs[xs.length-1].toFixed(1)}" cy="${ys[ys.length-1].toFixed(1)}" r="4" fill="${low?'#0b8a3e':'#1d3a8a'}"/></svg>`};
 }
 /* Günün Ürünleri ve Bugün En Çok Kazandıranlar bölümlerinde gösterilmeyen kategoriler (ürün adıyla da yakalanır) */
-const VITRIN_HARIC=new Set(['bakim-ortusu','bebek-taragi','emzirme-onlugu','koruyucu-kilit','oda-aksesuari','oyuncak-sepeti','cibinlik','koruyucu-tekstil','termal-canta','emzirme-minderi','gogus-pedi','biberon-temizleyici','mama-onlugu','emzik-askisi','beslenme-aksesuari']);
-const VITRIN_HARIC_AD=/alt acma|baby ?nest|emzirme (yastig|ortu|onlug|minder)|bakim ortu|gogus pedi|cibinlik|biberon (temizl|fircas)|mama onlug|emzik (askis|zincir)/;
+const VITRIN_HARIC=new Set(['bakim-ortusu','bebek-taragi','emzirme-onlugu','koruyucu-kilit','oda-aksesuari','oyuncak-sepeti','cibinlik','koruyucu-tekstil','termal-canta','emzirme-minderi','gogus-pedi','biberon-temizleyici','mama-onlugu','emzik-askisi','beslenme-aksesuari','nevresim']);
+const VITRIN_HARIC_AD=/alt acma|baby ?nest|emzirme (yastig|ortu|onlug|minder)|bakim ortu|gogus pedi|cibinlik|biberon (temizl|fircas)|mama onlug|emzik (askis|zincir)|nevresim/;
 const vitrinUygun=p=>!(p.c&&VITRIN_HARIC.has(p.c.id))&&!VITRIN_HARIC_AD.test(norm(`${p.baslik||''} ${p.name||''}`));
 function firsatlar(sinir=6,vitrin=false){
   if(!GEC.fiyat||!Object.keys(GEC.fiyat).length)return[];
