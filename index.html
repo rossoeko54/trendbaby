@@ -457,6 +457,8 @@ const G={b:'Bebek',a:'Anne'};
 const $=id=>document.getElementById(id),app=$('app');
 const tl=v=>v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const tl0=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:0});
+/* Kuruşlu tam fiyat: küsurat varsa 679,88; yoksa 680 (mağaza kartındaki fiyatla birebir aynı) */
+const tlk=v=>{const r=Math.round(v*100)/100;return Math.round(r*100)%100?tl(r):tl0(r)};
 const low=s=>s.toLocaleLowerCase('tr-TR');
 const norm=s=>low(String(s)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
@@ -1218,7 +1220,7 @@ function saticiSayfasi(p){
   const S=p.sat,mn=S[0].p,mx=S[S.length-1].p;
   const bekliyor=S.length<2&&p.offers.some(o=>o.s==='Trendyol'&&!o.xml)&&!p.offers.some(o=>o.s==='Trendyol'&&SAT[(o.url||'').split('?')[0]]);
   return`<p class="lead">${S.length>1?`${S.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:(S[0].xml?`${esc(S[0].ad||'Anlaşmalı mağaza')} teklifi.`:'En ucuz Trendyol satıcısı.')}</p>
-    <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tl0(mn)} ₺</b></div>${mx>mn?`<div><span>En pahalı</span><b>${tl0(mx)} ₺</b></div><div><span>Fark</span><b>${tl0(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
+    <div class="sum${mx>mn?'':' iki'}"><div><span>En ucuz</span><b>${tlk(mn)} ₺</b></div>${mx>mn?`<div><span>En pahalı</span><b>${tlk(mx)} ₺</b></div><div><span>Fark</span><b>${tlk(mx-mn)} ₺</b></div>`:`<div><span>Satıcı</span><b>1</b></div>`}</div>
     <div class="list">${S.map((x,i)=>satSatiri(x,i,mn,p)).join('')}</div>
     ${bekliyor?'<p class="cnot" style="margin-top:12px">Diğer Trendyol satıcıları sıradaki taramada eklenecek.</p>':''}`;
 }
@@ -1232,7 +1234,7 @@ function product(p){
   app.innerHTML=`<section class="band hero kat" style="--c:${renk(p.c.id)}"><div class="in">${p.img?`<img class="big" src="${esc(p.img)}" alt="${esc(p.baslik||p.name)}" referrerpolicy="no-referrer">`:''}
     <div class="crumb"><a href="#anne-bebek">Anne &amp; Bebek</a><span>/</span><a href="#${gSlug(anaOf(c))}">${esc(anaOf(c))}</a><span>/</span><a href="#${c.id}">${c.n}</a>${p.a&&p.a.vars.length>1?`<span>/</span><a href="#${p.a.id}">${esc(p.a.name)}</a>`:''}</div>
     <h1>${esc(p.baslik||p.name)}</h1>${(()=>{const po=o.find(x=>x.pu>0);return po?`<div class="pmeta" style="margin:6px 0 4px"><span class="pstar" style="font-size:13px;padding:4px 10px"><b>★</b> ${pf(po.pu)}${po.yo?` <small>(${po.yo.toLocaleString('tr-TR')} değerlendirme)</small>`:''}</span></div>`:''})()}<div class="paks"><button type="button" class="fav" data-fav="${esc(p.id)}" aria-pressed="false"></button><button type="button" class="kbtn" data-kars="${esc(p.id)}" aria-pressed="${KARS.includes(p.id)}">${KARS.includes(p.id)?'✓ Karşılaştırmada':'Karşılaştır'}</button><a class="wa" href="${esc(waUrl)}" target="_blank" rel="noopener">${WA_SVG}WhatsApp'ta paylaş</a><button type="button" class="bildir" data-bildir="${esc(p.id)}">Fiyat farklı mı? Bildir</button>${p.bp?`<span class="bp" style="background:var(--tag)">${esc(p.bp.t)}</span>`:''}</div>${ghHtml}${p.sat?saticiSayfasi(p):`<p class="lead">${yedek.length>1?`${yedek.length} satıcı bulundu, en ucuzdan pahalıya sıralı.`:'En ucuz Trendyol teklifi.'}</p>
-    <div class="sum${yedek[yedek.length-1].p>yedek[0].p?'':' iki'}"><div><span>En ucuz</span><b>${tl0(yedek[0].p)} ₺</b></div>${yedek[yedek.length-1].p>yedek[0].p?`<div><span>En pahalı</span><b>${tl0(yedek[yedek.length-1].p)} ₺</b></div><div><span>Fark</span><b>${tl0(yedek[yedek.length-1].p-yedek[0].p)} ₺</b></div>`:`<div><span>Satıcı</span><b>${yedek.length}</b></div>`}</div>
+    <div class="sum${yedek[yedek.length-1].p>yedek[0].p?'':' iki'}"><div><span>En ucuz</span><b>${tlk(yedek[0].p)} ₺</b></div>${yedek[yedek.length-1].p>yedek[0].p?`<div><span>En pahalı</span><b>${tlk(yedek[yedek.length-1].p)} ₺</b></div><div><span>Fark</span><b>${tlk(yedek[yedek.length-1].p-yedek[0].p)} ₺</b></div>`:`<div><span>Satıcı</span><b>${yedek.length}</b></div>`}</div>
     <div class="list">${yedek.map((x,i)=>satSatiri(x,i,yedek[0].p,p)).join('')}</div>`}${note(c)}</div></section>
   <section class="band"><div class="in"><h2>${c.n} kategorisindeki en ucuz 3 alternatif</h2>
     <div class="list" style="margin-top:14px">${others.map(x=>kartCiz(x,{link:x.id,baslik:x.baslik||x.name,favId:x.id,kars:false})).join('')}</div>
