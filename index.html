@@ -1053,7 +1053,9 @@ function bosKat(c){
     <h1>${esc(c.n)}</h1><p class="lead">Bu kategori yeni eklendi. Ürünler ve fiyatlar gece taramasında (00:00) mağazalardan alınıp burada en ucuzdan pahalıya sıralanacak.</p></div></section>
     <section class="band"><div class="in"><div class="empty">Fiyatlar henüz hazır değil. Birkaç saat sonra tekrar bak.</div></div></section>`;
 }
+let VHAZIR=false;
 function bosEkle(){
+  VHAZIR=true;
   for(const [id,k] of Object.entries(KR)){
     let c=C.find(x=>x.id===id);
     if(c&&c.real&&prods(c).length)continue;
@@ -1488,6 +1490,9 @@ function seo(h){
 }
 function metaYaz(sec,ad,v,ozellik){let m=document.head.querySelector(sec);if(!v){if(m)m.remove();return}if(!m){m=document.createElement('meta');m.setAttribute(ozellik?'property':'name',ad);document.head.appendChild(m)}m.setAttribute('content',v)}
 function seoUygula(h){
+  /* Veri yüklenemediyse (ör. Googlebot dosyayı alamadı) derlemede yazılan başlık/robots etiketlerine dokunma;
+     boş veriyle "noindex" eklenip sayfa Google dizininden düşmesin. */
+  if(YOL&&!VHAZIR)return;
   let s;try{s=seo(h)}catch(e){return}
   document.title=s.t;metaYaz('meta[name="description"]','description',s.d);
   metaYaz('meta[property="og:title"]','og:title',s.t,1);metaYaz('meta[property="og:description"]','og:description',s.d,1);
@@ -1889,7 +1894,8 @@ const VERI=(async()=>{
   }
   const ok=await tumVeriYukle();
   if(ok){document.querySelectorAll('details.acc[open]').forEach(d=>{if(d.dataset&&d.dataset.ac)ACIK.add(d.dataset.ac)});if(YOL)kaydir=false;route();return true}
-  if(YOL)route();return false;
+  /* Veri gelmediyse derlenmiş sayfa içeriği yerinde kalsın; yalnızca derlenmemiş adreslerde çiz. */
+  if(YOL&&!document.querySelector('meta[name="tb-kat"]'))route();return false;
 })();
 /* Sayfa üretimi (yalnızca derleme sırasında, ?yap=1) */
 if(/[?&]yap=1/.test(location.search))window.__TB={hazir:VERI,
