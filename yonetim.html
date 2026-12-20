@@ -161,7 +161,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 <div class="ust"><h1>Yönetim paneli</h1><button type="button" class="yazdir" onclick="print()">Rapor olarak kaydet (PDF)</button></div>
 <p class="mut" id="ozet">Bilgiler yükleniyor…</p>
 
-<nav class="sekmeler" role="tablist" aria-label="Panel bölümleri"><button type="button" role="tab" id="t-ozet" aria-controls="s-ozet" data-sekme="ozet">Genel bakış<i class="sk-say" id="say-ozet" hidden></i></button><button type="button" role="tab" id="t-trafik" aria-controls="s-trafik" data-sekme="trafik">Trafik<i class="sk-say" id="say-trafik" hidden></i></button><button type="button" role="tab" id="t-gelir" aria-controls="s-gelir" data-sekme="gelir">Gelir<i class="sk-say" id="say-gelir" hidden></i></button><button type="button" role="tab" id="t-reklam" aria-controls="s-reklam" data-sekme="reklam">Reklamverenler<i class="sk-say" id="say-reklam" hidden></i></button><button type="button" role="tab" id="t-katalog" aria-controls="s-katalog" data-sekme="katalog">Katalog<i class="sk-say" id="say-katalog" hidden></i></button><button type="button" role="tab" id="t-sistem" aria-controls="s-sistem" data-sekme="sistem">Sistem<i class="sk-say" id="say-sistem" hidden></i></button></nav>
+<nav class="sekmeler" role="tablist" aria-label="Panel bölümleri"><button type="button" role="tab" id="t-ozet" aria-controls="s-ozet" data-sekme="ozet">Genel bakış<i class="sk-say" id="say-ozet" hidden></i></button><button type="button" role="tab" id="t-trafik" aria-controls="s-trafik" data-sekme="trafik">Trafik<i class="sk-say" id="say-trafik" hidden></i></button><button type="button" role="tab" id="t-gelir" aria-controls="s-gelir" data-sekme="gelir">Gelir<i class="sk-say" id="say-gelir" hidden></i></button><button type="button" role="tab" id="t-katalog" aria-controls="s-katalog" data-sekme="katalog">Katalog<i class="sk-say" id="say-katalog" hidden></i></button><button type="button" role="tab" id="t-sistem" aria-controls="s-sistem" data-sekme="sistem">Sistem<i class="sk-say" id="say-sistem" hidden></i></button></nav>
 <section class="sekme" id="s-ozet" role="tabpanel" aria-labelledby="t-ozet">
 <div class="ust bas"><h2>Ziyaretçiler ve yönlendirmeler</h2><span class="canli eski" id="canli"><i></i><span>Yükleniyor</span></span></div>
 <div id="analiz"><p class="mut">Yükleniyor…</p></div>
@@ -225,27 +225,6 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 </div>
 </div>
 
-</section>
-<section class="sekme yonet" id="s-reklam" role="tabpanel" aria-labelledby="t-reklam">
-<div class="ust bas"><h2>Reklamverenler</h2></div>
-<p class="mut">Reklamveren başvuru sayfası kaldırıldı; yeni başvuru alınmıyor. Sen başvuruyu ve havale ile gelen ödemeyi onaylarsın; tekil tıklamalar 30 dakikada bir sayılıp bakiyeden düşülür (aynı ziyaretçi 24 saatte bir kez sayılır; bot tıklamaları ve olağan günün 3 katını aşan ani artışlar ücretlendirilmez). Bakiyesi biten mağazanın ürünleri kendiliğinden yayından kalkar.</p>
-<p id="rvMsg" class="sp-msg" aria-live="polite"></p>
-<h2>Onay bekleyen ödemeler</h2>
-<div id="rvTalep"><p class="mut">Yükleniyor…</p></div>
-<h2>Mağazalar</h2>
-<div id="rvListe"><p class="mut">Yükleniyor…</p></div>
-<h2>Ödeme ve ücret ayarları</h2>
-<form id="rvAyar" class="sp-kutu" style="background:#f8fbff;border-color:#93c5fd">
-  <div class="sp-grid">
-    <label>Tekil tıklama ücreti (₺) <small style="font-weight:400;color:var(--mut)">yeni onaylanan mağazalara uygulanır</small><input id="rvUcret" type="number" min="0.1" max="100" step="0.05" required></label>
-    <label>En az bakiye yükleme (₺)<input id="rvMin" type="number" min="50" max="100000" step="1" required></label>
-    <label class="sp-tam">IBAN<input id="rvIban" type="text" inputmode="text" autocomplete="off" placeholder="TR00 0000 0000 0000 0000 0000 00"></label>
-    <label>Alıcı adı / unvan<input id="rvAlici" type="text" maxlength="100"></label>
-    <label>Banka<input id="rvBanka" type="text" maxlength="60"></label>
-  </div>
-  <div class="sp-bar"><button type="submit" class="sp-btn">Ayarları kaydet</button></div>
-  <p class="mut" style="margin:0;font-size:13px">IBAN ve alıcı adı, reklamverenlere bakiye yükleme ekranında gösterilir.</p>
-</form>
 </section>
 <section class="sekme" id="s-katalog" role="tabpanel" aria-labelledby="t-katalog">
 <h2 class="ilk">Site içeriği</h2>
@@ -649,7 +628,6 @@ function baslat(){
   });
   spYukle();
   xmlYukle();
-  rvYukle();
 }
 
 /* ---- Gelir & Sponsorlu Ürün Yönetimi (Firebase Firestore ayarlar/gelir) ---- */
@@ -896,84 +874,6 @@ $('xmltab').addEventListener('click',async e=>{
   if(s){const i=+s.dataset.xsil;if(xmlListe[i]&&confirm('Bu XML kaynağını silmek istiyor musun?')){xmlListe.splice(i,1);await xmlKaydet()}}
 });
 
-/* ---- Reklamverenler (Firestore reklamverenler, rv_yuklemeler, ayarlar/reklam; tıklama/bakiye: reklamveren.py) ---- */
-let RVL=[],RVT=[],RVA={};
-const tl2=n=>Number(n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';
-function rvMsg(t,ok){const m=$('rvMsg');m.textContent=t||'';m.style.color=ok?'#11643a':'#b42318'}
-async function rvYukle(){
-  try{
-    await spOtoGiris();
-    const db=firebase.firestore();
-    const [a,l,t]=await Promise.all([db.collection('ayarlar').doc('reklam').get(),db.collection('reklamverenler').get(),db.collection('rv_yuklemeler').where('durum','==','bekliyor').get()]);
-    RVA=a.exists?a.data():{};
-    RVL=l.docs.map(d=>({id:d.id,...d.data()}));
-    RVT=t.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.tarih||0)-(y.tarih||0));
-    rvCiz();
-  }catch(e){
-    const yetki=e&&e.code==='permission-denied';
-    $('rvListe').innerHTML=`<p class="hata">Reklamverenler yüklenemedi: ${yetki?'Firestore güvenlik kuralları henüz güncellenmemiş (firestore.rules dosyasındaki yeni kuralları Firebase Console\'da yayınla).':esc(e&&e.message||e)}</p>`;
-    $('rvTalep').innerHTML='';
-  }
-}
-function rvCiz(){
-  $('rvUcret').value=RVA.tik_ucret||1;$('rvMin').value=RVA.min_yukleme||250;$('rvIban').value=RVA.iban||'';$('rvAlici').value=RVA.alici||'';$('rvBanka').value=RVA.banka||'';
-  const ad=Object.fromEntries(RVL.map(r=>[r.id,r]));
-  $('rvTalep').innerHTML=RVT.length?`<div class="kutu tbl urun"><table><thead><tr><th>Mağaza</th><th>Tutar</th><th>İşlem</th></tr></thead><tbody>${RVT.map(t=>`<tr><td><b>${esc((ad[t.uid]||{}).magaza||t.magaza)}</b><small>Açıklama kodu: ${esc(t.aciklama)} · ${tarih(t.tarih)}</small></td><td><b>${tl2(t.tutar)}</b></td><td><button type="button" class="sp-btn dur" data-rv="tonay:${esc(t.id)}">Hesaba geçti, onayla</button> <button type="button" class="sp-btn sil" data-rv="tred:${esc(t.id)}">Reddet</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Onay bekleyen ödeme yok.</p>';
-  const SIRA={bekliyor:0,onayli:1,durduruldu:2,reddedildi:3},D={bekliyor:['r-run','Onay bekliyor'],onayli:['r-ok','Onaylı'],durduruldu:['r-err','Durduruldu'],reddedildi:['r-err','Reddedildi']};
-  const l=RVL.slice().sort((a,b)=>(SIRA[a.durum]??0)-(SIRA[b.durum]??0)||(b.guncelleme||0)-(a.guncelleme||0));
-  const son30=(r,k='tekil')=>{const G=r.gunluk||{},s=new Date(Date.now()+3*3600e3-29*864e5).toISOString().slice(0,10);let n=0;for(const [g,v] of Object.entries(G))if(g>=s)n+=+v[k]||0;return n};
-  $('rvListe').innerHTML=l.length?`<div class="kutu tbl urun"><table><thead><tr><th>Mağaza</th><th>Durum</th><th>Bakiye</th><th>30 gün tekil</th><th>Tık ücreti</th><th>İşlem</th></tr></thead><tbody>${l.map(r=>{
-    const d=D[r.durum]||D.bekliyor,bak=(+r.yuklenen||0)-(+r.harcanan||0),site=guvenliUrl(r.site);
-    const isl=r.durum==='onayli'?`<button type="button" class="sp-btn sil" data-rv="durdur:${esc(r.id)}">Durdur</button>`:`<button type="button" class="sp-btn dur" data-rv="onay:${esc(r.id)}">Onayla</button>${r.durum==='bekliyor'?` <button type="button" class="sp-btn sil" data-rv="red:${esc(r.id)}">Reddet</button>`:''}`;
-    return`<tr><td><b>${esc(r.magaza)}</b>${site?` <a href="${esc(site)}" target="_blank" rel="noopener noreferrer">${esc(site.replace(/^https:\/\/(www\.)?/,''))}</a>`:''}
-      <small>${esc(r.yetkili)} · ${esc(r.telefon)} · ${esc(r.eposta)}</small><small>Fatura: ${esc(r.vergi)}</small>
-      ${(r.xmller||[]).map(u=>`<small>XML: ${guvenliUrl(u)||/^http:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(String(u).slice(0,70))}</a>`:esc(String(u).slice(0,70))}</small>`).join('')}
-      ${(r.xml_rapor||[]).map(x=>`<small>Son tarama: ${x.durum==='ok'?`${say(x.okunan)} okundu, ${say(x.urun)} listelendi`:'hata: '+esc(x.durum)}</small>`).join('')}
-      ${r.not?`<small>Not: ${esc(r.not)}</small>`:''}</td>
-      <td><span class="rozet ${d[0]}">${d[1]}</span>${r.yayinda?'<small>Sitede yayında</small>':''}</td>
-      <td><b>${tl2(bak)}</b><small>Yüklenen ${tl2(r.yuklenen)}</small></td>
-      <td>${say(son30(r))}${son30(r,'supheli')?`<small style="color:var(--err)">${say(son30(r,'supheli'))} şüpheli (ücretsiz)</small>`:''}</td>
-      <td><input type="number" id="rvU-${esc(r.id)}" value="${+r.tik_ucret||+RVA.tik_ucret||1}" min="0.1" max="100" step="0.05" style="width:80px;min-height:32px;border:1.5px solid var(--line);border-radius:8px;padding:2px 6px;font:inherit;font-size:14px"> <button type="button" class="sp-btn pas" data-rv="ucret:${esc(r.id)}">Kaydet</button></td>
-      <td>${isl}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Henüz reklamveren başvurusu yok.</p>';
-  const bekleyen=RVL.filter(r=>r.durum==='bekliyor').length;
-  sekmeSay('reklam',bekleyen+RVT.length,`${bekleyen} başvuru, ${RVT.length} ödeme onay bekliyor`);
-}
-document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-rv]');if(!b)return;
-  const [is,id]=b.dataset.rv.split(':'),r=RVL.find(x=>x.id===id),t=RVT.find(x=>x.id===id);
-  let not='';
-  if(is==='red'||is==='durdur'||is==='tred'){not=prompt(is==='durdur'?'Durdurma notu (reklamveren görür):':'Reddetme sebebi (reklamveren görür):','');if(not===null)return;not=not.trim().slice(0,200)}
-  if(is==='tonay'&&!confirm(`${t.magaza} için ${tl2(t.tutar)} hesabına geçti mi? (Açıklama kodu: ${t.aciklama})\nOnaylarsan bakiyesine eklenir.`))return;
-  b.disabled=true;rvMsg('Kaydediliyor…',true);
-  try{
-    await spOtoGiris();
-    const db=firebase.firestore(),rvRef=x=>db.collection('reklamverenler').doc(x);
-    if(is==='onay'){const u=Number($('rvU-'+id).value)||Number(RVA.tik_ucret)||1;await rvRef(id).update({durum:'onayli',tik_ucret:u,onay_tarihi:r.onay_tarihi||bugunTR(),not:''})}
-    else if(is==='red')await rvRef(id).update({durum:'reddedildi',not});
-    else if(is==='durdur')await rvRef(id).update({durum:'durduruldu',not});
-    else if(is==='ucret'){const u=Number($('rvU-'+id).value);if(!(u>=0.1&&u<=100))throw new Error('Tık ücreti 0,10 ile 100 ₺ arasında olmalı.');await rvRef(id).update({tik_ucret:u})}
-    else if(is==='tonay'){
-      const tRef=db.collection('rv_yuklemeler').doc(id);
-      await db.runTransaction(async tx=>{
-        const s=await tx.get(tRef);if(!s.exists||s.data().durum!=='bekliyor')throw new Error('Bu ödeme zaten işlenmiş.');
-        tx.update(tRef,{durum:'onaylandi',onay:Date.now()});
-        tx.update(rvRef(s.data().uid),{yuklenen:firebase.firestore.FieldValue.increment(Number(s.data().tutar)||0)});
-      });
-    }
-    else if(is==='tred')await db.collection('rv_yuklemeler').doc(id).update({durum:'reddedildi',not});
-    rvMsg('Kaydedildi.',true);await rvYukle();
-  }catch(x){rvMsg('Kaydedilemedi: '+(x&&x.message||x))}
-  b.disabled=false;
-});
-$('rvAyar').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const iban=$('rvIban').value.toUpperCase().replace(/\s+/g,'');
-  if(iban&&!/^TR\d{24}$/.test(iban)){rvMsg('IBAN "TR" ile başlayan 26 karakter olmalı.');return}
-  const d={tik_ucret:Math.round(Number($('rvUcret').value)*100)/100||1,min_yukleme:Math.round(Number($('rvMin').value))||250,iban:iban.replace(/(.{4})(?=.)/g,'$1 '),alici:$('rvAlici').value.trim(),banka:$('rvBanka').value.trim(),guncelleme:Date.now()};
-  if(iban&&!d.alici){rvMsg('IBAN ile birlikte alıcı adını da yaz.');return}
-  try{await spOtoGiris();await firebase.firestore().collection('ayarlar').doc('reklam').set(d);RVA=d;rvMsg('Ödeme ayarları kaydedildi; reklamveren sayfasında hemen görünür.',true)}
-  catch(x){rvMsg('Kaydedilemedi: '+(x&&x.message||x))}
-});
 </script>
 </body>
 </html>
