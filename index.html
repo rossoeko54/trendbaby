@@ -1075,7 +1075,7 @@ function katSss(c){
   const adK=c.n.toLocaleLowerCase('tr-TR');
   const q1=[`En ucuz ${adK} fiyatı ne kadar?`,`TrendBaby'de listelenen ${ps.length} ${adK} arasında en ucuz seçenek ${m.b&&m.b!=='Diğer'?m.b+' markasında ':''}${tl0(m.min)} TL'den başlıyor. Kategori genelinde fiyatlar ${tl0(m.min)} TL ile ${tl0(mx)} TL arasında değişiyor.`];
   const q2=ust.length?[`En çok tercih edilen ${adK} markaları hangileri?`,`Bu kategoride en geniş ürün çeşitliliğine sahip markalar ${ust.join(', ')} olarak öne çıkıyor. Marka filtresini kullanarak dilediğin markanın ürünlerini en ucuzdan pahalıya sıralayabilirsin.`]:null;
-  const q3=[`${c.n} fiyatları ne sıklıkla güncelleniyor?`,`TrendBaby'de ${adK} fiyatları günde 4 kez (6 saatte bir) otomatik olarak güncellenir. Her ürünün altında en ucuz satıcıyı ve Fiyatları gör seçeneğiyle diğer satıcıları karşılaştırabilirsin.`];
+  const q3=[`${c.n} fiyatları ne sıklıkla güncelleniyor?`,`TrendBaby'de ${adK} fiyatları mağaza sayfalarından otomatik olarak, düzenli aralıklarla güncellenir. Her ürünün altında en ucuz satıcıyı ve Fiyatları gör seçeneğiyle diğer satıcıları karşılaştırabilirsin.`];
   return [q1,q2,q3].filter(Boolean);
 }
 function katYazi(c){
@@ -1251,7 +1251,7 @@ const YASAL={
 kosullar:['Kullanım Koşulları',()=>`
 <p>Bu koşullar trendbaby.com.tr sitesinin (“TrendBaby”) kullanımına ilişkindir. Siteyi kullanarak bu koşulları kabul etmiş sayılırsın.</p>
 <h2>1. Hizmetin niteliği</h2><p>TrendBaby, anne ve bebek ürünlerinin çevrim içi mağazalardaki fiyatlarını karşılaştıran bir bilgi sitesidir. TrendBaby ürün satmaz. Ürünler, linkleri verilen mağazalarda satılır.</p>
-<h2>2. Fiyat ve ürün bilgileri</h2><p>Fiyatlar ve ürün bilgileri mağazaların herkese açık sayfalarından otomatik olarak, günde bir kez alınır. Fiyatlar mağazalarda anlık değişebilir. Kargo, kupon ve kampanya koşulları gösterilen fiyata dahil olmayabilir. Bilgilerin doğruluğu ve güncelliği garanti edilmez. Satın almadan önce mağazadaki güncel fiyatı ve ürün bilgisini kontrol etmelisin.</p>
+<h2>2. Fiyat ve ürün bilgileri</h2><p>Fiyatlar ve ürün bilgileri mağazaların herkese açık sayfalarından otomatik olarak, düzenli aralıklarla alınır. Fiyatlar mağazalarda anlık değişebilir. Kargo, kupon ve kampanya koşulları gösterilen fiyata dahil olmayabilir. Bilgilerin doğruluğu ve güncelliği garanti edilmez. Satın almadan önce mağazadaki güncel fiyatı ve ürün bilgisini kontrol etmelisin.</p>
 <h2>3. Mağazalar ve üçüncü taraf siteler</h2><p>“Mağazaya git” bağlantıları seni başka sitelere götürür. Satın alma, ödeme, teslimat, iade ve garanti işlemleri sen ile ilgili mağaza arasındadır ve o sitenin koşullarına tabidir. TrendBaby bu işlemlerden sorumlu değildir.</p>
 <h2>4. Reklam ve komisyon</h2><p>Sitedeki bazı mağaza bağlantıları ortaklık (satış ortaklığı) bağlantısı olabilir. Bu bağlantılar üzerinden yapılan alışverişlerden TrendBaby, sana ek bir maliyet doğurmadan komisyon alabilir. Ürünlerin sıralaması yalnızca fiyata göre yapılır ve komisyondan etkilenmez.</p>
 <h2>5. Fikri mülkiyet</h2><p>Marka adları, ürün adları ve ürün görselleri hak sahiplerine aittir ve yalnızca ürünü tanıtmak amacıyla gösterilir. Sitenin tasarımı ve özgün içerikleri TrendBaby'ye aittir. Hak sahibiysen ve bir içeriğin kaldırılmasını istiyorsan bize yazabilirsin.</p>
@@ -1462,14 +1462,14 @@ function seo(h){
     ld:[{'@context':'https://schema.org','@type':'ItemList',name:'Günün Fırsatları',itemListElement:fs.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.p.id)}))},iz([ab,['Günün Fırsatları','/firsatlar/']])]}}
   if(m){const u=idYol(m.id),tumP=m.items.flatMap(f=>f.vars).sort((a,b)=>a.min-b.min),mn=tumP[0]?tumP[0].min:m.items[0].min,ilk=tumP.slice(0,20);
     return{t:kis(`${m.name} Fiyatları ${YIL} – En Ucuz ${tl0(mn)} TL`,62)+' | '+S,
-      d:kis(`${m.name} anne ve bebek ürünlerini karşılaştır: ${tumP.length} ürün, en ucuz ${tl0(mn)} TL. Fiyatlar günde 4 kez güncellenir.`,158),u,img:(tumP[0]&&tumP[0].img)||OG,
+      d:kis(`${m.name} anne ve bebek ürünlerini karşılaştır: ${tumP.length} ürün, en ucuz ${tl0(mn)} TL.`,158),u,img:(tumP[0]&&tumP[0].img)||OG,
       ld:[{'@context':'https://schema.org','@type':'ItemList',name:m.name+' fiyatları',numberOfItems:tumP.length,itemListElement:ilk.map((x,i)=>({'@type':'ListItem',position:i+1,url:KOK+idYol(x.id)}))},
         iz([ab,[m.name,u]])]}}
   if(p){const ad=p.baslik||p.name,n=(p.sat&&p.sat.length)||p.offers.length,u=idYol(p.id),po=p.offers.find(x=>x.pu>0);
     const prodLd={'@context':'https://schema.org','@type':'Product',name:ad,image:p.img?[p.img]:undefined,brand:p.b&&p.b!=='Diğer'?{'@type':'Brand',name:p.b}:undefined,category:p.c.n,url:KOK+u,
       offers:{'@type':'AggregateOffer',priceCurrency:'TRY',lowPrice:+p.min.toFixed(2),highPrice:+Math.max(p.max||p.min,p.min).toFixed(2),offerCount:Math.max(1,n),availability:'https://schema.org/InStock',url:KOK+u}};
     /* Puanlar Trendyol'dan geldiği için aggregateRating eklenmez: Google başka sitelerden toplanan puanları yapılandırılmış veride kabul etmiyor */
-    return{t:kis(`${ad} Fiyatı – En Ucuz ${tl0(p.min)} TL`,62)+' | '+S,d:kis(`${ad} en ucuz ${tl0(p.min)} TL. ${n>1?n+' satıcı fiyatını':'Fiyatını'} karşılaştır, en uygun teklife git. Fiyatlar günde 4 kez güncellenir.`,158),u,img:p.img||OG,kat:p.c.id,
+    return{t:kis(`${ad} Fiyatı – En Ucuz ${tl0(p.min)} TL`,62)+' | '+S,d:kis(`${ad} en ucuz ${tl0(p.min)} TL. ${n>1?n+' satıcı fiyatını':'Fiyatını'} karşılaştır, en uygun teklife git.`,158),u,img:p.img||OG,kat:p.c.id,
       ld:[prodLd,iz([ab,[p.c.n,idYol(p.c.id)],...(p.a&&p.a.vars.length>1?[[p.a.name,idYol(p.a.id)]]:[]),[ad,u]])]}}
   if(f){const u=idYol(f.id),mn=Math.min(...f.vars.map(v=>v.min));
     return{t:kis(`${f.name} Fiyatları – En Ucuz ${tl0(mn)} TL`,62)+' | '+S,d:kis(`${f.name}: ${f.vars.length} seçenek, en ucuz ${tl0(mn)} TL. Tüm boyut ve numaraların en uygun satıcılarını karşılaştır.`,158),u,img:f.img||OG,kat:f.c.id,
@@ -1483,9 +1483,9 @@ function seo(h){
       iz([ab,[c.n,u]])];
     if(sss.length)ld.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:sss.map(([s,cv])=>({'@type':'Question',name:s,acceptedAnswer:{'@type':'Answer',text:cv}}))});
     return{t:kis(t1,62)+' | '+S,
-      d:kis(`${c.n} fiyatlarını karşılaştır: ${ps.length} ürün, en ucuz ${tl0(m.min)} TL${m.b&&m.b!=='Diğer'?' ('+m.b+')':''}. ${mr.length?mr.join(', ')+' ve diğer markalar':'Tüm markalar'} en ucuzdan pahalıya. Fiyatlar günde 4 kez güncellenir.`,158),u,img:m.img||OG,kat:c.id,ld}}
+      d:kis(`${c.n} fiyatlarını karşılaştır: ${ps.length} ürün, en ucuz ${tl0(m.min)} TL${m.b&&m.b!=='Diğer'?' ('+m.b+')':''}. ${mr.length?mr.join(', ')+' ve diğer markalar':'Tüm markalar'} en ucuzdan pahalıya.`,158),u,img:m.img||OG,kat:c.id,ld}}
   const top=Object.values(P).filter(x=>x.real).length;
-  return{t:`TrendBaby – Bebek Bezi, Mama ve Bebek Ürünlerinde En Ucuz Fiyat ${YIL}`,d:`${top?top.toLocaleString('tr-TR')+' anne ve bebek ürününün':'Anne ve bebek ürünlerinin'} fiyatını karşılaştır: bebek bezi, bebek maması, ıslak mendil, bebek arabası, oto koltuğu ve daha fazlası. Fiyatlar günde 4 kez güncellenir.`,u:'/',img:OG,
+  return{t:`TrendBaby – Bebek Bezi, Mama ve Bebek Ürünlerinde En Ucuz Fiyat ${YIL}`,d:`${top?top.toLocaleString('tr-TR')+' anne ve bebek ürününün':'Anne ve bebek ürünlerinin'} fiyatını karşılaştır: bebek bezi, bebek maması, ıslak mendil, bebek arabası, oto koltuğu ve daha fazlası.`,u:'/',img:OG,
     ld:[{'@context':'https://schema.org','@type':'WebSite',name:'TrendBaby',url:KOK+'/',inLanguage:'tr-TR'},{'@context':'https://schema.org','@type':'Organization',name:'TrendBaby',legalName:'Baştürk E-Ticaret',url:KOK+'/',email:SAHIP.eposta}]};
 }
 function metaYaz(sec,ad,v,ozellik){let m=document.head.querySelector(sec);if(!v){if(m)m.remove();return}if(!m){m=document.createElement('meta');m.setAttribute(ozellik?'property':'name',ad);document.head.appendChild(m)}m.setAttribute('content',v)}
