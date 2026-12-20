@@ -136,7 +136,7 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .psat span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcta{background:#1a6ce7;color:#fff;border-radius:10px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 12px;gap:3px;font-family:Nunito,sans-serif;transition:background .15s}
 .pcta:hover{background:#1558c0}
-.pcta b{font-size:12px;font-weight:800;line-height:1;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 8px}
+.pcta b{font-size:12px;font-weight:800;line-height:1;background:rgba(0,0,0,.2);border-radius:999px;padding:3px 8px}
 .pcta span{font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}
 /* Satici listesi karti (urun detay sayfasi) */
 .scard{background:#fff;border:1px solid #e4e9f2;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto 144px;gap:12px 18px;align-items:center;transition:box-shadow .15s,border-color .15s}
@@ -1242,6 +1242,7 @@ function product(p){
     <div class="list" style="margin-top:14px">${others.map(x=>kartCiz(x,{link:x.id,baslik:x.baslik||x.name,favId:x.id,kars:false})).join('')}</div>
     <div class="rel"><a href="#${c.id}">← ${c.n} listesine dön</a></div></div></section>`;
 }
+const GA4='G-EG3M8WV836'; // Google Analytics 4: site kullanım istatistikleri; çerez yalnızca izinle
 const GADS='AW-771579737',GADS_DONUSUM='AW-771579737/uuAHCIuBqc8dENm-9e8C'; // Google Ads ölçümü: "Mağazaya git" tıklaması dönüşüm sayılır; çerez yalnızca izinle
 const GC='trendbaby'; // GoatCounter kodu; boşken ziyaretçi sayacı kapalı (yonetim.html'deki ile aynı olmalı)
 const SAHIP={ad:'Baştürk E-Ticaret',eposta:'trendbabycomtr@gmail.com'};
@@ -1264,7 +1265,7 @@ kvkk:['KVKK Aydınlatma Metni',()=>`
 <h2>2. İşlenen kişisel veriler</h2><ul>
 <li><b>Teknik kayıtlar:</b> Siteyi ziyaret ettiğinde, sitenin barındırma (hosting) hizmeti sağlayıcısı tarafından IP adresin, tarayıcı ve cihaz bilgilerin ile ziyaret zamanı gibi teknik kayıtlar tutulur.</li>
 <li><b>İletişim bilgileri:</b> Bize e-posta ile ulaşırsan adın, e-posta adresin ve mesajının içeriği işlenir.</li>${FB.apiKey?"<li><b>Hesap bilgileri:</b> Google ile giriş yaparsan Google'ın bizimle paylaştığı adın, e-posta adresin ve hesap kimliğin; ayrıca favorilerine eklediğin ürünler ve fiyat bildirimi tercihin işlenir. Google hesabının şifresi bize iletilmez.</li>":''}</ul>
-<p>${FB.apiKey?'Üyelik isteğe bağlıdır; sitede ödeme alınmaz.':'Sitede üyelik ve ödeme bulunmamaktadır.'}${GC?' Ziyaret sayılarını görmek için çerez kullanmayan ve IP adresini saklamayan bir ziyaret sayacı kullanılır; bu sayaç seni tanımlayan bir bilgi tutmaz.':''}${GADS?' Çerezlere izin verirsen Google Ads, siteye bir Google reklamından gelip gelmediğini ve "Mağazaya git" bağlantısına tıklayıp tıklamadığını ölçmek için çerez ve reklam tıklama kimliği kullanır.':''} Bunların dışında kişisel veri toplanmaz.</p>
+<p>${FB.apiKey?'Üyelik isteğe bağlıdır; sitede ödeme alınmaz.':'Sitede üyelik ve ödeme bulunmamaktadır.'}${GC?' Ziyaret sayılarını görmek için çerez kullanmayan ve IP adresini saklamayan bir ziyaret sayacı kullanılır; bu sayaç seni tanımlayan bir bilgi tutmaz.':''}${GADS?' Çerezlere izin verirsen Google Ads, siteye bir Google reklamından gelip gelmediğini ve "Mağazaya git" bağlantısına tıklayıp tıklamadığını ölçmek için çerez ve reklam tıklama kimliği kullanır.':''}${GA4?' Çerezlere izin verirsen Google Analytics, sitenin hangi sayfalarının ne kadar ziyaret edildiğini toplu olarak ölçmek için çerez kullanır.':''} Bunların dışında kişisel veri toplanmaz.</p>
 <h2>3. İşleme amaçları</h2><p>Sitenin güvenli ve kesintisiz çalışmasının sağlanması, kötüye kullanımın önlenmesi ve iletişim taleplerinin yanıtlanması.${GADS?' İzin verirsen Google reklamlarımızın etkinliğinin ölçülmesi.':''}${FB.apiKey?' Hesap açarsan: hesabının oluşturulması, favorilerinin saklanması ve fiyat bildirimini açtıysan favori ürünlerinin fiyatı düştüğünde sana e-posta gönderilmesi.':''}</p>
 <h2>4. Toplama yöntemi ve hukuki sebep</h2><p>Teknik kayıtlar site ziyareti sırasında otomatik yollarla, iletişim bilgileri ise e-posta yoluyla toplanır. Bu veriler, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca, temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati için işlenir.${GADS?' Reklam ölçüm çerezleri yalnızca açık rızanla (KVKK 5/1) kullanılır; rızanı Çerez Politikası sayfasındaki "Çerez tercihimi değiştir" düğmesiyle istediğin zaman geri alabilirsin.':''}</p>${FB.apiKey?"<p>Hesap bilgileri, Google ile giriş yaptığında Google tarafından bize iletilerek toplanır ve KVKK'nın 5. maddesinin 2. fıkrasının (c) bendi uyarınca, hesabın ve istediğin hizmetler (favoriler, fiyat bildirimi) için gerekli olduğu ölçüde işlenir. Hesap bilgilerin, hesabını silene kadar saklanır; <b>Hesabımı sil</b> düğmesiyle hepsi hemen silinir.</p>":''}
 <h2>5. Aktarım</h2><p>Teknik kayıtlar, barındırma (hosting) hizmeti sağlayıcısının yurt dışındaki (ABD) sunucularında işlenir.${FB.apiKey?" Hesap bilgileri ve favoriler, giriş ve veri saklama hizmeti sağlayıcısı Google LLC'nin (Firebase) yurt dışındaki sunucularında saklanır; fiyat bildirimi e-postaları Google'ın e-posta hizmeti üzerinden gönderilir.":''}${GADS?' Reklam ölçümü verileri Google LLC tarafından yurt dışındaki sunucularda işlenir; izin vermezsen Google\'a yalnızca seni tanımlamayan, çerezsiz bir sinyal (ziyaret edilen sayfa, zaman ve izin durumun) gider.':''} Bu aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak gerçekleştirilir. Kişisel veriler, yasal bir zorunluluk olması halinde yetkili kamu kurum ve kuruluşlarıyla paylaşılabilir. Bunun dışında üçüncü kişilere aktarılmaz.</p>
@@ -1272,7 +1273,7 @@ kvkk:['KVKK Aydınlatma Metni',()=>`
 <h2>7. Başvuru</h2><p>Bu haklarla ilgili taleplerini ${bil(SAHIP.eposta,'e-posta adresi')} adresine yazılı olarak iletebilirsin. Talebin en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>`],
 cerez:['Çerez Politikası',()=>`
 <p>Bu politika, trendbaby.com.tr sitesinde çerez ve benzeri teknolojilerin kullanımını açıklar.</p>
-<h2>1. Çerez kullanıyor muyuz?</h2><p>TrendBaby'nin kendisi çerez kullanmaz. TrendBaby, Google'da reklam verir. Bu reklamlarla gelen ziyaretçilerin mağazaya gidip gitmediğini ölçmek için Google Ads ölçüm etiketi kullanılır. Google, bu ölçüm için <b>yalnızca sen izin verirsen</b> çerez kullanır. İzin vermezsen çerez yazılmaz ve okunmaz; Google'a yalnızca seni tanımlamayan, çerezsiz bir sinyal (ziyaret edilen sayfa, zaman ve izin durumun) gider. Bu çerezler sana reklam göstermek, seni başka sitelerde takip etmek ya da reklamları kişiselleştirmek için kullanılmaz. Google'ın çerezleri nasıl kullandığını <a href="https://policies.google.com/technologies/ads?hl=tr" target="_blank" rel="noopener">Google'ın reklam politikasında</a> okuyabilir, kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Reklam Ayarları</a>'ndan kapatabilirsin.</p><p><button type="button" class="lnk" onclick="cerezSor(true)">Çerez tercihimi değiştir</button></p>${GC?'<h2>Ziyaret istatistikleri</h2><p>Kaç kişinin siteyi ziyaret ettiğini ve hangi mağaza bağlantılarına tıklandığını toplu olarak görmek için GoatCounter kullanılır. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni tanımlayan bir bilgi tutmaz; yalnızca ziyaret edilen sayfa, tarayıcı türü, ekran boyutu ve ülke gibi toplu bilgiler sayılır.</p>':''}
+<h2>1. Çerez kullanıyor muyuz?</h2><p>TrendBaby'nin kendisi çerez kullanmaz. TrendBaby, Google'da reklam verir. Bu reklamlarla gelen ziyaretçilerin mağazaya gidip gitmediğini ölçmek için Google Ads ölçüm etiketi kullanılır. Google, bu ölçüm için <b>yalnızca sen izin verirsen</b> çerez kullanır. İzin vermezsen çerez yazılmaz ve okunmaz; Google'a yalnızca seni tanımlamayan, çerezsiz bir sinyal (ziyaret edilen sayfa, zaman ve izin durumun) gider. ${GA4?' Ayrıca hangi sayfaların ne kadar ziyaret edildiğini toplu olarak görmek için Google Analytics kullanılır; Google Analytics de <b>yalnızca izin verirsen</b> çerez kullanır, Google sinyalleri ve reklam kişiselleştirmesi kapalıdır.':''} Bu çerezler sana reklam göstermek, seni başka sitelerde takip etmek ya da reklamları kişiselleştirmek için kullanılmaz. Google'ın çerezleri nasıl kullandığını <a href="https://policies.google.com/technologies/ads?hl=tr" target="_blank" rel="noopener">Google'ın reklam politikasında</a> okuyabilir, kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Reklam Ayarları</a>'ndan kapatabilirsin.</p><p><button type="button" class="lnk" onclick="cerezSor(true)">Çerez tercihimi değiştir</button></p>${GC?'<h2>Ziyaret istatistikleri</h2><p>Kaç kişinin siteyi ziyaret ettiğini ve hangi mağaza bağlantılarına tıklandığını toplu olarak görmek için GoatCounter kullanılır. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni tanımlayan bir bilgi tutmaz; yalnızca ziyaret edilen sayfa, tarayıcı türü, ekran boyutu ve ülke gibi toplu bilgiler sayılır.</p>':''}
 <h2>2. Tarayıcıda saklanan bilgi</h2><p>${FB.apiKey?'Giriş yaptığında oturumunun açık kalması için gerekli oturum bilgisi tarayıcının depolama alanında saklanır; bu, hesabının çalışması için zorunludur ve çıkış yaptığında silinir. Google ile giriş penceresi Google\'ın kendi sayfasıdır ve Google\'ın çerez politikasına tabidir. ':''}Bebek bezi kategorisinde seçtiğin beden, bir sonraki ziyaretinde hatırlanması için tarayıcının yerel depolama alanında saklanır. Bu bilgi kimliğinle ilişkilendirilmez ve sunucuya gönderilmez. Tarayıcı ayarlarından site verilerini temizleyerek silebilirsin.</p>
 <h2>3. Üçüncü taraflar</h2><p>Ürün görselleri mağazaların sunucularından yüklenir ve bu sunucular kendi politikaları çerçevesinde teknik veri işleyebilir. Bir mağaza bağlantısına tıkladığında o sitenin çerez politikası geçerli olur.</p>
 <h2>4. Değişiklikler</h2><p>Yeni bir çerez türü kullanılırsa bunun için önceden iznin alınır ve bu politika güncellenir.</p>`],
@@ -1760,22 +1761,24 @@ else route();
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
 function cerezSecim(){try{return localStorage.getItem('tb-cerez')||''}catch(e){return ''}}
-function izinVer(v){const d=v?'granted':'denied';gtag('consent','update',{ad_storage:d,ad_user_data:d})}
+function izinVer(v){const d=v?'granted':'denied';gtag('consent','update',{ad_storage:d,ad_user_data:d,analytics_storage:d})}
 function reklamOlcum(){
-  if(!GADS||navigator.webdriver||document.getElementById('gadsjs'))return;
+  if(!(GADS||GA4)||navigator.webdriver||document.getElementById('gadsjs'))return;
   const d=cerezSecim()==='e'?'granted':'denied';
-  gtag('consent','default',{ad_storage:d,ad_user_data:d,ad_personalization:'denied',analytics_storage:'denied'});
+  gtag('consent','default',{ad_storage:d,ad_user_data:d,ad_personalization:'denied',analytics_storage:d});
   gtag('set','ads_data_redaction',true);
-  gtag('js',new Date());gtag('config',GADS,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  gtag('js',new Date());
+  if(GADS)gtag('config',GADS,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  if(GA4)gtag('config',GA4,{allow_google_signals:false,allow_ad_personalization_signals:false});
   const sc=document.createElement('script');sc.id='gadsjs';sc.async=true;
-  sc.src='https://www.googletagmanager.com/gtag/js?id='+GADS;document.head.appendChild(sc);
+  sc.src='https://www.googletagmanager.com/gtag/js?id='+(GA4||GADS);document.head.appendChild(sc);
 }
 function cerezSor(zorla){
   const sec=cerezSecim();
   if(!zorla&&sec)return;
   if(navigator.webdriver||document.getElementById('cerezb'))return;
   const k=document.createElement('div');k.id='cerezb';k.className='cerezb';k.setAttribute('role','dialog');k.setAttribute('aria-label','Çerez tercihi');
-  k.innerHTML='<strong>Çerez Tercihleriniz</strong><p>Reklam kampanyalarımızın performansını ölçebilmek için, yalnızca onay vermeniz hâlinde Google çerezlerini kullanıyoruz. Bu çerezler kişiselleştirilmiş reklam göstermek veya sizi başka sitelerde takip etmek amacıyla kullanılmaz. Onay vermemeniz durumunda siteyi çerezsiz olarak kullanmaya devam edebilirsiniz. Ayrıntılı bilgi için <a href="'+(YOL?'/cerez/':'#cerez')+'">Çerez Politikası</a> ve <a href="'+(YOL?'/kvkk/':'#kvkk')+'">KVKK Aydınlatma Metni</a>\'ni inceleyebilirsiniz.</p><div><button type="button" data-c="h">Reddet</button><button type="button" class="k" data-c="e">Kabul Et</button></div>';
+  k.innerHTML='<strong>Çerez Tercihleriniz</strong><p>Sitemizin nasıl kullanıldığını ve reklam kampanyalarımızın performansını ölçebilmek için, yalnızca onay vermeniz hâlinde Google çerezlerini (Google Analytics ve Google Ads) kullanıyoruz. Bu çerezler kişiselleştirilmiş reklam göstermek veya sizi başka sitelerde takip etmek amacıyla kullanılmaz. Onay vermemeniz durumunda siteyi çerezsiz olarak kullanmaya devam edebilirsiniz. Ayrıntılı bilgi için <a href="'+(YOL?'/cerez/':'#cerez')+'">Çerez Politikası</a> ve <a href="'+(YOL?'/kvkk/':'#kvkk')+'">KVKK Aydınlatma Metni</a>\'ni inceleyebilirsiniz.</p><div><button type="button" data-c="h">Reddet</button><button type="button" class="k" data-c="e">Kabul Et</button></div>';
   k.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;
     try{localStorage.setItem('tb-cerez',b.dataset.c)}catch(x){}k.remove();izinVer(b.dataset.c==='e');});
   document.body.appendChild(k);
@@ -1880,6 +1883,14 @@ function tumVeriYukle(){
   });
   return TAM_P;
 }
+/* Kategori sayfası kendi küçük veri dosyasıyla açılır. Tüm ürün verisi (~14 MB) yalnızca ziyaretçi sayfayla
+   etkileşime geçince (dokunma, tıklama, tuş) arka planda yüklenir: sayfa telefonda hızlı açılır, Googlebot da
+   sayfayı işlerken bu büyük dosyaları indirmek zorunda kalmaz. Gereken yerler (arama, başka kategori) ayrıca yükler. */
+function tamVeriEtkilesimde(){
+  const olaylar=['pointerdown','keydown','touchstart'];
+  const bas=()=>{olaylar.forEach(o=>removeEventListener(o,bas,true));tumVeriYukle()};
+  olaylar.forEach(o=>addEventListener(o,bas,{capture:true,passive:true,once:true}));
+}
 const ilkKat=YOL&&!/[?&]yap=1/.test(location.search)?(document.querySelector('meta[name="tb-kat"]')||{}).content:'';
 const VERI=(async()=>{
   const [k,g]=await Promise.all([al(KD+'kategoriler.json'),al(KD+'gecmis.json')]);
@@ -1889,7 +1900,7 @@ const VERI=(async()=>{
     const pk=await al(KD+'veri/k/'+ilkKat+'.json');
     if(pk&&Array.isArray(pk.urunler)){
       if(pk.saticilar&&typeof pk.saticilar==='object')Object.assign(SAT,pk.saticilar);
-      if(yukle(pk)){bosEkle();kaydir=false;route();setTimeout(()=>tumVeriYukle(),1500);return true}
+      if(yukle(pk)){bosEkle();kaydir=false;route();tamVeriEtkilesimde();return true}
     }
   }
   const ok=await tumVeriYukle();
