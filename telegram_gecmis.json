@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-19",
+ "gunluk": "2026-12-20",
  "urunler": {
   "bez-sleepy-bio-natural-3-84adet-1": {
    "fiyat": 428.8,
@@ -12,6 +12,10 @@
   "genel-babydream-gogus-ucu-kremi-30-ml": {
    "fiyat": 199.0,
    "t": "2026-12-18T14:35:57+03:00"
+  },
+  "genel-beyorganik-organik-irmik-200gr-pestisit-ve-aflatoksin-analizli": {
+   "fiyat": 170.91,
+   "t": "2026-12-20T14:19:52+03:00"
   },
   "genel-ferdys-emzirme-onlugu-cok-amacli-emzirme-ortusu-puset-ortusu-100-pamuk": {
    "fiyat": 199.99,
@@ -33,6 +37,10 @@
    "fiyat": 48.99,
    "t": "2026-12-18T14:35:57+03:00"
   },
+  "genel-la-roche-posay-anthelios-spf-50-dermo-pediatrics-50-ml-x-2": {
+   "fiyat": 2079.0,
+   "t": "2026-12-20T14:19:52+03:00"
+  },
   "genel-lanolin-krem-20-gr": {
    "fiyat": 173.66,
    "t": "2026-12-19T19:54:18+03:00"
@@ -40,6 +48,10 @@
   "genel-lansinoh-hpa-lanolin-gogus-ucu-kremi-40-ml": {
    "fiyat": 979.0,
    "t": "2026-12-19T14:17:11+03:00"
+  },
+  "genel-lansinoh-kompakt-tekli-elektrikli-gogus-pompasi": {
+   "fiyat": 5180.0,
+   "t": "2026-12-20T14:19:52+03:00"
   },
   "genel-meleni-baby-13-lu-yenidogan-hastane-cikis-anne-bebek-bakim-alt-acma-ca": {
    "fiyat": 962.9,
@@ -49,6 +61,14 @@
    "fiyat": 314.96,
    "t": "2026-12-19T14:17:11+03:00"
   },
+  "genel-og-natural-organik-sertifikali-bebek-ek-gida-hazirlama-6-ay": {
+   "fiyat": 899.0,
+   "t": "2026-12-20T14:19:52+03:00"
+  },
+  "genel-pinkie-home-isimli-dijital-kaymaz-makine-yikanabilir-leke-tutmaz-seksekl": {
+   "fiyat": 185.07,
+   "t": "2026-12-20T14:19:52+03:00"
+  },
   "genel-ravla-mor-meyveli-karisim-330g": {
    "fiyat": 830.0,
    "t": "2026-12-18T14:35:57+03:00"
@@ -56,6 +76,10 @@
   "genel-siveno-dogal-bebek-ve-cocuk-dis-macunu-florursuz-karisik-meyve-aromali-50-ml": {
    "fiyat": 348.9,
    "t": "2026-12-18T14:35:57+03:00"
+  },
+  "genel-sleepy-sensitive-islak-havlu-12x90-li-12-1080-yaprak": {
+   "fiyat": 451.9,
+   "t": "2026-12-20T14:19:52+03:00"
   },
   "mama-bebelac-gold-2-800g-3": {
    "fiyat": 2239.9,
