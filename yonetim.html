@@ -227,8 +227,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 
 </section>
 <section class="sekme yonet" id="s-reklam" role="tabpanel" aria-labelledby="t-reklam">
-<div class="ust bas"><h2>Reklamverenler</h2><a class="csvbtn" href="/reklamveren.html" target="_blank" rel="noopener" style="text-decoration:none">Reklamveren sayfasını aç ↗</a></div>
-<p class="mut">Mağazalar <b>trendbaby.com.tr/reklamveren.html</b> adresinden kaydolup XML linklerini yazar. Sen başvuruyu ve havale ile gelen ödemeyi onaylarsın; tekil tıklamalar 30 dakikada bir sayılıp bakiyeden düşülür (aynı ziyaretçi 24 saatte bir kez sayılır; bot tıklamaları ve olağan günün 3 katını aşan ani artışlar ücretlendirilmez). Bakiyesi biten mağazanın ürünleri kendiliğinden yayından kalkar.</p>
+<div class="ust bas"><h2>Reklamverenler</h2></div>
+<p class="mut">Reklamveren başvuru sayfası kaldırıldı; yeni başvuru alınmıyor. Sen başvuruyu ve havale ile gelen ödemeyi onaylarsın; tekil tıklamalar 30 dakikada bir sayılıp bakiyeden düşülür (aynı ziyaretçi 24 saatte bir kez sayılır; bot tıklamaları ve olağan günün 3 katını aşan ani artışlar ücretlendirilmez). Bakiyesi biten mağazanın ürünleri kendiliğinden yayından kalkar.</p>
 <p id="rvMsg" class="sp-msg" aria-live="polite"></p>
 <h2>Onay bekleyen ödemeler</h2>
 <div id="rvTalep"><p class="mut">Yükleniyor…</p></div>
@@ -934,7 +934,7 @@ function rvCiz(){
       <td><b>${tl2(bak)}</b><small>Yüklenen ${tl2(r.yuklenen)}</small></td>
       <td>${say(son30(r))}${son30(r,'supheli')?`<small style="color:var(--err)">${say(son30(r,'supheli'))} şüpheli (ücretsiz)</small>`:''}</td>
       <td><input type="number" id="rvU-${esc(r.id)}" value="${+r.tik_ucret||+RVA.tik_ucret||1}" min="0.1" max="100" step="0.05" style="width:80px;min-height:32px;border:1.5px solid var(--line);border-radius:8px;padding:2px 6px;font:inherit;font-size:14px"> <button type="button" class="sp-btn pas" data-rv="ucret:${esc(r.id)}">Kaydet</button></td>
-      <td>${isl}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Henüz reklamveren başvurusu yok. Mağazalara <b>trendbaby.com.tr/reklamveren.html</b> adresini gönderebilirsin.</p>';
+      <td>${isl}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Henüz reklamveren başvurusu yok.</p>';
   const bekleyen=RVL.filter(r=>r.durum==='bekliyor').length;
   sekmeSay('reklam',bekleyen+RVT.length,`${bekleyen} başvuru, ${RVT.length} ödeme onay bekliyor`);
 }
