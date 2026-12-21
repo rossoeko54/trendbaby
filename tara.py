@@ -264,20 +264,152 @@ def sayfa_ilanlari(html, temel):
     return ilanlar
 
 
-def uygun(il, kat):
-    """Kategoriye ait olmayan aksesuarları ve çok ucuz ilanları ayıklar."""
-    b = katalog.katla(il["baslik"])
-    if il["fiyat"] < max(MIN_FIYAT, kat.get("min_fiyat", 0)):
-        return False
-    b = " " + b + " "
+def baslik_uygun(baslik, kat):
+    """Başlık kategorinin anahtar kelimelerinden (gerekli) birini içeriyor ve dışlanan kelime içermiyor mu?
+    Trendyol ve tedarikçiler bazen ürünü yanlış kategoriye koyuyor; kategoriye girmek için başlık belirleyicidir."""
+    b = " " + katalog.katla(baslik or "") + " "
     if any(katalog.katla(k) in b for k in kat.get("dislanan", [])):
         return False
     gerekli = kat.get("gerekli")
     return not gerekli or any(katalog.katla(k) in b for k in gerekli)
 
 
+def uygun(il, kat):
+    """Kategoriye ait olmayan aksesuarları ve çok ucuz ilanları ayıklar."""
+    if il["fiyat"] < max(MIN_FIYAT, kat.get("min_fiyat", 0)):
+        return False
+    return baslik_uygun(il["baslik"], kat)
+
+
+# Trendyol kategori listelerine, o kategoriyle ilgisi olmayan ürünler karışıyor: reklamlı ilanlar (ör. bir markanın
+# biberon, mont, bebek arabası ilanları ana kucağı, diş fırçası, deterjan listelerinin hepsinde çıkıyor) ve
+# yanlış kategoriye konmuş ürünler. Başlığı kategorinin anahtar kelimelerine (gerekli) uymayan ilan ve
+# REKLAM_ESIK veya daha fazla kategoride görünen ilan, başlığına göre ait olduğu tek kategoriye taşınır;
+# hiçbir kategoriye uymuyorsa (giyim, ayakkabı, ev aleti gibi) listeden çıkarılır.
+REKLAM_ESIK = 3
+YONLENDIRME = [  # (kategori, başlıkta aranan ifadeler) - sıra önemlidir, özelden genele
+    ("oto-koltugu-yukseltici", ["oto koltugu yukseltici", "booster"]),
+    ("mama-sandalyesi-yukseltici", ["yukseltici"]),
+    ("mama-sandalyesi", ["mama sandalye"]),
+    ("mama-isitici", ["mama isitici", "biberon isitici", "sut isitici", "mama hazirlayici"]),
+    ("sterilizator", ["sterilizator"]),
+    ("buharli-pisirici", ["buharli pisirici", "mama robotu"]),
+    ("gogus-pompasi", ["gogus pompa", "sut sagma"]),
+    ("gogus-kremi", ["gogus ucu krem", "meme ucu krem", "gogus ucu catlak", "nipple"]),
+    ("gogus-pedi", ["gogus pedi", "emzirme pedi"]),
+    ("emzirme-onlugu", ["emzirme onlu", "emzirme ortu"]),
+    ("emzirme-minderi", ["emzirme yastig", "emzirme minder"]),
+    ("sut-arttirici", ["sut arttir", "anne icecegi"]),
+    ("mama-onlugu", ["mama onlu", "onlug"]),
+    ("oto-koltugu", ["oto koltug", "oto koltuk"]),
+    ("nevresim", ["nevresim"]),
+    ("koruyucu-tekstil", ["kenar koruma", "yatak bariyer"]),
+    ("bebek-yatagi", ["babynest", "bebek yatag"]),
+    ("ana-kucagi", ["ana kucag", "anakucag"]),
+    ("besik", ["besik", "besig", "co sleep", "cosleep", "hamak", "hamag"]),
+    ("salincak", ["salincak", "salincag", "hoppala", "jumperoo"]),
+    ("yurutec", ["yurutec"]),
+    ("park-yatak", ["oyun parki", "park yatak"]),
+    ("portbebe-kanguru", ["kanguru", "portbebe", "sling"]),
+    ("puset", ["bebek arabasi", "seyahat seti", "travel sistem", "puset"]),
+    ("cibinlik", ["cibinlik"]),
+    ("telsiz-kamera", ["bebek telsiz", "bebek kamera", "bebek monitor"]),
+    ("ates-olcer", ["ates olcer", "termometre"]),
+    ("burun-aspiratoru", ["aspirator"]),
+    ("buhar-makinesi", ["buhar makine", "soguk buhar", "hava nemlendirici"]),
+    ("termal-canta", ["termal canta", "termos canta"]),
+    ("biberon-temizleyici", ["biberon ve emzik temizleyici", "biberon temizleyici", "emzik temizleyici",
+                             "biberon kurutu", "biberon firca"]),
+    ("beslenme-aksesuari", ["meyve emzig", "mama kasig", "saklama kab"]),
+    ("biberon", ["biberon"]),
+    ("alistirma-bardagi", ["bardak", "bardag", "suluk"]),
+    ("emzik-askisi", ["emzik aski", "emzik zincir"]),
+    ("emzik", ["emzik"]),
+    ("dis-macunu", ["dis macun"]),
+    ("dis-fircasi", ["dis firca"]),
+    ("camasir-yumusatici", ["yumusatici"]),
+    ("leke-cikarici", ["leke cikar"]),
+    ("bebek-deterjani", ["deterjan", "granul sabun", "toz sabun"]),
+    ("islak-mendil", ["islak mendil", "islak havlu"]),
+    ("temizleme-pamugu", ["temizleme pamu", "kulak cubu", "kulak temizleme"]),
+    ("gunes-kremi", ["gunes krem", "spf", "gkf"]),
+    ("sampuan-banyo", ["sampuan", "banyo kopug", "dus jel", "banyo jel", "sac sprey"]),
+    ("bebek-sabunu", ["sabun"]),
+    ("bebek-krem-yag", ["pisik", "krem", "losyon", "bebek yag"]),
+    ("pudra-kolonya", ["parfum", "kolonya", "pudra"]),
+    ("damla-serum-sprey", ["burun sprey", "deniz suyu", "okyanus suyu"]),
+    ("bebek-taragi", ["tarak", "tarag"]),
+    ("bakim-ortusu", ["alt acma", "alt degistirme"]),
+    ("bebek-cantasi", ["bakim canta", "anne bebek canta"]),
+    ("yemek-seti", ["yemek kiti", "yemek seti", "mama tabag", "mama seti"]),
+    ("bebek-sutu", ["bebek sutu"]),
+    ("devam-sutu", ["devam sutu"]),
+    ("bebek-biskuvisi", ["biskuvi"]),
+    ("bebek-corbasi", ["corba", "tarhana"]),
+    ("kasik-mama", ["kasik mama", "irmik", "muhallebi", "sutlac"]),
+    ("kavanoz-mama", ["kavanoz", "pure"]),
+    ("ek-gida", ["ek gida"]),
+    ("koruyucu-kilit", ["kilit", "priz kapag", "kose koruyucu", "kose koruma"]),
+    ("oyun-mati", ["oyun mati", "oyun hali", "aktivite hali", "jimnastik merkez"]),
+    ("oyuncak-sepeti", ["oyuncak sepet"]),
+    ("oyuncak-dolabi", ["oyuncak dolab"]),
+    ("bebek-odasi-mobilya", ["sifonyer", "gardirop", "bebek odasi takim"]),
+    ("bakim-seti", ["bakim seti"]),
+]
+
+
+def ait_kategori(baslik, kat_ayar, haric=None):
+    """Başlığa göre ilanın ait olduğu kategori: ifadesi eşleşen ve anahtar kelimelerine de uyan ilk kategori."""
+    b = " " + katalog.katla(baslik or "") + " "
+    for kid, ifadeler in YONLENDIRME:
+        if kid != haric and kid in kat_ayar and any(i in b for i in ifadeler) and baslik_uygun(baslik, kat_ayar[kid]):
+            return kid
+    return None
+
+
+def kategorilere_dagit(kat_ilan, kat_red, kat_ayar):
+    """Reklam ilanlarını ve başlığı kategorisine uymayan ilanları ait oldukları kategoriye taşır.
+    kat_ilan: kategoriye kabul edilen ilanlar, kat_red: fiyatı uygun ama başlığı kategoriye uymayan ilanlar."""
+    def anahtar(il):
+        return (il.get("url") or "").split("?")[0]
+    gorulen = {}
+    for kaynak in (kat_ilan, kat_red):
+        for kid, ilanlar in kaynak.items():
+            for il in ilanlar:
+                if anahtar(il):
+                    gorulen.setdefault(anahtar(il), set()).add(kid)
+    reklam = {u for u, k in gorulen.items() if len(k) >= REKLAM_ESIK}
+    tasinacak = []  # (geldiği kategori, ilan)
+    for kid in list(kat_ilan):
+        kalan = []
+        for il in kat_ilan[kid]:
+            if anahtar(il) in reklam:
+                tasinacak.append((kid, il))
+            else:
+                kalan.append(il)
+        kat_ilan[kid] = kalan
+    for kid, ilanlar in kat_red.items():
+        tasinacak += [(kid, il) for il in ilanlar]
+    mevcut = {kid: {anahtar(il) for il in ilanlar} for kid, ilanlar in kat_ilan.items()}
+    tasinan, atilan, islenen = 0, 0, set()
+    for geldigi, il in tasinacak:
+        u = anahtar(il)
+        if u in islenen:
+            continue
+        islenen.add(u)
+        hedef = ait_kategori(il.get("baslik"), kat_ayar, haric=None if u in reklam else geldigi)
+        if hedef and hedef in kat_ilan and u not in mevcut[hedef] and uygun(il, kat_ayar[hedef]):
+            kat_ilan[hedef].append(il)
+            mevcut[hedef].add(u)
+            tasinan += 1
+        else:
+            atilan += 1
+    return tasinan, atilan
+
+
 def kategori_tara(kat, sinir=None):
-    ilanlar, ilk = [], True
+    """Kategori listesini tarar; (kabul edilen ilanlar, fiyatı uygun ama başlığı kategoriye uymayan ilanlar) döner."""
+    ilanlar, red, ilk = [], [], True
     diger_kaynak = []  # Sadece Trendyol taranır
     havuz = ThreadPoolExecutor(max_workers=1) if diger_kaynak else None
     diger_fut = havuz.submit(magazalar.kaynaklari_tara, diger_kaynak) if havuz else None
@@ -307,7 +439,11 @@ def kategori_tara(kat, sinir=None):
                 break
             for il in yeni:
                 il["magaza"] = "Trendyol"
-            ilanlar += [il for il in yeni if uygun(il, kat)]
+            for il in yeni:
+                if uygun(il, kat):
+                    ilanlar.append(il)
+                elif il["fiyat"] >= MIN_FIYAT:
+                    red.append(il)
         if diger_fut:
             try:
                 diger = diger_fut.result()
@@ -320,7 +456,7 @@ def kategori_tara(kat, sinir=None):
     finally:
         if havuz:
             havuz.shutdown(wait=False)
-    return ilanlar
+    return ilanlar, red
 
 
 def gecmis_guncelle(urunler):
@@ -375,7 +511,7 @@ def main():
     if a.dene:
         kat = kategoriler[a.dene - 1]
         print(f"{kat['ad']} deneniyor...")
-        ilanlar = kategori_tara(kat, sinir=1)
+        ilanlar, _ = kategori_tara(kat, sinir=1)
         urunler, ayrilamayan = katalog.birlestir(ilanlar, kat["grup"], kat["kategori"])
         for u in urunler[:15]:
             print(f"  {u['ad']}: {u['en_ucuz']:,.2f} ₺ ({len(u['teklifler'])} ilan)")
@@ -402,10 +538,15 @@ def main():
         print(f"XML besleme hatası: {hata}")
 
     tum, ozet, korunan = [], [], []
+    kat_ilan, kat_red = {}, {}
+    for kat in kategoriler:
+        print(f"\n{kat['ad']}")
+        kat_ilan[kat["kategori"]], kat_red[kat["kategori"]] = kategori_tara(kat)
+    tasinan, atilan = kategorilere_dagit(kat_ilan, kat_red, {k["kategori"]: k for k in kategoriler})
+    print(f"\nYanlış kategorideki ilanlar: {tasinan} ilan ait olduğu kategoriye taşındı, {atilan} ilgisiz ilan çıkarıldı.")
     for kat in kategoriler:
         kid = kat["kategori"]
-        print(f"\n{kat['ad']}")
-        ilanlar = kategori_tara(kat)
+        ilanlar = kat_ilan[kid]
         for il in ilanlar:
             if not il.get("puan"):
                 ep = eski_puan.get((il.get("url") or "").split("?")[0])
@@ -415,7 +556,7 @@ def main():
             ilanlar += xml_kat[kid]
             print(f"  anlaşmalı XML: +{len(xml_kat[kid])} ilan")
         urunler, ayrilamayan = katalog.birlestir(ilanlar, kat["grup"], kid)
-        eski = eski_kat.get(kid) or []
+        eski = [u for u in eski_kat.get(kid) or [] if baslik_uygun(u.get("ad"), kat)]
         if len(eski) >= 10 and (len(urunler) < 5 or len(urunler) < len(eski) * 0.25):
             print(f"  ⚠ {kid}: yeni tarama çok düşük ({len(urunler)} < {len(eski)}), önceki veri korundu.")
             urunler = eski

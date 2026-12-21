@@ -15,7 +15,13 @@
       "cop torbasi",
       "yikanabilir bez kilif"
     ],
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "bez",
+      "kulot",
+      "pants",
+      "diaper"
+    ]
   },
   {
     "kategori": "islak-mendil",
@@ -75,7 +81,33 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-krem-yaglar-x-c103769",
     "en_fazla_sayfa": 8,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "krem",
+      "yag",
+      "losyon",
+      "lotion",
+      "balm",
+      "balsam",
+      "pisik",
+      "nemlendir",
+      "merhem",
+      "vazelin",
+      "oil",
+      "cream",
+      "stick",
+      "bariyer",
+      "pomat",
+      "sudocrem",
+      "temizleme sut",
+      "micellar",
+      "moistur",
+      "hydra",
+      "jel",
+      "losy",
+      "cilt",
+      "atopik"
+    ]
   },
   {
     "kategori": "bebek-sabunu",
@@ -85,7 +117,19 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-sabunu-x-c105561",
     "en_fazla_sayfa": 5,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "sabun",
+      "soap",
+      "kopug",
+      "banyo jel",
+      "kompakt",
+      "temizleme jel",
+      "seife",
+      "seıfe",
+      "bar ",
+      "cleanser"
+    ]
   },
   {
     "kategori": "bebek-deterjani",
@@ -105,6 +149,14 @@
       "leke çıkar",
       "bulasik",
       "bulaşık"
+    ],
+    "gerekli": [
+      "deterjan",
+      "camasir",
+      "granul",
+      "toz sabun",
+      "sabun toz",
+      "matik"
     ]
   },
   {
@@ -122,6 +174,16 @@
       "aski aparat",
       "kanca",
       "organizer"
+    ],
+    "gerekli": [
+      "canta",
+      "bag",
+      "sirt",
+      "organizer",
+      "bakim seti",
+      "dogum seti",
+      "hastane cikis",
+      "bakim"
     ]
   },
   {
@@ -132,7 +194,14 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-taragi-ve-fircasi-x-c103771",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "tara",
+      "firca",
+      "brush",
+      "keci kil",
+      "set"
+    ]
   },
   {
     "kategori": "ates-olcer",
@@ -177,6 +246,11 @@
       "ucu",
       "uclari",
       "hortum"
+    ],
+    "gerekli": [
+      "aspirator",
+      "burun",
+      "nazal"
     ]
   },
   {
@@ -187,7 +261,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-temizleme-pamugu-x-c144855",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "pamu",
+      "cotton",
+      "kulak",
+      "cubu"
+    ]
   },
   {
     "kategori": "buhar-makinesi",
@@ -224,7 +304,14 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-bakim-seti-x-c108959",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "set",
+      "tirnak",
+      "makas",
+      "kit",
+      "paket"
+    ]
   },
   {
     "kategori": "bakim-ortusu",
@@ -234,7 +321,17 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-bakim-ortusu-x-c144836",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "ortu",
+      "alt acma",
+      "altacma",
+      "alt degistirme",
+      "pad",
+      "degistirme",
+      "minder",
+      "kundak"
+    ]
   },
   {
     "kategori": "pudra-kolonya",
@@ -244,7 +341,15 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-pudrasi-ve-kolonyasi-x-c103774",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "pudra",
+      "kolonya",
+      "talk",
+      "parfum",
+      "cologne",
+      "sprey"
+    ]
   },
   {
     "kategori": "dis-fircasi",
@@ -254,7 +359,18 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-dis-fircasi-x-c105560",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "dis firca",
+      "dis firca",
+      "kasiyici",
+      "dil temiz",
+      "parmak",
+      "firca",
+      "damak",
+      "dis bakim",
+      "dis ipi"
+    ]
   },
   {
     "kategori": "dis-macunu",
@@ -264,7 +380,21 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-dis-macunu-x-c144838",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "macun",
+      "dis jel",
+      "dentigel",
+      "toothpaste",
+      "dis temizleme",
+      "dis kopug",
+      "dis seti",
+      "dis ipi",
+      "dis ma",
+      "rocs",
+      "r.o.c.s",
+      "colgate"
+    ]
   },
   {
     "kategori": "gunes-kremi",
@@ -274,7 +404,15 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-gunes-kremi-x-c103772",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "gunes",
+      "spf",
+      "gkf",
+      "sun",
+      "solaire",
+      "anthelios"
+    ]
   },
   {
     "kategori": "camasir-yumusatici",
@@ -317,7 +455,29 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/damla-serum-sprey-x-c144857",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "damla",
+      "serum",
+      "sprey",
+      "spray",
+      "okyanus suyu",
+      "deniz suyu",
+      "fizyolojik",
+      "flakon",
+      "burun",
+      "izotonik",
+      "surup",
+      "solusyon",
+      "mist",
+      "rinse",
+      "yikama",
+      "fly",
+      "surub",
+      "vitamin",
+      "probiyotik",
+      "melisa"
+    ]
   },
   {
     "kategori": "anne-bakim",
@@ -327,7 +487,30 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/anne-bakim-x-c109116",
     "en_fazla_sayfa": 4,
-    "ana": "Bebek Bakım"
+    "ana": "Bebek Bakım",
+    "gerekli": [
+      "gogus",
+      "emzirme",
+      "pomp",
+      "anne",
+      "hamile",
+      "catlak",
+      "lohusa",
+      "sut sag",
+      "sagim",
+      "sutyen",
+      "ped",
+      "lanolin",
+      "kalkan",
+      "dogum",
+      "flans",
+      "valf",
+      "membran",
+      "mebran",
+      "sut isitici",
+      "gogu",
+      "giyilebilir"
+    ]
   },
   {
     "kategori": "bebek-sutu",
@@ -346,7 +529,27 @@
       "olcek",
       "biberon"
     ],
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "numara",
+      "sut",
+      "mama",
+      "formula",
+      "aptamil",
+      "bebelac",
+      "hipp",
+      "sma",
+      "nan",
+      "similac",
+      "humana",
+      "senimil",
+      "neolac",
+      "bebehum",
+      "milupa",
+      "nutricia",
+      "gold",
+      "devam"
+    ]
   },
   {
     "kategori": "devam-sutu",
@@ -365,6 +568,26 @@
       "dozaj",
       "olcek",
       "biberon"
+    ],
+    "gerekli": [
+      "numara",
+      "sut",
+      "mama",
+      "formula",
+      "aptamil",
+      "bebelac",
+      "hipp",
+      "sma",
+      "nan",
+      "similac",
+      "humana",
+      "senimil",
+      "neolac",
+      "bebehum",
+      "milupa",
+      "nutricia",
+      "gold",
+      "devam"
     ]
   },
   {
@@ -375,7 +598,30 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/kavanoz-mamasi-x-c105483",
     "en_fazla_sayfa": 4,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "kavanoz",
+      "pure",
+      "mama",
+      "meyve",
+      "sebze",
+      "pouch",
+      "sikma",
+      "corba",
+      "yemeg",
+      "ek gida",
+      "gida",
+      "gourmet",
+      "kayisi",
+      "muz",
+      "elma",
+      "armut",
+      "hero",
+      "gerber",
+      "kemik sulu",
+      "muhallebi",
+      "sutlac"
+    ]
   },
   {
     "kategori": "kasik-mama",
@@ -385,7 +631,27 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/kasik-mamasi-x-c105482",
     "en_fazla_sayfa": 4,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "kasik",
+      "mama",
+      "tahil",
+      "irmik",
+      "pirinc",
+      "muhallebi",
+      "unu",
+      "sutlu",
+      "sutlac",
+      "yulaf",
+      "bugday",
+      "cerelac",
+      "cereal",
+      "ek gida",
+      "oatmeal",
+      "erik",
+      "kayisi",
+      "karma"
+    ]
   },
   {
     "kategori": "ek-gida",
@@ -395,7 +661,46 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-ek-gidalar-x-c105504",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "organik",
+      "mama",
+      "ek gida",
+      "irmik",
+      "un",
+      "makarna",
+      "tarhana",
+      "pekmez",
+      "pure",
+      "seti",
+      "karisim",
+      "tahil",
+      "krem",
+      "bulgur",
+      "cips",
+      "atistirma",
+      "gofret",
+      "meyve",
+      "sebze",
+      "corba",
+      "yulaf",
+      "bal",
+      "kurusu",
+      "toz",
+      "pirinc",
+      "kraker",
+      "puf",
+      "grisini",
+      "helva",
+      "kek",
+      "bar",
+      "oz",
+      "yag",
+      "damla",
+      "vitamin",
+      "mursen",
+      "murver"
+    ]
   },
   {
     "kategori": "bebek-biskuvisi",
@@ -405,7 +710,28 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-biskuvisi-x-c105501",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "biskuvi",
+      "biscuit",
+      "buskuvi",
+      "biskivi",
+      "biskuv",
+      "kurabiye",
+      "gofret",
+      "kraker",
+      "ekmeg",
+      "ekmek",
+      "grisini",
+      "grissini",
+      "galeta",
+      "atistirma",
+      "puffs",
+      "kek",
+      "teker",
+      "cicibebe",
+      "buskiv"
+    ]
   },
   {
     "kategori": "bebek-corbasi",
@@ -415,7 +741,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-corbasi-x-c105502",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "corba",
+      "tarhana",
+      "kemik suyu",
+      "ek gida"
+    ]
   },
   {
     "kategori": "bebek-icecek",
@@ -425,7 +757,18 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-suyu-meyve-suyu-ve-cayi-x-c105503",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "su",
+      "cay",
+      "icecek",
+      "suyu",
+      "tea",
+      "nektar",
+      "limonata",
+      "sira",
+      "oz"
+    ]
   },
   {
     "kategori": "sut-arttirici",
@@ -435,7 +778,28 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/sut-arttirici-icecekler-x-c103763",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "sut",
+      "cay",
+      "icecek",
+      "icecegi",
+      "emziren",
+      "lohusa",
+      "tea",
+      "tee",
+      "arttirici",
+      "malt",
+      "mom",
+      "anne",
+      "damla",
+      "tablet",
+      "kapsul",
+      "surup",
+      "milk",
+      "takviye",
+      "still"
+    ]
   },
   {
     "kategori": "biberon",
@@ -492,6 +856,16 @@
       "sünger",
       "sunger",
       "aksesuar"
+    ],
+    "gerekli": [
+      "biberon",
+      "bottle",
+      "yenidogan set",
+      "hediye set",
+      "anti-kolik",
+      "antikolik",
+      "akis",
+      "yeni dogan set"
     ]
   },
   {
@@ -544,6 +918,16 @@
       "yetişkin",
       "stres emzigi",
       "stres emziği"
+    ],
+    "gerekli": [
+      "emzik",
+      "emzig",
+      "pacifier",
+      "physioforma",
+      "gece emzi",
+      "ikili",
+      "hediye set",
+      "ortodontik"
     ]
   },
   {
@@ -554,7 +938,15 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/emzik-askisi-ve-zinciri-x-c172421",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "aski",
+      "zincir",
+      "tutacag",
+      "klips",
+      "kisiye",
+      "isimli"
+    ]
   },
   {
     "kategori": "beslenme-aksesuari",
@@ -564,7 +956,39 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/beslenme-aksesuari-x-c103754",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "mama",
+      "beslenme",
+      "kasik",
+      "catal",
+      "tabak",
+      "kase",
+      "saklama",
+      "pipet",
+      "onluk",
+      "bardag",
+      "bardak",
+      "emzig",
+      "emzik",
+      "kap",
+      "silikon",
+      "dondurma",
+      "kalip",
+      "dozaj",
+      "pure",
+      "rende",
+      "file",
+      "gida",
+      "matara",
+      "termos",
+      "kurutma",
+      "atistirma",
+      "asci",
+      "tutucu",
+      "ek gida",
+      "kasig"
+    ]
   },
   {
     "kategori": "mama-isitici",
@@ -636,6 +1060,14 @@
       "mama oturağı",
       "sandalye ustu",
       "sandalye üstü"
+    ],
+    "gerekli": [
+      "sandalye",
+      "highchair",
+      "oturak",
+      "seat",
+      "yemek kiti",
+      "minla"
     ]
   },
   {
@@ -676,7 +1108,18 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/mama-onlugu-x-c103765",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "onlu",
+      "onluk",
+      "bib",
+      "fular",
+      "salya",
+      "onl",
+      "mama",
+      "muslin",
+      "sivi gecirmez"
+    ]
   },
   {
     "kategori": "alistirma-bardagi",
@@ -690,6 +1133,16 @@
     "dislanan": [
       "yedek uc",
       "pipet seti"
+    ],
+    "gerekli": [
+      "bardag",
+      "bardak",
+      "suluk",
+      "matara",
+      "cup",
+      "pipetli",
+      "agizlik",
+      "atistirma"
     ]
   },
   {
@@ -700,7 +1153,18 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/biberon-emzik-temizleyici-x-c142564",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "temizle",
+      "firca",
+      "yikama",
+      "deterjan",
+      "kurutu",
+      "kurutma",
+      "sterilizasyon",
+      "askilig",
+      "raf"
+    ]
   },
   {
     "kategori": "sterilizator",
@@ -747,7 +1211,24 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/yemek-setleri-x-c103766",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "set",
+      "takim",
+      "tabag",
+      "tabak",
+      "kase",
+      "kasik",
+      "catal",
+      "beslenme",
+      "kap",
+      "kavanoz",
+      "emzig",
+      "termos",
+      "atistirma",
+      "onlug",
+      "kapsul"
+    ]
   },
   {
     "kategori": "buharli-pisirici",
@@ -764,6 +1245,16 @@
       "kapak",
       "sepet",
       "hazne"
+    ],
+    "gerekli": [
+      "buhar",
+      "pisirici",
+      "blender",
+      "robot",
+      "pisirme",
+      "tencere",
+      "guvec",
+      "fritoz"
     ]
   },
   {
@@ -774,7 +1265,17 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/termal-canta-x-c146258",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "termal",
+      "termos",
+      "isi",
+      "yalitim",
+      "soguk",
+      "sogutucu",
+      "canta",
+      "bag"
+    ]
   },
   {
     "kategori": "emzirme-onlugu",
@@ -784,7 +1285,17 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/emzirme-onlugu-y-s5605",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "emzirme",
+      "onlug",
+      "ortu",
+      "pancho",
+      "poncho",
+      "balen",
+      "emzi",
+      "muslin"
+    ]
   },
   {
     "kategori": "emzirme-minderi",
@@ -798,6 +1309,13 @@
     "dislanan": [
       "kilifi",
       "yedek kilif"
+    ],
+    "gerekli": [
+      "emzirme",
+      "yastik",
+      "yastig",
+      "minder",
+      "destek"
     ]
   },
   {
@@ -808,7 +1326,15 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/gogus-pedleri-koruyucular-x-c103759",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "ped",
+      "gogus",
+      "kalkan",
+      "koruyucu",
+      "kapatici",
+      "emzirme"
+    ]
   },
   {
     "kategori": "gogus-kremi",
@@ -818,7 +1344,21 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/gogus-ucu-kremi-x-c103780",
     "en_fazla_sayfa": 3,
-    "ana": "Beslenme ve Emzirme"
+    "ana": "Beslenme ve Emzirme",
+    "gerekli": [
+      "krem",
+      "lanolin",
+      "balm",
+      "balsam",
+      "yag",
+      "jel",
+      "losyon",
+      "nipple",
+      "nipp",
+      "wax",
+      "bakim",
+      "catlak"
+    ]
   },
   {
     "kategori": "gogus-pompasi",
@@ -939,7 +1479,28 @@
       "kapağı",
       "kapagi"
     ],
-    "ana": "Çocuk Araç & Gereç"
+    "ana": "Çocuk Araç & Gereç",
+    "gerekli": [
+      "puset",
+      "araba",
+      "travel",
+      "seyahat",
+      "baston",
+      "stroller",
+      "kabin",
+      "sistem",
+      "2si 1",
+      "3u 1",
+      "2 si 1",
+      "3 u 1",
+      "2'si 1",
+      "cift yonlu",
+      "portbebe",
+      "orfeo",
+      "seyaha",
+      "lara",
+      "parilla"
+    ]
   },
   {
     "kategori": "oto-koltugu",
@@ -995,7 +1556,21 @@
       "yükseltici",
       "booster"
     ],
-    "ana": "Çocuk Araç & Gereç"
+    "ana": "Çocuk Araç & Gereç",
+    "gerekli": [
+      "oto koltug",
+      "koltug",
+      "i-size",
+      "isofix",
+      "car seat",
+      "kory",
+      "oto koltuk",
+      "ana kucag",
+      "0-36",
+      "9-36",
+      "0-13",
+      "iso"
+    ]
   },
   {
     "kategori": "oto-koltugu-yukseltici",
@@ -1085,9 +1660,28 @@
       "tulum",
       "yastık",
       "çanta",
-      "canta"
+      "canta",
+      "oyuncag",
+      "ceyiz"
     ],
-    "ana": "Çocuk Araç & Gereç"
+    "ana": "Çocuk Araç & Gereç",
+    "gerekli": [
+      "ana kucag",
+      "anakucag",
+      "ana dizi",
+      "anadizi",
+      "portbebe",
+      "tasima puset",
+      "bouncer",
+      "salincag",
+      "salincak",
+      "sallanan",
+      "sallanir",
+      "sallanabilir",
+      "rocker",
+      "ana kucak",
+      "sallan"
+    ]
   },
   {
     "kategori": "park-yatak",
@@ -1156,6 +1750,18 @@
       "yagmurluk",
       "yağmurluk",
       "kılıf"
+    ],
+    "gerekli": [
+      "kanguru",
+      "sling",
+      "tasiyici",
+      "portbebe",
+      "wrap",
+      "tasima",
+      "ergonomik",
+      "kemer",
+      "easyfit",
+      "portbe"
     ]
   },
   {
@@ -1186,6 +1792,16 @@
       "ilk adım araba",
       "ilk arabam",
       "oyuncak araba"
+    ],
+    "gerekli": [
+      "yurutec",
+      "yuruteci",
+      "walker",
+      "yurume",
+      "hoppala",
+      "jumperoo",
+      "zip zip",
+      "kademeli"
     ]
   },
   {
@@ -1220,6 +1836,13 @@
       "beşik",
       "besigi",
       "beşiği"
+    ],
+    "gerekli": [
+      "salincak",
+      "salincag",
+      "swing",
+      "hoppala",
+      "jumperoo"
     ]
   },
   {
@@ -1273,7 +1896,26 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/koruyucu-tekstil-x-c103745",
     "en_fazla_sayfa": 3,
-    "ana": "Çocuk Araç & Gereç"
+    "ana": "Çocuk Araç & Gereç",
+    "gerekli": [
+      "koruma",
+      "koruyucu",
+      "bariyer",
+      "korkuluk",
+      "kenar",
+      "tampon",
+      "pervaz",
+      "alez",
+      "sinek",
+      "yastig",
+      "yastik",
+      "minder",
+      "dizlik",
+      "reflu",
+      "yatag",
+      "guvenlik",
+      "destek"
+    ]
   },
   {
     "kategori": "koruyucu-kilit",
@@ -1283,7 +1925,24 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/koruyucu-ve-kilit-x-c103746",
     "en_fazla_sayfa": 3,
-    "ana": "Çocuk Araç & Gereç"
+    "ana": "Çocuk Araç & Gereç",
+    "gerekli": [
+      "kilit",
+      "kilid",
+      "koruyucu",
+      "koruma",
+      "emniyet",
+      "guvenlik",
+      "kose",
+      "bariyer",
+      "kapak",
+      "kapag",
+      "tutucu",
+      "stoper",
+      "kapi",
+      "darbe",
+      "kenar"
+    ]
   },
   {
     "kategori": "besik",
@@ -1330,6 +1989,21 @@
       "bariyer",
       "sünger",
       "sunger"
+    ],
+    "gerekli": [
+      "besik",
+      "besig",
+      "bassinet",
+      "co sleep",
+      "cosleep",
+      "anne yani",
+      "anneyani",
+      "hamak",
+      "hamag",
+      "karyola",
+      "sleeper",
+      "portatif",
+      "baby hug"
     ]
   },
   {
@@ -1353,6 +2027,13 @@
       "yastik",
       "yastık",
       "çarşaf"
+    ],
+    "gerekli": [
+      "yatak",
+      "yatag",
+      "babynest",
+      "baby nest",
+      "alez"
     ]
   },
   {
@@ -1363,7 +2044,13 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-nevresim-takimi-x-c105583",
     "en_fazla_sayfa": 4,
-    "ana": "Bebek Odası"
+    "ana": "Bebek Odası",
+    "gerekli": [
+      "nevresim",
+      "takimi",
+      "yatak seti",
+      "uyku seti"
+    ]
   },
   {
     "kategori": "oyuncak-sepeti",
@@ -1373,7 +2060,22 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/oyuncak-sepeti-y-s4731",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Odası"
+    "ana": "Bebek Odası",
+    "gerekli": [
+      "sepet",
+      "duzenleyici",
+      "duzenley",
+      "saklama",
+      "kutu",
+      "organizer",
+      "torba",
+      "canta",
+      "kapakli",
+      "kutusu",
+      "oyuncak",
+      "jut",
+      "rattan"
+    ]
   },
   {
     "kategori": "cibinlik",
@@ -1388,6 +2090,12 @@
       "aparat",
       "aski",
       "cubugu"
+    ],
+    "gerekli": [
+      "cibinlik",
+      "tul",
+      "tente",
+      "sinek"
     ]
   },
   {
@@ -1399,7 +2107,19 @@
     "trendyol": "https://www.trendyol.com/oyuncak-dolabi-x-c151225",
     "en_fazla_sayfa": 3,
     "ana": "Bebek Odası",
-    "min_fiyat": 500
+    "min_fiyat": 500,
+    "gerekli": [
+      "dolap",
+      "dolab",
+      "kitaplik",
+      "raf",
+      "duzenleyici",
+      "sepetli",
+      "cekmece",
+      "komidin",
+      "saklama",
+      "kutu"
+    ]
   },
   {
     "kategori": "bebek-odasi-mobilya",
@@ -1425,6 +2145,30 @@
       "aparat",
       "örtü",
       "ortu"
+    ],
+    "gerekli": [
+      "takim",
+      "besik",
+      "besig",
+      "dolap",
+      "dolab",
+      "gardirop",
+      "sifonyer",
+      "karyola",
+      "komodin",
+      "komidin",
+      "mobilya",
+      "sandalye",
+      "masa",
+      "raf",
+      "kitaplik",
+      "sehpa",
+      "dresuar",
+      "kabin",
+      "bebek odasi",
+      "yatak",
+      "avize",
+      "yatag"
     ]
   },
   {
@@ -1435,7 +2179,19 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/oyun-mati-y-s6326",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Odası"
+    "ana": "Bebek Odası",
+    "gerekli": [
+      "mat",
+      "hali",
+      "minder",
+      "puzzle",
+      "yer ",
+      "ortu",
+      "oyun",
+      "kaymaz",
+      "aktivite",
+      "jimnastik"
+    ]
   },
   {
     "kategori": "oda-aksesuari",
@@ -1445,6 +2201,43 @@
     "grup": "genel",
     "trendyol": "https://www.trendyol.com/bebek-odasi-aksesuarlari-x-c103751",
     "en_fazla_sayfa": 3,
-    "ana": "Bebek Odası"
+    "ana": "Bebek Odası",
+    "gerekli": [
+      "oda",
+      "dekor",
+      "duvar",
+      "lamba",
+      "gece",
+      "abajur",
+      "isimli",
+      "kisiye",
+      "tablo",
+      "cerceve",
+      "sticker",
+      "etiket",
+      "raf",
+      "aski",
+      "bayrak",
+      "bulut",
+      "yildiz",
+      "ahsap",
+      "ayna",
+      "hali",
+      "perde",
+      "kirlent",
+      "yastik",
+      "ani",
+      "kapi",
+      "mobil",
+      "dekoratif",
+      "led",
+      "isik",
+      "set",
+      "puf",
+      "donence",
+      "kelebek",
+      "kuzucuk",
+      "organizer"
+    ]
   }
 ]
