@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-20",
+ "gunluk": "2026-12-21",
  "urunler": {
   "bez-molfix-kulot-7-72adet-1": {
    "fiyat": 945.09,
@@ -13,6 +13,14 @@
    "fiyat": 404.0,
    "t": "2026-12-18T14:35:57+03:00"
   },
+  "genel-baby-me-baby-me-deniz-esintisi-bebek-kolonyasi-150-ml": {
+   "fiyat": 85.59,
+   "t": "2026-12-21T15:34:04+03:00"
+  },
+  "genel-baby-me-leke-cikarici-500-ml": {
+   "fiyat": 183.0,
+   "t": "2026-12-21T15:34:04+03:00"
+  },
   "genel-babydream-gogus-ucu-kremi-30-ml": {
    "fiyat": 199.0,
    "t": "2026-12-18T14:35:57+03:00"
@@ -24,6 +32,10 @@
   "genel-ferdys-emzirme-onlugu-cok-amacli-emzirme-ortusu-puset-ortusu-100-pamuk": {
    "fiyat": 199.99,
    "t": "2026-12-19T14:17:11+03:00"
+  },
+  "genel-guimo-150-cm-gri-bebek-guvenlik-yatak-bariyeri-150cm": {
+   "fiyat": 1129.0,
+   "t": "2026-12-21T15:34:04+03:00"
   },
   "genel-holmer-aero-3d-profix-multi-pro-i-size-360-donebilir-0-36kg-oto-koltugu-is": {
    "fiyat": 8000.0,
@@ -44,6 +56,10 @@
   "genel-kitchen-beauty-bebek-parmak-sekilli-dis-fircasi-silikon-hijyenik-kutulu-yumus": {
    "fiyat": 48.99,
    "t": "2026-12-18T14:35:57+03:00"
+  },
+  "genel-kiwi-koala-mama-sandalyesi-portatif-katlanir-yukseklik-ayarli-tekerlekli-ici": {
+   "fiyat": 4502.81,
+   "t": "2026-12-21T15:34:04+03:00"
   },
   "genel-la-roche-posay-anthelios-spf-50-dermo-pediatrics-50-ml-x-2": {
    "fiyat": 2079.0,
@@ -81,6 +97,10 @@
    "fiyat": 830.0,
    "t": "2026-12-18T14:35:57+03:00"
   },
+  "genel-runbaby-12-adet-run-baby-muslin-kumas-citcitli-bebek-salya-onluk-fular": {
+   "fiyat": 499.99,
+   "t": "2026-12-21T15:34:04+03:00"
+  },
   "genel-siveno-dogal-bebek-ve-cocuk-dis-macunu-florursuz-karisik-meyve-aromali-50-ml": {
    "fiyat": 348.9,
    "t": "2026-12-18T14:35:57+03:00"
@@ -88,6 +108,10 @@
   "genel-sleepy-sensitive-islak-havlu-12x90-li-12-1080-yaprak": {
    "fiyat": 451.9,
    "t": "2026-12-20T14:19:52+03:00"
+  },
+  "genel-wappa-1-adet-pvc-pimapen-pencere-cam-balkon-kapisi-guvenli-emniyet-kilidi": {
+   "fiyat": 24.99,
+   "t": "2026-12-21T15:34:04+03:00"
   },
   "mama-aptamil-sivi-1-200ml-12": {
    "fiyat": 999.9,
