@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="8szh4wf342QySn1D3C5hwLX_6PrAJfKcH2bnAftrINI">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* iPhone/iPad: arama kutusuna dokununca sayfa yakınlaşmasın (parmakla büyütme iOS'ta açık kalır) */if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1'</script>
 <title>TrendBaby – Anne ve bebek ürünlerinde en uygun fiyat</title>
 <meta name="description" content="Bebek bezi, bebek sütü, bebek arabası, oto koltuğu, ıslak mendil ve göğüs pompası fiyatlarını karşılaştır. Ürünler markalarıyla birlikte en ucuzdan pahalıya sıralanır, fiyatlar her gece güncellenir.">
 <link rel="canonical" href="https://trendbaby.com.tr/">
@@ -187,7 +188,7 @@ a.primary{display:flex;align-items:center;justify-content:center;gap:8px;text-de
 .fvr img{width:64px;height:64px;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid #eef2f7;padding:4px;border-radius:10px}.fvr h3{font-size:16px;margin:0 0 4px}.fvr h3 a{color:inherit;text-decoration:none}
 .fvr .fp{font-size:14px;color:var(--mut)}.fvr .fp b{color:var(--ink);font-size:17px}.fvr .dus{color:#0b8a3e;font-weight:800}
 .hedef{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--mut);font-weight:700}
-.hedef input{width:92px;min-height:32px;padding:3px 8px;border-radius:8px;border:1.5px solid var(--line);font-size:14px}
+.hedef input{width:92px;min-height:32px;padding:3px 8px;border-radius:8px;border:1.5px solid var(--line);font-size:16px}
 .hedefok{display:inline-block;margin-left:6px;background:#e3f5ea;color:#11643a;font:800 12px Nunito,sans-serif;border-radius:999px;padding:2px 8px}
 .fvr .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--mut)}
 .izkut{max-width:760px;background:#fff8db;border-radius:14px;padding:4px 14px;margin-top:14px}
@@ -576,10 +577,31 @@ function firsatlar(sinir=6,vitrin=false){
     /* Eski fiyat = geçmişteki en düşük fiyat (gidip gelen fiyatlar sahte indirim sayılmasın) */
     const prev=Math.min(...(l[l.length-1][1]===Math.round(p.min)?l.slice(0,-1):l).map(x=>x[1]));
     const oran=Math.round(((prev-p.min)/prev)*100);
-    if(prev>p.min+4&&oran>=5&&oran<=65)out.push({p,prev,oran});
+    const son=l[l.length-1],once=l[l.length-2];
+    const bugun=son[0]===GEC.gunler.length-1&&son[1]<once[1];
+    if(prev>p.min+4&&oran>=5&&oran<=65)out.push({p,prev,oran,bugun});
   }
   out.sort((a,b)=>b.oran-a.oran);
+  if(vitrin&&sinir)return gunlukFirsat(out,sinir);
   return sinir?out.slice(0,sinir):out;
+}
+/* Ana sayfadaki "Bugün En Çok Kazandıranlar" her gün farklı ürünler gösterir (Türkiye saatiyle 00:00'da değişir):
+   önce bugün fiyatı düşenler, kalan yerler en iyi indirimler arasından güne göre karıştırılarak seçilir.
+   Aynı kategoriden en fazla 2 ürün. */
+function gunlukFirsat(out,sinir){
+  const gunNo=Math.floor((Date.now()+10800000)/86400000);
+  const karis=id=>{let h=(2166136261^gunNo)>>>0;for(let i=0;i<id.length;i++)h=Math.imul(h^id.charCodeAt(i),16777619);return h>>>0};
+  const sec=[],gor=new Set(),kat=new Map();
+  const ekle=(x,ust)=>{
+    const k=(x.p.c&&x.p.c.id)||'';
+    if(sec.length>=ust||gor.has(x.p.id)||gor.has(x.p.name)||(kat.get(k)||0)>=2)return;
+    gor.add(x.p.id);gor.add(x.p.name);kat.set(k,(kat.get(k)||0)+1);sec.push(x);
+  };
+  for(const x of out)if(x.bugun)ekle(x,Math.ceil(sinir/2));
+  const havuz=out.slice(0,Math.max(60,sinir*4)).sort((a,b)=>karis(a.p.id)-karis(b.p.id));
+  for(const x of havuz)ekle(x,sinir);
+  for(const x of out)ekle(x,sinir);
+  return sec.sort((a,b)=>b.oran-a.oran);
 }
 /* Aksesuarları ayıklar (kategoriler.json'daki kurallarla, gece taramasıyla aynı mantık) */
 function uygunMu(baslik,fiyat,kid){
