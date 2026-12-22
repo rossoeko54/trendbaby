@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-21",
+ "gunluk": "2026-12-22",
  "urunler": {
   "bez-molfix-kulot-7-72adet-1": {
    "fiyat": 945.09,
@@ -12,6 +12,10 @@
   "bez-sleepy-natural-2-100adet-1": {
    "fiyat": 404.0,
    "t": "2026-12-18T14:35:57+03:00"
+  },
+  "genel-almalions-20-cm-kisiye-plastik-isimli-dekoratif-harf-bebek-ve-cocuk-od": {
+   "fiyat": 199.99,
+   "t": "2026-12-22T15:14:58+03:00"
   },
   "genel-baby-me-baby-me-deniz-esintisi-bebek-kolonyasi-150-ml": {
    "fiyat": 85.59,
@@ -32,6 +36,18 @@
   "genel-beyorganik-organik-irmik-200gr-pestisit-ve-aflatoksin-analizli": {
    "fiyat": 170.91,
    "t": "2026-12-20T14:19:52+03:00"
+  },
+  "genel-bonjardinhome-safari-dijital-baskili-3d-pamuklu-bebek-nevresim-takimi": {
+   "fiyat": 526.56,
+   "t": "2026-12-22T15:14:58+03:00"
+  },
+  "genel-cold-mix-5-ml-inhaler-damla": {
+   "fiyat": 185.0,
+   "t": "2026-12-22T15:14:58+03:00"
+  },
+  "genel-elele-misto-2-4in1-bebek-mama-sandalyesi-ve-mama-oturagi-ic-pedli-yesil": {
+   "fiyat": 2539.0,
+   "t": "2026-12-22T15:14:58+03:00"
   },
   "genel-ferdys-emzirme-onlugu-cok-amacli-emzirme-ortusu-puset-ortusu-100-pamuk": {
    "fiyat": 199.99,
@@ -97,6 +113,10 @@
    "fiyat": 899.0,
    "t": "2026-12-20T14:19:52+03:00"
   },
+  "genel-organuca-organik-ek-gida-seb-cee-100-gr": {
+   "fiyat": 75.0,
+   "t": "2026-12-22T15:14:58+03:00"
+  },
   "genel-philips-avent-hizli-biberon-isitici-scf355-07": {
    "fiyat": 5669.03,
    "t": "2026-12-22T08:07:18+03:00"
@@ -104,6 +124,10 @@
   "genel-pinkie-home-isimli-dijital-kaymaz-makine-yikanabilir-leke-tutmaz-seksekl": {
    "fiyat": 185.07,
    "t": "2026-12-20T14:19:52+03:00"
+  },
+  "genel-prego-profix-pro-signal-360-derece-donebilen-0-36-kg-isofixli-oto-koltugu": {
+   "fiyat": 7699.0,
+   "t": "2026-12-22T15:14:58+03:00"
   },
   "genel-ravla-mor-meyveli-karisim-330g": {
    "fiyat": 830.0,
