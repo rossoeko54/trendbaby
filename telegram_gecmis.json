@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-22",
+ "gunluk": "2026-12-23",
  "urunler": {
   "bez-molfix-1-40adet-1": {
    "fiyat": 425.9,
@@ -40,6 +40,10 @@
   "genel-beyorganik-organik-irmik-200gr-pestisit-ve-aflatoksin-analizli": {
    "fiyat": 170.91,
    "t": "2026-12-20T14:19:52+03:00"
+  },
+  "genel-biobaby-ultra-hassas-sac-ve-vucut-bebek-sampuani-500-ml-3-al-2-ode-organi": {
+   "fiyat": 519.1,
+   "t": "2026-12-23T15:01:48+03:00"
   },
   "genel-bonjardinhome-safari-dijital-baskili-3d-pamuklu-bebek-nevresim-takimi": {
    "fiyat": 526.56,
@@ -125,9 +129,17 @@
    "fiyat": 75.0,
    "t": "2026-12-22T21:42:27+03:00"
   },
+  "genel-organuca-organik-ek-gida-mango-go-100-gr": {
+   "fiyat": 75.0,
+   "t": "2026-12-23T15:01:48+03:00"
+  },
   "genel-organuca-organik-ek-gida-seb-cee-100-gr": {
    "fiyat": 75.0,
    "t": "2026-12-22T15:14:58+03:00"
+  },
+  "genel-philips-avent-buharli-sterilizator-3-u-1-arada-scf291-00": {
+   "fiyat": 4849.0,
+   "t": "2026-12-23T15:01:48+03:00"
   },
   "genel-philips-avent-hizli-biberon-isitici-scf355-07": {
    "fiyat": 5669.03,
@@ -149,6 +161,14 @@
    "fiyat": 499.99,
    "t": "2026-12-21T15:34:04+03:00"
   },
+  "genel-saban-mavi-cocuk-bebek-salincagi-salincak-emniyet-kemerli": {
+   "fiyat": 1199.0,
+   "t": "2026-12-23T15:01:48+03:00"
+  },
+  "genel-sanimom-anne-cayi": {
+   "fiyat": 394.51,
+   "t": "2026-12-23T15:01:48+03:00"
+  },
   "genel-siveno-dogal-bebek-ve-cocuk-dis-macunu-florursuz-karisik-meyve-aromali-50-ml": {
    "fiyat": 348.9,
    "t": "2026-12-18T14:35:57+03:00"
@@ -160,6 +180,10 @@
   "genel-wappa-1-adet-pvc-pimapen-pencere-cam-balkon-kapisi-guvenli-emniyet-kilidi": {
    "fiyat": 24.99,
    "t": "2026-12-21T15:34:04+03:00"
+  },
+  "genel-yoyko-markgross-bear-360-donebilir-yatabilir-i-size-0-36-kg-otokoltugu": {
+   "fiyat": 9279.9,
+   "t": "2026-12-23T15:01:48+03:00"
   },
   "mama-aptamil-sivi-1-200ml-12": {
    "fiyat": 999.9,
