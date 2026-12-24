@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-23",
+ "gunluk": "2026-12-24",
  "urunler": {
   "bez-molfix-1-40adet-1": {
    "fiyat": 425.9,
@@ -17,9 +17,17 @@
    "fiyat": 404.0,
    "t": "2026-12-18T14:35:57+03:00"
   },
+  "genel-4-baby-active-gold-bebek-arabasi-kahve-travel-puset-termal-canta": {
+   "fiyat": 5968.8,
+   "t": "2026-12-24T15:20:21+03:00"
+  },
   "genel-almalions-20-cm-kisiye-plastik-isimli-dekoratif-harf-bebek-ve-cocuk-od": {
    "fiyat": 199.99,
    "t": "2026-12-22T15:14:58+03:00"
+  },
+  "genel-baby-home-850-salincak-bebek-salincagi-cocuk-salincagi-bebek-salincaklari": {
+   "fiyat": 4849.0,
+   "t": "2026-12-24T15:20:21+03:00"
   },
   "genel-baby-me-baby-me-deniz-esintisi-bebek-kolonyasi-150-ml": {
    "fiyat": 85.59,
@@ -40,6 +48,10 @@
   "genel-babydream-gogus-ucu-kremi-30-ml": {
    "fiyat": 199.0,
    "t": "2026-12-18T14:35:57+03:00"
+  },
+  "genel-babyjem-kolay-kavrama-ilk-pure-mama-ek-gida-kasigim-mint-2-adet": {
+   "fiyat": 304.05,
+   "t": "2026-12-24T15:20:21+03:00"
   },
   "genel-beyorganik-organik-irmik-200gr-pestisit-ve-aflatoksin-analizli": {
    "fiyat": 170.91,
@@ -129,13 +141,25 @@
    "fiyat": 962.9,
    "t": "2026-12-19T19:54:18+03:00"
   },
+  "genel-mimma-baby-olympus-gold-antrasit-cift-yonlu-bebek-arabasi-tasima": {
+   "fiyat": 4199.0,
+   "t": "2026-12-24T15:20:21+03:00"
+  },
   "genel-mordesign-cift-tarafli-emzirme-yastigi-bebek-destek-minderi-hamile-yastigi": {
    "fiyat": 314.96,
    "t": "2026-12-19T14:17:11+03:00"
   },
+  "genel-mustela-organik-avokado-iceren-yenidogan-bebek-goz-yakmayan-sampuani-sac-vucu": {
+   "fiyat": 499.9,
+   "t": "2026-12-24T15:20:21+03:00"
+  },
   "genel-og-natural-organik-sertifikali-bebek-ek-gida-hazirlama-6-ay": {
    "fiyat": 899.0,
    "t": "2026-12-20T14:19:52+03:00"
+  },
+  "genel-orfarma-or-lak-rezene-ve-rooibos-ekstresi-50-ml-damla-emziren-anneler-icin": {
+   "fiyat": 387.0,
+   "t": "2026-12-24T15:20:21+03:00"
   },
   "genel-organuca-organik-ek-gida-carrot-joy-100-gr": {
    "fiyat": 75.0,
