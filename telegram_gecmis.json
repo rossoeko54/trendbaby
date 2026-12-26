@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-25",
+ "gunluk": "2026-12-26",
  "urunler": {
   "bez-molfix-1-40adet-1": {
    "fiyat": 425.9,
@@ -85,9 +85,17 @@
    "fiyat": 185.0,
    "t": "2026-12-22T15:14:58+03:00"
   },
+  "genel-direct-nexus-dual-kulaktan-alindan-ates-olcer": {
+   "fiyat": 1019.0,
+   "t": "2026-12-26T14:57:53+03:00"
+  },
   "genel-dyscase-40-lt-termal-kamp-ve-piknik-yemek-tasima-cantasi-sogutucu-buzluk-canta": {
    "fiyat": 422.14,
    "t": "2026-12-25T15:30:54+03:00"
+  },
+  "genel-elele-dormire-2-elektrikli-otomatik-sallanan-kademeli-ana-kucagi-gri": {
+   "fiyat": 4879.0,
+   "t": "2026-12-26T14:57:53+03:00"
   },
   "genel-elele-misto-2-4in1-bebek-mama-sandalyesi-ve-mama-oturagi-ic-pedli-yesil": {
    "fiyat": 2539.0,
@@ -173,6 +181,10 @@
    "fiyat": 22.0,
    "t": "2026-12-22T08:07:18+03:00"
   },
+  "genel-mammacomicadough-purkids-yuksek-korumali-bebek-cocuk-gunes-koruyucu-stick-org": {
+   "fiyat": 519.35,
+   "t": "2026-12-26T14:57:53+03:00"
+  },
   "genel-meleni-baby-13-lu-yenidogan-hastane-cikis-anne-bebek-bakim-alt-acma-ca": {
    "fiyat": 962.9,
    "t": "2026-12-19T19:54:18+03:00"
@@ -201,6 +213,10 @@
    "fiyat": 899.0,
    "t": "2026-12-20T14:19:52+03:00"
   },
+  "genel-olur-o-zaman-mickey-mouse-figurlu-cocuk-odasi-dekoratif-ayna": {
+   "fiyat": 195.41,
+   "t": "2026-12-26T14:57:53+03:00"
+  },
   "genel-orfarma-or-lak-rezene-ve-rooibos-ekstresi-50-ml-damla-emziren-anneler-icin": {
    "fiyat": 387.0,
    "t": "2026-12-24T15:20:21+03:00"
@@ -216,6 +232,10 @@
   "genel-organuca-organik-ek-gida-seb-cee-100-gr": {
    "fiyat": 75.0,
    "t": "2026-12-22T15:14:58+03:00"
+  },
+  "genel-philips-avent-alistirma-bardagi-mor-6-ay-scf551-03": {
+   "fiyat": 514.1,
+   "t": "2026-12-26T14:57:53+03:00"
   },
   "genel-philips-avent-buharli-sterilizator-3-u-1-arada-scf291-00": {
    "fiyat": 4849.0,
@@ -260,6 +280,10 @@
   "genel-wappa-1-adet-pvc-pimapen-pencere-cam-balkon-kapisi-guvenli-emniyet-kilidi": {
    "fiyat": 24.99,
    "t": "2026-12-21T15:34:04+03:00"
+  },
+  "genel-wee-baby-gogus-pedi-super-emici-tanecikli-yapiskanli-ped-40-li": {
+   "fiyat": 182.07,
+   "t": "2026-12-26T14:57:53+03:00"
   },
   "genel-yoyko-markgross-bear-360-donebilir-yatabilir-i-size-0-36-kg-otokoltugu": {
    "fiyat": 9279.9,
