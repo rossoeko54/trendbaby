@@ -1,9 +1,13 @@
 {
- "gunluk": "2026-12-26",
+ "gunluk": "2026-12-27",
  "urunler": {
   "bez-molfix-1-40adet-1": {
    "fiyat": 425.9,
    "t": "2026-12-22T21:42:27+03:00"
+  },
+  "bez-molfix-5-156adet-1": {
+   "fiyat": 892.13,
+   "t": "2026-12-27T15:16:07+03:00"
   },
   "bez-molfix-kulot-7-72adet-1": {
    "fiyat": 945.09,
@@ -205,6 +209,10 @@
    "fiyat": 499.0,
    "t": "2026-12-25T15:30:54+03:00"
   },
+  "genel-mommy-s-bliss-mommys-bliss-lanolin-gogus-ucu-bakim-kremi-50-ml-2-x-50-ml": {
+   "fiyat": 999.0,
+   "t": "2026-12-27T15:16:07+03:00"
+  },
   "genel-mordesign-bebek-emzirme-ortusu-onlugu-animal-serisi": {
    "fiyat": 199.0,
    "t": "2026-12-25T21:28:41+03:00"
@@ -213,9 +221,25 @@
    "fiyat": 314.96,
    "t": "2026-12-19T14:17:11+03:00"
   },
+  "genel-mordesign-kece-anne-bebek-bakim-cantasi-yenidogan-alt-acma-degistirme-icin-or": {
+   "fiyat": 193.62,
+   "t": "2026-12-27T15:16:07+03:00"
+  },
+  "genel-mustela-bebek-gunluk-cozum-yenidogan-sampuani-500-ml-pisik-kremi-50-ml": {
+   "fiyat": 1824.0,
+   "t": "2026-12-27T15:16:07+03:00"
+  },
   "genel-mustela-organik-avokado-iceren-yenidogan-bebek-goz-yakmayan-sampuani-sac-vucu": {
    "fiyat": 499.9,
    "t": "2026-12-24T15:20:21+03:00"
+  },
+  "genel-mycey-pipetli-bardak-unisex-200-ml": {
+   "fiyat": 199.99,
+   "t": "2026-12-27T15:16:07+03:00"
+  },
+  "genel-og-natural-2-li-organik-bebek-biskuvisi-2x300-gr-6-ay": {
+   "fiyat": 726.0,
+   "t": "2026-12-27T15:16:07+03:00"
   },
   "genel-og-natural-organik-sertifikali-bebek-ek-gida-hazirlama-6-ay": {
    "fiyat": 899.0,
