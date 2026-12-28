@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-27",
+ "gunluk": "2026-12-28",
  "urunler": {
   "bez-baby-turco-5-14adet-1": {
    "fiyat": 199.9,
@@ -72,6 +72,10 @@
   "genel-bambala-10-dakika-organik-bezelye-yemegi-25g-dondurularak-kurutulmus": {
    "fiyat": 144.95,
    "t": "2026-12-24T21:26:07+03:00"
+  },
+  "genel-bambala-potibebe-160g-buyuk-biskuvisi-buyuk-boy": {
+   "fiyat": 162.0,
+   "t": "2026-12-28T16:29:08+03:00"
   },
   "genel-bebevo-vm903-bebek-monitoru": {
    "fiyat": 4099.0,
@@ -201,6 +205,10 @@
    "fiyat": 519.35,
    "t": "2026-12-26T14:57:53+03:00"
   },
+  "genel-mamsel-kimyonlu-rezene-cayi-200-gr": {
+   "fiyat": 1299.0,
+   "t": "2026-12-28T16:29:08+03:00"
+  },
   "genel-meleni-baby-13-lu-yenidogan-hastane-cikis-anne-bebek-bakim-alt-acma-ca": {
    "fiyat": 962.9,
    "t": "2026-12-19T19:54:18+03:00"
@@ -208,6 +216,10 @@
   "genel-mimma-baby-olympus-gold-antrasit-cift-yonlu-bebek-arabasi-tasima": {
    "fiyat": 4199.0,
    "t": "2026-12-24T15:20:21+03:00"
+  },
+  "genel-molmini-oysha-anne-bebek-bakim-cantasi-cok-bolmeli-termal-sirt-cantasi": {
+   "fiyat": 799.0,
+   "t": "2026-12-28T16:29:08+03:00"
   },
   "genel-molmini-soft-penye-sling-bebek-tasima-sali-kanguru": {
    "fiyat": 499.0,
@@ -297,6 +309,10 @@
    "fiyat": 830.0,
    "t": "2026-12-18T14:35:57+03:00"
   },
+  "genel-relaxus-portatif-tekerlekli-bebek-alt-acma-degistirme-bakim-masasi-sepetli-or": {
+   "fiyat": 3697.52,
+   "t": "2026-12-28T16:29:08+03:00"
+  },
   "genel-runbaby-12-adet-run-baby-muslin-kumas-citcitli-bebek-salya-onluk-fular": {
    "fiyat": 499.99,
    "t": "2026-12-21T15:34:04+03:00"
@@ -317,9 +333,17 @@
    "fiyat": 451.9,
    "t": "2026-12-20T14:19:52+03:00"
   },
+  "genel-sudocrem-bebek-bakim-kremi-125g": {
+   "fiyat": 400.0,
+   "t": "2026-12-28T16:29:08+03:00"
+  },
   "genel-trukid-goz-yakmayan-organik-sampuan-236-5-ml-silly-shampoo": {
    "fiyat": 680.76,
    "t": "2026-12-27T21:09:10+03:00"
+  },
+  "genel-uni-baby-yenidogan-camasir": {
+   "fiyat": 514.68,
+   "t": "2026-12-28T16:29:08+03:00"
   },
   "genel-wappa-1-adet-pvc-pimapen-pencere-cam-balkon-kapisi-guvenli-emniyet-kilidi": {
    "fiyat": 24.99,
