@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-30",
+ "gunluk": "2026-12-31",
  "urunler": {
   "bez-baby-turco-5-14adet-1": {
    "fiyat": 199.9,
@@ -73,6 +73,10 @@
    "fiyat": 249.0,
    "t": "2026-12-24T21:26:07+03:00"
   },
+  "genel-babyton-silikon-dis-fircasi-6-24-ay": {
+   "fiyat": 429.9,
+   "t": "2026-12-31T15:54:30+03:00"
+  },
   "genel-bambala-10-dakika-organik-bezelye-yemegi-25g-dondurularak-kurutulmus": {
    "fiyat": 144.95,
    "t": "2026-12-24T21:26:07+03:00"
@@ -112,6 +116,10 @@
   "genel-cold-mix-5-ml-inhaler-damla": {
    "fiyat": 185.0,
    "t": "2026-12-22T15:14:58+03:00"
+  },
+  "genel-dalin-dus-bahcesi-camasir-yumusaticisi-dus-bahcesi-1500-ml": {
+   "fiyat": 427.5,
+   "t": "2026-12-31T15:54:30+03:00"
   },
   "genel-direct-nexus-dual-kulaktan-alindan-ates-olcer": {
    "fiyat": 1019.0,
@@ -157,9 +165,17 @@
    "fiyat": 886.0,
    "t": "2026-12-30T21:57:10+03:00"
   },
+  "genel-hoffie-mastic-anne-yani-sallanir-cibinlikli-oyun-parki-bebek-besik-70x110-cm": {
+   "fiyat": 5399.0,
+   "t": "2026-12-31T15:54:30+03:00"
+  },
   "genel-holmer-aero-3d-profix-multi-pro-i-size-360-donebilir-0-36kg-oto-koltugu-is": {
    "fiyat": 8000.0,
    "t": "2026-12-18T20:44:22+03:00"
+  },
+  "genel-inglesina-electa-bebek-arabasi-darwin-infant-4-lu-sistem": {
+   "fiyat": 99990.0,
+   "t": "2026-12-31T15:54:30+03:00"
   },
   "genel-inglesina-trilogy-tek-el-tek-hamle-ile-katlanip-acilan-cift-yon-bebek-arabasi": {
    "fiyat": 42562.5,
@@ -284,6 +300,10 @@
   "genel-mordesign-kece-anne-bebek-bakim-cantasi-yenidogan-alt-acma-degistirme-icin-or": {
    "fiyat": 193.62,
    "t": "2026-12-27T15:16:07+03:00"
+  },
+  "genel-multiplus-multisinus-burun-ve-sinus-temizleme-kiti-x-20-sase": {
+   "fiyat": 299.9,
+   "t": "2026-12-31T15:54:30+03:00"
   },
   "genel-mustela-bebek-gunluk-cozum-yenidogan-sampuani-500-ml-pisik-kremi-50-ml": {
    "fiyat": 1824.0,
@@ -436,6 +456,10 @@
   "mama-bebelac-1-800g-1": {
    "fiyat": 790.0,
    "t": "2026-12-29T09:06:57+03:00"
+  },
+  "mama-bebelac-4-800g-1": {
+   "fiyat": 695.49,
+   "t": "2026-12-31T15:54:30+03:00"
   },
   "mama-bebelac-gold-2-800g-3": {
    "fiyat": 2239.9,
