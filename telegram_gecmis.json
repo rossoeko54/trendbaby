@@ -1,5 +1,5 @@
 {
- "gunluk": "2026-12-31",
+ "gunluk": "2027-01-01",
  "urunler": {
   "bez-baby-turco-5-14adet-1": {
    "fiyat": 199.9,
@@ -160,6 +160,10 @@
   "genel-guqqo-paslanmaz-celik-mama-tabagi-3-derin-bolmeli-bebek-tabak-304-celik-ka": {
    "fiyat": 849.9,
    "t": "2026-12-25T15:30:54+03:00"
+  },
+  "genel-hero-baby-sutlu-rezeneli-8-tahilli-sutlu-meyveli-8-tahilli-sutlu-balli-ir": {
+   "fiyat": 475.0,
+   "t": "2027-01-01T16:03:32+03:00"
   },
   "genel-hipp-babysanft-bebek-gunes-sutu-sonnenmilch-200ml-ultra-sensitiv-30-faktor": {
    "fiyat": 199.0,
@@ -373,6 +377,14 @@
    "fiyat": 5669.03,
    "t": "2026-12-22T08:07:18+03:00"
   },
+  "genel-philips-avent-ultra-air-emzik-ortodontik-0-6-ay-erkek-scf080-05": {
+   "fiyat": 588.56,
+   "t": "2027-01-01T16:03:32+03:00"
+  },
+  "genel-pico-baby-emzik-askisi-emzik-zinciri-emzik-tutacagi-3-lu": {
+   "fiyat": 155.0,
+   "t": "2027-01-01T16:03:32+03:00"
+  },
   "genel-pinkie-home-isimli-dijital-kaymaz-makine-yikanabilir-leke-tutmaz-seksekl": {
    "fiyat": 185.07,
    "t": "2026-12-20T14:19:52+03:00"
@@ -387,7 +399,7 @@
   },
   "genel-ravla-mor-meyveli-karisim-330g": {
    "fiyat": 830.0,
-   "t": "2026-12-18T14:35:57+03:00"
+   "t": "2027-01-01T16:03:32+03:00"
   },
   "genel-relaxus-portatif-tekerlekli-bebek-alt-acma-degistirme-bakim-masasi-sepetli-or": {
    "fiyat": 3697.52,
@@ -406,8 +418,12 @@
    "t": "2026-12-23T15:01:48+03:00"
   },
   "genel-siveno-dogal-bebek-ve-cocuk-dis-macunu-florursuz-karisik-meyve-aromali-50-ml": {
-   "fiyat": 348.9,
-   "t": "2026-12-18T14:35:57+03:00"
+   "fiyat": 246.09,
+   "t": "2027-01-01T16:03:32+03:00"
+  },
+  "genel-siveno-dogal-bebek-yagi-organik-jojoba-yagli-parafinsiz-bitkisel-yag-50-ml": {
+   "fiyat": 190.51,
+   "t": "2027-01-01T16:03:32+03:00"
   },
   "genel-siveno-dogal-biberon-temizleyici-bitkisel-500-ml": {
    "fiyat": 279.9,
