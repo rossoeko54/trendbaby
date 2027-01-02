@@ -1,5 +1,5 @@
 {
- "gunluk": "2027-01-01",
+ "gunluk": "2027-01-02",
  "urunler": {
   "bez-baby-turco-5-14adet-1": {
    "fiyat": 199.9,
@@ -68,6 +68,10 @@
   "genel-baby-me-likit-emzik-biberon-temizleyici-500-ml": {
    "fiyat": 80.24,
    "t": "2026-12-23T21:34:10+03:00"
+  },
+  "genel-baby-me-toz-leke-cikarici-2-adet-1-5kg-leke-cikarici": {
+   "fiyat": 399.0,
+   "t": "2027-01-02T15:19:56+03:00"
   },
   "genel-babydream-gogus-ucu-kremi-30-ml": {
    "fiyat": 199.0,
@@ -156,6 +160,10 @@
   "genel-focux-05-anne-bebek-bakim-sirt-cantasi-termal-bolmeli-arabaya-asilabilir-org": {
    "fiyat": 699.0,
    "t": "2027-01-01T22:20:49+03:00"
+  },
+  "genel-g-baby-90x190-cm-montessori-yataklar-icin-yan-koruma-ekru": {
+   "fiyat": 2099.0,
+   "t": "2027-01-02T15:19:56+03:00"
   },
   "genel-glarus-uzay-evren-makinede-yikanabilir-tekrar-boyanabilir-boyama-ortusu-oyu": {
    "fiyat": 299.0,
@@ -292,6 +300,10 @@
   "genel-mimma-baby-olympus-gold-antrasit-cift-yonlu-bebek-arabasi-tasima": {
    "fiyat": 4199.0,
    "t": "2026-12-24T15:20:21+03:00"
+  },
+  "genel-molfix-pure-soft-1-beden-yenidogan-160-adet": {
+   "fiyat": 1399.99,
+   "t": "2027-01-02T15:19:56+03:00"
   },
   "genel-molmini-oysha-anne-bebek-bakim-cantasi-cok-bolmeli-termal-sirt-cantasi": {
    "fiyat": 799.0,
@@ -465,6 +477,10 @@
    "fiyat": 24.99,
    "t": "2026-12-21T15:34:04+03:00"
   },
+  "genel-wappa-kapi-guvenligi-kapi-stoperi-kapi-durdurucu": {
+   "fiyat": 23.45,
+   "t": "2027-01-02T15:19:56+03:00"
+  },
   "genel-wee-baby-gogus-pedi-super-emici-tanecikli-yapiskanli-ped-40-li": {
    "fiyat": 182.07,
    "t": "2026-12-26T14:57:53+03:00"
@@ -507,7 +523,7 @@
   },
   "mama-mamamil-1-400g-1": {
    "fiyat": 213.99,
-   "t": "2026-12-18T20:44:22+03:00"
+   "t": "2027-01-02T15:19:56+03:00"
   },
   "mama-mamamil-2-400g-1": {
    "fiyat": 213.99,
@@ -515,7 +531,7 @@
   },
   "mama-mamamil-3-400g-1": {
    "fiyat": 213.99,
-   "t": "2026-12-18T20:44:22+03:00"
+   "t": "2027-01-02T15:19:56+03:00"
   }
  }
 }
